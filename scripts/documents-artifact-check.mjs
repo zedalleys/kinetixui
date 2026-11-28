@@ -1,0 +1,9 @@
+/** Actual ESM self-reference and React-free built document closure. */
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {fileURLToPath} from 'node:url';import {execFileSync} from 'node:child_process';
+const pkg=new URL('../packages/ui/package.json',import.meta.url),cwd=fileURLToPath(new URL('.',pkg));const resolve=name=>execFileSync(process.execPath,['--input-type=module','-e',`console.log(import.meta.resolve(${JSON.stringify(name)}))`],{cwd,encoding:'utf8'}).trim();
+const entry=resolve('@kinetixui/ui/documents'),pure=await import(entry),ui=await import(resolve('@kinetixui/ui'));
+const names=['documentKey','documentProgress','normalizeDocument','normalizeDocuments','canPresentDocumentAction','documentIntent','beginDocumentOperation','requestDocumentCancellation','applyDocumentResponse','validateDocumentVersions'];assert.deepEqual(Object.keys(pure).sort(),names.sort());for(const name of [...names,'documentUploadFile','renderDocumentFiles'])assert.equal(typeof ui[name],'function');
+const visited=new Set();function inspect(url){if(visited.has(url))return;visited.add(url);const code=readFileSync(new URL(url),'utf8');assert.ok(!/(?:from\s*|import\s*)['"]react(?:-dom)?(?:\/[^'"]*)?['"]/.test(code),'React-free document closure');for(const match of code.matchAll(/from\s*['"](\.\.?\/[^'"]+)['"]/g))inspect(new URL(match[1],url).href);}inspect(entry);
+assert.equal(ui.formatBytes(0),'0 B');assert.equal(ui.formatBytes(undefined),'');
+const manifest=JSON.parse(readFileSync(pkg,'utf8'));for(const output of Object.values(manifest.exports['./documents']))assert.ok(readFileSync(new URL(output,pkg)).length>0);
+console.log(JSON.stringify({result:'PASS',publicRuntimeAdditions:[...names,'documentUploadFile','renderDocumentFiles'],pureClosure:[...visited],zeroByteCompatibility:'PASS',mainAndSubpathResolution:true}));

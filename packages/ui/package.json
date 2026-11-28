@@ -28,7 +28,11 @@
       "import": "./dist/index.js"
     },
     "./tailwind.config": "./tailwind.config.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./documents": {
+      "types": "./dist/lib/documents.d.ts",
+      "import": "./dist/lib/documents.js"
+    }
   },
   "publishConfig": {
     "access": "public",
@@ -40,7 +44,7 @@
     "tailwind.config.ts"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --external react --external react-dom && node ../../scripts/ui-dist-stamp.mjs --write",
+    "build": "tsup src/index.ts src/lib/documents.ts --format esm --dts --external react --external react-dom && node ../../scripts/ui-dist-stamp.mjs --write",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

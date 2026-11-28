@@ -21,7 +21,7 @@ export interface UploadFile {
 }
 
 function formatBytes(bytes?: number) {
-  if (!bytes) return "";
+  if (bytes == null) return "";
   const units = ["B", "KB", "MB", "GB"];
   let v = bytes;
   let i = 0;
