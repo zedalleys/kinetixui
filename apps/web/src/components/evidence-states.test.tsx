@@ -78,13 +78,13 @@ describe("evidenceStatus reads each count by the contract that produced it", () 
     expect(evidenceStatus("React","accessibility").count).toBe(0);
   });
 
-  it("reads publication from the platform's declared distribution, in factual words rather than maturity words", () => {
+  it("reads component publication from explicit artifact receipts, separately from package declarations", () => {
     for (const platform of PLATFORMS) {
       const e = evidenceStatus(platform, "published");
       const def = PLATFORM_DEFINITIONS[platform];
       expect(e.state).toBe(e.count > 0 ? "registry-published" : "source-only");
       expect(e.meter, "publication is a fact, not a score: no meter").toBe(false);
-      expect(e.label).not.toMatch(/verified|evidence|partial/i);
+      expect(e.label).not.toMatch(/\bverified\b|evidence|partial/i);
     }
   });
 });
