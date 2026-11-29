@@ -205,7 +205,7 @@ export function blockEvidenceNote(e: BlockPlatformEvidence): string | null {
   const out: string[] = [];
   if (observed.length) out.push(`${observed.join(" and ")} observed in a browser`);
   if (headless.length) out.push(`${headless.join(" and ")} tested headless`);
-  if (!observed.length && !headless.length) return "No interaction or accessibility test";
+  if (!observed.length && !headless.length) return "No interaction or accessibility execution receipt";
   const line = out.join("; ");
   return line[0]!.toUpperCase() + line.slice(1);
 }

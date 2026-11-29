@@ -176,7 +176,7 @@ describe("evidence levels: negative controls", () => {
     expect(expectedBlock(half)).toBe("headless");
     expect(blockEvidenceNote(half)).toBe("Interaction observed in a browser; accessibility tested headless");
     expect(expectedBlock(block({}))).toBe("build");
-    expect(blockEvidenceNote(block({}))).toBe("No interaction or accessibility test");
+    expect(blockEvidenceNote(block({}))).toBe("No interaction or accessibility execution receipt");
     expect(expectedBlock(block({ build: [] }))).toBe("source");
     expect(expectedBlock({ level: "build" })).toBe("not-implemented"); // no source of its own, whatever it says
   });
@@ -279,7 +279,7 @@ describe("component evidence notes", () => {
     const e=componentEvidence("button","React");
     expect(e.level).toBe("source");
     expect(e.interaction).toEqual([]);expect(e.accessibility).toEqual([]);
-    expect(blockEvidenceNote(e)).toBe("No interaction or accessibility test");
+    expect(blockEvidenceNote(e)).toBe("No interaction or accessibility execution receipt");
     for (const p of ["SwiftUI", "Compose", "Flutter"] as const)
       for (const slug of Object.keys(verification.componentLevels)) expect(componentLevel(slug,p)).not.toBe("runtime");
   });

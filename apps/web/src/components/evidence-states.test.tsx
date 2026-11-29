@@ -101,7 +101,7 @@ describe("classifyEvidence: each state from a given count", () => {
   it("1. a test-claimed kind at 0 is 'Not yet verified', with a reason, no meter and no ratio", () => {
     const e = at("interaction", 0);
     expect([e.state, e.label, e.meter]).toEqual(["not-yet-verified", "Not yet verified", false]);
-    expect(e.summary).toBe("No SwiftUI test records this yet.");
+    expect(e.summary).toBe("No source-bound SwiftUI interaction execution receipt is recorded.");
   });
 
   it("2. 1 of 90 is limited evidence, singular, no meter", () => {
@@ -219,7 +219,7 @@ describe("/docs/platforms verification cards", () => {
     expect(gaps.length).toBeGreaterThan(0);
     for (const row of gaps) {
       expect(row).toContain("<dd>Not yet verified</dd>");
-      expect(row).toMatch(/No [^<]+(?:test records this yet|build execution receipt is recorded)\./);
+      expect(row).toMatch(/No [^<]+(?:test records this yet|execution receipt is recorded)\./);
       expect(row).not.toMatch(/\d+ \/ \d+/);
     }
     const limited = rows(html, "limited");

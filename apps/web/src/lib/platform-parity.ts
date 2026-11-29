@@ -239,7 +239,7 @@ export function classifyEvidence(
   if (count === 0) {
     // `build` is derived from the manifest's own declaration, so a declared platform at 0 is a generator fault.
     if (kind === "build") return status("not-yet-verified", `No source-bound ${def.label} build execution receipt is recorded.`);
-    return status("not-yet-verified", `No ${def.label} test records this yet.`);
+    return status("not-yet-verified", `No source-bound ${def.label} ${noun} execution receipt is recorded.`);
   }
   if (count === of) return status("verified", `All ${of} ${def.label} catalogue entries have ${noun} evidence.`);
   if (CLAIMABLE_EVIDENCE.has(kind) && count < of * LIMITED_EVIDENCE_SHARE) {
