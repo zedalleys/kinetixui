@@ -1,5 +1,6 @@
+import { sourceFor, loadReceipts } from './verification-receipts.mjs';
 /**
- * gen-verification.mjs — what each implementation has actually been verified to do, derived from the tests.
+ * gen-verification.mjs — static test coverage plus explicit source-bound execution receipts.
  *
  *   node scripts/gen-verification.mjs           write verification.json
  *   node scripts/gen-verification.mjs --check   fail if it is stale (CI)
@@ -13,7 +14,7 @@
  *   PACKAGE MATURITY          is the offering a product yet? (`platformDefinitions[p].maturity`.) A product
  *                             decision. Unchanged by this file.
  *   VERIFICATION MATURITY     how much automated evidence stands behind THIS implementation on THIS
- *                             platform. Computed here, from the tests, and never hand-written.
+ *                             platform. Execution maturity requires bound receipts; test source alone is coverage.
  *
  * `@kinetixui/ui` is a stable, published package whose catalogue is verified to beta. Both are true, and
  * collapsing them into "React — Beta" would tell a reader the package is beta, which it is not.
@@ -50,11 +51,11 @@
  *   STRICT SYMBOLS. Off React, a symbol must carry the `Kinetix`/`Kx` prefix. That is what stops Angular's
  *                   own `FormControl` from being read as coverage of the KinetixUI `form` component.
  *
- * Every positive result carries its source: `path:firstLine-lastLine`. "Why does this say RTL verified?" is
+ * Every static coverage citation carries its source: `path:firstLine-lastLine`. "Why does this say RTL verified?" is
  * answerable from the generated file without reading this script.
  *
- * There is deliberately no N/A escape. A kind that does not apply to a component is simply not verified,
- * which reads as a gap — and a gap that someone has to look at is safer than a gap someone can dismiss.
+ * Schema-v2 coverage fields remain compatible. Receipt-only dimensions are additive and never waive
+ * rendering or semantics. No native simulator, AT, review or publication tier is inferred from source.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -441,13 +442,29 @@ for (const platform of platforms) {
   }
 }
 
-/* ── the two kinds that are facts about the repository, not about a test ──── */
-for (const [slug, c] of Object.entries(components)) {
-  for (const platform of c.platforms) {
-    record(slug, platform, "build", `${defs[platform].dir} (compiled by CI)`);
-    const dist = defs[platform].distribution;
-    if (dist?.published) record(slug, platform, "published", `${dist.channel}: ${dist.coordinate}`);
-  }
+/* Source availability is independent of all executed evidence. A package/workflow is not a receipt. */
+const availability = {};
+for (const [slug,c] of Object.entries(components)) {
+ availability[slug] = {};
+ for (const p of c.platforms) {
+  const proof=sourceFor(root,manifest,slug,p);
+  availability[slug][p]={declared:true,...proof};
+  if(!proof.implemented || !proof.exported) errors.push(`${slug}/${p}: missing source or public export (${proof.reason})`);
+  ((evidence[slug] ??= {})[p] ??= {});
+ }
+}
+const executionInputs = loadReceipts(root,manifest,existsSync(`${root}/blocks.manifest.json`)?JSON.parse(read('blocks.manifest.json')).blocks:{});
+errors.push(...executionInputs.errors);
+// Only actual source-bound executions may add build/distribution. Existing test citations remain static coverage.
+for(const r of executionInputs.receipts) {
+ if(!r.artifact.startsWith('component:'))continue;
+ const slug=r.artifact.slice(10);
+ for(const kind of r.observations) if(KINDS.includes(kind)) {
+  // The schema-v2 runtime tier still recognizes Chromium only; native rendered receipts remain separate.
+  if(!['build','published'].includes(kind) && ![...RUNTIME_ENVIRONMENTS,...HEADLESS_ENVIRONMENTS].includes(r.execution.environment))continue;
+  record(slug,r.platform,kind,r.citation);
+  if(!['build','published'].includes(kind)) fileEnvironment[r.citation.replace(/:\d+-\d+$/,'')]=r.execution.environment;
+ }
 }
 
 // Evidence for something not declared would be a contradiction between two generated files.
@@ -761,10 +778,7 @@ for (const [slug, b] of Object.entries(blocksManifest)) {
       continue;
     }
     blockRecord(slug, platform, "source", { ref: file });
-    const build = BLOCK_BUILD[platform];
-    if (build && file.startsWith(build.under) && inProgram(build, file) && buildRuns(build)) {
-      blockRecord(slug, platform, "build", { ref: `.github/workflows/${build.workflow}: ${build.run} (${build.what})` });
-    }
+    // BLOCK_BUILD describes configured coverage only. Execution requires an explicit bound receipt.
   }
 }
 
@@ -824,12 +838,20 @@ for (const platform of platforms) {
   }
 }
 
+for(const r of executionInputs.receipts) if(r.artifact.startsWith('block:')) {
+ const slug=r.artifact.slice(6);
+ for(const kind of ['build','interaction','accessibility']) if(r.observations.includes(kind)) {
+  if(kind!=='build'&&![...RUNTIME_ENVIRONMENTS,...HEADLESS_ENVIRONMENTS].includes(r.execution.environment))continue;
+  blockRecord(slug,r.platform,kind,{ref:r.citation,executedReceipt:r.id,...(kind==='build'?{}:{environment:r.execution.environment})});
+ }
+}
+
 /**
  * The level a block's evidence earns on a platform. The same ladder as the /use-cases pages; exported so the
  * guardrail tests hold this function to the rule rather than to a copy of it.
  */
 export function blockLevelFrom(per) {
-  const envs = (kind) => (per?.[kind] ?? []).map((e) => e.environment);
+  const envs = (kind) => (per?.[kind] ?? []).filter(e => e.executedReceipt).map((e) => e.environment);
   return levelFrom({ implemented: !!per?.source?.length, build: !!per?.build?.length, interaction: envs("interaction"), accessibility: envs("accessibility") });
 }
 
@@ -866,6 +888,14 @@ for (const slug of Object.keys(components).sort()) {
   );
 }
 
+// Keep schema-v2 coverage citations; execution projections are independently receipt-backed.
+const executedComponents = Object.fromEntries(Object.entries(availability).map(([slug, per]) => [slug, Object.fromEntries(Object.keys(per).map(p => [p, {}]))]));
+for (const r of executionInputs.receipts) if (r.artifact.startsWith('component:')) {
+ const row = executedComponents[r.artifact.slice(10)][r.platform];
+ for (const kind of r.observations.filter(k => KINDS.includes(k))) (row[kind] ??= []).push(r.citation);
+}
+const executedTotals = Object.fromEntries(platforms.map(p => [p, Object.fromEntries(KINDS.map(k => [k, Object.values(executedComponents).filter(per => per[p]?.[k]?.length).length]))]));
+
 const totals = Object.fromEntries(
   platforms.map((p) => [
     p,
@@ -884,7 +914,10 @@ for (const slug of Object.keys(components).sort()) {
     platforms.map((p) => {
       const per = byComponent[slug]?.[p] ?? {};
       const row = {};
-      for (const k of TIER_KINDS) if (envsOf(per[k]).length) row[k] = envsOf(per[k]);
+      for (const k of TIER_KINDS) {
+        const observed = executionInputs.receipts.filter(r => r.artifact === `component:${slug}` && r.platform === p && r.observations.includes(k) && KNOWN_ENVIRONMENTS.has(r.execution.environment)).map(r => r.execution.environment);
+        if (observed.length) row[k] = [...new Set(observed)].sort();
+      }
       const level = levelFrom({ implemented: components[slug].platforms.includes(p), build: !!per.build, interaction: row.interaction, accessibility: row.accessibility });
       return [p, { level, ...row }];
     }),
@@ -898,7 +931,7 @@ const componentLevelTotals = levelTotals(Object.values(componentLevels));
 function blockLimitations(per) {
   if (!per?.source?.length) return [];
   const out = [];
-  if (!per.build?.length) out.push("no CI step compiles this file");
+  if (!per.build?.length) out.push("no current source-bound build receipt");
   for (const kind of BLOCK_KINDS) {
     const list = per[kind] ?? [];
     if (!list.length) out.push(`no ${kind} test`);
@@ -919,7 +952,7 @@ for (const slug of blockSlugs) {
       platforms.map((p) => {
         const e = per[p];
         const row = { level: blockLevelFrom(e) };
-        for (const k of ["source", "build", ...BLOCK_KINDS]) if (e?.[k]?.length) row[k] = [...e[k]].sort((a, b) => a.ref.localeCompare(b.ref));
+        for (const k of ["source", "build", ...BLOCK_KINDS]) if (e?.[k]?.length) row[k] = [...e[k]].map(ref => BLOCK_KINDS.includes(k) && !ref.executedReceipt ? {...ref, coverageOnly:true} : ref).sort((a, b) => a.ref.localeCompare(b.ref));
         const limits = blockLimitations(e);
         if (limits.length) row.limitations = limits;
         return [p, row];
@@ -931,15 +964,15 @@ const blockTotals = levelTotals(Object.values(byBlock).map((b) => b.platforms));
 
 const data = {
   $schema: "https://kinetixui.com/schema/verification.json",
-  $description:
-    "What each implementation has actually been verified to do, and where that evidence lives. GENERATED by " +
-    "`pnpm gen:verification` from the test files themselves: each marked passage declares the KIND of " +
-    "verification it performs, and the components it covers are read from the KinetixUI symbols that passage " +
-    "calls (or, for a shared suite, from the directory or fixture it names). Every value is a list of source " +
-    "references, so any positive result can be traced. This is NOT package maturity and NOT component " +
-    "lifecycle — see platformDefinitions and `status` in components.manifest.json for those.",
+  $description: "GENERATED schema-v2 source availability, static test-coverage citations and separately bound execution receipts. Coverage is not current execution, public distribution, assistive-technology acceptance or independent certification. See evidencePolicy.",
   // 2: the Headless verified tier, generated component levels, and `uncredited`. See docs/VERIFICATION-EVIDENCE-TIERS.md.
   schemaVersion: 2,
+  availability,
+  executionReceipts: executionInputs.receipts,
+  executedComponents,
+  executedTotals,
+  evidencePolicy: { version:1, legacyTestCitations:'static coverage and configured test routes; not an exact execution receipt', build:'explicit source-bound local or hosted receipt only', published:'component-specific published artifact receipt only', scope:'source partitions; no independent certification implied' },
+  configuredBlockBuilds: BLOCK_BUILD,
   kinds: KINDS,
   claimableKinds: CLAIMABLE,
   evidenceLevels: EVIDENCE_LEVELS,

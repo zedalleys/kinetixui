@@ -284,7 +284,8 @@ for (const [s, c] of Object.entries(manifest.components)) {
 }
 /* ── verification level, computed from the evidence ───────────────────────── */
 
-const evidenceOf = (slug, platform) => verification.components?.[slug]?.[platform];
+const executedEvidence = verification.executedComponents ?? verification.components;
+const evidenceOf = (slug, platform) => executedEvidence?.[slug]?.[platform];
 
 /** slug → platform → the verification rung this implementation's evidence pays for. */
 const verificationLevel = {};
@@ -394,16 +395,16 @@ const parity = {
    */
   verificationEvidence: Object.fromEntries(
     entries
-      .filter(([s]) => verification.components?.[s])
+      .filter(([s]) => executedEvidence?.[s])
       .map(([s]) => [
         s,
         Object.fromEntries(
-          Object.entries(verification.components[s]).map(([p, kinds]) => [p, Object.keys(kinds).sort()]),
+          Object.entries(executedEvidence[s]).map(([p, kinds]) => [p, Object.keys(kinds).sort()]),
         ),
       ]),
   ),
   /** How many components hold each kind, per platform. Printed as "21 / 98", never as a tick. */
-  evidenceCounts: verification.totals,
+  evidenceCounts: verification.executedTotals ?? verification.totals,
   /**
    * The kinds a test passage may claim (`// kx-verify: <kind>`), copied from verification.json. The others,
    * `build` and `published`, are facts the manifest declares. The split is what lets a page read a zero

@@ -140,40 +140,12 @@ export const CATALOGUE_VERIFICATION = parityData.catalogueVerification as Record
 /** How many components hold each evidence kind, per platform. Shown as "21 / 98", never as a tick. */
 export const EVIDENCE_COUNTS = parityData.evidenceCounts as Record<Platform, Record<EvidenceKind, number>>;
 
-/**
- * The kinds a test passage may claim. `build` and `published` are not among them: the manifest declares those.
- * Generated (`claimableEvidence`), so this split cannot drift from the generator's own.
- */
+/** Static passages describe coverage; build, runtime and distribution require explicit execution receipts. */
 const CLAIMABLE_EVIDENCE = new Set(parityData.claimableEvidence as string[]);
 
-/**
- * What a platform's count for one evidence kind means, read off the contract that produced it. These states
- * describe EVIDENCE MATURITY: how much a test has recorded. None of them is a statement about whether the
- * platform can do the thing — a SwiftUI control with no accessibility test still uses SwiftUI's own semantics.
- *
- *   verified            every catalogue entry on the platform has evidence of this kind: a marked test passage
- *                       (or, for `build`, the platform's CI compiling it). That is all "Verified" means. It is not
- *                       conformance to a standard, not a certification, not a promise that nothing is broken, and
- *                       not permanent: the next run of `gen:verification` recomputes it from the tests as they are.
- *   partial             a substantial share does. The fraction is the claim, and a meter draws it.
- *   limited             a test records the kind for a handful of entries (below {@link LIMITED_EVIDENCE_SHARE}).
- *                       Evidence exists and is named, but a near-empty meter would read as a failing score, so the
- *                       state is said in words and the count is secondary.
- *   not-yet-verified    none do, and the kind is one a test claims. `gen:verification` records only positive
- *                       evidence and deliberately has no N/A, so this zero says no test records the kind yet. It
- *                       is not a failed check, and it must not be drawn as an empty score.
- *
- * `published` is not evidence at all but a declared distribution fact (`platformDefinitions[p].distribution`,
- * which `gen:verification` copies), so it gets factual states rather than maturity words:
- *
- *   registry-published  the package is on its registry ("On npm").
- *   source-only         it is not. The implementation still exists and builds in CI; a consumer builds it from a
- *                       repository checkout. "Not published" alone would read as "not available", so the label
- *                       says what a reader CAN do and the sentence says what has not happened.
- *
- * There is no "not applicable": the generator has no N/A escape (see its header), so nothing could truthfully
- * produce one. Nor is there a "failed" state: the generator never records a failing check, so nothing here may
- * be styled as an error.
+/** Evidence states summarize receipt-backed counts, never source-only test annotations.
+ * Package publication is separate from component-specific artifact distribution.
+ * Missing receipts mean not yet verified; they never imply a failed component.
  */
 export type EvidenceState = "verified" | "partial" | "limited" | "not-yet-verified" | "registry-published" | "source-only";
 
@@ -260,13 +232,13 @@ export function classifyEvidence(
   if (kind === "published") {
     // a declared fact, read from the platform's distribution, never a maturity word and never a meter
     if (count === 0) {
-      return status("source-only", `${def.label} is not published to ${def.distribution.channel} yet; build it from a repository checkout.`);
+      return status("source-only", `${def.label} has no component-specific published artifact receipt; package publication and source availability are separate.`);
     }
     return status("registry-published", `${count} of ${of} ${def.label} catalogue entries are published to ${def.distribution.channel}.`);
   }
   if (count === 0) {
     // `build` is derived from the manifest's own declaration, so a declared platform at 0 is a generator fault.
-    if (!CLAIMABLE_EVIDENCE.has(kind)) throw new Error(`platform-parity: ${def.label} has 0 ${kind} evidence, which the manifest cannot produce`);
+    if (kind === "build") return status("not-yet-verified", `No source-bound ${def.label} build execution receipt is recorded.`);
     return status("not-yet-verified", `No ${def.label} test records this yet.`);
   }
   if (count === of) return status("verified", `All ${of} ${def.label} catalogue entries have ${noun} evidence.`);
