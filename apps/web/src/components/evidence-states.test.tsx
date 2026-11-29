@@ -133,9 +133,9 @@ describe("classifyEvidence: each state from a given count", () => {
     expect(e.summary).not.toMatch(/certif|complian|conform|bug-free|fully accessible/i);
   });
 
-  it("6. publication declared false is 'Source checkout only', with what has not happened and what a reader can do", () => {
+  it("6. publication declared false is 'Distribution unverified', with what has not happened and what a reader can do", () => {
     const e = at("published", 0);
-    expect([e.state, e.label, e.meter]).toEqual(["source-only", "Source checkout only", false]);
+    expect([e.state, e.label, e.meter]).toEqual(["source-only", "Distribution unverified", false]);
     expect(e.summary).toBe("SwiftUI has no component-specific published artifact receipt; package publication and source availability are separate.");
   });
 
@@ -155,7 +155,7 @@ describe("8. native distribution wording", () => {
     const def = PLATFORM_DEFINITIONS[platform];
     expect(def.distribution.published, "premise: the native packages are not on a registry").toBe(false);
     const e = evidenceStatus(platform, "published");
-    expect(e.label).toBe("Source checkout only");
+    expect(e.label).toBe("Distribution unverified");
     expect(e.summary).toBe(`${def.label} has no component-specific published artifact receipt; package publication and source availability are separate.`);
   });
 
@@ -167,7 +167,7 @@ describe("8. native distribution wording", () => {
     ].join("\n");
     // allowed only as part of a precise phrase, e.g. "not published to Swift Package Manager yet"
     expect(surfaces).not.toMatch(/Not published(?! to )/);
-    expect(surfaces).toContain("Source checkout only");
+    expect(surfaces).toContain("Distribution unverified");
   });
 });
 
@@ -228,7 +228,7 @@ describe("/docs/platforms verification cards", () => {
     // 6/8. the real zero of an unpublished package: factual words and the reason, visible and in the same row
     const source = rows(html, "source-only");
     expect(source).toHaveLength(PLATFORMS.length);
-    for (const row of source) expect(row).toMatch(/<dd>Source checkout only<\/dd><dd class="[^"]*">[^<]+ has no component-specific published artifact receipt; package publication and source availability are separate\.<\/dd>/);
+    for (const row of source) expect(row).toMatch(/<dd>Distribution unverified<\/dd><dd class="[^"]*">[^<]+ has no component-specific published artifact receipt; package publication and source availability are separate\.<\/dd>/);
     // 7. a published package says where
     for (const row of rows(html, "registry-published")) expect(row).toMatch(/<dd>On npm<span aria-hidden="true"[^>]*>\d+ \/ \d+<\/span><\/dd><dd class="[^"]*">\d+ of \d+ [^<]+ are published to npm\.<\/dd>/);
     expect(html).not.toMatch(/aria-valuenow/);

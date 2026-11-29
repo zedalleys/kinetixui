@@ -185,7 +185,7 @@ const STATE_LABEL: Record<Exclude<EvidenceState, "registry-published">, string> 
   "not-yet-verified": "Not yet verified",
   // the repository's own wording for this route ("Source checkout · not on a registry", "build it from a
   // repository checkout pinned to a commit"), so the cards say what the platform pages already say
-  "source-only": "Source checkout only",
+  "source-only": "Distribution unverified",
 };
 
 /** Evidence kinds as a sentence names them ("have right-to-left evidence"). */
