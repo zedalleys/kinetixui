@@ -160,3 +160,7 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### ReferenceCode
+
+`KxReferenceCode` presents supplied `label` and exact string `value`, including whitespace and Unicode, without generating or validating business references. Import it from `@kinetixui/angular`; copy is a native Button action using the browser Clipboard API. `copied` emits only after confirmed success for the current value and operation. Copy failure remains visible with manual text selection; success feedback expires after two seconds. Value/copyable/disabled replacement invalidates pending feedback. An unrelated label update preserves a failure. The button name remains its visible `copyLabel` plus supplied context. Consumer callback errors go through Angular ErrorHandler and do not turn clipboard success into failure. Actual clipboard writes and storage policies remain product/browser concerns. No OS clipboard, native runtime, public distribution or hosted acceptance is implied by a local source candidate.

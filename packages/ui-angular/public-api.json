@@ -185,6 +185,7 @@
     "KxRadio",
     "KxRadioGroup",
     "KxRating",
+    "KxReferenceCode",
     "KxResizableDirection",
     "KxResizableHandle",
     "KxResizablePanel",
@@ -2571,6 +2572,28 @@
       "projectsContent": false,
       "standalone": true,
       "extends": "KxValueBase",
+      "exported": true
+    },
+    {
+      "name": "KxReferenceCode",
+      "kind": "component",
+      "selector": "kx-reference-code",
+      "inputs": [
+        "copiedMessage",
+        "copyFailedMessage",
+        "copyLabel",
+        "copyable",
+        "disabled",
+        "label",
+        "pendingMessage",
+        "size",
+        "value"
+      ],
+      "outputs": [
+        "copied"
+      ],
+      "projectsContent": false,
+      "standalone": true,
       "exported": true
     },
     {

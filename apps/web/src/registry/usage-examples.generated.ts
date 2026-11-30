@@ -7,6 +7,7 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/reference-code.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -210,6 +211,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "rating-demo": {
     "angular": "<kx-rating [(value)]=\"rating\" aria-label=\"Rate this article\" />\n<kx-rating [value]=\"4\" readonly size=\"sm\" />",
+  },
+  "reference-code-demo": {
+    "angular": "@Component({selector:'kx-reference-code-demo',imports:[KxReferenceCode],template:`\n<kx-reference-code label=\"Application reference\" value=\"APP-SYNTH-2026-0042\" />\n`})\nexport class ReferenceCodeDemo {}",
   },
   "resizable-demo": {
     "angular": "@Component({\n  selector: 'app-resizable-demo',\n  imports: [KxResizablePanelGroup, KxResizablePanel, KxResizableHandle],\n  template: `\n    <kx-resizable-panel-group direction=\"horizontal\" class=\"frame\">\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">One</div></kx-resizable-panel>\n      <kx-resizable-handle withHandle />\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">Two</div></kx-resizable-panel>\n    </kx-resizable-panel-group>\n  `,\n  styles: `\n    .frame { max-inline-size: 28rem; block-size: 8rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg); }\n    .pane { display: grid; place-items: center; block-size: 100%; padding: var(--spacing-6); font: var(--text-body-sm); }\n  `,\n})\nexport class ResizableDemo {}",
