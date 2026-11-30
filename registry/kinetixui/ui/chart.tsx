@@ -63,6 +63,12 @@ const ChartContainer = React.forwardRef<
   const uniqueId = React.useId();
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`;
   const name = ariaLabel ?? label ?? "Chart";
+  // While a placeholder is showing there is no chart to be an image OF, and
+  // `label` describes data ("…desktop rising, mobile flat") that is not on
+  // screen. Carrying role="img" + that name there states something untrue and
+  // buries the live `status` / `alert` region inside an image, whose children
+  // the spec makes presentational. Let the state region do the talking.
+  const placeholder = Boolean(state);
 
   const innerRef = React.useRef<HTMLDivElement | null>(null);
   const setRef = React.useCallback(
@@ -81,7 +87,7 @@ const ChartContainer = React.forwardRef<
   // Fix both on the rendered output; re-run on Recharts re-layout.
   React.useEffect(() => {
     const el = innerRef.current;
-    if (!el) return;
+    if (!el || placeholder) return;
     const scrub = () => {
       el.querySelector(".recharts-surface")?.setAttribute("aria-label", name);
       el.querySelectorAll('[role="img"]:not([data-chart])').forEach((n) => n.removeAttribute("role"));
@@ -90,15 +96,15 @@ const ChartContainer = React.forwardRef<
     const mo = new MutationObserver(scrub);
     mo.observe(el, { childList: true, subtree: true });
     return () => mo.disconnect();
-  }, [name]);
+  }, [name, placeholder]);
 
   return (
     <ChartContext.Provider value={{ config }}>
       <div
         data-chart={chartId}
         ref={setRef}
-        role={role ?? "img"}
-        aria-label={name}
+        role={role ?? (placeholder ? undefined : "img")}
+        aria-label={placeholder && !ariaLabel ? undefined : name}
         className={cn(
           "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           className,
@@ -232,7 +238,68 @@ ${colorConfig
   );
 };
 
-const ChartTooltip = RechartsPrimitive.Tooltip;
+// Which `config` entry does one legend / tooltip payload row describe?
+//
+// `nameKey` names a FIELD ON THE DATUM, not a config key: a Pie, Donut, Radial
+// or Funnel gives every payload row the SAME `dataKey` (the value key), so
+// resolving on `dataKey` alone collapses every series onto one config entry and
+// the legend labels every slice identically. Resolution order:
+//   1. `payload[nameKey]` — the datum's own series name (`nameKey="browser"`)
+//   2. `item.value`, when `config` actually has an entry under it — this is how
+//      a Pie legend resolves with no `nameKey` passed. Gated on presence in
+//      `config` so it can never change a cartesian chart, whose legend `value`
+//      IS its `dataKey`.
+//   3. `dataKey`, then `"value"` — the cartesian case, unchanged.
+function configKeyFor(
+  item: { dataKey?: unknown; value?: unknown; payload?: unknown },
+  config: ChartConfig,
+  nameKey?: string,
+): string {
+  const datum = item.payload as Record<string, unknown> | undefined;
+  if (nameKey) {
+    const fromDatum = datum?.[nameKey];
+    if (typeof fromDatum === "string" && fromDatum) return fromDatum;
+    if (config[nameKey]) return nameKey;
+  }
+  if (typeof item.value === "string" && config[item.value]) return item.value;
+  return `${item.dataKey ?? "value"}`;
+}
+
+/**
+ * Recharts' `Tooltip`, with `filterNull` defaulted to **false**.
+ *
+ * Recharts drops any payload row whose value is null or undefined
+ * (`Tooltip.js`: `payload.filter(e => e.value != null && …)`), and the surviving
+ * length becomes `hasPayload`, which is what decides its wrapper's visibility
+ * (`TooltipBoundingBox.js`). Two measured consequences, both of which make a
+ * MISSING observation unreadable:
+ *
+ *   - one series: an active category whose only observation is missing has an
+ *     empty payload, so the wrapper is HIDDEN and hovering the gap shows
+ *     nothing at all. A reader cannot tell a gap in the data from a gap in the
+ *     chart, or from having missed the hover target.
+ *   - several series: the row simply VANISHES from a tooltip that is otherwise
+ *     visible and trusted — "Wed · Air temp 20" with no sign that soil moisture
+ *     was ever a series. This is the more dangerous of the two.
+ *
+ * `filterNull: false` keeps those rows so `ChartTooltipContent` can SAY that a
+ * value is missing. It is Recharts' own documented prop, so the wrapper's
+ * visibility still follows `active` and no tooltip can go stale.
+ *
+ * It also switches off Recharts' `hide !== true` filter, which rode on the same
+ * flag — so `ChartTooltipContent` applies that part itself, honouring
+ * `includeHidden`. It does NOT cost deduplication: `getUniqPayload` is a no-op
+ * unless `payloadUniqBy` is passed, and Recharts does not default it. A
+ * consumer who passes `payloadUniqBy` and needs it can pass `filterNull` back
+ * as `true`.
+ */
+function ChartTooltip({
+  filterNull = false,
+  ...props
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>) {
+  return <RechartsPrimitive.Tooltip filterNull={filterNull} {...props} />;
+}
+ChartTooltip.displayName = "ChartTooltip";
 
 const ChartTooltipContent = React.forwardRef<
   HTMLDivElement,
@@ -252,12 +319,33 @@ const ChartTooltipContent = React.forwardRef<
     }
 >(
   (
-    { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter },
+    { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter, nameKey, labelKey, includeHidden = false },
     ref,
   ) => {
     const { config } = useChart();
 
-    if (!active || !payload?.length) return null;
+    if (!active) return null;
+
+    // `ChartTooltip` turns Recharts' `filterNull` off so that a missing
+    // observation can be STATED rather than dropped — see the comment there.
+    // That flag also carried Recharts' hidden-series filter, so apply that part
+    // here: a series the chart is not drawing must not appear in a tooltip.
+    const rows = (payload ?? []).filter((item) => includeHidden || item.hide !== true);
+    const labelValue =
+      labelKey && rows.length
+        ? (((rows[0]?.payload as Record<string, unknown> | undefined)?.[labelKey] as React.ReactNode) ?? label)
+        : label;
+    const hasLabel = !hideLabel && labelValue != null && labelValue !== "";
+    const heading = hasLabel ? (labelFormatter ? labelFormatter(labelValue, rows) : labelValue) : null;
+
+    // An ACTIVE category whose observations are ALL missing arrives here with an
+    // empty `rows`, and Recharts hides its own wrapper for it
+    // (TooltipBoundingBox.js: `active && hasPayload ? "visible" : "hidden"`), so
+    // nothing this component renders can be seen. Returning null keeps that
+    // honest rather than painting content into a hidden box. Stating "no data"
+    // for such a category needs the wrapper's visibility, which is a separate
+    // change with its own stale-tooltip risk — see the CH-01 report.
+    if (!rows.length) return null;
 
     return (
       <div
@@ -267,12 +355,14 @@ const ChartTooltipContent = React.forwardRef<
           className,
         )}
       >
-        {!hideLabel && (
-          <div className="font-medium">{labelFormatter ? labelFormatter(label, payload) : label}</div>
-        )}
+        {hasLabel && <div className="font-medium">{heading}</div>}
         <div className="grid gap-1.5">
-          {payload.map((item, i) => {
-            const key = `${item.name || item.dataKey || "value"}`;
+          {rows.map((item, i) => {
+            const key = configKeyFor(
+              { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
+              config,
+              nameKey,
+            );
             const itemConfig = config[key];
             const indicatorColor = (item.payload as Record<string, string>)?.fill || item.color;
             return (
@@ -284,14 +374,23 @@ const ChartTooltipContent = React.forwardRef<
                       "w-1": indicator === "line",
                       "w-0 border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
                     })}
-                    style={{ backgroundColor: indicatorColor, borderColor: indicatorColor }}
+                    // The mark carries the series identity, so forced-colors
+                    // must not repaint it: it would collapse every indicator
+                    // to one colour while the SVG marks keep theirs. Same
+                    // reason as packages/iot/src/react/device-color-control.tsx.
+                    style={{ backgroundColor: indicatorColor, borderColor: indicatorColor, forcedColorAdjust: "none" }}
                   />
                 )}
                 <div className="flex flex-1 justify-between leading-none">
                   <span className="text-muted-foreground">{itemConfig?.label || item.name}</span>
-                  {item.value != null && (
+                  {item.value == null ? (
+                    // A missing observation is STATED — never blank, never 0.
+                    // `formatter` is deliberately not called here: a consumer's
+                    // formatter is written for a value and need not survive null.
+                    <span className="text-muted-foreground">No data</span>
+                  ) : (
                     <span className="font-mono font-medium tabular-nums text-foreground">
-                      {formatter ? formatter(item.value, item.name!, item, i, payload) : item.value.toLocaleString()}
+                      {formatter ? formatter(item.value, item.name!, item, i, rows) : item.value.toLocaleString()}
                     </span>
                   )}
                 </div>
@@ -317,7 +416,7 @@ const ChartLegendContent = React.forwardRef<
     hideIcon?: boolean;
     nameKey?: string;
   }
->(({ className, payload, verticalAlign = "bottom" }, ref) => {
+>(({ className, payload, verticalAlign = "bottom", hideIcon = false, nameKey }, ref) => {
   const { config } = useChart();
   if (!payload?.length) return null;
 
@@ -326,12 +425,17 @@ const ChartLegendContent = React.forwardRef<
       ref={ref}
       className={cn("flex items-center justify-center gap-4", verticalAlign === "top" ? "pb-3" : "pt-3", className)}
     >
-      {payload.map((item) => {
-        const key = `${item.dataKey || "value"}`;
+      {payload.map((item, i) => {
+        const key = configKeyFor(item, config, nameKey);
         const itemConfig = config[key];
         return (
-          <div key={item.value} className="flex items-center gap-1.5">
-            <div className="size-2 shrink-0 rounded-[2px]" style={{ backgroundColor: item.color }} />
+          <div key={`${item.value ?? key}-${i}`} className="flex items-center gap-1.5">
+            {!hideIcon && (
+              <div
+                className="size-2 shrink-0 rounded-[2px] forced-color-adjust-none"
+                style={{ backgroundColor: item.color }}
+              />
+            )}
             {itemConfig?.label || item.value}
           </div>
         );
