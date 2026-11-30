@@ -1,21 +1,17 @@
 {
   "$schema": "https://kinetixui.com/schema/components-manifest.json",
-  "$description": "Every KinetixUI component and where it is really implemented. platformDefinitions is the ONE place a platform is declared \u2014 its family (web/native), label, abbreviation, whether its catalogue is complete, its declared PACKAGE maturity and how it is distributed. Package maturity is a product decision about the offering; how well each implementation is VERIFIED is a separate, derived value in verification.json, and the two must never be collapsed into one word. Everything downstream (platform-parity.json, component-status.json, the website, CI guardrails) derives from this file; nothing re-declares the platform list. categoryDefinitions is the ONE place the functional taxonomy is declared \u2014 its order is the order every surface lists categories in, and each entry carries the rule an assignment is judged against. Every component declares a category from that enum, a kind ('component' for a published API, 'recipe' for a documented composition with no export of its own) and optional facets; the website category map and the Storybook grouping are both generated from it, so neither can drift and no component can fall into a default category. A component lists only platforms whose source actually exists (that is what parity counts), and platformGuidance says what to show for every platform it is NOT on \u2014 a native equivalent, a composition, or a planned Angular wave \u2014 so no platform tab is ever blank or invented \u2014 scripts/check-platform-source.mjs verifies that against the packages.",
+  "$description": "Every KinetixUI component and where it is really implemented. platformDefinitions is the ONE place a platform is declared — its family (web/native), label, abbreviation, whether its catalogue is complete, its declared PACKAGE maturity and how it is distributed. Package maturity is a product decision about the offering; how well each implementation is VERIFIED is a separate, derived value in verification.json, and the two must never be collapsed into one word. Everything downstream (platform-parity.json, component-status.json, the website, CI guardrails) derives from this file; nothing re-declares the platform list. categoryDefinitions is the ONE place the functional taxonomy is declared — its order is the order every surface lists categories in, and each entry carries the rule an assignment is judged against. Every component declares a category from that enum, a kind ('component' for a published API, 'recipe' for a documented composition with no export of its own) and optional facets; the website category map and the Storybook grouping are both generated from it, so neither can drift and no component can fall into a default category. A component lists only platforms whose source actually exists (that is what parity counts), and platformGuidance says what to show for every platform it is NOT on — a native equivalent, a composition, or a planned Angular wave — so no platform tab is ever blank or invented — scripts/check-platform-source.mjs verifies that against the packages.",
   "categoryDefinitions": {
     "Layout & Structure": {
       "rule": "Arranges or contains other components and has no content of its own."
     },
     "Forms & Inputs": {
       "rule": "Collects a value from the user, or labels and structures the field that does.",
-      "formerly": [
-        "Form Inputs"
-      ]
+      "formerly": ["Form Inputs"]
     },
     "Actions & Controls": {
       "rule": "Performs or toggles an action.",
-      "formerly": [
-        "Controls & Actions"
-      ]
+      "formerly": ["Controls & Actions"]
     },
     "Navigation": {
       "rule": "Moves the user between places or levels."
@@ -25,9 +21,7 @@
     },
     "Feedback & Status": {
       "rule": "Reports state, progress, outcome or guidance.",
-      "formerly": [
-        "Feedback"
-      ]
+      "formerly": ["Feedback"]
     },
     "Data Display": {
       "rule": "Presents data the user reads rather than operates."
@@ -64,7 +58,7 @@
         "channel": "npm",
         "coordinate": "@kinetixui/angular",
         "published": true,
-        "note": "Published from 0.24.0. Versions independently of @kinetixui/{tokens,ui,cli} \u2014 publication is distribution, not maturity, and Angular stays Preview."
+        "note": "Published from 0.24.0. Versions independently of @kinetixui/{tokens,ui,cli} — publication is distribution, not maturity, and Angular stays Preview."
       }
     },
     "SwiftUI": {
@@ -139,7 +133,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -147,7 +141,7 @@
         },
         "SwiftUI": {
           "type": "composition",
-          "reason": "No native AddressFields yet. A Form Section of KinetixField + KinetixInput pairs in the product's own order, each with the matching .textContentType (.streetAddressLine1, .addressCity, .postalCode, \u2026) for AutoFill."
+          "reason": "No native AddressFields yet. A Form Section of KinetixField + KinetixInput pairs in the product's own order, each with the matching .textContentType (.streetAddressLine1, .addressCity, .postalCode, …) for AutoFill."
         },
         "Compose": {
           "type": "composition",
@@ -155,7 +149,7 @@
         },
         "Flutter": {
           "type": "composition",
-          "reason": "No native AddressFields yet. An AutofillGroup of TextField widgets in the product's own order, each with the matching AutofillHints (streetAddressLine1, addressCity, postalCode, \u2026); KinetixInput has no autofill-hints parameter yet, so it cannot carry them."
+          "reason": "No native AddressFields yet. An AutofillGroup of TextField widgets in the product's own order, each with the matching AutofillHints (streetAddressLine1, addressCity, postalCode, …); KinetixInput has no autofill-hints parameter yet, so it cannot carry them."
         }
       }
     },
@@ -194,7 +188,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -281,19 +275,19 @@
         "Angular"
       ],
       "registry": false,
-      "platformNote": "standing non-port \u2014 the React component re-wraps its children, which no native layout system does; compose an Avatar row directly. Its cap and +N marker would port to a data-driven native API, so this is a scope decision rather than an impossibility",
+      "platformNote": "standing non-port — the React component re-wraps its children, which no native layout system does; compose an Avatar row directly. Its cap and +N marker would port to a data-driven native API, so this is a scope decision rather than an impossibility",
       "platformGuidance": {
         "SwiftUI": {
           "type": "composition",
-          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes \u2014 compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
         },
         "Compose": {
           "type": "composition",
-          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes \u2014 compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes \u2014 compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
         }
       }
     },
@@ -505,19 +499,19 @@
       ],
       "registry": false,
       "composition": "command",
-      "platformNote": "not a component \u2014 a documented composition of Command (CommandInput/CommandList/CommandItem) in a Popover. There is no Combobox export on any platform; the recipe exists on React and Angular, the two platforms with Command.",
+      "platformNote": "not a component — a documented composition of Command (CommandInput/CommandList/CommandItem) in a Popover. There is no Combobox export on any platform; the recipe exists on React and Angular, the two platforms with Command.",
       "platformGuidance": {
         "SwiftUI": {
           "type": "composition",
-          "reason": "Combobox is a recipe over Command on the web, not a component anywhere \u2014 compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
         },
         "Compose": {
           "type": "composition",
-          "reason": "Combobox is a recipe over Command on the web, not a component anywhere \u2014 compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "Combobox is a recipe over Command on the web, not a component anywhere \u2014 compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
         }
       }
     },
@@ -569,7 +563,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -652,7 +646,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -735,15 +729,15 @@
         },
         "SwiftUI": {
           "type": "native-equivalent",
-          "reason": "SwiftUI carries layout direction in the environment. Set .environment(\\.layoutDirection, .rightToLeft) and every view below reads it \u2014 there is no provider to port."
+          "reason": "SwiftUI carries layout direction in the environment. Set .environment(\\.layoutDirection, .rightToLeft) and every view below reads it — there is no provider to port."
         },
         "Compose": {
           "type": "native-equivalent",
-          "reason": "Compose carries layout direction in a CompositionLocal. Provide LocalLayoutDirection and every composable below reads it \u2014 there is no provider to port."
+          "reason": "Compose carries layout direction in a CompositionLocal. Provide LocalLayoutDirection and every composable below reads it — there is no provider to port."
         },
         "Flutter": {
           "type": "native-equivalent",
-          "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it \u2014 there is no provider to port."
+          "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
         }
       }
     },
@@ -878,7 +872,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1005,7 +999,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "standing non-port \u2014 built on @dnd-kit; each native platform would need its own from-scratch accessible multi-container drag-and-drop implementation (no equivalent dependency exists in this repo's native packages)",
+      "platformNote": "standing non-port — built on @dnd-kit; each native platform would need its own from-scratch accessible multi-container drag-and-drop implementation (no equivalent dependency exists in this repo's native packages)",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1013,15 +1007,15 @@
         },
         "SwiftUI": {
           "type": "composition",
-          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages \u2014 compose columns of KinetixCard with the platform's own drag gesture."
+          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
         },
         "Compose": {
           "type": "composition",
-          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages \u2014 compose columns of KinetixCard with the platform's own drag gesture."
+          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages \u2014 compose columns of KinetixCard with the platform's own drag gesture."
+          "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
         }
       }
     },
@@ -1177,19 +1171,19 @@
         "React",
         "Angular"
       ],
-      "platformNote": "standing non-port \u2014 KinetixSelect already wraps each platform's own native picker",
+      "platformNote": "standing non-port — KinetixSelect already wraps each platform's own native picker",
       "platformGuidance": {
         "SwiftUI": {
           "type": "composition",
-          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch \u2014 KinetixSelect already renders each platform's native picker."
+          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
         },
         "Compose": {
           "type": "composition",
-          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch \u2014 KinetixSelect already renders each platform's native picker."
+          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch \u2014 KinetixSelect already renders each platform's native picker."
+          "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
         }
       }
     },
@@ -1219,15 +1213,15 @@
       "platformGuidance": {
         "SwiftUI": {
           "type": "composition",
-          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom \u2014 compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
         },
         "Compose": {
           "type": "composition",
-          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom \u2014 compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom \u2014 compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
         }
       }
     },
@@ -1243,7 +1237,7 @@
         "Compose",
         "Flutter"
       ],
-      "lifecycleReason": "Product boundary unresolved. `unread` is a per-item flag with nothing owning the transition: `onMarkAllRead` has no item-level counterpart, so marking one notification read has no API. There is also no empty-state contract, and whether this belongs as a component or as a Block over Popover + List is an open question \u2014 see the PR C handoff.",
+      "lifecycleReason": "Product boundary unresolved. `unread` is a per-item flag with nothing owning the transition: `onMarkAllRead` has no item-level counterpart, so marking one notification read has no API. There is also no empty-state contract, and whether this belongs as a component or as a Block over Popover + List is an open question — see the PR C handoff.",
       "sourceNames": {
         "React": "NotificationItem"
       }
@@ -1296,7 +1290,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1338,7 +1332,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1380,7 +1374,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1461,7 +1455,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1506,7 +1500,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1782,7 +1776,7 @@
       "platforms": [
         "React"
       ],
-      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 \u2014 docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "platformGuidance": {
         "Angular": {
           "type": "planned",
@@ -1863,19 +1857,19 @@
         "React",
         "Angular"
       ],
-      "platformNote": "standing non-port \u2014 targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has",
+      "platformNote": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has",
       "platformGuidance": {
         "SwiftUI": {
           "type": "composition",
-          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it \u2014 compose KinetixPopover anchored to the view you already hold."
+          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
         },
         "Compose": {
           "type": "composition",
-          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it \u2014 compose KinetixPopover anchored to the view you already hold."
+          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
         },
         "Flutter": {
           "type": "composition",
-          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it \u2014 compose KinetixPopover anchored to the view you already hold."
+          "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
         }
       }
     },
