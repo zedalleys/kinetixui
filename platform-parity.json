@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 80,
+    "Angular": 81,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -377,6 +377,7 @@
     ],
     "file-upload": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -982,12 +983,6 @@
         "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
       }
     },
-    "file-upload": {
-      "Angular": {
-        "type": "planned",
-        "wave": "advanced"
-      }
-    },
     "form": {
       "Angular": {
         "type": "native-equivalent",
@@ -1516,6 +1511,7 @@
     },
     "file-upload": {
       "React": "experimental",
+      "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1937,7 +1933,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 80
+      "preview": 81
     },
     "SwiftUI": {
       "experimental": 90
@@ -2219,6 +2215,7 @@
     },
     "file-upload": {
       "React": [],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []

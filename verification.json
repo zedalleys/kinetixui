@@ -1862,6 +1862,17 @@
         "symbol": "FileUpload",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/file-upload.ts"
+        ],
+        "symbol": "KxFileUpload",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -5087,6 +5098,7 @@
     },
     "file-upload": {
       "React": {},
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5691,8 +5703,8 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 29,
-      "source": 80,
+      "not-implemented": 28,
+      "source": 81,
       "build": 0,
       "headless": 0,
       "runtime": 0
@@ -8148,6 +8160,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {
@@ -11045,7 +11058,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
