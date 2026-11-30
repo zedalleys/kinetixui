@@ -1796,3 +1796,4 @@ export class CarouselDemo {
 })
 export class ComparisonSliderDemo {}
 // kx-usage:end
+export { FileUploadDemo } from './file-upload';

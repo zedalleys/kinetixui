@@ -160,3 +160,11 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### Generic FileUpload (local candidate)
+
+`KxFileUpload` preserves a native labelled file input. `files` is a readonly product-owned `KxUploadFile[]`; IDs must be unique nonempty strings. `filesSelected` emits exact `File[]` selection intent and resets only the native input to allow reselection. `remove` and optional `retry` emit the stable record ID, without editing the authoritative collection. No transport, content validation, preview, storage or business document lifecycle is included. `accept` is browser selection guidance, not a security policy.
+
+Known zero size displays `0 B`; omitted/null is `Size unknown`; negative, nonfinite, fractional or unsafe integers are `Invalid size`. Binary unit labels match existing Core conventions. Product status/progress/errors are independent supplied facts; reaching100% never becomes uploaded. Errors persist until the parent changes them. Optional supplied `context` disambiguates action names, otherwise stable ID provides context. Filenames wrap fully and use direction isolation.
+
+Native file selection is the bounded first wave. React drag/drop is not ported; no dropzone imitation or inaccessible custom picker. Native browser picker wording follows the browser locale; supplied component labels and actions use `label`/`labels`. Focus remains with surviving keyed controls; a removed focused action moves to the nearest remaining remove action or native input only while this component owns focus. Deliberate external focus/pointer/window departure is respected. Async business ordering belongs to the parent.
