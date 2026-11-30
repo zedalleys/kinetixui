@@ -3707,3 +3707,30 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* ReferenceCode is static; identifiers preserve supplied whitespace and manual selection. */
+.kx-reference-code { display: inline-flex; flex-direction: column; min-inline-size: 0; max-inline-size: 100%; gap: .25rem; color: hsl(var(--foreground)); font: var(--text-body-md); }
+.kx-reference-code__label { color: hsl(var(--muted-foreground)); font: var(--text-label-md); }
+.kx-reference-code__line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; min-inline-size: 0; }
+.kx-reference-code__value { min-inline-size: 0; max-inline-size: 100%; font: var(--text-title-md); font-family: var(--font-family-mono, monospace); font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; unicode-bidi: isolate; }
+.kx-reference-code[data-size="lg"] .kx-reference-code__value { font-size: 1.5em; }
+.kx-reference-code .kx-btn { min-block-size: 2.75rem; flex-shrink: 0; }
+.kx-reference-code__feedback { min-inline-size: 0; overflow-wrap: anywhere; font: var(--text-body-sm); }
+.kx-reference-code__feedback[data-state="failed"] { color: hsl(var(--destructive)); }
+/* Generic FileUpload: native selection and parent-owned records, no simulated upload motion. */
+.kx-file-upload { display:flex; flex-direction:column; gap:.75rem; min-inline-size:0; font:var(--text-body-sm); color:hsl(var(--foreground)); }
+.kx-file-upload__label { font-weight:600; }
+.kx-file-upload__input { max-inline-size:100%; min-inline-size:0; padding:.5rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; }
+.kx-file-upload__input::file-selector-button { padding:.5rem .75rem; margin-inline-end:.5rem; min-block-size:2.75rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; cursor:pointer; }
+.kx-file-upload__input:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:3px; }
+.kx-file-upload__input:disabled { opacity:var(--opacity-disabled,.5); }
+.kx-file-upload__list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.5rem; }
+.kx-file-upload__item { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; padding:.75rem; border:1px solid hsl(var(--border)); border-radius:var(--radius-control); }
+.kx-file-upload__metadata { flex:1 1 12rem; min-inline-size:0; }
+.kx-file-upload__name { display:block; overflow-wrap:anywhere; white-space:pre-wrap; }
+.kx-file-upload p { margin:.25rem 0; overflow-wrap:anywhere; }
+.kx-file-upload__help,.kx-file-upload__size { color:hsl(var(--muted-foreground)); }
+.kx-file-upload__error { color:hsl(var(--destructive)); }
+.kx-file-upload__actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.kx-file-upload__actions .kx-btn { min-block-size:2.75rem; }
+.kx-file-upload progress { inline-size:100%; max-inline-size:20rem; accent-color:hsl(var(--action)); }

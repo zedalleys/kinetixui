@@ -1862,6 +1862,17 @@
         "symbol": "FileUpload",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/file-upload.ts"
+        ],
+        "symbol": "KxFileUpload",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -3503,6 +3514,17 @@
         ],
         "symbol": "ReferenceCode",
         "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/reference-code.ts"
+        ],
+        "symbol": "KxReferenceCode",
+        "proof": "local public export and implementation"
       }
     },
     "resizable": {
@@ -5087,6 +5109,7 @@
     },
     "file-upload": {
       "React": {},
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5318,7 +5341,8 @@
       "Flutter": {}
     },
     "reference-code": {
-      "React": {}
+      "React": {},
+      "Angular": {}
     },
     "resizable": {
       "React": {},
@@ -5691,8 +5715,8 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 29,
-      "source": 80,
+      "not-implemented": 27,
+      "source": 82,
       "build": 0,
       "headless": 0,
       "runtime": 0
@@ -8148,6 +8172,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {
@@ -9289,7 +9314,8 @@
         "largeText": [
           "scripts/large-text.mjs:99-739"
         ]
-      }
+      },
+      "Angular": {}
     },
     "resizable": {
       "React": {
@@ -11045,7 +11071,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
@@ -11691,7 +11717,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "not-implemented"

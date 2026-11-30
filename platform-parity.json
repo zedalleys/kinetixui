@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 80,
+    "Angular": 82,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -377,6 +377,7 @@
     ],
     "file-upload": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -608,7 +609,8 @@
       "Flutter"
     ],
     "reference-code": [
-      "React"
+      "React",
+      "Angular"
     ],
     "resizable": [
       "React",
@@ -809,7 +811,7 @@
     "pass-card": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "phone-input": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "price-breakdown": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
-    "reference-code": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+    "reference-code": "React and Angular share supplied exact-reference presentation and truthful clipboard outcomes. Native compositions remain documented guidance, not implemented ReferenceCode ports.",
     "result-state": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "time-slot-picker": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "tour": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has"
@@ -982,12 +984,6 @@
         "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
       }
     },
-    "file-upload": {
-      "Angular": {
-        "type": "planned",
-        "wave": "advanced"
-      }
-    },
     "form": {
       "Angular": {
         "type": "native-equivalent",
@@ -1143,10 +1139,6 @@
       }
     },
     "reference-code": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native ReferenceCode yet. A Text with .textSelection(.enabled) plus a KinetixButton that writes to UIPasteboard and posts an accessibility announcement gives the same selectable, copyable, announced result."
@@ -1516,6 +1508,7 @@
     },
     "file-upload": {
       "React": "experimental",
+      "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1747,7 +1740,8 @@
       "Flutter": "experimental"
     },
     "reference-code": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "resizable": {
       "React": "experimental",
@@ -1937,7 +1931,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 80
+      "preview": 82
     },
     "SwiftUI": {
       "experimental": 90
@@ -2219,6 +2213,7 @@
     },
     "file-upload": {
       "React": [],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2450,7 +2445,8 @@
       "Flutter": []
     },
     "reference-code": {
-      "React": []
+      "React": [],
+      "Angular": []
     },
     "resizable": {
       "React": [],

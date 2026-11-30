@@ -105,6 +105,8 @@
     "KxFieldLabel",
     "KxFieldMessage",
     "KxFieldMessageVariant",
+    "KxFileUpload",
+    "KxFileUploadLabels",
     "KxFooter",
     "KxFooterBottom",
     "KxFooterColumn",
@@ -185,6 +187,7 @@
     "KxRadio",
     "KxRadioGroup",
     "KxRating",
+    "KxReferenceCode",
     "KxResizableDirection",
     "KxResizableHandle",
     "KxResizablePanel",
@@ -261,7 +264,8 @@
     "KxTooltipTrigger",
     "KxTour",
     "KxTourStep",
-    "KxTrend"
+    "KxTrend",
+    "KxUploadFile"
   ],
   "declarations": [
     {
@@ -1372,6 +1376,31 @@
       ],
       "outputs": [],
       "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxFileUpload",
+      "kind": "component",
+      "selector": "kx-file-upload",
+      "inputs": [
+        "accept",
+        "disabled",
+        "error",
+        "files",
+        "helperText",
+        "label",
+        "labels",
+        "multiple",
+        "removable",
+        "retryable"
+      ],
+      "outputs": [
+        "filesSelected",
+        "remove",
+        "retry"
+      ],
+      "projectsContent": false,
       "standalone": true,
       "exported": true
     },
@@ -2571,6 +2600,28 @@
       "projectsContent": false,
       "standalone": true,
       "extends": "KxValueBase",
+      "exported": true
+    },
+    {
+      "name": "KxReferenceCode",
+      "kind": "component",
+      "selector": "kx-reference-code",
+      "inputs": [
+        "copiedMessage",
+        "copyFailedMessage",
+        "copyLabel",
+        "copyable",
+        "disabled",
+        "label",
+        "pendingMessage",
+        "size",
+        "value"
+      ],
+      "outputs": [
+        "copied"
+      ],
+      "projectsContent": false,
+      "standalone": true,
       "exported": true
     },
     {

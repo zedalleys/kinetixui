@@ -7,6 +7,8 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/file-upload.ts
+ * packages/ui-angular/src/usage/reference-code.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -114,6 +116,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "field-demo": {
     "angular": "<kx-field>\n  <label kxFieldLabel for=\"email\">Email</label>\n  <input kxInput id=\"email\" type=\"email\" aria-describedby=\"email-hint\" aria-invalid=\"true\" />\n  <p kxFieldDescription id=\"email-hint\">We only use this to sign you in.</p>\n  <kx-field-message variant=\"error\">Enter a valid address.</kx-field-message>\n</kx-field>",
   },
+  "file-upload-demo": {
+    "angular": "<kx-file-upload label=\"Supporting attachments\" [multiple]=\"true\" [files]=\"files()\" (filesSelected)=\"selection($event)\" (remove)=\"remove($event)\" />",
+  },
   "footer-demo": {
     "angular": "@Component({\n  selector: 'app-footer-demo',\n  imports: [KxFooter, KxFooterColumns, KxFooterColumn, KxFooterLink, KxFooterBottom],\n  template: `\n    <footer kxFooter>\n      <div kxFooterColumns>\n        <kx-footer-column title=\"Product\">\n          <a kxFooterLink href=\"/pricing\">Pricing</a>\n          <a kxFooterLink href=\"/changelog\">Changelog</a>\n        </kx-footer-column>\n        <kx-footer-column title=\"Company\">\n          <a kxFooterLink href=\"/about\">About</a>\n          <a kxFooterLink href=\"/careers\">Careers</a>\n        </kx-footer-column>\n      </div>\n      <div kxFooterBottom>\n        <span>&copy; 2026 Acme, Inc.</span>\n        <a kxFooterLink href=\"/privacy\">Privacy</a>\n      </div>\n    </footer>\n  `,\n})\nexport class FooterDemo {}",
   },
@@ -210,6 +215,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "rating-demo": {
     "angular": "<kx-rating [(value)]=\"rating\" aria-label=\"Rate this article\" />\n<kx-rating [value]=\"4\" readonly size=\"sm\" />",
+  },
+  "reference-code-demo": {
+    "angular": "@Component({selector:'kx-reference-code-demo',imports:[KxReferenceCode],template:`\n<kx-reference-code label=\"Application reference\" value=\"APP-SYNTH-2026-0042\" />\n`})\nexport class ReferenceCodeDemo {}",
   },
   "resizable-demo": {
     "angular": "@Component({\n  selector: 'app-resizable-demo',\n  imports: [KxResizablePanelGroup, KxResizablePanel, KxResizableHandle],\n  template: `\n    <kx-resizable-panel-group direction=\"horizontal\" class=\"frame\">\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">One</div></kx-resizable-panel>\n      <kx-resizable-handle withHandle />\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">Two</div></kx-resizable-panel>\n    </kx-resizable-panel-group>\n  `,\n  styles: `\n    .frame { max-inline-size: 28rem; block-size: 8rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg); }\n    .pane { display: grid; place-items: center; block-size: 100%; padding: var(--spacing-6); font: var(--text-body-sm); }\n  `,\n})\nexport class ResizableDemo {}",
