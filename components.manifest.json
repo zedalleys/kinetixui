@@ -1461,7 +1461,7 @@
       "category": "Data Display",
       "kind": "component",
       "status": "beta",
-      "lifecycleReason": "New in the Phase 1 transactional foundations: the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+      "lifecycleReason": "Phase 1 transactional foundation with limited product feedback. React and Angular implementations are local engineering inputs; native adaptations remain composition guidance and the beta API may still change.",
       "since": "0.25.0",
       "platforms": [
         "React",
