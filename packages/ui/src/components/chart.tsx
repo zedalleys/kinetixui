@@ -265,7 +265,41 @@ function configKeyFor(
   return `${item.dataKey ?? "value"}`;
 }
 
-const ChartTooltip = RechartsPrimitive.Tooltip;
+/**
+ * Recharts' `Tooltip`, with `filterNull` defaulted to **false**.
+ *
+ * Recharts drops any payload row whose value is null or undefined
+ * (`Tooltip.js`: `payload.filter(e => e.value != null && …)`), and the surviving
+ * length becomes `hasPayload`, which is what decides its wrapper's visibility
+ * (`TooltipBoundingBox.js`). Two measured consequences, both of which make a
+ * MISSING observation unreadable:
+ *
+ *   - one series: an active category whose only observation is missing has an
+ *     empty payload, so the wrapper is HIDDEN and hovering the gap shows
+ *     nothing at all. A reader cannot tell a gap in the data from a gap in the
+ *     chart, or from having missed the hover target.
+ *   - several series: the row simply VANISHES from a tooltip that is otherwise
+ *     visible and trusted — "Wed · Air temp 20" with no sign that soil moisture
+ *     was ever a series. This is the more dangerous of the two.
+ *
+ * `filterNull: false` keeps those rows so `ChartTooltipContent` can SAY that a
+ * value is missing. It is Recharts' own documented prop, so the wrapper's
+ * visibility still follows `active` and no tooltip can go stale.
+ *
+ * It also switches off Recharts' `hide !== true` filter, which rode on the same
+ * flag — so `ChartTooltipContent` applies that part itself, honouring
+ * `includeHidden`. It does NOT cost deduplication: `getUniqPayload` is a no-op
+ * unless `payloadUniqBy` is passed, and Recharts does not default it. A
+ * consumer who passes `payloadUniqBy` and needs it can pass `filterNull` back
+ * as `true`.
+ */
+function ChartTooltip({
+  filterNull = false,
+  ...props
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip>) {
+  return <RechartsPrimitive.Tooltip filterNull={filterNull} {...props} />;
+}
+ChartTooltip.displayName = "ChartTooltip";
 
 const ChartTooltipContent = React.forwardRef<
   HTMLDivElement,
@@ -285,14 +319,18 @@ const ChartTooltipContent = React.forwardRef<
     }
 >(
   (
-    { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter, nameKey, labelKey },
+    { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter, nameKey, labelKey, includeHidden = false },
     ref,
   ) => {
     const { config } = useChart();
 
     if (!active) return null;
 
-    const rows = payload ?? [];
+    // `ChartTooltip` turns Recharts' `filterNull` off so that a missing
+    // observation can be STATED rather than dropped — see the comment there.
+    // That flag also carried Recharts' hidden-series filter, so apply that part
+    // here: a series the chart is not drawing must not appear in a tooltip.
+    const rows = (payload ?? []).filter((item) => includeHidden || item.hide !== true);
     const labelValue =
       labelKey && rows.length
         ? (((rows[0]?.payload as Record<string, unknown> | undefined)?.[labelKey] as React.ReactNode) ?? label)
@@ -345,7 +383,12 @@ const ChartTooltipContent = React.forwardRef<
                 )}
                 <div className="flex flex-1 justify-between leading-none">
                   <span className="text-muted-foreground">{itemConfig?.label || item.name}</span>
-                  {item.value != null && (
+                  {item.value == null ? (
+                    // A missing observation is STATED — never blank, never 0.
+                    // `formatter` is deliberately not called here: a consumer's
+                    // formatter is written for a value and need not survive null.
+                    <span className="text-muted-foreground">No data</span>
+                  ) : (
                     <span className="font-mono font-medium tabular-nums text-foreground">
                       {formatter ? formatter(item.value, item.name!, item, i, rows) : item.value.toLocaleString()}
                     </span>
