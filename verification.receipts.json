@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p5/file-upload/build.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p5/file-upload/browser.receipt.json"
+    }
+  ]
 }

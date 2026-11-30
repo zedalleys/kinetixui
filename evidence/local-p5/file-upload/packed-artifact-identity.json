@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-file-upload/experiments/angular-file-upload-f7085aa755d38d42.tgz",
+  "tarSHA256": "f7085aa755d38d42c29382207ad30a3a42351841c1967d3df020e0760cff7ac0",
+  "installedBuiltBytesEqual": {
+    "fesm2022/kinetixui-angular.mjs": "9f7772bcb713d29a4e9cacd2891959d6683140dcb35bdaf75bd51d6a432e9f6a",
+    "types/kinetixui-angular.d.ts": "fef9bd7799ea89b7493ba6c840248de0e7b8a14c8f826f71054ff234aaacd291",
+    "styles.css": "bdeaf47c1fd1467928fc0875128ae20da8a6184fad0ed7165b758df54a7f909b"
+  },
+  "scope": "Actual built, packed, installed AOT consumer; no npm publication"
+}

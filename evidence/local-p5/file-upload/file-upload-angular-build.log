@@ -1,0 +1,26 @@
+Building Angular Package
+
+------------------------------------------------------------------------------
+Building entry point '@kinetixui/angular'
+------------------------------------------------------------------------------
+- Compiling with Angular sources in partial compilation mode.
+
+✔ Compiling with Angular sources in partial compilation mode.
+- Writing FESM and DTS bundles
+✔ Writing FESM and DTS bundles
+- Copying assets
+✔ Copying assets
+- Writing package manifest
+ℹ Removing scripts section in package.json as it's considered a potential security vulnerability.
+ℹ Removing devDependencies section in package.json.
+✔ Writing package manifest
+✔ Built @kinetixui/angular
+
+------------------------------------------------------------------------------
+Built Angular Package
+- from: /Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-file-upload/kinetixui/packages/ui-angular
+- to:   /Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-file-upload/kinetixui/packages/ui-angular/dist
+------------------------------------------------------------------------------
+
+Build at: 2026-11-30T21:59:37.579Z - Time: 1138ms
+
