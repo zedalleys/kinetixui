@@ -13,8 +13,24 @@ export type ChartConfig = {
   } & ({ color?: string; theme?: never } | { color?: never; theme: Record<keyof typeof THEMES, string> });
 };
 
-type ChartContextProps = { config: ChartConfig };
+type ChartContextProps = {
+  config: ChartConfig;
+  /**
+   * Publishes the currently inspected point for assistive technology. Supplied
+   * by `ChartContainer`, which owns the live region and decides whether to
+   * speak — see the note on its `announce` below. Optional so that any other
+   * consumer of this context keeps working unchanged.
+   */
+  announce?: (text: string) => void;
+};
 const ChartContext = React.createContext<ChartContextProps | null>(null);
+
+/**
+ * The keys Recharts' own keyboard middleware acts on — ArrowLeft / ArrowRight
+ * move the active point and Enter toggles it (`keyboardEventsMiddleware.js`).
+ * Pressing one of these is what marks an inspection as keyboard-driven.
+ */
+const ARROW_OR_ENTER = new Set(["ArrowLeft", "ArrowRight", "Enter"]);
 
 function useChart() {
   const context = React.useContext(ChartContext);
@@ -70,6 +86,32 @@ const ChartContainer = React.forwardRef<
   // the spec makes presentational. Let the state region do the talking.
   const placeholder = Boolean(state);
 
+  // Keyboard point inspection WORKS and is invisible to assistive technology:
+  // Recharts' accessibilityLayer moves the active point on ArrowLeft/Right and
+  // the tooltip repaints, but the focused <svg role="application"> keeps the
+  // same accessible name, carries no aria-activedescendant, and the page has no
+  // live region — measured in Chromium 158 (CH-03 §14: three ArrowRights walked
+  // Mon 12 → Tue 0 → Wed "No data" → Thu -4 with nothing announced at any step).
+  // So the container owns one polite live region and `ChartTooltipContent`
+  // publishes into it.
+  //
+  // It speaks only after a keyboard interaction. A live region that also fired
+  // on pointer movement would queue an utterance for every point crossed on the
+  // way to the one wanted, which is why the modality is tracked rather than
+  // assumed.
+  // The modality is gated at RENDER, not at publish. Gating the publish looked
+  // equivalent and was not: the tooltip only republishes when the spoken text
+  // CHANGES, so a pointer pass that blanked the region left a later keyboard
+  // press on the same point unable to say anything. Measured, then fixed here.
+  //
+  // `setKeyboardDriven(false)` on an already-false state is a React bail-out, so
+  // tracking the pointer costs no re-render on the common path.
+  const [announcement, setAnnouncement] = React.useState("");
+  const [keyboardDriven, setKeyboardDriven] = React.useState(false);
+  const announce = React.useCallback((text: string) => setAnnouncement(text), []);
+
+  const chartContextValue = React.useMemo(() => ({ config, announce }), [config, announce]);
+
   const innerRef = React.useRef<HTMLDivElement | null>(null);
   const setRef = React.useCallback(
     (node: HTMLDivElement | null) => {
@@ -99,7 +141,7 @@ const ChartContainer = React.forwardRef<
   }, [name, placeholder]);
 
   return (
-    <ChartContext.Provider value={{ config }}>
+    <ChartContext.Provider value={chartContextValue}>
       <div
         data-chart={chartId}
         ref={setRef}
@@ -110,6 +152,18 @@ const ChartContainer = React.forwardRef<
           className,
         )}
         {...props}
+        onKeyDown={(event) => {
+          if (ARROW_OR_ENTER.has(event.key)) setKeyboardDriven(true);
+          props.onKeyDown?.(event);
+        }}
+        onPointerMove={(event) => {
+          setKeyboardDriven(false);
+          props.onPointerMove?.(event);
+        }}
+        onPointerDown={(event) => {
+          setKeyboardDriven(false);
+          props.onPointerDown?.(event);
+        }}
       >
         <ChartStyle id={chartId} config={config} />
         {state ? (
@@ -119,6 +173,11 @@ const ChartContainer = React.forwardRef<
         )}
         {srTable && !state ? <ChartSrTable {...srTable} /> : null}
       </div>
+      {placeholder ? null : (
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          {keyboardDriven ? announcement : ""}
+        </div>
+      )}
     </ChartContext.Provider>
   );
 });
@@ -322,9 +381,7 @@ const ChartTooltipContent = React.forwardRef<
     { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter, nameKey, labelKey, includeHidden = false },
     ref,
   ) => {
-    const { config } = useChart();
-
-    if (!active) return null;
+    const { config, announce } = useChart();
 
     // `ChartTooltip` turns Recharts' `filterNull` off so that a missing
     // observation can be STATED rather than dropped — see the comment there.
@@ -335,6 +392,36 @@ const ChartTooltipContent = React.forwardRef<
       labelKey && rows.length
         ? (((rows[0]?.payload as Record<string, unknown> | undefined)?.[labelKey] as React.ReactNode) ?? label)
         : label;
+    // The spoken form of the point currently under inspection. It is derived
+    // from the same `rows` the tooltip paints — including the "No data" wording
+    // for a missing observation — so the two can never disagree; a screen
+    // reader hearing a value the tooltip does not show would be worse than
+    // silence. Publishing happens in an effect, and both run before the
+    // `active` check so that going inactive CLEARS the region rather than
+    // leaving the last point to be read as current.
+    const announcement = React.useMemo(() => {
+      const visible = (payload ?? []).filter((item) => includeHidden || item.hide !== true);
+      if (!active || !visible.length) return "";
+      const spoken = visible.map((item) => {
+        const key = configKeyFor(
+          { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
+          config,
+          nameKey,
+        );
+        const itemName = config[key]?.label ?? item.name ?? key;
+        const itemValue = item.value == null ? "No data" : item.value.toLocaleString();
+        return `${String(itemName)}: ${itemValue}`;
+      });
+      const head = labelValue == null || labelValue === "" ? "" : String(labelValue);
+      return head ? `${head}. ${spoken.join(". ")}` : spoken.join(". ");
+    }, [active, payload, includeHidden, labelValue, config, nameKey]);
+
+    React.useEffect(() => {
+      announce?.(announcement);
+    }, [announce, announcement]);
+
+    if (!active) return null;
+
     const hasLabel = !hideLabel && labelValue != null && labelValue !== "";
     const heading = hasLabel ? (labelFormatter ? labelFormatter(labelValue, rows) : labelValue) : null;
 
