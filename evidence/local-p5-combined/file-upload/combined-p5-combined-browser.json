@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "source": "6f303022b404a4d7582a0094236c956fc51ed74a",
+  "cases": [
+    {
+      "id": "two-component-interactions",
+      "result": "PASS"
+    },
+    {
+      "id": "shared-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "combined-responsive",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 14,
+  "skipped": 0,
+  "errors": [],
+  "environment": "156.0.8078.4",
+  "limitations": [
+    "Actual same-page packed Angular AOT; synthetic clipboard adapter, no user clipboard read",
+    "Synthetic files only; no network upload, OS file-picker automation, AT speech or device acceptance"
+  ]
+}

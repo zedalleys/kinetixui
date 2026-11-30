@@ -1,0 +1,828 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:2:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.0.3 /Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular
+
+ ✓ src/lib/toast-queue.spec.ts (16 tests) 16ms
+stderr | src/lib/overlays.spec.ts > KxOverlayStack > holds scroll while any modal layer is open — derived, so an inner modal closing cannot release it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > KxOverlayStack > closing a layer first closes the layers nested inside it, and only those
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > KxOverlayStack > Escape goes to the topmost layer only
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > cancels a click, so the href is not followed
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > cancels a middle-click, which is an auxclick and would otherwise open the href in a new tab
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > keeps a middle-click away from the caller’s own handler on the same element
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/collection.spec.ts (26 tests) 31ms
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > lets a middle-click through once aria-disabled is gone
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > keeps the click away from an ancestor handler
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > stops the caller's own (click) on the same element
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > stops the caller's own (keydown) activation on the same element
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAccordion > puts each trigger button in a heading, with aria-expanded and aria-controls naming a region that exists
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > swallows Enter — the case `pointer-events: none` could never reach
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > swallows Space, which would otherwise scroll the page
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAccordion > single + collapsible: opening one closes the other, and the open one can close
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > leaves Tab alone: the control stays reachable, which is why it is aria-disabled and not disabled
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > keeps the href: the guard is the API, not a convention the caller has to follow
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > renders labelled native input and disambiguated duplicate names
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > does nothing once aria-disabled is gone
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/button-disabled.spec.ts > KxButton — a disabled anchor is inert for every input device > never interferes with the <button> form, which the browser disables itself
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/button-disabled.spec.ts (13 tests) 100ms
+Not implemented: navigation to another Document
+stderr | src/lib/navigation.spec.ts > KxAccordion > single, not collapsible: the open trigger reports aria-disabled and does not close
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > emits exact File objects without accepting records
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxButton > stays a real <button>, keeping its native type and disabled behaviour
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatar > shows the fallback until the image reports that it loaded
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAccordion > multiple: items open independently
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/layout.spec.ts > resizable > a handle is a focusable window splitter announcing the panel before it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxButton > applies the shared variant and size contract as classes and data attributes
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputGroup > keeps a real input as the one control, so forms and labels work on it untouched
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > emits exact remove ID while parent rejection preserves authoritative records
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > navigation menu > is a navigation landmark of buttons and links — never a menu
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAccordion > a disabled item is a disabled button; headingLevel sets the level
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxButton > defaults to Primary/md and adds no corner class for the default radius
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > dialog family semantics > wires the trigger, the name and the description, and stays closed until opened
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/reference-code.spec.ts > ReferenceCode exact clipboard and feedback > reports rejection with manual recovery
+Error: denied
+    at Object.writeText (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular/src/lib/reference-code.spec.ts:14:85)
+    at KxReferenceCode.copy (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular/src/lib/reference-code.ts:58:30)
+    at KxReferenceCode_Conditional_6_Template_button_click_0_listener (ng:///KxReferenceCode.js:13:39)
+    at executeListenerWithErrorHandling (file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/@angular+core@21.2.25_@angular+compiler@21.2.25_rxjs@7.8.2_zone.js@0.16.3/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:8247:12)
+    at wrapListenerIn_markDirtyAndPreventDefault (file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/@angular+core@21.2.25_@angular+compiler@21.2.25_rxjs@7.8.2_zone.js@0.16.3/node_modules/@angular/core/fesm2022/_debug_node-chunk.mjs:8234:18)
+    at HTMLButtonElement.<anonymous> (file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/@angular+platform-browser@21.2.25_@angular+common@21.2.25_@angular+core@21.2.25_@angula_84e64fea451ad897141e4ffdc43adf0b/node_modules/@angular/platform-browser/fesm2022/_dom_renderer-chunk.mjs:651:142)
+    at _ZoneDelegate.invokeTask (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:382:171)
+    at _ZoneImpl.runTask (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:163:37)
+    at ZoneTask.invokeTask [as invoke] (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:459:26)
+    at invokeTask (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:994:12)
+
+stderr | src/lib/kinetix-angular.spec.ts > KxButton > works on an anchor, which cannot be disabled natively
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputGroup > gives an add-on button type="button", so it never submits the surrounding form
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > preserves keyed DOM rows and errors through unrelated reorder/replacement
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAccordion nested > arrow keys on an outer trigger stay among the outer accordion's own triggers
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatar > swaps to the image on load, and back to the fallback on error
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > navigation menu > keeps the caller’s own name
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputGroup > places add-ons by logical side, not by left and right
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > guards selection and intents at event time when disabled
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > wires the trigger to a menu named by it, closed until opened
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxCollapsible > the trigger is the caller’s button, wired to content it controls
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > dialog family semantics > uses label as the name when there is no title, and keeps a caller id
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxBadge / KxCard / KxSeparator > renders the badge variant class
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxCollapsible > disabled: the trigger is disabled and nothing opens
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatar > hides the fallback initials from assistive technology, leaving alt as the only name
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxBadge / KxCard / KxSeparator > renders the card title at the heading level the page needs, not a hard-coded h3
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > dialog family semantics > an alert dialog is an alertdialog with no close button
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > retry keeps supplied errors until actual parent recovery
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxBadge / KxCard / KxSeparator > hides a decorative separator from assistive technology, and exposes a semantic one
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputOtp > is one labelled text field with one-time-code autofill, not a row of unlabelled boxes
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > gives every part its role, and structure no meaningless wrapper
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > keeps unknown invalid progress indeterminate and 100 percent distinct from uploaded
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxBreadcrumb > is a named navigation landmark with an ordered list; the current page is not a link
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatarGroup > collapses the avatars past max and counts them in the overflow marker
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > sign-in renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > rejects duplicate IDs instead of silently colliding
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatarGroup > announces the overflow as words, not as the bare "+2" glyph
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputOtp > drops characters it does not accept, keeps the length, and reports a complete code once
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxAvatarGroup > shows every avatar and no marker when max is not set
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/file-upload.spec.ts > FileUpload controlled native-selection boundary > preserves Unicode filename text with direction isolation
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/file-upload.spec.ts (10 tests) 165ms
+stderr | src/lib/listbox.spec.ts > select > is a combobox trigger controlling a listbox of options, with ids that never collide
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSpinner > is a status region carrying its own label, not a silent animation
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputOtp > holds a value written by the form to the same rules as typing
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSkeleton > is hidden from assistive technology — the loading announcement belongs to the region, not the shape
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > dialog family semantics > a sheet carries its logical side; a modal leaves no title attribute on its host
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/reference-code.spec.ts (16 tests) 176ms
+stderr | src/lib/inputs.spec.ts > KxInputOtp > splits the cells into the requested groups
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxProgress > reports its value as a progressbar
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxProgress > drops aria-valuenow when indeterminate rather than reporting a fake zero
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxInputOtp > forwards the invalid state and a description to the input assistive technology reads
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxTag > has no dismiss button unless it is asked for
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxPagination > links stay links; the current page is aria-current="page"; the ellipsis is hidden
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxProgress > clamps a value outside the range instead of overflowing the track
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > announces mixed until the reader answers, then checked
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxPagination > a disabled link leaves the tab order, says so, and does not navigate
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > floating family semantics > a popover trigger says what it opens; the content is a named, non-modal dialog
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > reports touched even when the value it resolves to is the one it already holds
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxPagination > as buttons: type="button", natively disabled
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > goes back to mixed when the caller writes a different value while indeterminate still holds
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxTag > names the dismiss button after the tag, so a list of them does not announce "Remove" five times
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxAlert > announces an urgent variant as an alert, and a neutral one as a plain note
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > lets the reader uncheck it after resolving, instead of returning it to mixed
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxTag > lets removeLabel override the name where the text is not the right one
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxLabel / KxInput > keeps the native label/input association so clicking the label focuses the control
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxLabel / KxInput > leaves aria-invalid as the source of truth for the error state
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > floating family semantics > a tooltip is its trigger’s description from the start, and keeps the trigger’s own
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > renders keyboard keys as real <kbd> elements
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > create-account renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/layout.spec.ts > scroll area > content that fits is not a Tab stop and draws no bar
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/overlays.spec.ts > floating family semantics > a hover card is not a description and has no role
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxRating > is a named radiogroup of real radios, one per star
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxTableOfContents > renders in-page anchors; the active entry is aria-current="location" and a click moves it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/overlays.spec.ts (17 tests) 198ms
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > goes back to mixed when a form writes the value the reader chose
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > renders a quote as figure/blockquote/figcaption, with the quotation marks decorative
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-motion.spec.ts > KxCheckbox, mixed > goes back to mixed when the caller writes the input again
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxCheckbox > exposes a checkbox role and toggles on click
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/selection-motion.spec.ts (10 tests) 48ms
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > stat-cards renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxCheckbox > reports the tri-state as aria-checked="mixed"
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxCheckbox > refuses input when disabled — no state change, and the button is really disabled
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxTabBar > destinations named by their label, the active one aria-current="page", the badge part of the name
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > navigation menu > opens with a press, names the panel by its trigger, and follows [(value)]
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > omits the metric trend entirely when there is none, rather than showing a flat arrow
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxRating > chooses a star into the form model
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxCheckbox > writes both ways through ngModel
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxNavigationBar > a named Back button that emits, a title (a heading when given a level) and an actions slot
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > opens from the keyboard on the first item, and ArrowUp on the last
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxCheckbox > honours disabled coming from the form model, not just the attribute
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > pricing-tier renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxNavigationBar > without a level the title is not a heading, and without backButton there is no Back
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxRating > read-only is a single image with the score as its name, and no controls
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/layout.spec.ts > carousel > a named region of slides, controls named, aria-disabled (never disabled) at the start
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > gives the empty-state title a real heading role at a level the page chooses
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxSwitch > uses role="switch" so it reports on/off rather than checked
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxSwitch > emits toggled only for user interaction, not for a programmatic write
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > hides empty-state media, which is decoration beside a title that already says it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/inputs.spec.ts > KxNumberInput read-only > keeps the value but disables both steppers and the input itself
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > cta-banner renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxKbd, KxQuote, KxMetric, KxEmpty, KxAspectRatio > sets the CSS aspect-ratio property rather than re-implementing it with padding
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAppBar > the menu button controls the one nav, comes right before it, and reports aria-expanded
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxTextarea and KxNativeSelect > stay the real elements, so rows, options and native validation keep working
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > the /docs/angular example > compiles against the real exports and behaves as the page describes
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/inputs.spec.ts (12 tests) 185ms
+stderr | src/lib/layout.spec.ts > comparison slider > one native slider, named, held to 0–100
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxTextarea and KxNativeSelect > drops the resize affordance only when asked, rather than removing it by default
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/layout.spec.ts (14 tests) 239ms
+stderr | src/lib/display-forms.spec.ts > KxTextarea and KxNativeSelect > leaves the select a <select>, so the platform picker is the one that opens
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxAppBar > Escape closes and returns focus to the button; following a link closes
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > toaster > is one polite live region — never an alert — named with its hotkey
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > table-toolbar renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/selection-render.spec.ts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > selects the first tab when nothing is bound
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxFooter > the caller’s footer element; each column is a group named by its title
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxRadioGroup > is a radiogroup of real radio inputs sharing one name, so the browser does the grouping
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > toaster > renders the newest toasts up to the limit, with the type in words and named buttons
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > keeps exactly one stop in the page tab order (roving tabindex)
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > settings-list renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxRadioGroup > reflects the bound value, and writes the user choice back out
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxRadioGroup > associates each label with its own input, so the whole row is a target
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > toaster > an action dismisses its toast unless it prevents the default
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxStepper > an ordered list; status derives from current; complete steps say so in text
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > wires aria-controls and aria-labelledby to each other
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > opens on ArrowDown with focus staying on the trigger; the active descendant skips disabled options and stops at the ends
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxRadioGroup > gives two groups on one page different names, so they do not merge
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/navigation.spec.ts > KxStepper > moving current moves aria-current and the completed text with it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > toaster > separates toasters by id
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > team-members renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/navigation.spec.ts (21 tests) 289ms
+ ✓ src/lib/selection-render.spec.ts (5 tests) 18ms
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > moves selection with ArrowRight and wraps at the end
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxRadioGroup > binds through reactive forms, including disabled from the form model
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > toaster > a destroyed toaster detaches: its toasts stop counting down
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSlider > is a real range input, so arrow keys and the value semantics are the browser's
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > comment-box renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > walks down without wrapping, skipping the disabled item, and Home / End jump
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSlider > drives the fill custom property from the real value, not from a second copy of it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSlider > writes the user value back through the model
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > empty-state renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxNumberInput > keeps a real number input and hides the duplicate step buttons from the tab order
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxNumberInput > clamps to min and max instead of letting the buttons walk past them
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxNumberInput > treats an emptied field as null, not as zero
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > keeps exactly one item in the tab order
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxPasswordInput > starts masked, with an autocomplete hint password managers recognise
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > chooses with Enter: the form control gets the value, the option alone is aria-selected, the id leaves the trigger
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > alert-stack renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxPasswordInput > announces the reveal toggle state through aria-pressed, and really unmasks
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxField > makes an error message a live region so a validation result is announced, not just drawn
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxField > leaves the non-error tones silent — a hint is not an interruption
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > notification center > names the trigger with the unread count and draws the dot as decoration
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > testimonial renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxToggle > is a button carrying aria-pressed, and flips it on click
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > notification center > drops the list role while empty
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > typeahead skips disabled items, leaves the shortcut out, and cycles on repeats
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxToggleGroup > is a group of independent pressed buttons when several may be on at once
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > writes from the form, reports touched on blur, and closes and stops when disabled
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxToggleGroup > becomes a radiogroup of real radios when only one may be on, rather than faking it with ARIA
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > profile-form renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/entry-render.spec.ts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSegmentedControl > is a radiogroup, so arrow keys move between segments without any key handling of ours
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > KxSegmentedControl > cannot be emptied by re-selecting the chosen segment
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > tour > is a modal dialog named by the step title, with a counter in words and the right buttons per step
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > account-security renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/card-render.spec.ts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/card-render.spec.ts (2 tests) 3ms
+stderr | src/lib/listbox.spec.ts > select > opened through [(open)] starts on the chosen option; a bound [disabled] closes it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > tour > marks a step whose target is missing
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > onboarding-checklist renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/entry-render.spec.ts (3 tests) 26ms
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the primitives examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > renders only the active panel, so nothing hidden is reachable
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > a disabled field is never open > open, then [disabled]: closes
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > editor-toolbar renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the display examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > sidebar > renders one copy of its content, marks the current page, and toggles from the trigger
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/kinetix-angular.spec.ts > KxTabs > reverses the arrow keys in an RTL document
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > a disabled field is never open > [disabled], then an external [(open)]: it cannot stay open, names no option and keeps its value
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/kinetix-angular.spec.ts (27 tests) 329ms
+stderr | src/lib/menu.spec.ts > dropdown menu > activating an item emits, closes the tree and returns focus to the trigger; a disabled one does nothing
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > sidebar > collapsed to icons stays reachable
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/composite-render.spec.ts
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > a disabled field is never open > form-disabled, then an external [(open)]: the same
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/wave-c3.spec.ts > sidebar > toggles with Ctrl/⌘+B
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/wave-c3.spec.ts (15 tests) 384ms
+stderr | src/lib/menu.spec.ts > dropdown menu > updates aria-checked on checkbox and radio items
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > filter-panel renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > a disabled field is never open > re-enabled: opens normally again
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/composite-render.spec.ts (2 tests) 15ms
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the forms examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > dashboard-tabs renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the toggles examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > loading-state renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the direction (native equivalent) examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > dropdown menu > Tab closes the tree without taking the key
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > renders the reactive form (native equivalent) examples
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > select > chooses by typeahead while closed, never a disabled option, and Escape and Tab choose nothing
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/display-forms.spec.ts > the usage examples shown on component pages > shows the direction example using the DOM's own dir attribute, with no provider component
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/display-forms.spec.ts (47 tests) 369ms
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > order-summary renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > submenus > nest in the parent menu’s DOM and are wired to their trigger
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > Angular blocks > receipt renders
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > submenus > open on the inline-end arrow (mirrored in RTL), close alone on the inline-start arrow and Escape
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > sign-in keeps the submit disabled until the form is valid
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > settings-list names each switch from its own visible row, not from a hard-coded label
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > team-members distinguishes three identical "Remove" buttons by name
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > table-toolbar really filters, and says so when nothing matches
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > table-toolbar ties every cell to a header, which is what a real table buys
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > comment-box disables the action while there is nothing to submit
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/content.spec.ts (54 tests) 363ms
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > alert-stack states each status in words, not only in colour
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > create-account names the rules still unmet, and blocks submit until they are
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > filter-panel keeps the tags and the checkboxes on ONE piece of state
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > editor-toolbar names each mark in text, and turns the marks off outside the editor
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > order-summary names each stepper after its own line item
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > receipt states its status in words, and its breakdown is a <dl> ending in the total
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > submenus > open on the inline-end arrow (mirrored in RTL), close alone on the inline-start arrow and Escape
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > receipt says honestly when the clipboard refuses the copy
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > receipt says honestly when the clipboard refuses the copy
+Error: denied
+    at Object.writeText (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular/src/examples/blocks/blocks.spec.ts:217:48)
+    at ReceiptBlock.copy (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular/src/examples/blocks/receipt.ts:142:33)
+    at /Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular/src/examples/blocks/blocks.spec.ts:228:37
+    at file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/vitest@5.0.3_@types+node@26.4.1_jsdom@28.1.0_supports-color@7.2.0__msw@2.15.0_@types+no_354d546b1c85ee0b2460f77749d0d269/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:1628:35
+    at file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/vitest@5.0.3_@types+node@26.4.1_jsdom@28.1.0_supports-color@7.2.0__msw@2.15.0_@types+no_354d546b1c85ee0b2460f77749d0d269/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:2783:26
+    at file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/vitest@5.0.3_@types+node@26.4.1_jsdom@28.1.0_supports-color@7.2.0__msw@2.15.0_@types+no_354d546b1c85ee0b2460f77749d0d269/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3321:20
+    at new ZoneAwarePromise (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:2238:23)
+    at runWithCancel (file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/vitest@5.0.3_@types+node@26.4.1_jsdom@28.1.0_supports-color@7.2.0__msw@2.15.0_@types+no_354d546b1c85ee0b2460f77749d0d269/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3316:10)
+    at file:///Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/vitest@5.0.3_@types+node@26.4.1_jsdom@28.1.0_supports-color@7.2.0__msw@2.15.0_@types+no_354d546b1c85ee0b2460f77749d0d269/node_modules/vitest/dist/chunks/run.BTlFXlnv.js:3301:20
+    at new ZoneAwarePromise (/Volumes/ssd-mac/AI/Codex/worktrees/m614-p4-v1-web/kinetixui/node_modules/.pnpm/zone.js@0.16.3/node_modules/zone.js/fesm2015/zone.js:2238:23)
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > loading-state tells a screen reader that it is loading, which the shapes cannot
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > onboarding-checklist counts the progress in steps rather than in percent
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > dashboard-tabs reserves the chart box before the chart exists
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > profile-form groups the visibility radios under a legend
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > account-security names the switch from its own visible heading
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/examples/blocks/blocks.spec.ts > the semantics each block exists to demonstrate > pricing-tier renders its features as a real list
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/examples/blocks/blocks.spec.ts (40 tests) 443ms
+stderr | src/lib/menu.spec.ts > submenus > activating a submenu item closes the whole tree
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > context menu > opens at the pointer and holds back the browser’s menu
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > context menu > opens from the ContextMenu key and Shift+F10 on its first item, and gives focus back on Escape
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > context menu > opens from the ContextMenu key and Shift+F10 on its first item, and gives focus back on Escape
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > menubar > is a menubar of menuitem triggers with one tab stop
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > menubar > moves between triggers with wrap, mirrored in RTL, and Home / End
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > menubar > moves between triggers with wrap, mirrored in RTL, and Home / End
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > menubar > opens on ArrowDown (first) and ArrowUp (last); with a menu open the inline arrows open the neighbour
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/menu.spec.ts > caller ids > keeps a caller’s trigger and content ids and wires to them
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/menu.spec.ts (20 tests) 614ms
+stderr | src/lib/listbox.spec.ts > select > a press on a disabled option does nothing
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > command > is a search combobox over a named listbox; the first item is active and, being an action, aria-selected
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > command > filters locally on text, value and keywords, never on a shortcut; the active descendant follows what remains
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > command > typing in the field sets the search; Enter runs the active item and a disabled one never runs
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > command > moves the highlight off an item that is removed
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > command > keeps every item with filter null: the caller filters
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > is a combobox input over a multiselectable listbox; aria-selected says what is chosen
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > opens on ArrowDown, skips the disabled option, and Enter toggles while the list stays open
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > filters by typing, then clears the search once a match is chosen
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > Backspace in an empty input removes the last chip; a chip’s button removes its own
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > creatable: offers the search text and adds it
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > creatable: never offers text that is already an option value or label
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > disabled, then an external [(open)]: the list cannot stay open and the selection cannot change
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+stderr | src/lib/listbox.spec.ts > multi-select > reports touched on blur and disables every part with the form control
+NG0914: The application is using zoneless change detection, but is still loading Zone.js. Consider removing Zone.js to get the full benefits of zoneless. In applications using the Angular CLI, Zone.js is typically included in the "polyfills" section of the angular.json file.
+
+ ✓ src/lib/listbox.spec.ts (24 tests) 1096ms
+   ✓ select (11)
+     ✓ chooses by typeahead while closed, never a disabled option, and Escape and Tab choose nothing 622ms
+
+ Test Files  21 passed (21)
+      Tests  394 passed (394)
+   Start at  01:09:00
+   Duration  2.44s (environment 60%, tests 19%, setup 14%, import 5%, worker 2%, transform 1%)
+

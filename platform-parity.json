@@ -2213,7 +2213,14 @@
     },
     "file-upload": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2446,7 +2453,14 @@
     },
     "reference-code": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "resizable": {
       "React": [],
@@ -2643,13 +2657,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 2,
+      "interaction": 2,
+      "accessibility": 2,
+      "rtl": 2,
+      "largeText": 2,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 2,
       "published": 0
     },
     "SwiftUI": {

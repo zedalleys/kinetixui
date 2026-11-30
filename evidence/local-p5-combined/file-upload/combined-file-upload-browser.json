@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "cases": 12,
+  "assertions": 61,
+  "skips": 0,
+  "results": [
+    {
+      "id": "native-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "size-truth",
+      "result": "PASS"
+    },
+    {
+      "id": "native-selection",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-removal",
+      "result": "PASS"
+    },
+    {
+      "id": "error-retry",
+      "result": "PASS"
+    },
+    {
+      "id": "disabled-intents",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-continuity",
+      "result": "PASS"
+    },
+    {
+      "id": "external-focus",
+      "result": "PASS"
+    },
+    {
+      "id": "native-keyboard",
+      "result": "PASS"
+    },
+    {
+      "id": "progress",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-responsive",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "actual packed Angular AOT Chromium; synthetic File selection; no network upload/OS picker automation/AT"
+  },
+  "source": "6f303022b404a4d7582a0094236c956fc51ed74a"
+}

@@ -1,0 +1,67 @@
+{
+  "result": "PASS",
+  "sourceSHA": "6f303022b404a4d7582a0094236c956fc51ed74a",
+  "environment": {
+    "browser": "156.0.8078.4",
+    "node": "v22.23.3",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "cases": [
+    {
+      "id": "exact-values",
+      "result": "PASS"
+    },
+    {
+      "id": "pending-and-repeated",
+      "result": "PASS"
+    },
+    {
+      "id": "value-races",
+      "result": "PASS"
+    },
+    {
+      "id": "failures-and-recovery",
+      "result": "PASS"
+    },
+    {
+      "id": "accessible-action-keyboard",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-ownership",
+      "result": "PASS"
+    },
+    {
+      "id": "callback-and-destruction",
+      "result": "PASS"
+    },
+    {
+      "id": "timer-cleanup",
+      "result": "PASS"
+    },
+    {
+      "id": "disabled-copyable",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-responsive-themes",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    },
+    {
+      "id": "actual-browser-clipboard",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 57,
+  "skipped": 0,
+  "limitations": [
+    "Actual isolated Chromium Clipboard API synthetic writes and context-level permission; no user clipboard read or OS clipboard acceptance",
+    "Deferred/rejected/unavailable race outcomes are deterministic navigator test adapters",
+    "DOM, keyboard and scoped axe only; no screen-reader speech, physical devices, hosted CI, publication or independent certification"
+  ]
+}

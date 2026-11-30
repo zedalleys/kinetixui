@@ -1,0 +1,11 @@
+{
+  "source": "6f303022b404a4d7582a0094236c956fc51ed74a",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run"
+  ],
+  "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p5-combined/kinetixui/packages/ui-angular",
+  "exit": 0,
+  "seconds": 4.111302500008605
+}

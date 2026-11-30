@@ -1,4 +1,25 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p5-combined/reference-code/build.receipt.json"
+    },
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p5-combined/reference-code/browser.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p5-combined/file-upload/build.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p5-combined/file-upload/browser.receipt.json"
+    }
+  ]
 }

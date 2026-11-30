@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "source": "6f303022b404a4d7582a0094236c956fc51ed74a",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-coordinator/experiments/angular-combined-3335bdbffa2742c3.tgz",
+  "tarSHA256": "3335bdbffa2742c37e0a5dc37c37ce0b9564fa5b0620d41b3a25e73f1688b70f",
+  "consumers": [
+    {
+      "fixture": "reference-code",
+      "consumer": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-coordinator/experiments/reference-code-consumer",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "0734ac423bd2d819750928b110c4d5e890824557c49c8c938d74b356229d6547",
+        "types/kinetixui-angular.d.ts": "863ce958e67380a531ed1e17efb932bce5d61090bf9e14ecf5506103ef346358",
+        "styles.css": "3a8f8c15a9e911181776e4525b221e710a0b9f5c5a0e99828ace9d125de280c6"
+      }
+    },
+    {
+      "fixture": "file-upload",
+      "consumer": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-coordinator/experiments/file-upload-consumer",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "0734ac423bd2d819750928b110c4d5e890824557c49c8c938d74b356229d6547",
+        "types/kinetixui-angular.d.ts": "863ce958e67380a531ed1e17efb932bce5d61090bf9e14ecf5506103ef346358",
+        "styles.css": "3a8f8c15a9e911181776e4525b221e710a0b9f5c5a0e99828ace9d125de280c6"
+      }
+    },
+    {
+      "fixture": "p5-combined",
+      "consumer": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-coordinator/experiments/p5-combined-consumer",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "0734ac423bd2d819750928b110c4d5e890824557c49c8c938d74b356229d6547",
+        "types/kinetixui-angular.d.ts": "863ce958e67380a531ed1e17efb932bce5d61090bf9e14ecf5506103ef346358",
+        "styles.css": "3a8f8c15a9e911181776e4525b221e710a0b9f5c5a0e99828ace9d125de280c6"
+      }
+    }
+  ],
+  "scope": "One actual package build/tarball installed in all3 independent strict AOT consumers; no publication"
+}
