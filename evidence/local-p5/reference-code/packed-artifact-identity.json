@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P5-reference-code/experiments/angular-reference-code-feafb4cfc0abd84e.tgz",
+  "tarSHA256": "feafb4cfc0abd84eda66783c5768d2eaa0e40c5ed9714106587b98c606746fca",
+  "installedBuiltBytesEqual": {
+    "fesm2022/kinetixui-angular.mjs": "eb60f94c9296154449997d79e5881ef0b83f8dab7e4c4a8acb6cf6fdaa302b37",
+    "types/kinetixui-angular.d.ts": "8281ca66d99ed42c23f78f860293bffb515471a93eb82671f0f2829c91a71447",
+    "styles.css": "6b6f6ceb880c33acdc30d66e7685b55f1760c3244cc31b449634a4d07defc50c"
+  },
+  "scope": "Actual built, packed, installed strict AOT consumer; no npm publication"
+}

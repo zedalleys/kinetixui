@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p5/reference-code/build.receipt.json"
+    },
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p5/reference-code/browser.receipt.json"
+    }
+  ]
 }
