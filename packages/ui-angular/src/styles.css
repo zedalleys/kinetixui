@@ -3707,3 +3707,13 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* ReferenceCode is static; identifiers preserve supplied whitespace and manual selection. */
+.kx-reference-code { display: inline-flex; flex-direction: column; min-inline-size: 0; max-inline-size: 100%; gap: .25rem; color: hsl(var(--foreground)); font: var(--text-body-md); }
+.kx-reference-code__label { color: hsl(var(--muted-foreground)); font: var(--text-label-md); }
+.kx-reference-code__line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; min-inline-size: 0; }
+.kx-reference-code__value { min-inline-size: 0; max-inline-size: 100%; font: var(--text-title-md); font-family: var(--font-family-mono, monospace); font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; unicode-bidi: isolate; }
+.kx-reference-code[data-size="lg"] .kx-reference-code__value { font-size: 1.5em; }
+.kx-reference-code .kx-btn { min-block-size: 2.75rem; flex-shrink: 0; }
+.kx-reference-code__feedback { min-inline-size: 0; overflow-wrap: anywhere; font: var(--text-body-sm); }
+.kx-reference-code__feedback[data-state="failed"] { color: hsl(var(--destructive)); }
