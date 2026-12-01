@@ -15,10 +15,14 @@
  * Every run says MOCK PROVIDER · LOCAL ONLY at the top. Not decoration: the one claim this must
  * never leave ambiguous is whether a model was called, and the honest answer is that none was.
  */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { FIXTURES, fixture } from "./fixtures.mjs";
 import { createSession, describeRequest, runPipeline } from "./pipeline.mjs";
 
 const BANNER = "MOCK PROVIDER · LOCAL ONLY · no network, no paid request, no Figma write";
+const EVIDENCE_DIR = "/mnt/project-files/m5.52-overnight/evidence/fixtures";
+const defaultRead = (path) => (existsSync(path) ? readFileSync(path, "utf8") : null);
 
 export function parseArgs(argv) {
   const out = { retry: 0 };
@@ -31,6 +35,8 @@ export function parseArgs(argv) {
     else if (arg === "--cancel-at") out.cancelAt = argv[++i];
     else if (arg === "--retry") out.retry = Number(argv[++i] ?? 0);
     else if (arg === "--seed") out.seed = Number(argv[++i] ?? 1);
+    else if (arg === "--export") out.exportOf = argv[++i];
+    else if (arg === "--evidence") out.evidence = argv[++i];
     else throw new Error(`harness: unknown argument ${arg}`);
   }
   return out;
@@ -59,6 +65,67 @@ export function inventory(doc) {
     for (const child of page.root.children ?? []) counts.set(child.ref, (counts.get(child.ref) ?? 0) + 1);
   }
   return [...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([ref, n]) => ({ ref, n }));
+}
+
+/**
+ * The React export and the rendered application, shown from the evidence a real run produced.
+ *
+ * The exporter is TypeScript inside apps/web and the chain that typechecks, bundles and renders it
+ * runs under vitest; this harness is a plain module under scripts/. Rather than reimplement either
+ * side of that boundary, `--export` reads what the fixture suite wrote and says when it was
+ * written. The alternative — a harness that re-exports in-process — would be a second code path to
+ * the same artefacts, and the one the reports cite would not be the one shown here.
+ */
+export function renderExport(id, { evidence = EVIDENCE_DIR, read = defaultRead } = {}) {
+  const record = read(join(evidence, `${id}.json`));
+  if (!record) {
+    return [
+      BANNER,
+      "",
+      `No export evidence for ${JSON.stringify(id)} in ${evidence}.`,
+      "Produce it with:",
+      "  cd apps/web && M552_EVIDENCE=<dir> ./node_modules/.bin/vitest run src/lib/create-export/fixtures.test.ts",
+    ].join("\n");
+  }
+  const data = JSON.parse(record);
+  const source = read(join(evidence, `${id}.tsx`)) ?? "";
+  const painted = read(join(evidence, `${id}.txt`)) ?? "";
+  const out = [BANNER, "", `fixture   ${data.label} (${data.id})`, `brief     ${data.brief}`, ""];
+
+  const cat = data.catalogueRun ?? {};
+  out.push("catalogue-wide run (the M5.50 provider)");
+  out.push(`  blueprint   ${cat.domain} · ${cat.pages} pages · ${cat.nodes} nodes · ${cat.figmaOps} Figma ops`);
+  out.push(`  quality     ${cat.qualityWorst ?? "no findings"}`);
+  out.push(`  react       ${cat.reactExport}${cat.reactExportReasons?.length ? ` — ${cat.reactExportReasons.join(", ")}` : ""}`);
+  out.push(`  build       ${cat.buildOutcome}`);
+  out.push(`  browser     ${cat.browserOutcome}`);
+  if (cat.unsupportedRequirements?.length || cat.unverifiedProRequirements?.length) {
+    for (const name of cat.unverifiedProRequirements ?? []) out.push(`  unsupported ${name} — planned pro capability, reported not restricted`);
+    for (const name of cat.unsupportedRequirements ?? []) out.push(`  unsupported ${name} — no component, block or capability by that name`);
+  }
+
+  const run = data.exportableRun ?? {};
+  out.push("", "exportable run (adapter-backed components only)");
+  out.push(`  blueprint   ${run.domain} · ${run.pages} pages · ${run.nodes} nodes · ${run.figmaOps} Figma ops`);
+  out.push(`  components  ${(run.components ?? []).join(", ")}`);
+  out.push(`  quality     ${run.qualityWorst ?? "no findings"}`);
+  out.push(`  react       ${run.reactExport} · ${run.sourceBytes} bytes`);
+  out.push(`  typecheck   ${run.typecheck}`);
+  out.push(`  build       ${run.build}`);
+  out.push(`  browser     ${run.browser}`);
+
+  if (source) {
+    out.push("", "generated React source (first 24 lines)");
+    for (const line of source.split("\n").slice(0, 24)) out.push(`  ${line.length > 160 ? `${line.slice(0, 157)}…` : line}`);
+    const total = source.split("\n").length;
+    if (total > 24) out.push(`  … ${total - 24} more lines — full file: ${join(evidence, `${id}.tsx`)}`);
+  }
+  if (painted) {
+    out.push("", "rendered application, as the browser painted it");
+    for (const line of painted.split("\n").filter(Boolean)) out.push(`  ${line}`);
+    out.push(`  screenshot: ${join(evidence, `${id}.png`)}`);
+  }
+  return out.join("\n");
 }
 
 export function render(result, { request, attempt } = {}) {
@@ -115,11 +182,16 @@ export function render(result, { request, attempt } = {}) {
  */
 export async function main(argv = process.argv.slice(2), log = console.log) {
   const args = parseArgs(argv);
+  if (args.exportOf) {
+    log(renderExport(args.exportOf, args.evidence ? { evidence: args.evidence } : {}));
+    return 0;
+  }
   if (args.list || (!args.fixture && !args.describe)) {
     log(BANNER);
     log("\nexample prompts:");
     for (const p of examplePrompts()) log(`  --fixture ${p.id.padEnd(26)} ${p.label}\n      ${p.description}`);
     log("\nor: --describe \"<your own application description>\"  [--seed N] [--cancel-at before-generate|after-generate] [--retry N] [--json]");
+    log("    --export <fixture id> [--evidence <dir>]   the React export, the build result and what the browser painted");
     return 0;
   }
 
