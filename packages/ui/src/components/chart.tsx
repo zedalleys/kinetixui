@@ -147,8 +147,24 @@ const ChartContainer = React.forwardRef<
         ref={setRef}
         role={role ?? (placeholder ? undefined : "img")}
         aria-label={placeholder && !ariaLabel ? undefined : name}
+        // Axis tick text is targeted by `.recharts-cartesian-axis-tick-value`, NOT by
+        // `.recharts-cartesian-axis-tick text`. Recharts 3.10.1 puts the tick LINES under
+        // `.recharts-cartesian-axis-tick` and the tick LABELS under a sibling
+        // `.recharts-cartesian-axis-tick-label`, so the older descendant selector matches
+        // nothing and the tick colour was never applied: measured computed `fill` was Recharts'
+        // own `#666`, which is the same grey in light and dark. A plain stylesheet rule using the
+        // old selector was injected into a rendered chart and did not take effect either, which
+        // is what separates a wrong selector from an unbuilt utility class.
+        //
+        // `unicode-bidi: plaintext` on the same element is the RTL fix. Under `dir="rtl"` a
+        // signed tick painted its sign on the wrong side — `-45` rendered as `45-`, measured by
+        // the x position of each character rather than read off the string. `plaintext` resolves
+        // each label's direction from its own first strong character, so a number is laid out
+        // left-to-right while an Arabic label stays right-to-left. Measured: the sign is restored
+        // and mixed Arabic/Latin labels are unchanged, each Latin run keeping its internal order.
+        // Quantitative scales are NOT mirrored by this and must not be.
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           className,
         )}
         {...props}
