@@ -228,13 +228,21 @@ export class KxMultiSelect extends KxOptionField<string[]> {
     const chosen = this.value();
     const value = chosen[index];
     if (value === undefined || this.isDisabled()) return;
+    // Only recover focus owned by the disappearing chip. A programmatic removal must not
+    // take focus from another field or a product-owned destination.
+    const focusedBefore = activeElement(this.host.ownerDocument);
+    const chip = this.host.querySelectorAll<HTMLElement>('.kx-multi-select__chip')[index];
+    const ownedFocus = fromChip && !!focusedBefore && !!chip?.contains(focusedBefore);
     this.set(chosen.filter((_, i) => i !== index), `${this.labelOf(value)} removed`);
-    if (!fromChip) return;
+    if (!ownedFocus) return;
     // once the chip's own button is gone: its neighbour's, else the input — focus never falls to the page
     afterNextRender(
       () => {
         const focused = activeElement(this.host.ownerDocument);
-        if (focused && this.host.contains(focused)) return;
+        // Removal can leave focus on body; restore only that vacuum. A live external
+        // control may have been deliberately focused by the product while the render queued.
+        const doc = this.host.ownerDocument;
+        if (focused && focused !== doc.body && focused !== doc.documentElement) return;
         const buttons = Array.from(this.host.querySelectorAll<HTMLElement>('.kx-multi-select__chip .kx-tag__remove'));
         (buttons[index] ?? buttons[index - 1] ?? this.inputEl().nativeElement).focus();
       },
