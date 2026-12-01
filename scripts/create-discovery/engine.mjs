@@ -56,6 +56,8 @@ export function capabilityState(entity, platform) {
     implementedLocally: entity.availability === "implemented",
     integrated: entity.integrated === true,
     published: (ev?.kinds?.published ?? 0) > 0,
+    /** A recipe is implemented and documented and has no export; it is never installable. */
+    installable: entity.installable === true,
     verifiedPlatformSupport: ev ? ev.level : "not-implemented",
     declaredPlatform: entity.platforms.includes(platform),
   };
@@ -230,6 +232,9 @@ export function search(corpus, query = {}, prebuilt = null) {
       title: h.entry.entity.title,
       availability: h.entry.entity.availability,
       integrated: h.entry.entity.integrated,
+      installable: h.entry.entity.installable,
+      inCliRegistry: h.entry.entity.inCliRegistry,
+      platformNote: h.entry.entity.platformNote,
       platforms: h.entry.entity.platforms,
       category: h.entry.entity.category,
       lifecycle: h.entry.entity.lifecycle,

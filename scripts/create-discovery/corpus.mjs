@@ -217,6 +217,17 @@ export function buildCorpus() {
       platforms: [...(c.platforms ?? [])],
       availability: "implemented",
       integrated: true,
+      /**
+       * Three different "you can use this" facts, which must not collapse into one word. `kind: "recipe"` is
+       * the manifest's own term for a documented composition with NO export of its own — `combobox` is the
+       * only one, and `platform-parity.json` spells it out: "There is no Combobox export on any platform."
+       * `registry: false` is a separate distribution fact (not offered by `npx @kinetixui/cli add`), and
+       * `avatar-group` is a real component that carries it. A discovery surface that showed either as an
+       * ordinary installable entry would be offering something that does not exist to import.
+       */
+      installable: c.kind !== "recipe",
+      inCliRegistry: c.registry !== false,
+      platformNote: c.platformNote ?? null,
       roadmap: row ? { row: row.name, status: row.status, tier: row.tier, layer: row.layer, family: row.family } : null,
       business: {
         industry: uniq(disc.domains ?? []),
@@ -242,6 +253,9 @@ export function buildCorpus() {
       platforms: [...(bp.blocks[slug] ?? [])],
       availability: "implemented",
       integrated: true,
+      installable: true,
+      inCliRegistry: true,
+      platformNote: null,
       roadmap: null,
       business: {
         industry: uniq(disc.domains ?? []),
@@ -274,6 +288,9 @@ export function buildCorpus() {
       platforms: [],
       availability: "proposed",
       integrated: false,
+      installable: false,
+      inCliRegistry: false,
+      platformNote: null,
       roadmap: { row: name, status: meta.status, tier: meta.tier, layer: meta.layer, family: meta.family, parts: meta.parts },
       business: {
         industry: uniq(reach.industry),

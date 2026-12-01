@@ -467,6 +467,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -579,6 +582,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -676,6 +682,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -792,6 +801,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -891,6 +903,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -990,6 +1005,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -1085,6 +1103,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -1193,6 +1214,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -1306,6 +1330,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -1401,6 +1428,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -1522,6 +1552,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -1631,6 +1664,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -1730,6 +1766,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -1844,6 +1883,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -1947,6 +1989,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -2060,6 +2105,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -2175,6 +2223,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -2274,6 +2325,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -2373,6 +2427,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -2473,6 +2530,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -2577,6 +2637,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -2676,6 +2739,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -2761,6 +2827,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "APIKeyTable / SecretKeyManager",
         "status": "planned",
@@ -2800,6 +2869,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Advanced workflow tooling (visual designer, simulation)",
         "status": "planned",
@@ -2831,6 +2903,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "AgentTask",
         "status": "planned",
@@ -2868,6 +2943,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "AlertRuleBuilder",
         "status": "planned",
@@ -2904,6 +2982,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "AppointmentCard / AppointmentStatus",
         "status": "planned",
@@ -2939,6 +3020,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ApprovalFlow",
         "status": "planned",
@@ -2980,6 +3064,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ApprovalStatus",
         "status": "planned",
@@ -3013,6 +3100,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "AuditTrail",
         "status": "planned",
@@ -3054,6 +3144,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "AvailabilityPicker / AppointmentPicker",
         "status": "planned",
@@ -3089,6 +3182,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "BaggageAllowance / GateInfo / BoardingGroup",
         "status": "planned",
@@ -3124,6 +3220,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Booking flow",
         "status": "planned",
@@ -3159,6 +3258,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "BookingCard / ReservationCard",
         "status": "planned",
@@ -3201,6 +3303,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "BookingTimeline",
         "status": "planned",
@@ -3236,6 +3341,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "CalendarWeek / CalendarDay / CalendarEvent / CalendarResource",
         "status": "planned",
@@ -3269,6 +3377,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "CartDrawer / MiniCart",
         "status": "planned",
@@ -3304,6 +3415,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Checkout",
         "status": "planned",
@@ -3343,6 +3457,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ClinicalTimeline",
         "status": "planned",
@@ -3378,6 +3495,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ConflictState / MaintenanceState",
         "status": "planned",
@@ -3411,6 +3531,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ConsentStatus",
         "status": "planned",
@@ -3446,6 +3569,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "DataGrid advanced",
         "status": "planned",
@@ -3483,6 +3609,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "DependencyGraph",
         "status": "planned",
@@ -3514,6 +3643,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "DeviceMaintenance",
         "status": "planned",
@@ -3550,6 +3682,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "DocumentCapture / DocumentPreview",
         "status": "planned",
@@ -3585,6 +3720,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "DocumentViewer shell",
         "status": "planned",
@@ -3626,6 +3764,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Domain result screens",
         "status": "planned",
@@ -3668,6 +3809,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "EntityCard / StatusCard foundation",
         "status": "planned",
@@ -3707,6 +3851,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "EnvironmentBadge / DeploymentStatus / DeploymentStep",
         "status": "planned",
@@ -3742,6 +3889,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ExchangeRateDisplay / ExchangeRate",
         "status": "planned",
@@ -3777,6 +3927,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "FileManager",
         "status": "planned",
@@ -3817,6 +3970,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "FleetVehicleCard / VehicleStatus",
         "status": "planned",
@@ -3853,6 +4009,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "FlightCard",
         "status": "planned",
@@ -3897,6 +4056,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Gantt",
         "status": "planned",
@@ -3928,6 +4090,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "GanttChart",
         "status": "planned",
@@ -3959,6 +4124,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "GeofenceEditor",
         "status": "planned",
@@ -3990,6 +4158,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "GiftCardRedeem",
         "status": "planned",
@@ -4025,6 +4196,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "HealthCheckList",
         "status": "planned",
@@ -4061,6 +4235,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "IBANInput / AccountNumberInput",
         "status": "planned",
@@ -4096,6 +4273,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "IdentityReview",
         "status": "planned",
@@ -4134,6 +4314,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "IncidentTimeline",
         "status": "planned",
@@ -4170,6 +4353,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "InspectorPanel / UtilityPanel / WorkspaceLayout",
         "status": "planned",
@@ -4203,6 +4389,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Invoice",
         "status": "planned",
@@ -4245,6 +4434,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "InvoiceList / PaymentHistory",
         "status": "planned",
@@ -4280,6 +4472,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Itinerary",
         "status": "planned",
@@ -4319,6 +4514,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "KYC flow",
         "status": "planned",
@@ -4354,6 +4552,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "LabResultTable",
         "status": "planned",
@@ -4389,6 +4590,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "LogViewer",
         "status": "planned",
@@ -4427,6 +4631,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MFA setup",
         "status": "planned",
@@ -4462,6 +4669,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Map controls",
         "status": "planned",
@@ -4504,6 +4714,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MapMarker / MapMarkerCard / MapCluster",
         "status": "planned",
@@ -4540,6 +4753,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MasterDetail",
         "status": "planned",
@@ -4576,6 +4792,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MedicationList",
         "status": "planned",
@@ -4615,6 +4834,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MentionInput",
         "status": "planned",
@@ -4650,6 +4872,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "MoneyInput",
         "status": "planned",
@@ -4689,6 +4914,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "OrderCard",
         "status": "planned",
@@ -4727,6 +4955,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PatientSummary / PatientStatus / PatientAlert",
         "status": "planned",
@@ -4762,6 +4993,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PaymentCardInput",
         "status": "planned",
@@ -4807,6 +5041,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PermissionMatrix",
         "status": "planned",
@@ -4848,6 +5085,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PivotTable",
         "status": "planned",
@@ -4879,6 +5119,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PlanSummary / SubscriptionCard / SubscriptionStatus / BillingCycle / RenewalStatus",
         "status": "planned",
@@ -4914,6 +5157,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PresenceIndicator / ReactionPicker",
         "status": "planned",
@@ -4949,6 +5195,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Pro motion",
         "status": "planned",
@@ -4988,6 +5237,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ProductCard",
         "status": "planned",
@@ -5027,6 +5279,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ProductVariant / ProductOption",
         "status": "planned",
@@ -5062,6 +5317,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "PromptInput",
         "status": "planned",
@@ -5098,6 +5356,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "QueryBuilder",
         "status": "planned",
@@ -5141,6 +5402,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RangeChart",
         "status": "planned",
@@ -5174,6 +5438,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RefundSummary / RefundStatus",
         "status": "planned",
@@ -5209,6 +5476,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ResourcePicker / ProviderPicker / LocationPicker / ServicePicker",
         "status": "planned",
@@ -5244,6 +5514,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ReturnRequest",
         "status": "planned",
@@ -5279,6 +5552,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RewardHistory",
         "status": "planned",
@@ -5314,6 +5590,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RewardPoints / RewardProgress / RewardTier / LoyaltyStatus / LoyaltyBenefits",
         "status": "planned",
@@ -5349,6 +5628,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RoleEditor",
         "status": "planned",
@@ -5384,6 +5666,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "RouteSummary",
         "status": "planned",
@@ -5424,6 +5709,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "SLAIndicator",
         "status": "planned",
@@ -5460,6 +5748,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Scheduler / AvailabilityGrid / TimelinePlanner",
         "status": "planned",
@@ -5493,6 +5784,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "SeatMap",
         "status": "planned",
@@ -5535,6 +5829,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ShipmentCard / ShipmentStatus / ShipmentTimeline / TrackingTimeline / DeliveryStatus",
         "status": "planned",
@@ -5571,6 +5868,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "SignaturePad",
         "status": "planned",
@@ -5606,6 +5906,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "SpatialDeviceMarker",
         "status": "planned",
@@ -5642,6 +5945,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TaskCard / Milestone",
         "status": "planned",
@@ -5677,6 +5983,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TaskQueue",
         "status": "planned",
@@ -5718,6 +6027,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TimelineChart",
         "status": "planned",
@@ -5751,6 +6063,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "ToolCall / Citation / SourcesPanel",
         "status": "planned",
@@ -5784,6 +6099,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TransactionCard",
         "status": "planned",
@@ -5817,6 +6135,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TransactionList",
         "status": "planned",
@@ -5858,6 +6179,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TravelerCard / PassengerList / TravelerDocumentStatus",
         "status": "planned",
@@ -5895,6 +6219,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "TripSummary / TripPriceBreakdown / TripStatus",
         "status": "planned",
@@ -5930,6 +6257,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Upgrade / downgrade / cancel flows",
         "status": "planned",
@@ -5965,6 +6295,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "VersionHistory",
         "status": "planned",
@@ -6003,6 +6336,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "VitalSign",
         "status": "planned",
@@ -6042,6 +6378,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "Wallet export (Apple Wallet / Google Wallet)",
         "status": "not-planned",
@@ -6073,6 +6412,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "WalletBalance / GiftCardBalance",
         "status": "planned",
@@ -6108,6 +6450,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "WalletTransaction",
         "status": "planned",
@@ -6143,6 +6488,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "WorkflowHistory",
         "status": "planned",
@@ -6179,6 +6527,9 @@
       "platforms": [],
       "availability": "proposed",
       "integrated": false,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": null,
       "roadmap": {
         "row": "WorkspaceSwitcher",
         "status": "planned",
@@ -6227,6 +6578,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -6334,6 +6688,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": null,
       "business": {
         "industry": [
@@ -6425,6 +6782,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -6526,6 +6886,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -6630,6 +6993,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "AmountDisplay",
         "status": "existing",
@@ -6735,6 +7101,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -6838,6 +7207,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -6934,6 +7306,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7021,6 +7396,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7122,6 +7500,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "standing non-port — the React component re-wraps its children, which no native layout system does; compose an Avatar row directly. Its cap and +N marker would port to a data-driven native API, so this is a scope decision rather than an impossibility",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7211,6 +7592,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -7319,6 +7703,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -7423,6 +7810,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7525,6 +7915,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7641,6 +8034,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7738,6 +8134,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "Calendar",
         "status": "existing",
@@ -7844,6 +8243,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -7956,6 +8358,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8054,6 +8459,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8143,6 +8551,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8263,6 +8674,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8362,6 +8776,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -8465,6 +8882,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8576,6 +8996,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8663,6 +9086,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": false,
+      "inCliRegistry": false,
+      "platformNote": "not a component — a documented composition of Command (CommandInput/CommandList/CommandItem) in a Popover. There is no Combobox export on any platform; the recipe exists on React and Angular, the two platforms with Command.",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8755,6 +9181,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8858,6 +9287,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -8954,6 +9386,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -9053,6 +9488,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "AddressForm / PhoneInput / CountrySelect / TimezoneSelect",
         "status": "partial",
@@ -9155,6 +9593,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "DataGrid",
         "status": "partial",
@@ -9259,6 +9700,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "DataTable",
         "status": "existing",
@@ -9364,6 +9808,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -9453,6 +9900,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "DateRangeInput / DateTimeRangeInput",
         "status": "partial",
@@ -9554,6 +10004,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -9660,6 +10113,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -9764,6 +10220,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "DiffViewer",
         "status": "existing",
@@ -9861,6 +10320,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-only by design: the web needs a provider to thread direction through Radix, while SwiftUI (environment .layoutDirection), Compose (LocalLayoutDirection) and Flutter (Directionality) already carry layout direction in the framework itself. Nothing to port.",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -9944,6 +10406,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10049,6 +10514,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10154,6 +10622,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10249,6 +10720,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10347,6 +10821,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -10461,6 +10938,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -10559,6 +11039,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10655,6 +11138,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "standing non-port",
       "roadmap": null,
       "business": {
         "industry": [
@@ -10747,6 +11233,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "GuestPicker",
         "status": "existing",
@@ -10849,6 +11338,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -10946,6 +11438,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11043,6 +11538,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11141,6 +11639,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11255,6 +11756,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -11364,6 +11868,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -11474,6 +11981,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "JSONViewer",
         "status": "existing",
@@ -11571,6 +12081,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "standing non-port — built on @dnd-kit; each native platform would need its own from-scratch accessible multi-container drag-and-drop implementation (no equivalent dependency exists in this repo's native packages)",
       "roadmap": {
         "row": "KanbanBoard",
         "status": "partial",
@@ -11663,6 +12176,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11758,6 +12274,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11861,6 +12380,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -11968,6 +12490,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -12061,6 +12586,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12159,6 +12687,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12261,6 +12792,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "MessageBubble / Conversation / Thread",
         "status": "partial",
@@ -12363,6 +12897,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -12473,6 +13010,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12577,6 +13117,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -12683,6 +13226,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "standing non-port — KinetixSelect already wraps each platform's own native picker",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12775,6 +13321,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12874,6 +13423,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "standing non-port",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -12966,6 +13518,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -13063,6 +13618,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -13182,6 +13740,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "PageHeader / ContextBar",
         "status": "existing",
@@ -13288,6 +13849,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -13384,6 +13948,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "PassCard",
         "status": "existing",
@@ -13488,6 +14055,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -13588,6 +14158,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "AddressForm / PhoneInput / CountrySelect / TimezoneSelect",
         "status": "partial",
@@ -13690,6 +14263,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -13793,6 +14369,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "PriceBreakdown",
         "status": "existing",
@@ -13901,6 +14480,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -14004,6 +14586,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14101,6 +14686,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14222,6 +14810,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14321,6 +14912,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "ReferenceCode",
         "status": "existing",
@@ -14430,6 +15024,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14529,6 +15126,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "ResultState",
         "status": "existing",
@@ -14648,6 +15248,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14748,6 +15351,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14848,6 +15454,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -14957,6 +15566,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15054,6 +15666,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15163,6 +15778,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": {
         "row": "AppShell / Sidebar / Header",
         "status": "existing",
@@ -15275,6 +15893,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15375,6 +15996,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15480,6 +16104,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15579,6 +16206,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15681,6 +16311,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -15787,6 +16420,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -15910,6 +16546,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16009,6 +16648,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16097,6 +16739,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16197,6 +16842,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16317,6 +16965,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -16443,6 +17094,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16547,6 +17201,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
       "roadmap": {
         "row": "TimeSlotPicker",
         "status": "existing",
@@ -16646,6 +17303,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [
@@ -16748,6 +17408,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16866,6 +17529,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -16982,6 +17648,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -17082,6 +17751,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has",
       "roadmap": null,
       "business": {
         "industry": [],
@@ -17176,6 +17848,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],
@@ -17263,6 +17938,9 @@
       ],
       "availability": "implemented",
       "integrated": true,
+      "installable": true,
+      "inCliRegistry": true,
+      "platformNote": null,
       "roadmap": null,
       "business": {
         "industry": [],

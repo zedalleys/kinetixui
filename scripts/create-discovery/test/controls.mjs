@@ -122,6 +122,12 @@ const ARMS = [
     apply: (d) => mutate(d, "scripts/create-discovery/corpus.mjs", "      platforms: [],\n      availability: \"proposed\",", "      platforms: [\"React\"],\n      availability: \"proposed\","),
   },
   {
+    id: "A4b-recipe-offered-as-installable",
+    gate: "unit",
+    why: "The one recipe treated as an ordinary component, so a documented composition reads as an import.",
+    apply: (d) => mutate(d, "scripts/create-discovery/corpus.mjs", '      installable: c.kind !== "recipe",', "      installable: true,"),
+  },
+  {
     id: "A5-ranking-falls-back-to-corpus-order",
     gate: "unit",
     why: "Tie-break by insertion order rather than by key: the same query returns a different order per corpus.",

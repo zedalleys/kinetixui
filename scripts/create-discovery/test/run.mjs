@@ -232,11 +232,31 @@ test("the six capability states stay apart for one real entry", () => {
   const react = capabilityState(button, "React");
   assert.deepEqual(
     { ...react },
-    { registered: true, proposed: false, implementedLocally: true, integrated: true, published: true, verifiedPlatformSupport: react.verifiedPlatformSupport, declaredPlatform: true },
+    { registered: true, proposed: false, implementedLocally: true, integrated: true, published: true, installable: true, verifiedPlatformSupport: react.verifiedPlatformSupport, declaredPlatform: true },
   );
   const proposal = fixture.entities.find((e) => e.availability === "proposed");
   const p = capabilityState(proposal, "React");
-  assert.deepEqual(p, { registered: true, proposed: true, implementedLocally: false, integrated: false, published: false, verifiedPlatformSupport: "not-implemented", declaredPlatform: false });
+  assert.deepEqual(p, { registered: true, proposed: true, implementedLocally: false, integrated: false, published: false, installable: false, verifiedPlatformSupport: "not-implemented", declaredPlatform: false });
+});
+
+test("the one recipe is never offered as installable, and the distribution fact stays separate", () => {
+  // Scoped to what is implemented: a PROPOSED row whose delivery is "recipe" is also kind "recipe", and
+  // that is correct — it is a proposed composition, not the catalogue's one documented recipe.
+  const recipes = fixture.entities.filter((e) => e.kind === "recipe" && e.availability === "implemented");
+  assert.deepEqual(recipes.map((e) => e.key), ["component:combobox"]);
+  const combobox = recipes[0];
+  assert.equal(combobox.availability, "implemented", "it is documented and real");
+  assert.equal(combobox.installable, false, "and it has no export on any platform");
+  assert.match(combobox.platformNote, /no Combobox export on any platform/);
+  assert.deepEqual(combobox.platforms, ["React", "Angular"], "the recipe exists where Command does");
+  // `registry: false` is a DIFFERENT fact: avatar-group is a real component that is simply not in the CLI
+  // registry. Collapsing the two would either hide a component or offer a recipe as an import.
+  const avatarGroup = fixture.entities.find((e) => e.key === "component:avatar-group");
+  assert.equal(avatarGroup.installable, true);
+  assert.equal(avatarGroup.inCliRegistry, false);
+  for (const e of fixture.entities) if (e.installable) assert.notEqual(e.kind, "recipe");
+  for (const e of fixture.entities) if (e.availability === "proposed") assert.equal(e.installable, false);
+  assert.equal(capabilityState(combobox, "React").installable, false);
 });
 
 test("a proposal is never reported as published, platform-supported or integrated", () => {

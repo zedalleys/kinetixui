@@ -166,6 +166,7 @@ function renderResults(res) {
       ),
     );
     if (r.lifecycle === "beta") row.append(text("span", "kx-badge kx-badge--outline", "beta"));
+    if (r.availability === "implemented" && !r.installable) row.append(text("span", "kx-badge kx-badge--warning", "no export"));
     head.append(row);
     if (r.slug) head.append(text("p", "kx-card-description", r.slug));
     const body = text("div", "kx-card-content");
@@ -174,6 +175,11 @@ function renderResults(res) {
     const why = explain(r, corpus);
     if (why) body.append(text("p", "why", `Matched because: ${why}`));
     body.append(platformLine(r));
+    if (r.availability === "implemented" && !r.installable) {
+      body.append(text("p", "note", `Nothing to import: ${r.platformNote ?? "a documented composition with no export of its own."}`));
+    } else if (r.availability === "implemented" && !r.inCliRegistry) {
+      body.append(text("p", "note", "Not offered by `npx @kinetixui/cli add`; copy it from the documentation instead."));
+    }
     if (r.availability === "proposed") {
       body.append(text("p", "note", "A roadmap proposal. Nothing is implemented, built, published or verified for it on any platform."));
     }
