@@ -254,3 +254,6 @@ export { KxReferenceCode } from './lib/reference-code';
 
 export { KxFileUpload, formatFileSize } from './lib/file-upload';
 export type { KxUploadFile, KxFileUploadLabels } from './lib/file-upload';
+
+export { KxResultState } from './lib/result-state';
+export type { KxResultStateStatus, KxResultStateHeadingLevel, KxResultStateContent } from './lib/result-state';
