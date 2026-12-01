@@ -1808,3 +1808,6 @@ export { CalendarDemo } from './calendar';
 export { MessageBubbleDemo } from './message-bubble';
 
 export { VirtualListDemo } from './virtual-list';
+
+export { TableDemo } from './table';
+export { TimeSlotPickerDemo } from './time-slot-picker';

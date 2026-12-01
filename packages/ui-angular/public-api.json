@@ -259,11 +259,22 @@
     "KxTabBarItem",
     "KxTabList",
     "KxTabPanel",
+    "KxTable",
+    "KxTableBody",
+    "KxTableCaption",
+    "KxTableCell",
+    "KxTableContainer",
+    "KxTableFooter",
+    "KxTableHead",
+    "KxTableHeader",
     "KxTableOfContents",
+    "KxTableRow",
     "KxTabs",
     "KxTag",
     "KxTagVariant",
     "KxTextarea",
+    "KxTimeSlot",
+    "KxTimeSlotPicker",
     "KxTimeline",
     "KxTimelineItem",
     "KxTimelineStatus",
@@ -3352,6 +3363,90 @@
       "exported": true
     },
     {
+      "name": "KxTable",
+      "kind": "directive",
+      "selector": "table[kxTable]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableBody",
+      "kind": "directive",
+      "selector": "tbody[kxTableBody]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableCaption",
+      "kind": "directive",
+      "selector": "caption[kxTableCaption]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableCell",
+      "kind": "directive",
+      "selector": "td[kxTableCell]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableContainer",
+      "kind": "component",
+      "selector": "kx-table-container",
+      "inputs": [
+        "label"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableFooter",
+      "kind": "directive",
+      "selector": "tfoot[kxTableFooter]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableHead",
+      "kind": "directive",
+      "selector": "th[kxTableHead]",
+      "inputs": [
+        "scope"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableHeader",
+      "kind": "directive",
+      "selector": "thead[kxTableHeader]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxTableOfContents",
       "kind": "component",
       "selector": "nav[kxTableOfContents]",
@@ -3363,6 +3458,16 @@
       "outputs": [
         "activeChange"
       ],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTableRow",
+      "kind": "directive",
+      "selector": "tr[kxTableRow]",
+      "inputs": [],
+      "outputs": [],
       "projectsContent": false,
       "standalone": true,
       "exported": true
@@ -3448,10 +3553,32 @@
       "inputs": [
         "description",
         "status",
+        "statusLabel",
         "title"
       ],
       "outputs": [],
       "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxTimeSlotPicker",
+      "kind": "component",
+      "selector": "kx-time-slot-picker",
+      "inputs": [
+        "emptyMessage",
+        "errorMessage",
+        "label",
+        "loadingMessage",
+        "slots",
+        "timeZoneLabel",
+        "unavailableLabel",
+        "value"
+      ],
+      "outputs": [
+        "valueChange"
+      ],
+      "projectsContent": false,
       "standalone": true,
       "exported": true
     },
@@ -3791,7 +3918,7 @@
     },
     {
       "name": "KxTimelineStatus",
-      "definition": "'default' | 'active' | 'success' | 'error'"
+      "definition": "'default' | 'active' | 'success' | 'error' | 'complete' | 'current' | 'pending' | 'warning' | 'neutral' | 'skipped'"
     },
     {
       "name": "KxToasterPosition",

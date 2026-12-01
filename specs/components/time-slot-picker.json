@@ -5,7 +5,11 @@
   "status": "beta",
   "since": "0.25.0",
   "platforms": [
-    "React"
+    "React",
+    "Angular",
+    "SwiftUI",
+    "Compose",
+    "Flutter"
   ],
   "variants": {},
   "components": [
@@ -40,6 +44,16 @@
           "type": "string",
           "required": false,
           "description": "Spoken after an unavailable slot's label. Default \"Unavailable\"."
+        },
+        {
+          "name": "loadingMessage",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "errorMessage",
+          "type": "React.ReactNode",
+          "required": false
         }
       ]
     }

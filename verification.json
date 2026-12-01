@@ -4324,6 +4324,17 @@
         "symbol": "Table",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/table.ts"
+        ],
+        "symbol": "KxTable",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -4572,6 +4583,45 @@
         ],
         "symbol": "TimeSlotPicker",
         "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/time-slot-picker.ts"
+        ],
+        "symbol": "KxTimeSlotPicker",
+        "proof": "local public export and implementation"
+      },
+      "SwiftUI": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-swiftui/Sources/KinetixUI/TimeSlotPicker.swift"
+        ],
+        "proof": "public source declaration (not compile/runtime)"
+      },
+      "Compose": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-compose/ui/src/main/kotlin/com/kinetixui/ui/TimeSlotPicker.kt"
+        ],
+        "proof": "public source declaration (not compile/runtime)"
+      },
+      "Flutter": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-flutter/lib/src/time_slot_picker.dart",
+          "packages/ui-flutter/lib/kinetix_ui.dart"
+        ],
+        "proof": "public Dart type and library export"
       }
     },
     "timeline": {
@@ -5506,6 +5556,7 @@
     },
     "table": {
       "React": {},
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5539,7 +5590,11 @@
       "Flutter": {}
     },
     "time-slot-picker": {
-      "React": {}
+      "React": {},
+      "Angular": {},
+      "SwiftUI": {},
+      "Compose": {},
+      "Flutter": {}
     },
     "timeline": {
       "React": {},
@@ -5775,29 +5830,29 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 22,
-      "source": 87,
+      "not-implemented": 20,
+      "source": 89,
       "build": 0,
       "headless": 0,
       "runtime": 0
     },
     "SwiftUI": {
-      "not-implemented": 19,
-      "source": 90,
+      "not-implemented": 18,
+      "source": 91,
       "build": 0,
       "headless": 0,
       "runtime": 0
     },
     "Compose": {
-      "not-implemented": 19,
-      "source": 90,
+      "not-implemented": 18,
+      "source": 91,
       "build": 0,
       "headless": 0,
       "runtime": 0
     },
     "Flutter": {
-      "not-implemented": 19,
-      "source": 90,
+      "not-implemented": 18,
+      "source": 91,
       "build": 0,
       "headless": 0,
       "runtime": 0
@@ -9987,6 +10042,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -10185,7 +10241,11 @@
         "largeText": [
           "scripts/large-text.mjs:99-739"
         ]
-      }
+      },
+      "Angular": {},
+      "SwiftUI": {},
+      "Compose": {},
+      "Flutter": {}
     },
     "timeline": {
       "React": {
@@ -12072,7 +12132,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
@@ -12157,16 +12217,16 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "Compose": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "Flutter": {
-        "level": "not-implemented"
+        "level": "source"
       }
     },
     "timeline": {

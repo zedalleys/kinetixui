@@ -13,6 +13,8 @@
  * packages/ui-angular/src/usage/pass-card.ts
  * packages/ui-angular/src/usage/reference-code.ts
  * packages/ui-angular/src/usage/result-state.ts
+ * packages/ui-angular/src/usage/table.ts
+ * packages/ui-angular/src/usage/time-slot-picker.ts
  * packages/ui-angular/src/usage/virtual-list.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
@@ -281,6 +283,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "tab-bar-demo": {
     "angular": "@Component({\n  selector: 'app-tab-bar-demo',\n  imports: [KxTabBar, KxTabBarItem],\n  template: `\n    <nav kxTabBar aria-label=\"Primary\">\n      <a kxTabBarItem href=\"/home\" active>\n        <svg kxTabBarIcon viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 11l8-7 8 7v9h-5v-6H9v6H4z\" fill=\"currentColor\" /></svg>\n        Home\n      </a>\n      <a kxTabBarItem href=\"/inbox\" badge=\"3\">\n        <svg kxTabBarIcon viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM4 13h5l1 2h4l1-2h5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" /></svg>\n        Inbox\n      </a>\n      <a kxTabBarItem href=\"/account\">\n        <svg kxTabBarIcon viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\" fill=\"currentColor\" /><path d=\"M4 21a8 8 0 0116 0\" fill=\"currentColor\" /></svg>\n        Account\n      </a>\n    </nav>\n  `,\n})\nexport class TabBarDemo {}",
   },
+  "table-demo": {
+    "angular": "@Component({selector:'app-table-demo',imports:[KxTable,KxTableCaption,KxTableHeader,KxTableBody,KxTableRow,KxTableHead,KxTableCell],changeDetection:ChangeDetectionStrategy.OnPush,template:`\n<table kxTable><caption kxTableCaption>Supplied application records</caption><thead kxTableHeader><tr kxTableRow><th kxTableHead>Reference</th><th kxTableHead>Status</th></tr></thead><tbody kxTableBody>\n@for(record of records;track record.id){<tr kxTableRow><th kxTableHead scope=\"row\"><bdi>{{record.reference}}</bdi></th><td kxTableCell>{{record.status}}</td></tr>}\n</tbody></table>\n`})\nexport class TableDemo {readonly records=[{id:'synthetic-record-0',reference:'SYN-000',status:'Supplied pending'}];}",
+  },
   "table-of-contents-demo": {
     "angular": "@Component({\n  selector: 'app-table-of-contents-demo',\n  imports: [KxTableOfContents],\n  template: ` <nav kxTableOfContents [items]=\"sections\" [(active)]=\"section\"></nav> `,\n})\nexport class TableOfContentsDemo {\n  readonly sections: KxTocItem[] = [\n    { id: 'install', label: 'Installation' },\n    { id: 'tokens', label: 'Load the tokens', level: 2 },\n    { id: 'usage', label: 'Usage' },\n  ];\n  section: string | null = 'install';\n}",
   },
@@ -292,6 +297,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "textarea-demo": {
     "angular": "<textarea kxTextarea rows=\"4\" placeholder=\"Type your message here.\"></textarea>",
+  },
+  "time-slot-picker-demo": {
+    "angular": "@Component({selector:'app-time-slot-picker-demo',imports:[KxTimeSlotPicker],changeDetection:ChangeDetectionStrategy.OnPush,template:`\n<kx-time-slot-picker label=\"Supplied appointment slots\" timeZoneLabel=\"Supplied timezone: UTC\" [slots]=\"slots\" [value]=\"selected()\" (valueChange)=\"selected.set($event)\" />\n`})\nexport class TimeSlotPickerDemo {readonly selected=signal<string|undefined>(undefined);readonly slots=[{value:'synthetic-0900',label:'09:00'},{value:'synthetic-1000',label:'10:00',unavailable:true,unavailableReason:'Supplied unavailable'}];}",
   },
   "timeline-demo": {
     "angular": "@Component({\n  selector: 'app-timeline-demo',\n  imports: [KxTimeline, KxTimelineItem],\n  template: `\n    <ol kxTimeline>\n      <li kxTimelineItem title=\"Order placed\" description=\"12 March, 09:14\" status=\"success\"></li>\n      <li kxTimelineItem title=\"Dispatched\" description=\"12 March, 17:02\" status=\"success\"></li>\n      <li kxTimelineItem title=\"In transit\" description=\"Expected 15 March\" status=\"active\"></li>\n      <li kxTimelineItem title=\"Delivered\"></li>\n    </ol>\n  `,\n})\nexport class TimelineDemo {}",

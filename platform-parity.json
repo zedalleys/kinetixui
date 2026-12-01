@@ -109,10 +109,10 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 87,
-    "SwiftUI": 90,
-    "Compose": 90,
-    "Flutter": 90
+    "Angular": 89,
+    "SwiftUI": 91,
+    "Compose": 91,
+    "Flutter": 91
   },
   "components": {
     "accordion": [
@@ -719,6 +719,7 @@
     ],
     "table": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -752,7 +753,11 @@
       "Flutter"
     ],
     "time-slot-picker": [
-      "React"
+      "React",
+      "Angular",
+      "SwiftUI",
+      "Compose",
+      "Flutter"
     ],
     "timeline": [
       "React",
@@ -818,7 +823,7 @@
     "price-breakdown": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "reference-code": "React and Angular share supplied exact-reference presentation and truthful clipboard outcomes. Native compositions remain documented guidance, not implemented ReferenceCode ports.",
     "result-state": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
-    "time-slot-picker": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+    "time-slot-picker": "Local final IP-S source exists on all five platforms. Execution, public distribution and native runtime remain separate evidence dimensions; this local rehearsal changes no release scope.",
     "tour": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has"
   },
   "platformNotes": {},
@@ -1153,30 +1158,6 @@
       "Flutter": {
         "type": "composition",
         "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status icon with a semanticLabel in KinetixEmptyMedia and state the outcome in the title."
-      }
-    },
-    "table": {
-      "Angular": {
-        "type": "planned",
-        "wave": "layout"
-      }
-    },
-    "time-slot-picker": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
-      "SwiftUI": {
-        "type": "composition",
-        "reason": "No native TimeSlotPicker yet. A LazyVGrid(columns: [GridItem(.adaptive(minimum:))]) of slot buttons with .accessibilityAddTraits(.isSelected) on the chosen one and .disabled plus an accessibilityValue for unavailable slots."
-      },
-      "Compose": {
-        "type": "composition",
-        "reason": "No native TimeSlotPicker yet. A FlowRow of slot chips in a Modifier.selectableGroup(), each Modifier.selectable(role = Role.RadioButton); unavailable chips enabled = false with a stateDescription."
-      },
-      "Flutter": {
-        "type": "composition",
-        "reason": "No native TimeSlotPicker yet. A Wrap of ChoiceChip slots under one Semantics(container: true) group, each with Semantics(inMutuallyExclusiveGroup: true, checked:); unavailable chips have onSelected null and a semantic hint."
       }
     },
     "tour": {
@@ -1829,6 +1810,7 @@
     },
     "table": {
       "React": "experimental",
+      "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1862,7 +1844,11 @@
       "Flutter": "experimental"
     },
     "time-slot-picker": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview",
+      "SwiftUI": "experimental",
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "timeline": {
       "React": "experimental",
@@ -1915,16 +1901,16 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 87
+      "preview": 89
     },
     "SwiftUI": {
-      "experimental": 90
+      "experimental": 91
     },
     "Compose": {
-      "experimental": 90
+      "experimental": 91
     },
     "Flutter": {
-      "experimental": 90
+      "experimental": 91
     }
   },
   "catalogueVerification": {
@@ -2539,6 +2525,7 @@
     },
     "table": {
       "React": [],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2572,7 +2559,11 @@
       "Flutter": []
     },
     "time-slot-picker": {
-      "React": []
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "timeline": {
       "React": [],
