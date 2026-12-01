@@ -29,7 +29,11 @@ if (files.length === 0) {
   process.exit(1);
 }
 
-const result = spawnSync(process.execPath, ["--test", "--test-reporter=spec", ...files], {
+// `--experimental-strip-types` is here for one reason: `theme-preset.mjs` loads the canonical
+// preset decoder, which is TypeScript. Without the flag that import fails, the pipeline reports
+// `theme-decoder-unavailable` and the suite still passes — so the flag is what makes the DECODED
+// branch run here rather than only the degraded one. Both branches are asserted either way.
+const result = spawnSync(process.execPath, ["--experimental-strip-types", "--test", "--test-reporter=spec", ...files], {
   stdio: "inherit",
   windowsHide: true,
   shell: false,
