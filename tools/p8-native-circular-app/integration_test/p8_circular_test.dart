@@ -18,6 +18,12 @@ Widget host(double value,
         String context = 'Synthetic processing',
         String unavailable = 'Unavailable'}) =>
     MaterialApp(
+        theme: ThemeData(
+            brightness: brightness,
+            scaffoldBackgroundColor: (brightness == Brightness.dark
+                    ? KinetixColors.dark
+                    : KinetixColors.light)
+                .background),
         home: Directionality(
             textDirection: direction,
             child: MediaQuery(
@@ -256,6 +262,9 @@ void main() {
       await t.pumpWidget(host(42.5,
           brightness: e.$2, direction: e.$3, scale: e.$4, show: true));
       await t.pumpAndSettle();
+      expect(Theme.of(t.element(ring())).scaffoldBackgroundColor,
+          KinetixTheme.of(t.element(ring())).background,
+          reason: 'P8-native-fixture-canonical-surface');
       await binding.takeScreenshot('p8-circular-${e.$1}');
     }
     binding.reportData ??= <String, dynamic>{};

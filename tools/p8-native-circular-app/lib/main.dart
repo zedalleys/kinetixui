@@ -18,6 +18,10 @@ class _State extends State<P8App> {
       visible = true;
   @override
   Widget build(BuildContext context) => MaterialApp(
+      theme: ThemeData(
+          brightness: dark ? Brightness.dark : Brightness.light,
+          scaffoldBackgroundColor:
+              (dark ? KinetixColors.dark : KinetixColors.light).background),
       home: Directionality(
           textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
           child: MediaQuery(
