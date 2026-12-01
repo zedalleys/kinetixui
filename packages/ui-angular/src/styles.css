@@ -90,7 +90,9 @@
 .kx-btn--sm { padding: var(--spacing-2) var(--spacing-3); font: var(--text-label-sm); }
 .kx-btn--md { padding: var(--spacing-3) var(--spacing-4); font: var(--text-label-md); }
 .kx-btn--lg { padding: var(--spacing-3) var(--spacing-6); font: var(--text-label-lg); }
-.kx-btn--icon { padding: var(--spacing-3); font: var(--text-label-md); }
+/* Link intentionally removes inline padding. Keep its supported icon-size action at the
+   24 CSS-pixel direct target floor without enlarging compact text buttons or all controls to 44px. */
+.kx-btn--icon { min-inline-size: var(--spacing-6); padding: var(--spacing-3); font: var(--text-label-md); }
 
 /* corners */
 .kx-btn--sharp { border-radius: var(--radius-none); }
