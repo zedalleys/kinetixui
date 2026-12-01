@@ -258,3 +258,7 @@ export type { KxUploadFile, KxFileUploadLabels } from './lib/file-upload';
 export { KxResultState } from './lib/result-state';
 export type { KxResultStateStatus, KxResultStateHeadingLevel, KxResultStateContent } from './lib/result-state';
 export { KxPassCard, KxPassCardHeader, KxPassCardTitle, KxPassCardDescription, KxPassCardFields, KxPassCardField, KxPassCardDivider, KxPassCardCode, KxPassCardFooter } from './lib/pass-card';
+
+// Existing Calendar identity: controlled Gregorian civil-date foundation.
+export { KxCalendar } from './lib/calendar';
+export type { KxCivilDate, KxCalendarMonth, KxCalendarLabels } from './lib/calendar';

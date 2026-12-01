@@ -1801,3 +1801,6 @@ export { FileUploadDemo } from './file-upload';
 
 export { ResultStateDemo } from './result-state';
 export { PassCardDemo } from './pass-card';
+
+// Existing Calendar documentation fixture; no new public component identity.
+export { CalendarDemo } from './calendar';
