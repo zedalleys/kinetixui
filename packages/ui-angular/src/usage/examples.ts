@@ -1800,3 +1800,4 @@ export { ReferenceCodeDemo } from './reference-code';
 export { FileUploadDemo } from './file-upload';
 
 export { ResultStateDemo } from './result-state';
+export { PassCardDemo } from './pass-card';
