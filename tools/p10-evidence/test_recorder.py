@@ -17,7 +17,7 @@ class EvidenceTests(unittest.TestCase):
  def test_legitimate_pass_and_failure_separate(self):
   self.assertEqual(self.run_record('first',1).returncode,1);h=hashlib.sha256((self.root/'first/stdout.log').read_bytes()).hexdigest();self.assertEqual(self.run_record('retry',0).returncode,0);self.assertEqual(self.verify('first').returncode,0);self.assertEqual(self.verify('retry').returncode,0);self.assertEqual(h,hashlib.sha256((self.root/'first/stdout.log').read_bytes()).hexdigest())
  def test_duplicate_refused_without_overwrite(self):
-  self.run_record(code=1);p=self.root/'first/stdout.log';b=p.read_bytes();r=self.run_record();self.assertEqual(r.returncode,64);self.assertIn('FileExistsError',r.stderr);self.assertEqual(p.read_bytes(),b)
+  self.run_record(code=1);p=self.root/'first';before={x.name:hashlib.sha256(x.read_bytes()).hexdigest()for x in p.iterdir()};r=self.run_record();self.assertEqual(r.returncode,64);self.assertIn('FileExistsError',r.stderr);self.assertEqual({x.name:hashlib.sha256(x.read_bytes()).hexdigest()for x in p.iterdir()},before)
  def test_missing_artifact(self):
   self.run_record();(self.root/'first/stderr.log').unlink();r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('missing artifact',r.stderr)
  def test_checksum_changed(self):
