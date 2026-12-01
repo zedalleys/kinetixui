@@ -3711,7 +3711,7 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
 /* Generic FileUpload: native selection and parent-owned records, no simulated upload motion. */
 .kx-file-upload { display:flex; flex-direction:column; gap:.75rem; min-inline-size:0; font:var(--text-body-sm); color:hsl(var(--foreground)); }
 .kx-file-upload__label { font-weight:600; }
-.kx-file-upload__input { max-inline-size:100%; min-inline-size:0; padding:.5rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; }
+.kx-file-upload__input { inline-size:max-content; min-inline-size:100%; max-inline-size:none; box-sizing:border-box; padding:.5rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; }
 .kx-file-upload__input::file-selector-button { padding:.5rem .75rem; margin-inline-end:.5rem; min-block-size:2.75rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; cursor:pointer; }
 .kx-file-upload__input:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:3px; }
 .kx-file-upload__input:disabled { opacity:var(--opacity-disabled,.5); }
@@ -3725,3 +3725,8 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
 .kx-file-upload__actions { display:flex; flex-wrap:wrap; gap:.5rem; }
 .kx-file-upload__actions .kx-btn { min-block-size:2.75rem; }
 .kx-file-upload progress { inline-size:100%; max-inline-size:20rem; accent-color:hsl(var(--action)); }
+
+/* Preserve the browser-native file selector's complete intrinsic content at large text sizes.
+   Narrow layouts scroll this labelled region; neither filenames nor native status are suppressed. */
+.kx-file-upload__selector { max-inline-size:100%; min-inline-size:0; overflow-x:auto; }
+.kx-file-upload__selector:focus-visible,.kx-file-upload__selector:focus-within { outline:2px solid hsl(var(--ring)); outline-offset:3px; border-radius:var(--radius-control); }

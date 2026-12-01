@@ -1,4 +1,4 @@
-import { afterEveryRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, output, viewChild } from '@angular/core';
+import { afterEveryRender, afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { KxButton } from './button';
 import { disclosureId } from './disclosure';
 /** Caller-owned accepted record, never derived from filename or FileList position. */
@@ -26,8 +26,10 @@ export function formatFileSize(bytes: number | null | undefined, labels: Pick<Kx
   selector: 'kx-file-upload', imports: [KxButton], changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'kx-file-upload', '(focusin)': 'rememberFocus($event)' },
   template: `
-    <label class="kx-file-upload__label" [for]="inputId">{{ label() }}</label>
+    <label class="kx-file-upload__label" [id]="labelId" [for]="inputId">{{ label() }}</label>
+    <div #selector class="kx-file-upload__selector" [attr.role]="selectorScrollable() ? 'region' : null" [attr.aria-labelledby]="selectorScrollable() ? labelId : null" [attr.tabindex]="selectorScrollable() ? 0 : null">
     <input #picker class="kx-file-upload__input" [id]="inputId" type="file" [multiple]="multiple()" [accept]="accept()" [disabled]="disabled()" [attr.aria-describedby]="helperText() || error() ? helpId : null" [attr.aria-invalid]="error() ? 'true' : null" (change)="pick($event)" />
+    </div>
     @if (helperText() || error()) {
       <div [id]="helpId">@if (helperText()) { <p class="kx-file-upload__help">{{ helperText() }}</p> } @if (error()) { <p class="kx-file-upload__error" role="alert">{{ error() }}</p> }</div>
     }
@@ -61,8 +63,11 @@ export class KxFileUpload {
   readonly labels = input<KxFileUploadLabels>(LABELS);
   readonly filesSelected = output<File[]>(); readonly remove = output<string>(); readonly retry = output<string>();
   readonly inputId = disclosureId('file-upload'); readonly helpId = `${this.inputId}-help`;
+  protected readonly labelId = `${this.inputId}-label`;
+  protected readonly selectorScrollable = signal(false);
   private readonly root = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef); private readonly picker = viewChild.required<ElementRef<HTMLInputElement>>('picker');
+  private readonly selector = viewChild.required<ElementRef<HTMLElement>>('selector');
   private focused: { id: string; action: string; index: number } | null = null;
   private ownsFocus = false;
   protected readonly records = computed(() => {
@@ -80,6 +85,15 @@ export class KxFileUpload {
     const doc = this.root.ownerDocument;
     doc.addEventListener('focusin', relinquish); doc.addEventListener('pointerdown', relinquish, true); doc.defaultView?.addEventListener('blur', blur);
     this.destroyRef.onDestroy(() => { doc.removeEventListener('focusin', relinquish); doc.removeEventListener('pointerdown', relinquish, true); doc.defaultView?.removeEventListener('blur', blur); });
+    afterNextRender(() => {
+      this.measureSelector();
+      if (typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(() => this.measureSelector());
+        observer.observe(this.selector().nativeElement);
+        observer.observe(this.picker().nativeElement);
+        this.destroyRef.onDestroy(() => observer.disconnect());
+      }
+    });
     afterEveryRender(() => {
       if (!this.ownsFocus || !this.focused) return;
       const active = doc.activeElement;
@@ -93,6 +107,11 @@ export class KxFileUpload {
       const target = next && !next.disabled ? next : this.picker().nativeElement;
       this.focused = null; if (!target.disabled) target.focus();
     });
+  }
+  private measureSelector(): void {
+    if (this.destroyRef.destroyed) return;
+    const viewport = this.selector().nativeElement;
+    this.selectorScrollable.set(viewport.scrollWidth > viewport.clientWidth + 1);
   }
   protected rememberFocus(event: FocusEvent): void {
     this.ownsFocus = true; const el = event.target as HTMLElement; const row = el.closest<HTMLElement>('[data-file-id]');
