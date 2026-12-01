@@ -63,7 +63,7 @@ export const weakest = (levels: EvidenceLevel[]): EvidenceLevel =>
   levels.reduce((a, b) => (rank(b) < rank(a) ? b : a), "runtime" as EvidenceLevel);
 
 /** One evidence reference, as gen:verification writes it: where, and (for a test) the environment it ran in. */
-export type BlockEvidenceRef = { ref: string; environment?: string };
+export type BlockEvidenceRef = { ref: string; environment?: string; coverageOnly?: boolean };
 export type BlockPlatformEvidence = {
   level: EvidenceLevel;
   source?: BlockEvidenceRef[];
@@ -92,7 +92,9 @@ export function componentLevel(slug: string, platform: Platform): EvidenceLevel 
 }
 
 type ComponentRecord = Partial<Record<Platform, Partial<Record<EvidenceKind, string[]>>>>;
-const COMPONENT_REFS = verification.components as unknown as Record<string, ComponentRecord>;
+type ExecutionReceipt = { artifact: string; platform: string; citation: string; execution: { environment: string } };
+const EXECUTION_RECEIPTS = verification.executionReceipts as ExecutionReceipt[];
+const COMPONENT_REFS = (verification.executedComponents ?? verification.components) as unknown as Record<string, ComponentRecord>;
 /** Where each component evidence file runs (jsdom, chromium, xctest…), as gen:verification recorded it. */
 const SOURCE_ENVIRONMENT: Record<string, string> = Object.fromEntries(
   Object.values(verification.sources as Record<string, { file: string; environment?: string }[]>)
@@ -106,8 +108,9 @@ const SOURCE_ENVIRONMENT: Record<string, string> = Object.fromEntries(
  */
 export function componentEvidence(slug: string, platform: Platform): BlockPlatformEvidence {
   const refs = COMPONENT_REFS[slug]?.[platform] ?? {};
+  const receiptEnvironment = Object.fromEntries(EXECUTION_RECEIPTS.filter(r => r.artifact === `component:${slug}` && r.platform === platform).map(r => [r.citation, r.execution.environment]));
   const tagged = (kind: "interaction" | "accessibility") =>
-    (refs[kind] ?? []).map((ref) => ({ ref, environment: SOURCE_ENVIRONMENT[ref.replace(/:\d+-\d+$/, "")] }));
+    (refs[kind] ?? []).map((ref) => ({ ref, environment: receiptEnvironment[ref] ?? SOURCE_ENVIRONMENT[ref.replace(/:\d+-\d+$/, "")] }));
   return { level: componentLevel(slug, platform), interaction: tagged("interaction"), accessibility: tagged("accessibility") };
 }
 
@@ -195,14 +198,14 @@ export function blockEvidenceNote(e: BlockPlatformEvidence): string | null {
   const observed: string[] = [];
   const headless: string[] = [];
   for (const kind of ["interaction", "accessibility"] as const) {
-    const list = e[kind] ?? [];
+    const list = (e[kind] ?? []).filter(r => !r.coverageOnly);
     if (list.some((r) => RUNTIME_ENVIRONMENTS.includes(r.environment ?? ""))) observed.push(kind);
     else if (list.length) headless.push(kind);
   }
   const out: string[] = [];
   if (observed.length) out.push(`${observed.join(" and ")} observed in a browser`);
   if (headless.length) out.push(`${headless.join(" and ")} tested headless`);
-  if (!observed.length && !headless.length) return "No interaction or accessibility test";
+  if (!observed.length && !headless.length) return "No interaction or accessibility execution receipt";
   const line = out.join("; ");
   return line[0]!.toUpperCase() + line.slice(1);
 }

@@ -9,12 +9,13 @@
  * The evidence ladder, weakest first, shared by components and blocks (schema version 2):
  *
  *   not-implemented   the manifest declares no implementation on this platform.
- *   source            the implementation exists; no CI build records it.
- *   build             a required CI step compiles it.
- *   headless          build, plus interaction AND accessibility asserted by tests CI executes, at least one of
+ *   source            the implementation exists; no source-bound build receipt records it.
+ *   build             an explicit local or hosted receipt records its compilation.
+ *   headless          build, plus interaction AND accessibility recorded by source-bound executed tests, at least one of
  *                     the two only in a headless environment.
  *   runtime           build, plus interaction AND accessibility both OBSERVED: in a real browser for web, on a
- *                     simulator, emulator or device for native.
+ *                     simulator, emulator or device for native in separate additive receipt dimensions.
+ *                     Schema-v2 runtime currently recognizes Chromium only; native is never promoted here.
  *
  * A level is never borrowed: not from another platform, not from the components a block composes, not from a
  * skipped test or a suite CI does not run. `not-verified` is a reader-side rung for a declared part with no record.

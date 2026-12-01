@@ -87,6 +87,14 @@ function fixture(files: Record<string, string>, manifest: unknown = MANIFEST) {
   const dir = mkdtempSync(join(tmpdir(), "kx-verify-"));
   temps.push(dir);
   writeFileSync(join(dir, "components.manifest.json"), JSON.stringify(manifest));
+  // Real source/export fixtures: declaration is distinct from configured CI and execution receipts.
+  const m = manifest as typeof MANIFEST;
+  for (const platform of Object.keys(m.platformDefinitions)) {
+    const entry = platform === "React" ? "packages/ui/src/index.ts" : "packages/ui-angular/src/public-api.ts";
+    const symbols = Object.entries(m.components).filter(([, c]) => c.platforms.includes(platform)).map(([id]) => id.split("-").map(s => s[0].toUpperCase()+s.slice(1)).join(""));
+    mkdirSync(join(dir, entry, ".."), { recursive: true });
+    writeFileSync(join(dir, entry), symbols.map(n => platform === "React" ? `export function ${n}() {}` : `export class Kx${n} {}`).join("\n"));
+  }
   // the generator treats a missing declared evidence source as an error — a renamed suite must not silently
   // drop its evidence — so the fixture carries empty stand-ins for the suites listed outside the test tree.
   // Read out of the generator rather than restated here: a hardcoded pair went stale the moment a third
@@ -216,8 +224,9 @@ describe("kx-verify-only: an explicit subject list, and the fence around it", ()
     const { ok } = run(script, [`--root=${dir}`]);
     expect(ok).toBe(true);
     const data = generated(dir);
-    expect(data.componentLevels.dialog.React.level).toBe("headless");
-    expect(data.componentLevels.dialog.React.interaction).toEqual(["jsdom"]);
+    expect(data.componentLevels.dialog.React.level).toBe("source");
+    expect(data.componentLevels.dialog.React.interaction).toBeUndefined();
+    expect(data.components.dialog.React.interaction).toBeDefined();
   });
 
   it("reaches runtime only through a browser gate CI runs, and loses it when the step goes", () => {
@@ -227,8 +236,9 @@ describe("kx-verify-only: an explicit subject list, and the fence around it", ()
     const { ok } = run(script, [`--root=${dir}`]);
     expect(ok).toBe(true);
     const data = generated(dir);
-    expect(data.componentLevels.dialog.React.level).toBe("runtime");
-    expect(data.componentLevels.dialog.React.interaction).toEqual(["chromium"]);
+    expect(data.componentLevels.dialog.React.level).toBe("source");
+    expect(data.componentLevels.dialog.React.interaction).toBeUndefined();
+    expect(data.components.dialog.React.interaction).toBeDefined();
 
     // and with no CI step running that gate, the evidence it publishes is refused outright
     const unrun = fixture({ ...reactTest("// no markers\n"), [gate]: body });
@@ -436,11 +446,11 @@ describe("block evidence: negative controls", () => {
   it("3. gives no build record when the CI step that compiles the file is gone", () => {
     const built = blockFixture();
     expect(run(script, [`--root=${built}`]).ok).toBe(true);
-    expect(blocksOut(built)["sign-in"]!.platforms.React!.level).toBe("build");
+    expect(blocksOut(built)["sign-in"]!.platforms.React!.level).toBe("source");
     const dir = blockFixture({}, { drop: ["build:web"] });
     expect(run(script, [`--root=${dir}`]).ok).toBe(true);
     expect(blocksOut(dir)["sign-in"]!.platforms.React!.level).toBe("source");
-    expect(blocksOut(dir)["sign-in"]!.platforms.React!.limitations).toContain("no CI step compiles this file");
+    expect(blocksOut(dir)["sign-in"]!.platforms.React!.limitations).toContain("no current source-bound build receipt");
     // the command has to be what the step executes, not text inside it
     for (const buildWeb of [
       "echo 'pnpm build:web'",
@@ -474,11 +484,11 @@ describe("block evidence: negative controls", () => {
     expect(blocksOut(skippedJob)["sign-in"]!.platforms.React!.level).toBe("source");
     const otherJob = blockFixture({ ".github/workflows/ci.yml": `${workflow({ drop: ["build:web"] })}  web:\n    steps:\n      - run: pnpm build:web\n` });
     expect(run(script, [`--root=${otherJob}`]).ok).toBe(true);
-    expect(blocksOut(otherJob)["sign-in"]!.platforms.React!.level).toBe("build");
+    expect(blocksOut(otherJob)["sign-in"]!.platforms.React!.level).toBe("source");
     for (const buildWeb of ["pnpm install --frozen-lockfile && pnpm build:web", "|\n          pnpm install\n          pnpm build:web"]) {
       const real = blockFixture({}, { buildWeb });
       expect(run(script, [`--root=${real}`]).ok).toBe(true);
-      expect(blocksOut(real)["sign-in"]!.platforms.React!.level, buildWeb).toBe("build");
+      expect(blocksOut(real)["sign-in"]!.platforms.React!.level, buildWeb).toBe("source");
     }
   });
 
@@ -490,7 +500,7 @@ describe("block evidence: negative controls", () => {
     expect(blocksOut(dir)["sign-in"]!.platforms.Angular!.build).toBeUndefined();
   });
 
-  it("3c. credits the Angular block compile only to the blocks its program lists, and only while CI runs it", () => {
+  it("3c. configured Angular block compile is not an execution receipt", () => {
     const program = (tsconfig: object) => ({ "packages/ui-angular/tsconfig.blocks.json": JSON.stringify(tsconfig) });
     const COMPILE = "scripts/angular-package/compile-blocks.mjs";
     const wrapper = { "check:angular-blocks": `node ${COMPILE}` };
@@ -501,8 +511,8 @@ describe("block evidence: negative controls", () => {
       return blocksOut(dir)["sign-in"]!.platforms.Angular!;
     };
     const compiled = angular(listed, ["pnpm check:angular-blocks"]);
-    expect(compiled.level).toBe("build");
-    expect(JSON.stringify(compiled.build)).toMatch(/check:angular-blocks/);
+    expect(compiled.level).toBe("source");
+    expect(compiled.build).toBeUndefined();
     // omitted from the program: not compiled, whatever else the step compiles
     expect(angular(program({ files: ["src/examples/blocks/other.ts"], include: [] }), ["pnpm check:angular-blocks"]).level).toBe("source");
     // a glob include could let anything in; the program must name its files
@@ -531,17 +541,17 @@ describe("block evidence: negative controls", () => {
   it("4. is not runtime verified without observed interaction", () => {
     const dir = blockFixture(chromium(`// kx-verify-block: accessibility\nblock(page, "sign-in");\n`));
     expect(run(script, [`--root=${dir}`]).ok).toBe(true);
-    expect(blocksOut(dir)["sign-in"]!.platforms.React!.level).toBe("build");
+    expect(blocksOut(dir)["sign-in"]!.platforms.React!.level).toBe("source");
   });
 
   it("5. is not runtime verified without observed accessibility", () => {
     const dir = blockFixture(chromium(`// kx-verify-block: interaction\nblock(page, "sign-in");\n`));
     expect(run(script, [`--root=${dir}`]).ok).toBe(true);
-    expect(blocksOut(dir)["sign-in"]!.platforms.React!.level).toBe("build");
-    // and both observed IS runtime: the control above is not failing for an unrelated reason
+    expect(blocksOut(dir)["sign-in"]!.platforms.React!.level).toBe("source");
+    // Even both static browser passages are coverage only; actual execution requires a bound receipt.
     const both = blockFixture(chromium(BOTH_OBSERVED));
     expect(run(script, [`--root=${both}`]).ok).toBe(true);
-    expect(blocksOut(both)["sign-in"]!.platforms.React!.level).toBe("runtime");
+    expect(blocksOut(both)["sign-in"]!.platforms.React!.level).toBe("source");
   });
 
   it("6. never reads a React test as Angular evidence", () => {
@@ -553,15 +563,15 @@ describe("block evidence: negative controls", () => {
     expect(angular.accessibility).toBeUndefined();
   });
 
-  it("6b. calls headless evidence for both kinds Headless verified, never runtime", () => {
-    // React, which has a build record, so the only thing between this block and runtime is where the test ran
+  it("6b. preserves headless coverage citations without inventing a build receipt", () => {
+    // Preserve valid static citations, but no execution receipt exists in this fixture.
     const dir = blockFixture({ "apps/web/src/x.test.tsx": `// kx-verify-block: interaction, accessibility\n<SignInBlock />\n` });
     expect(run(script, [`--root=${dir}`]).ok).toBe(true);
     const react = blocksOut(dir)["sign-in"]!.platforms.React!;
-    expect(react.interaction).toEqual([{ ref: "apps/web/src/x.test.tsx:1-2", environment: "jsdom" }]);
-    expect(react.accessibility).toEqual([{ ref: "apps/web/src/x.test.tsx:1-2", environment: "jsdom" }]);
-    expect(react.build).toBeDefined();
-    expect(react.level).toBe("headless");
+    expect(react.interaction).toEqual([{ ref: "apps/web/src/x.test.tsx:1-2", environment: "jsdom", coverageOnly:true }]);
+    expect(react.accessibility).toEqual([{ ref: "apps/web/src/x.test.tsx:1-2", environment: "jsdom", coverageOnly:true }]);
+    expect(react.build).toBeUndefined();
+    expect(react.level).toBe("source");
   });
 
   it("6c. records no test evidence from a suite that no workflow step runs", () => {
@@ -590,7 +600,7 @@ describe("block evidence: negative controls", () => {
     expect(run(script, [`--root=${dir}`]).ok).toBe(true);
     expect(blocksOut(dir)["sign-in"]!.platforms.React!.interaction).toBeUndefined();
     expect(blocksOut(dir)["sign-in"]!.platforms.Angular!.accessibility).toBeUndefined();
-    expect(blocksOut(dir)["sign-in"]!.platforms.Angular!.interaction).toEqual([{ ref: "packages/ui-angular/src/y.spec.ts:1-2", environment: "jsdom" }]);
+    expect(blocksOut(dir)["sign-in"]!.platforms.Angular!.interaction).toEqual([{ ref: "packages/ui-angular/src/y.spec.ts:1-2", environment: "jsdom", coverageOnly:true }]);
     expect(generated(dir).components.button?.Angular?.interaction).toBeUndefined();
     expect(generated(dir).components.button?.React?.interaction).toBeDefined();
   });
@@ -684,7 +694,8 @@ describe("component evidence records where it ran", () => {
   });
 });
 
-describe("component tiers: negative controls (ENG-2b-5)", () => {
+// Executed receipt tier controls live in scripts/verification-receipts.test.mjs.
+describe("component coverage without execution receipts (ENG-2b-5)", () => {
   const BOTH = `// kx-verify: interaction\n<Button />\n// kx-verify: accessibility\n<Button />\n`;
   const ciWith = (steps: string[]) => ({
     ".github/workflows/ci.yml": `jobs:\n  ci:\n    steps:\n${[...steps, ...extraEvidenceScripts().map((s) => `node ${s}`)].map((c) => `      - run: ${c}\n`).join("")}`,
@@ -696,28 +707,28 @@ describe("component tiers: negative controls (ENG-2b-5)", () => {
     return generated(dir);
   };
 
-  it("a. calls headless tests for both kinds Headless verified, never runtime", () => {
+  it("a. keeps static headless test coverage below executed evidence", () => {
     const out = levels(reactTest(BOTH));
-    expect(out.componentLevels.button!.React).toEqual({ level: "headless", interaction: ["jsdom"], accessibility: ["jsdom"] });
+    expect(out.componentLevels.button!.React).toEqual({ level: "source" });
   });
 
-  it("b. needs both kinds observed in a browser for runtime, and one observed kind is not enough", () => {
+  it("b. does not treat browser test source as a successful execution", () => {
     const observedA11y = levels({ ...reactTest(BOTH), "scripts/a11y-browser.mjs": `// kx-verify: accessibility\n<Button />\n` });
-    expect(observedA11y.componentLevels.button!.React!.level).toBe("headless");
+    expect(observedA11y.componentLevels.button!.React!.level).toBe("source");
     const both = levels({ ...reactTest(BOTH), "scripts/a11y-browser.mjs": BOTH });
-    expect(both.componentLevels.button!.React).toEqual({ level: "runtime", interaction: ["chromium", "jsdom"], accessibility: ["chromium", "jsdom"] });
+    expect(both.componentLevels.button!.React).toEqual({ level: "source" });
   });
 
   it("c. never calls a build alone Headless verified", () => {
     const out = levels({});
-    expect(out.componentLevels.button!.React!.level).toBe("build");
-    expect(levels(reactTest(`// kx-verify: interaction\n<Button />\n`)).componentLevels.button!.React!.level).toBe("build");
+    expect(out.componentLevels.button!.React!.level).toBe("source");
+    expect(levels(reactTest(`// kx-verify: interaction\n<Button />\n`)).componentLevels.button!.React!.level).toBe("source");
   });
 
   it("d. takes the credit away from a skipped test, and says so", () => {
     for (const skip of ["it.skip('x', () => {})", "xit('x', () => {})", "describe.skip('x', () => {})", "it.todo('x')"]) {
       const out = levels(reactTest(`// kx-verify: interaction\n<Button />\n${skip}\n// kx-verify: accessibility\n<Button />\n`));
-      expect(out.componentLevels.button!.React!.level, skip).toBe("build");
+      expect(out.componentLevels.button!.React!.level, skip).toBe("source");
       expect(out.components.button!.React!.interaction, skip).toBeUndefined();
       expect(out.uncredited, skip).toEqual([{ ref: "packages/ui/src/x.test.tsx:1-3", reason: expect.stringMatching(/^skips a test/) }]);
     }
@@ -732,12 +743,12 @@ describe("component tiers: negative controls (ENG-2b-5)", () => {
       "echo pnpm --filter @kinetixui/ui test",
     ]) {
       const out = levels({ ...reactTest(BOTH), ...ciWith([step, "pnpm test:angular"]) });
-      expect(out.componentLevels.button!.React!.level, step).toBe("build");
+      expect(out.componentLevels.button!.React!.level, step).toBe("source");
       expect(out.components.button!.React!.interaction, step).toBeUndefined();
       expect(out.uncredited.map((u) => u.ref), step).toContain("packages/ui/src/x.test.tsx");
     }
     // the suite's step removed entirely
-    expect(levels({ ...reactTest(BOTH), ...ciWith(["pnpm test:angular"]) }).componentLevels.button!.React!.level).toBe("build");
+    expect(levels({ ...reactTest(BOTH), ...ciWith(["pnpm test:angular"]) }).componentLevels.button!.React!.level).toBe("source");
   });
 
   it("e2. takes the credit away when a package script behind the CI step stops running the tests", () => {
@@ -748,28 +759,28 @@ describe("component tiers: negative controls (ENG-2b-5)", () => {
       ["packages/ui/package.json", "vitest run --help"],
     ] as const) {
       const out = levels({ ...reactTest(BOTH), [pkg]: JSON.stringify({ scripts: { test: script } }) });
-      expect(out.componentLevels.button!.React!.level, script).toBe("build");
+      expect(out.componentLevels.button!.React!.level, script).toBe("source");
       expect(out.uncredited.map((u) => u.ref), script).toContain("packages/ui/src/x.test.tsx");
     }
     // the package script gone
-    expect(levels({ ...reactTest(BOTH), "packages/ui/package.json": "{}" }).componentLevels.button!.React!.level).toBe("build");
+    expect(levels({ ...reactTest(BOTH), "packages/ui/package.json": "{}" }).componentLevels.button!.React!.level).toBe("source");
     // the Angular root wrapper repointed: Angular unit evidence earns nothing, React is untouched
     const angular = `// kx-verify: interaction\nKxButton;\n// kx-verify: accessibility\nKxButton;\n`;
     const repointed = levels({ ...reactTest(BOTH), "packages/ui-angular/src/x.spec.ts": angular, "package.json": JSON.stringify({ scripts: { "test:angular": "echo skipped" } }) });
-    expect(repointed.componentLevels.button!.React!.level).toBe("headless");
+    expect(repointed.componentLevels.button!.React!.level).toBe("source");
     expect(repointed.uncredited.map((u) => u.ref)).toContain("packages/ui-angular/src/x.spec.ts");
   });
 
   it("f. does not let a test of one component verify another", () => {
     const out = levels(reactTest(BOTH));
-    expect(out.componentLevels.dialog!.React!.level).toBe("build");
+    expect(out.componentLevels.dialog!.React!.level).toBe("source");
     expect(out.componentLevels.dialog!.React!.interaction).toBeUndefined();
   });
 
   it("g. does not let a test on one platform verify another", () => {
     const out = levels(reactTest(BOTH));
-    expect(out.componentLevels.button!.React!.level).toBe("headless");
-    expect(out.componentLevels.button!.Angular).toEqual({ level: "build" });
+    expect(out.componentLevels.button!.React!.level).toBe("source");
+    expect(out.componentLevels.button!.Angular).toEqual({ level: "source" });
     expect(out.componentLevels.dialog!.Angular).toEqual({ level: "not-implemented" });
   });
 
@@ -790,4 +801,25 @@ describe("component tiers: negative controls (ENG-2b-5)", () => {
     expect(ok).toBe(false);
     expect(output).toMatch(/uses no KinetixUI component/);
   });
+});
+
+// Synthetic receipt fixtures prove policy; they never certify a production component.
+describe('source-bound execution receipt integration', () => {
+  async function executed(environments: string[], artifact = 'component:button') {
+    const {partitionFiles,fileHash} = await import('../../../../scripts/verification-receipts.mjs');
+    const dir=fixture(reactTest(`// kx-verify: interaction, accessibility\n<Button />\n`));
+    mkdirSync(join(dir,'receipts'),{recursive:true});
+    writeFileSync(join(dir,'receipts/run.log'),'synthetic validator success\n');
+    writeFileSync(join(dir,'receipts/fixture.mjs'),'// not product evidence\n');
+    execFileSync('git',['init','-q'],{cwd:dir});execFileSync('git',['add','.'],{cwd:dir});
+    execFileSync('git',['-c','user.name=Verification Test','-c','user.email=verification@example.invalid','commit','-qm','fixture'],{cwd:dir});
+    const commit=execFileSync('git',['rev-parse','HEAD'],{cwd:dir,encoding:'utf8'}).trim(), files=partitionFiles(dir,['packages/ui','receipts/fixture.mjs']);
+    const receipts=environments.map((environment,i)=>{const file=`receipts/${i}.json`;
+      writeFileSync(join(dir,file),JSON.stringify({schemaVersion:1,id:`run-${i}`,artifact,platform:'React',fixture:'receipts/fixture.mjs',result:'PASS',skipped:0,executed:2,assertions:['subject','semantics'],execution:{origin:'local',environment,command:['node','receipts/fixture.mjs']},source:{commit,roots:['packages/ui','receipts/fixture.mjs'],files},outputs:[{path:'receipts/run.log',sha256:fileHash(dir,'receipts/run.log')}],citation:'receipts/run.log:1-1',observations:environment==='node-build'?['build']:['interaction','accessibility'],observed:['rendering','semantics'],limitations:['Synthetic validator fixture only']}));return {artifact,platform:'React',file};});
+    writeFileSync(join(dir,'verification.receipts.json'),JSON.stringify({schemaVersion:1,receipts}));
+    const result=run(script,[`--root=${dir}`]);expect(result.ok,result.output).toBe(true);return generated(dir);
+  }
+  it('a build cannot borrow static test runtime or package publication',async()=>{const out=await executed(['node-build']);expect(out.componentLevels.button.React).toEqual({level:'build'});expect(out.components.button.React.accessibility).toBeDefined();expect(out.components.button.React.published).toBeUndefined();});
+  it('explicit executions earn their own headless and runtime tiers only',async()=>{expect((await executed(['node-build','jsdom'])).componentLevels.button.React.level).toBe('headless');expect((await executed(['node-build','chromium'])).componentLevels.button.React.level).toBe('runtime');expect((await executed(['chromium'])).componentLevels.button.React.level).toBe('source');});
+  it('another subject and platform cannot borrow execution credit',async()=>{const out=await executed(['node-build','chromium'],'component:dialog');expect(out.componentLevels.dialog.React.level).toBe('runtime');expect(out.componentLevels.button.React.level).toBe('source');expect(out.componentLevels.button.Angular.level).toBe('source');});
 });

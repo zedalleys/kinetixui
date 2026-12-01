@@ -1255,678 +1255,678 @@
   },
   "verification": {
     "accordion": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "address-fields": {
-      "React": "beta"
+      "React": "experimental"
     },
     "alert": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "alert-dialog": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "amount-display": {
-      "React": "beta"
+      "React": "experimental"
     },
     "app-bar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "aspect-ratio": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "audio-player": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "avatar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "avatar-group": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview"
     },
     "badge": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "banner": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "breadcrumb": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "button": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "button-group": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "calendar": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "card": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "carousel": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "chart": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "checkbox": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "circular-progress": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "code-block": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "collapsible": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "color-picker": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "combobox": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview"
     },
     "command": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "comparison-slider": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "context-menu": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "country-select": {
-      "React": "beta"
+      "React": "experimental"
     },
     "data-grid": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "data-table": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "date-picker": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "date-range-input": {
-      "React": "beta"
+      "React": "experimental"
     },
     "description-list": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "dialog": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "diff-viewer": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "direction-provider": {
-      "React": "beta"
+      "React": "experimental"
     },
     "drawer": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "dropdown-menu": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "empty": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "fab": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "field": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
+      "Compose": "experimental",
       "Flutter": "experimental"
     },
     "file-upload": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "footer": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "form": {
-      "React": "beta"
+      "React": "experimental"
     },
     "guest-picker": {
-      "React": "beta"
+      "React": "experimental"
     },
     "hover-card": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "image": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "inform": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "input": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
+      "Compose": "experimental",
       "Flutter": "experimental"
     },
     "input-group": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "input-otp": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "json-viewer": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "kanban-board": {
-      "React": "beta"
+      "React": "experimental"
     },
     "kbd": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "label": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "list": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "markdown-editor": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "marquee": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "menubar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "message-bubble": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "metric": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "modal": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "multi-select": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "native-select": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview"
     },
     "navigation-bar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "navigation-menu": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview"
     },
     "notification-center": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "number-input": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "page-header": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "pagination": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "pass-card": {
-      "React": "beta"
+      "React": "experimental"
     },
     "password-input": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "phone-input": {
-      "React": "beta"
+      "React": "experimental"
     },
     "popover": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "price-breakdown": {
-      "React": "beta"
+      "React": "experimental"
     },
     "progress": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "quote": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "radio-group": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "rating": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "reference-code": {
-      "React": "beta"
+      "React": "experimental"
     },
     "resizable": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "result-state": {
-      "React": "beta"
+      "React": "experimental"
     },
     "scroll-area": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "segmented-control": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "select": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "separator": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "sheet": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "sidebar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "skeleton": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "slider": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "sonner": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "spinner": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "stepper": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "switch": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "tab-bar": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "table": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "table-of-contents": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "tabs": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "tag": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "textarea": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "time-slot-picker": {
-      "React": "beta"
+      "React": "experimental"
     },
     "timeline": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "toggle": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
-      "Flutter": "beta"
+      "Compose": "experimental",
+      "Flutter": "experimental"
     },
     "toggle-group": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
-      "Compose": "beta",
+      "Compose": "experimental",
       "Flutter": "experimental"
     },
     "tooltip": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "tour": {
-      "React": "beta",
+      "React": "experimental",
       "Angular": "preview"
     },
     "tree-view": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
     },
     "virtual-list": {
-      "React": "beta",
+      "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1934,7 +1934,7 @@
   },
   "verificationCounts": {
     "React": {
-      "beta": 109
+      "experimental": 109
     },
     "Angular": {
       "preview": 80
@@ -1943,16 +1943,14 @@
       "experimental": 90
     },
     "Compose": {
-      "experimental": 80,
-      "beta": 10
+      "experimental": 90
     },
     "Flutter": {
-      "experimental": 83,
-      "beta": 7
+      "experimental": 90
     }
   },
   "catalogueVerification": {
-    "React": "beta",
+    "React": "experimental",
     "Angular": "preview",
     "SwiftUI": "experimental",
     "Compose": "experimental",
@@ -1960,2536 +1958,731 @@
   },
   "verificationEvidence": {
     "accordion": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "reducedMotion"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "interaction",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "address-fields": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "alert": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "alert-dialog": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "amount-display": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "app-bar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "aspect-ratio": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "audio-player": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "avatar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "avatar-group": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ]
+      "React": [],
+      "Angular": []
     },
     "badge": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "banner": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "breadcrumb": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "button": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "button-group": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "calendar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "card": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "carousel": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "chart": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "checkbox": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "circular-progress": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "code-block": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "collapsible": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "reducedMotion"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "interaction",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "color-picker": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "combobox": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": []
     },
     "command": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "comparison-slider": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "context-menu": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "country-select": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "data-grid": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "data-table": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "date-picker": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "date-range-input": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "description-list": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "dialog": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "diff-viewer": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "direction-provider": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "drawer": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "dropdown-menu": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "empty": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "fab": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "field": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "file-upload": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "footer": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "form": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ]
+      "React": []
     },
     "guest-picker": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "hover-card": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "image": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "inform": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "input": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "interaction",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "input-group": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "input-otp": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "json-viewer": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "kanban-board": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ]
+      "React": []
     },
     "kbd": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "label": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "list": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "markdown-editor": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "marquee": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "reducedMotion"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "menubar": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "message-bubble": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "reducedMotion"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "metric": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "modal": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "multi-select": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "native-select": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ]
+      "React": [],
+      "Angular": []
     },
     "navigation-bar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "navigation-menu": {
-      "React": [
-        "accessibility",
-        "build",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": []
     },
     "notification-center": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "number-input": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "page-header": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "pagination": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "pass-card": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "password-input": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "phone-input": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "popover": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "price-breakdown": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "progress": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "quote": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "radio-group": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "rating": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "reference-code": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "resizable": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "result-state": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "scroll-area": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "segmented-control": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "select": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "separator": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "sheet": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "sidebar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "skeleton": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "slider": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "sonner": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "spinner": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "build",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "stepper": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "switch": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build",
-        "reducedMotion"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction",
-        "reducedMotion"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "tab-bar": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "table": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "table-of-contents": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "tabs": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction",
-        "rtl"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "tag": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "textarea": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "time-slot-picker": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ]
+      "React": []
     },
     "timeline": {
-      "React": [
-        "accessibility",
-        "build",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "toggle": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction"
-      ],
-      "Flutter": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "toggle-group": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "accessibility",
-        "build",
-        "interaction"
-      ],
-      "Flutter": [
-        "build",
-        "largeText",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "tooltip": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "Angular": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "tour": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published",
-        "rtl"
-      ],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "published",
-        "reducedMotion",
-        "rtl"
-      ]
+      "React": [],
+      "Angular": []
     },
     "tree-view": {
-      "React": [
-        "accessibility",
-        "build",
-        "interaction",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     },
     "virtual-list": {
-      "React": [
-        "accessibility",
-        "build",
-        "published"
-      ],
-      "SwiftUI": [
-        "build"
-      ],
-      "Compose": [
-        "build"
-      ],
-      "Flutter": [
-        "build"
-      ]
+      "React": [],
+      "SwiftUI": [],
+      "Compose": [],
+      "Flutter": []
     }
   },
   "evidenceCounts": {
     "React": {
-      "build": 109,
-      "interaction": 49,
-      "accessibility": 109,
-      "rtl": 38,
-      "largeText": 39,
-      "reducedMotion": 8,
-      "visual": 0,
-      "published": 109
-    },
-    "Angular": {
-      "build": 80,
-      "interaction": 80,
-      "accessibility": 80,
-      "rtl": 47,
-      "largeText": 53,
-      "reducedMotion": 23,
-      "visual": 0,
-      "published": 80
-    },
-    "SwiftUI": {
-      "build": 90,
+      "build": 0,
       "interaction": 0,
       "accessibility": 0,
       "rtl": 0,
       "largeText": 0,
-      "reducedMotion": 7,
+      "reducedMotion": 0,
+      "visual": 0,
+      "published": 0
+    },
+    "Angular": {
+      "build": 0,
+      "interaction": 0,
+      "accessibility": 0,
+      "rtl": 0,
+      "largeText": 0,
+      "reducedMotion": 0,
+      "visual": 0,
+      "published": 0
+    },
+    "SwiftUI": {
+      "build": 0,
+      "interaction": 0,
+      "accessibility": 0,
+      "rtl": 0,
+      "largeText": 0,
+      "reducedMotion": 0,
       "visual": 0,
       "published": 0
     },
     "Compose": {
-      "build": 90,
-      "interaction": 9,
-      "accessibility": 10,
-      "rtl": 1,
+      "build": 0,
+      "interaction": 0,
+      "accessibility": 0,
+      "rtl": 0,
       "largeText": 0,
-      "reducedMotion": 7,
+      "reducedMotion": 0,
       "visual": 0,
       "published": 0
     },
     "Flutter": {
-      "build": 90,
-      "interaction": 7,
-      "accessibility": 7,
-      "rtl": 58,
-      "largeText": 58,
-      "reducedMotion": 8,
+      "build": 0,
+      "interaction": 0,
+      "accessibility": 0,
+      "rtl": 0,
+      "largeText": 0,
+      "reducedMotion": 0,
       "visual": 0,
       "published": 0
     }
