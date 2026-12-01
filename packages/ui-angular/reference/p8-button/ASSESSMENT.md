@@ -1,0 +1,9 @@
+# P8 Button assessment boundaries
+
+Two findings remain separate. The P6/P7 foreground/fill contrast proposal is inherited unchanged; the new production change is only `min-inline-size: var(--spacing-6)` for the existing `icon` size, preventing the supported Link/icon combination from collapsing to 20 CSS pixels. Other icon Buttons already measured 44 pixels; default `md` remains 42 pixels and compact text Buttons remain unchanged. No public API, token or package version changes.
+
+The predeclared direct target-floor gate failed on the original 20 × 44 Link icon and passes after this bounded correction. This does not establish overall WCAG conformance: particular undersized controls may qualify for spacing or other exceptions. Enhanced 44 × 44 CSS pixel sizing is not the same as the WCAG 2.2 AA minimum. Product owners still choose density, spacing and touch ergonomics. No invisible expanded hit targets or universal 44 pixel patch is introduced.
+
+The original immediate-theme automated consumer accessibility gate remains FAIL because the existing Input transitions its background while its inherited foreground switches. The same transient is measured on main and the Button proposal. A separate settled-state axe diagnostic passes; it does not replace or erase the failed gate. Input source was not repaired in this Button slice. Review this as a separate shared Input issue before claiming whole-consumer theme accessibility.
+
+Executed Button CSS input, packed library JS/types/CSS and fixtures are content-addressed in external receipts. Supplementary detector scripts do not change those production bytes. Dense transition observations sample delivered animation frames and synchronous boundaries; they do not prove continuous contrast compliance or actual AT speech. Synthetic touch emulation is not physical-device acceptance.
