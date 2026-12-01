@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p7/message-bubble/build.receipt.json"
+    },
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p7/message-bubble/browser.receipt.json"
+    }
+  ]
 }

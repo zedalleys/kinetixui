@@ -1,0 +1,372 @@
+{
+  "result": "PASS",
+  "sourceSHA": "377a10545a74afa7d456fcea8479f0a40647f6df",
+  "cases": [
+    {
+      "id": "body-template",
+      "result": "PASS"
+    },
+    {
+      "id": "status-contract",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-focus",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-updates-and-states",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-grouping",
+      "result": "PASS"
+    },
+    {
+      "id": "typing-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "typing-motion",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-100-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-100-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-100-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-100-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-200-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-200-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-200-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-320-200-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-100-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-100-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-100-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-100-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-200-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-200-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-200-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-960-200-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 163,
+  "skips": 0,
+  "measurements": [
+    {
+      "kind": "Chromium computed-style samples every70ms; not continuous-motion certification",
+      "samples": [
+        {
+          "y": -0.657553,
+          "opacity": 0.531511
+        },
+        {
+          "y": -1.78519,
+          "opacity": 0.757039
+        },
+        {
+          "y": -2.582,
+          "opacity": 0.9164
+        },
+        {
+          "y": -2.99558,
+          "opacity": 0.999115
+        },
+        {
+          "y": -2.85059,
+          "opacity": 0.970118
+        },
+        {
+          "y": -2.26584,
+          "opacity": 0.853168
+        },
+        {
+          "y": -1.12208,
+          "opacity": 0.624416
+        },
+        {
+          "y": -0.35885,
+          "opacity": 0.47177
+        },
+        {
+          "y": -0.000486493,
+          "opacity": 0.400097
+        }
+      ],
+      "reduced": [
+        {
+          "animation": "none",
+          "transform": "none",
+          "opacity": 0.7
+        },
+        {
+          "animation": "none",
+          "transform": "none",
+          "opacity": 0.7
+        },
+        {
+          "animation": "none",
+          "transform": "none",
+          "opacity": 0.7
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "light",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "light",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "dark",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "dark",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "light",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "light",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "dark",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "dark",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "light",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "light",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "dark",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "dark",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "12px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "light",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "light",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(29, 79, 215)",
+        "foreground": "rgb(240, 247, 255)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "dark",
+      "dir": "ltr",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "24px"
+      }
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "dark",
+      "dir": "rtl",
+      "colors": {
+        "background": "rgb(97, 166, 250)",
+        "foreground": "rgb(5, 11, 16)",
+        "font": "24px"
+      }
+    },
+    {
+      "kind": "scoped-axe",
+      "theme": "light",
+      "dir": "ltr",
+      "violations": []
+    },
+    {
+      "kind": "scoped-axe",
+      "theme": "light",
+      "dir": "rtl",
+      "violations": []
+    },
+    {
+      "kind": "scoped-axe",
+      "theme": "dark",
+      "dir": "ltr",
+      "violations": []
+    },
+    {
+      "kind": "scoped-axe",
+      "theme": "dark",
+      "dir": "rtl",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "environment": "156.0.8078.4",
+  "limitations": [
+    "Actual packed local Angular AOT Chromium; no transport/delivery authority, backend/AI execution or AT/device/hosted/review/distribution acceptance",
+    "Root-font200% text scaling, not physical-device/OS zoom certification",
+    "Shared Button theme-transition defect inherited; stable visual samples wait for existing transition; no workaround in component",
+    "Typing CSS rhythm is existing canonical1.2s/150ms loop; browser preference changes, presence cleanup and displacement measured; not native motion certification"
+  ]
+}

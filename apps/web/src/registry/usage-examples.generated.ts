@@ -7,6 +7,7 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/message-bubble.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -162,6 +163,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "menubar-demo": {
     "angular": "@Component({\n  selector: 'app-menubar-demo',\n  imports: [KxMenubar, KxMenubarMenu, KxMenubarTrigger, KxMenubarContent, ...MENU_PARTS],\n  template: `\n    <kx-menubar aria-label=\"Editor\">\n      <kx-menubar-menu value=\"file\">\n        <button kxMenubarTrigger>File</button>\n        <kx-menubar-content>\n          <button kxMenuItem>New tab <kx-menu-shortcut>Ctrl+T</kx-menu-shortcut></button>\n          <button kxMenuItem>New window</button>\n          <kx-menu-sub>\n            <button kxMenuSubTrigger>Share</button>\n            <kx-menu-sub-content>\n              <button kxMenuItem>Email link</button>\n              <button kxMenuItem>Messages</button>\n            </kx-menu-sub-content>\n          </kx-menu-sub>\n          <kx-menu-separator />\n          <button kxMenuItem>Print… <kx-menu-shortcut>Ctrl+P</kx-menu-shortcut></button>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n      <kx-menubar-menu value=\"edit\">\n        <button kxMenubarTrigger>Edit</button>\n        <kx-menubar-content>\n          <button kxMenuItem>Undo <kx-menu-shortcut>Ctrl+Z</kx-menu-shortcut></button>\n          <button kxMenuItem disabled>Redo</button>\n          <kx-menu-separator />\n          <button kxMenuItem>Cut</button>\n          <button kxMenuItem>Copy</button>\n          <button kxMenuItem>Paste</button>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n      <kx-menubar-menu value=\"view\">\n        <button kxMenubarTrigger>View</button>\n        <kx-menubar-content>\n          <kx-menu-checkbox-item [(checked)]=\"bookmarks\">Show bookmarks</kx-menu-checkbox-item>\n          <kx-menu-checkbox-item [(checked)]=\"fullUrls\">Show full URLs</kx-menu-checkbox-item>\n          <kx-menu-separator />\n          <kx-menu-radio-group [(value)]=\"zoom\">\n            <kx-menu-label inset>Zoom</kx-menu-label>\n            <kx-menu-radio-item value=\"90\">90%</kx-menu-radio-item>\n            <kx-menu-radio-item value=\"100\">100%</kx-menu-radio-item>\n            <kx-menu-radio-item value=\"125\">125%</kx-menu-radio-item>\n          </kx-menu-radio-group>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n    </kx-menubar>\n  `,\n})\nexport class MenubarDemo {\n  bookmarks = true;\n  fullUrls = false;\n  zoom = '100';\n}",
+  },
+  "message-bubble-demo": {
+    "angular": "@Component({selector:'app-message-bubble-demo',imports:[KxMessageBubble,KxTypingIndicator],template:`\n<kx-message-bubble timestamp=\"12:00\">How can we help with your synthetic request?</kx-message-bubble>\n<kx-message-bubble variant=\"sent\" status=\"delivered\" timestamp=\"12:01\" [grouped]=\"true\">Supplied message text.</kx-message-bubble>\n<kx-typing-indicator label=\"Support agent is typing\" />`})\nexport class MessageBubbleDemo {}",
   },
   "metric-demo": {
     "angular": "<kx-metric label=\"Revenue\" value=\"$48,120\" trend=\"up\" change=\"+12.4%\" />",

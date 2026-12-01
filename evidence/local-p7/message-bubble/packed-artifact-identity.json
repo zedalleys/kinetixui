@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-message-bubble-2018f1b23e96c423.tgz",
+  "tarSHA256": "2018f1b23e96c42341d2fbdaab60fd04737475c7556c495fec1845a30faf964d",
+  "installedBuiltBytesEqual": {
+    "fesm2022/kinetixui-angular.mjs": "9bc31fcb5f1e374fc984697a58f4787b51ac2124f687e437a9758ed57e4b22c3",
+    "types/kinetixui-angular.d.ts": "21ef927933bebe2a4cb6b17039c55df88874718564f95beb8fd9e7a87cb4e5b3",
+    "styles.css": "c619f74b76e6a9a6ea69dbff408991bb88e4584793b1077d5ffe42a29a5f5cad"
+  },
+  "scope": "Actual built, packed, installed strict AOT consumer; no npm publication"
+}

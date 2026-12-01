@@ -1,0 +1,95 @@
+[
+  {
+    "id": "message-bubble-angular-build",
+    "command": [
+      "node",
+      "node_modules/ng-packagr/src/cli/main.js",
+      "-p",
+      "ng-package.json",
+      "-c",
+      "tsconfig.lib.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-message-bubble/kinetixui/packages/ui-angular",
+    "exit": 0
+  },
+  {
+    "id": "message-bubble-dist-check",
+    "command": [
+      "node",
+      "scripts/check-dist.mjs"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-message-bubble/kinetixui/packages/ui-angular",
+    "exit": 0
+  },
+  {
+    "id": "message-bubble-pack",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "pack",
+      "--out",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-message-bubble.tgz"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-message-bubble/kinetixui/packages/ui-angular/dist",
+    "exit": 0
+  },
+  {
+    "id": "consumer-install",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--force",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer",
+    "exit": 0
+  },
+  {
+    "id": "consumer-typecheck",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer",
+    "exit": 0
+  },
+  {
+    "id": "consumer-aot",
+    "command": [
+      "node",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer/src/consumer-build.mjs",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/browser-dist"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer",
+    "exit": 0
+  },
+  {
+    "id": "consumer-frozen-install",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-message-bubble/experiments/angular-consumer",
+    "exit": 0
+  }
+]
