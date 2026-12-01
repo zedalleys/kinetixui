@@ -10,6 +10,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(nav.search),
 }));
 
+import manifest from "../../../../components.manifest.json";
 import { ComponentGallery } from "./component-gallery";
 import { THUMBNAIL_MOCKS } from "./component-thumbnails";
 import { catalogueFacets } from "@/lib/business-discovery";
@@ -370,8 +371,12 @@ describe("ComponentGallery business filters", () => {
 
     nav.search = "domain=travel-booking&platform=Angular";
     const combined = render(<ComponentGallery facets={FACETS} />);
-    // the Phase 1 foundations are React-only today; Angular is planned
-    expect(cards(combined.container)).not.toContain("pass-card");
+    // The same canonical identity can gain a locally implemented platform without changing this filter contract.
+    expect(cards(combined.container).includes("pass-card")).toBe(manifest.components["pass-card"].platforms.includes("Angular"));
+    for (const slug of cards(combined.container)) {
+      const entry = manifest.components[slug as keyof typeof manifest.components];
+      expect((entry.platforms as string[]).includes("Angular"), "industry filter must not leak non-Angular source").toBe(true);
+    }
   });
 
   it("shows the no-results state, naming the filters, when a combination matches nothing", () => {

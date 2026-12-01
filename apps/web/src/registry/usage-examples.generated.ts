@@ -6,7 +6,14 @@
  * hand-written entries in platform-code.ts and fails if the two disagree.
  *
  * packages/ui/src/usage/icons.tsx
+ * packages/ui-angular/src/usage/calendar.ts
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/file-upload.ts
+ * packages/ui-angular/src/usage/message-bubble.ts
+ * packages/ui-angular/src/usage/pass-card.ts
+ * packages/ui-angular/src/usage/reference-code.ts
+ * packages/ui-angular/src/usage/result-state.ts
+ * packages/ui-angular/src/usage/virtual-list.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -53,6 +60,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "button-group-demo": {
     "angular": "@Component({\n  selector: 'app-button-group-demo',\n  imports: [KxButton, KxButtonGroup, KxButtonGroupText],\n  template: `\n    <div kxButtonGroup>\n      <kx-button-group-text>Qty</kx-button-group-text>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Decrease\">&minus;</button>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Increase\">+</button>\n    </div>\n  `,\n})\nexport class ButtonGroupDemo {}",
+  },
+  "calendar-demo": {
+    "angular": "@Component({\n  selector: 'app-calendar-demo',\n  imports: [KxCalendar],\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <kx-calendar\n      aria-label=\"Choose a supplied Gregorian date\"\n      [month]=\"month()\"\n      [selectedDate]=\"selected()\"\n      [today]=\"'2026-11-29'\"\n      [minDate]=\"'2026-11-01'\"\n      [maxDate]=\"'2026-12-31'\"\n      [disabledDates]=\"['2026-11-19']\"\n      [weekStartsOn]=\"1\"\n      locale=\"en-US\"\n      dir=\"ltr\"\n      (selectedDateChange)=\"selected.set($event)\"\n      (monthChange)=\"month.set($event)\"\n    />\n  `,\n})\nexport class CalendarDemo {\n  readonly month = signal('2026-11');\n  readonly selected = signal<string | null>('2026-11-18');\n}",
   },
   "card-demo": {
     "angular": "<kx-card>\n  <kx-card-header>\n    <kx-card-title>Create project</kx-card-title>\n    <kx-card-description>Deploy your new project in one click.</kx-card-description>\n  </kx-card-header>\n  <kx-card-content>\n    <label kxLabel for=\"name\">Name</label>\n    <input kxInput id=\"name\" placeholder=\"Name of your project\" />\n  </kx-card-content>\n  <kx-card-footer>\n    <button kxButton variant=\"Outline\">Cancel</button>\n    <button kxButton>Deploy</button>\n  </kx-card-footer>\n</kx-card>\n\n<!-- A card that is one action: kxCard on a real link (or button) gives it hover, pressed, focus and selected. -->\n<a kxCard href=\"#reports-q3\">\n  <kx-card-header>\n    <kx-card-title>Q3 report</kx-card-title>\n    <kx-card-description>Revenue, churn and cohort retention.</kx-card-description>\n  </kx-card-header>\n</a>",
@@ -114,6 +124,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "field-demo": {
     "angular": "<kx-field>\n  <label kxFieldLabel for=\"email\">Email</label>\n  <input kxInput id=\"email\" type=\"email\" aria-describedby=\"email-hint\" aria-invalid=\"true\" />\n  <p kxFieldDescription id=\"email-hint\">We only use this to sign you in.</p>\n  <kx-field-message variant=\"error\">Enter a valid address.</kx-field-message>\n</kx-field>",
   },
+  "file-upload-demo": {
+    "angular": "<kx-file-upload label=\"Supporting attachments\" [multiple]=\"true\" [files]=\"files()\" (filesSelected)=\"selection($event)\" (remove)=\"remove($event)\" />",
+  },
   "footer-demo": {
     "angular": "@Component({\n  selector: 'app-footer-demo',\n  imports: [KxFooter, KxFooterColumns, KxFooterColumn, KxFooterLink, KxFooterBottom],\n  template: `\n    <footer kxFooter>\n      <div kxFooterColumns>\n        <kx-footer-column title=\"Product\">\n          <a kxFooterLink href=\"/pricing\">Pricing</a>\n          <a kxFooterLink href=\"/changelog\">Changelog</a>\n        </kx-footer-column>\n        <kx-footer-column title=\"Company\">\n          <a kxFooterLink href=\"/about\">About</a>\n          <a kxFooterLink href=\"/careers\">Careers</a>\n        </kx-footer-column>\n      </div>\n      <div kxFooterBottom>\n        <span>&copy; 2026 Acme, Inc.</span>\n        <a kxFooterLink href=\"/privacy\">Privacy</a>\n      </div>\n    </footer>\n  `,\n})\nexport class FooterDemo {}",
   },
@@ -163,6 +176,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "menubar-demo": {
     "angular": "@Component({\n  selector: 'app-menubar-demo',\n  imports: [KxMenubar, KxMenubarMenu, KxMenubarTrigger, KxMenubarContent, ...MENU_PARTS],\n  template: `\n    <kx-menubar aria-label=\"Editor\">\n      <kx-menubar-menu value=\"file\">\n        <button kxMenubarTrigger>File</button>\n        <kx-menubar-content>\n          <button kxMenuItem>New tab <kx-menu-shortcut>Ctrl+T</kx-menu-shortcut></button>\n          <button kxMenuItem>New window</button>\n          <kx-menu-sub>\n            <button kxMenuSubTrigger>Share</button>\n            <kx-menu-sub-content>\n              <button kxMenuItem>Email link</button>\n              <button kxMenuItem>Messages</button>\n            </kx-menu-sub-content>\n          </kx-menu-sub>\n          <kx-menu-separator />\n          <button kxMenuItem>Print… <kx-menu-shortcut>Ctrl+P</kx-menu-shortcut></button>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n      <kx-menubar-menu value=\"edit\">\n        <button kxMenubarTrigger>Edit</button>\n        <kx-menubar-content>\n          <button kxMenuItem>Undo <kx-menu-shortcut>Ctrl+Z</kx-menu-shortcut></button>\n          <button kxMenuItem disabled>Redo</button>\n          <kx-menu-separator />\n          <button kxMenuItem>Cut</button>\n          <button kxMenuItem>Copy</button>\n          <button kxMenuItem>Paste</button>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n      <kx-menubar-menu value=\"view\">\n        <button kxMenubarTrigger>View</button>\n        <kx-menubar-content>\n          <kx-menu-checkbox-item [(checked)]=\"bookmarks\">Show bookmarks</kx-menu-checkbox-item>\n          <kx-menu-checkbox-item [(checked)]=\"fullUrls\">Show full URLs</kx-menu-checkbox-item>\n          <kx-menu-separator />\n          <kx-menu-radio-group [(value)]=\"zoom\">\n            <kx-menu-label inset>Zoom</kx-menu-label>\n            <kx-menu-radio-item value=\"90\">90%</kx-menu-radio-item>\n            <kx-menu-radio-item value=\"100\">100%</kx-menu-radio-item>\n            <kx-menu-radio-item value=\"125\">125%</kx-menu-radio-item>\n          </kx-menu-radio-group>\n        </kx-menubar-content>\n      </kx-menubar-menu>\n    </kx-menubar>\n  `,\n})\nexport class MenubarDemo {\n  bookmarks = true;\n  fullUrls = false;\n  zoom = '100';\n}",
   },
+  "message-bubble-demo": {
+    "angular": "@Component({selector:'app-message-bubble-demo',imports:[KxMessageBubble,KxTypingIndicator],template:`\n<kx-message-bubble timestamp=\"12:00\">How can we help with your synthetic request?</kx-message-bubble>\n<kx-message-bubble variant=\"sent\" status=\"delivered\" timestamp=\"12:01\" [grouped]=\"true\">Supplied message text.</kx-message-bubble>\n<kx-typing-indicator label=\"Support agent is typing\" />`})\nexport class MessageBubbleDemo {}",
+  },
   "metric-demo": {
     "angular": "<kx-metric label=\"Revenue\" value=\"$48,120\" trend=\"up\" change=\"+12.4%\" />",
   },
@@ -193,6 +209,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "pagination-demo": {
     "angular": "@Component({\n  selector: 'app-pagination-demo',\n  imports: [KxPagination, KxPaginationContent, KxPaginationItem, KxPaginationLink, KxPaginationPrevious, KxPaginationNext, KxPaginationEllipsis],\n  template: `\n    <nav kxPagination>\n      <ul kxPaginationContent>\n        <li kxPaginationItem><a kxPaginationPrevious href=\"?page=1\">Previous</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=1\">1</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=2\" current>2</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=3\">3</a></li>\n        <li kxPaginationItem><kx-pagination-ellipsis /></li>\n        <li kxPaginationItem><a kxPaginationNext href=\"?page=3\">Next</a></li>\n      </ul>\n    </nav>\n  `,\n})\nexport class PaginationDemo {}",
   },
+  "pass-card-demo": {
+    "angular": "@Component({selector:'kx-pass-card-demo',imports:[KxPassCard,KxPassCardHeader,KxPassCardTitle,KxPassCardDescription,KxPassCardFields,KxPassCardField,KxPassCardDivider,KxPassCardCode,KxPassCardFooter],template:`\n<article kxPassCard><header kxPassCardHeader><div><h3 kxPassCardTitle>Synthetic event pass</h3><p kxPassCardDescription>Supplied facts; not validity or admission authority</p></div></header><dl kxPassCardFields><div kxPassCardField label=\"Seat\" [emphasis]=\"true\">0</div><div kxPassCardField label=\"Date\"><time datetime=\"2026-12-01\">1 December 2026</time></div></dl><hr kxPassCardDivider><figure kxPassCardCode label=\"Supplied synthetic visual\" value=\"SYN-0001\"><svg kxPassCardVisual aria-hidden=\"true\" viewBox=\"0 0 100 100\" width=\"100\" style=\"background:white\"><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"black\"/></svg></figure><footer kxPassCardFooter>Synthetic illustration, not an encoded ticket.</footer></article>\n`})\nexport class PassCardDemo {}",
+  },
   "password-input-demo": {
     "angular": "<kx-password-input [(value)]=\"password\" aria-label=\"Password\" />",
   },
@@ -211,8 +230,14 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "rating-demo": {
     "angular": "<kx-rating [(value)]=\"rating\" aria-label=\"Rate this article\" />\n<kx-rating [value]=\"4\" readonly size=\"sm\" />",
   },
+  "reference-code-demo": {
+    "angular": "@Component({selector:'kx-reference-code-demo',imports:[KxReferenceCode],template:`\n<kx-reference-code label=\"Application reference\" value=\"APP-SYNTH-2026-0042\" />\n`})\nexport class ReferenceCodeDemo {}",
+  },
   "resizable-demo": {
     "angular": "@Component({\n  selector: 'app-resizable-demo',\n  imports: [KxResizablePanelGroup, KxResizablePanel, KxResizableHandle],\n  template: `\n    <kx-resizable-panel-group direction=\"horizontal\" class=\"frame\">\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">One</div></kx-resizable-panel>\n      <kx-resizable-handle withHandle />\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">Two</div></kx-resizable-panel>\n    </kx-resizable-panel-group>\n  `,\n  styles: `\n    .frame { max-inline-size: 28rem; block-size: 8rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg); }\n    .pane { display: grid; place-items: center; block-size: 100%; padding: var(--spacing-6); font: var(--text-body-sm); }\n  `,\n})\nexport class ResizableDemo {}",
+  },
+  "result-state-demo": {
+    "angular": "@Component({selector:'app-result-state-demo',imports:[KxResultState,KxButton],template:`\n<ng-template #next><button kxButton type=\"button\">Review request</button></ng-template>\n<kx-result-state status=\"success\" title=\"Request received\" description=\"This is a supplied synthetic outcome.\" [primaryAction]=\"next\" />\n`})\nexport class ResultStateDemo {}",
   },
   "scroll-area-demo": {
     "angular": "@Component({\n  selector: 'app-scroll-area-demo',\n  imports: [KxScrollArea],\n  template: `\n    <kx-scroll-area label=\"Tags\" class=\"tags\">\n      @for (tag of tags; track tag) {\n        <div class=\"tag\">{{ tag }}</div>\n      }\n    </kx-scroll-area>\n  `,\n  styles: `\n    .tags { block-size: 10rem; inline-size: min(14rem, 100%); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }\n    .tag { padding: var(--spacing-1) var(--spacing-4); font: var(--text-body-sm); }\n  `,\n})\nexport class ScrollAreaDemo {\n  readonly tags = Array.from({ length: 20 }, (_, i) => `Tag ${i + 1}`);\n}",
@@ -282,5 +307,8 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "tour-demo": {
     "angular": "@Component({\n  selector: 'app-tour-demo',\n  imports: [KxButton, KxTour],\n  template: `\n    <button kxButton size=\"sm\" (click)=\"start()\">Start tour</button>\n    <div class=\"row\">\n      <button kxButton variant=\"Outline\" size=\"sm\" data-tour-demo=\"save\">Save</button>\n      <button kxButton variant=\"Outline\" size=\"sm\" data-tour-demo=\"share\">Share</button>\n      <button kxButton variant=\"Ghost\" size=\"sm\" data-tour-demo=\"settings\">Settings</button>\n    </div>\n    <kx-tour [steps]=\"steps\" [(open)]=\"open\" [(stepIndex)]=\"step\" />\n  `,\n  styles: `\n    :host { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }\n    .row { display: flex; gap: var(--spacing-3); }\n  `,\n})\nexport class TourDemo {\n  open = false;\n  step = 0;\n  readonly steps: KxTourStep[] = [\n    { target: '[data-tour-demo=\"save\"]', title: 'Save your work', content: 'Changes save automatically, but you can force a save here.' },\n    { target: '[data-tour-demo=\"share\"]', title: 'Invite others', content: 'Share this project with your team.' },\n    { target: '[data-tour-demo=\"settings\"]', title: 'Fine-tune settings', content: 'Adjust preferences for this workspace.' },\n  ];\n\n  start(): void {\n    this.step = 0;\n    this.open = true;\n  }\n}",
+  },
+  "virtual-list-demo": {
+    "angular": "<kx-virtual-list label=\"Supplied records\" [items]=\"records\" [itemHeight]=\"64\" [height]=\"256\" [getItemKey]=\"key\" [itemTemplate]=\"record\" />\n<ng-template #record let-item>{{item.text}}</ng-template>",
   },
 };

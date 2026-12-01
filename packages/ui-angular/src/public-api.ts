@@ -250,3 +250,21 @@ export type { KxResizableDirection } from './lib/resizable';
 export { KxResizableHandle, KxResizablePanel, KxResizablePanelGroup } from './lib/resizable';
 export { KxCarousel, KxCarouselContent, KxCarouselItem, KxCarouselNext, KxCarouselPrevious } from './lib/carousel';
 export { KxComparisonSlider } from './lib/comparison-slider';
+export { KxReferenceCode } from './lib/reference-code';
+
+export { KxFileUpload, formatFileSize } from './lib/file-upload';
+export type { KxUploadFile, KxFileUploadLabels } from './lib/file-upload';
+
+export { KxResultState } from './lib/result-state';
+export type { KxResultStateStatus, KxResultStateHeadingLevel, KxResultStateContent } from './lib/result-state';
+export { KxPassCard, KxPassCardHeader, KxPassCardTitle, KxPassCardDescription, KxPassCardFields, KxPassCardField, KxPassCardDivider, KxPassCardCode, KxPassCardFooter } from './lib/pass-card';
+
+// Existing Calendar identity: controlled Gregorian civil-date foundation.
+export { KxCalendar } from './lib/calendar';
+export type { KxCivilDate, KxCalendarMonth, KxCalendarLabels } from './lib/calendar';
+
+export { KxMessageBubble, KxTypingIndicator } from './lib/message-bubble';
+export type { KxMessageVariant, KxMessageStatus, KxMessageStatusLabels } from './lib/message-bubble';
+
+export { KxVirtualList } from './lib/virtual-list';
+export type { KxVirtualItemContext, KxVirtualItemKey } from './lib/virtual-list';

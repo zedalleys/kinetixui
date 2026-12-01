@@ -1,0 +1,122 @@
+{
+  "result": "PASS",
+  "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+  "cases": [
+    {
+      "id": "all-five-native-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "reference-exact-pending-outcome",
+      "result": "PASS"
+    },
+    {
+      "id": "reference-late-outcome-isolation",
+      "result": "PASS"
+    },
+    {
+      "id": "actual-browser-clipboard-write",
+      "result": "PASS"
+    },
+    {
+      "id": "file-controlled-zero-identity",
+      "result": "PASS"
+    },
+    {
+      "id": "native-selection-reselection-error-persistence",
+      "result": "PASS"
+    },
+    {
+      "id": "calendar-controlled-civil-boundaries",
+      "result": "PASS"
+    },
+    {
+      "id": "result-and-pass-update-isolation",
+      "result": "PASS"
+    },
+    {
+      "id": "cross-component-focus-continuity",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-calendar-logical-keyboard",
+      "result": "PASS"
+    },
+    {
+      "id": "themes-responsive-large-text",
+      "result": "PASS"
+    },
+    {
+      "id": "reduced-motion-and-scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 95,
+  "skips": 0,
+  "measurements": [
+    {
+      "dir": "ltr",
+      "theme": "light",
+      "scale": 200,
+      "width": 320,
+      "selector": {
+        "role": "region",
+        "tab": "0",
+        "scroll": 575,
+        "client": 256,
+        "overflow": "auto"
+      }
+    },
+    {
+      "dir": "ltr",
+      "theme": "dark",
+      "scale": 200,
+      "width": 320,
+      "selector": {
+        "role": "region",
+        "tab": "0",
+        "scroll": 575,
+        "client": 256,
+        "overflow": "auto"
+      }
+    },
+    {
+      "dir": "rtl",
+      "theme": "light",
+      "scale": 200,
+      "width": 320,
+      "selector": {
+        "role": "region",
+        "tab": "0",
+        "scroll": 575,
+        "client": 256,
+        "overflow": "auto"
+      }
+    },
+    {
+      "dir": "rtl",
+      "theme": "dark",
+      "scale": 200,
+      "width": 320,
+      "selector": {
+        "role": "region",
+        "tab": "0",
+        "scroll": 575,
+        "client": 256,
+        "overflow": "auto"
+      }
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "One actual packed Angular AOT consumer with all five capabilities together"
+  },
+  "actualClipboard": "PASS: real Chromium clipboard.writeText resolved after user gesture; contents were never read",
+  "limitations": [
+    "Synthetic test-adapter promise outcomes are not OS clipboard acceptance; actual write-only gesture separately reported and user clipboard never read",
+    "Synthetic files only; no OS picker automation, upload/storage/booking/pass validity or business authority",
+    "Root-font200%text scaling, DOM/keyboard/scopedaxe; not AT speech/device/browser-zoom certification",
+    "Settled theme checks do not certify inherited shared Button transition contrast; Button repair intentionally excluded"
+  ]
+}

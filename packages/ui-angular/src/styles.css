@@ -3707,3 +3707,121 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* ReferenceCode is static; identifiers preserve supplied whitespace and manual selection. */
+.kx-reference-code { display: inline-flex; flex-direction: column; min-inline-size: 0; max-inline-size: 100%; gap: .25rem; color: hsl(var(--foreground)); font: var(--text-body-md); }
+.kx-reference-code__label { color: hsl(var(--muted-foreground)); font: var(--text-label-md); }
+.kx-reference-code__line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; min-inline-size: 0; }
+.kx-reference-code__value { min-inline-size: 0; max-inline-size: 100%; font: var(--text-title-md); font-family: var(--font-family-mono, monospace); font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; unicode-bidi: isolate; }
+.kx-reference-code[data-size="lg"] .kx-reference-code__value { font-size: 1.5em; }
+.kx-reference-code .kx-btn { min-block-size: 2.75rem; flex-shrink: 0; }
+.kx-reference-code__feedback { min-inline-size: 0; overflow-wrap: anywhere; font: var(--text-body-sm); }
+.kx-reference-code__feedback[data-state="failed"] { color: hsl(var(--destructive)); }
+/* Generic FileUpload: native selection and parent-owned records, no simulated upload motion. */
+.kx-file-upload { display:flex; flex-direction:column; gap:.75rem; min-inline-size:0; font:var(--text-body-sm); color:hsl(var(--foreground)); }
+.kx-file-upload__label { font-weight:600; }
+.kx-file-upload__input { inline-size:max-content; min-inline-size:100%; max-inline-size:none; box-sizing:border-box; padding:.5rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; }
+.kx-file-upload__input::file-selector-button { padding:.5rem .75rem; margin-inline-end:.5rem; min-block-size:2.75rem; border:1px solid hsl(var(--input)); border-radius:var(--radius-control); background:hsl(var(--background)); color:inherit; font:inherit; cursor:pointer; }
+.kx-file-upload__input:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:3px; }
+.kx-file-upload__input:disabled { opacity:var(--opacity-disabled,.5); }
+.kx-file-upload__list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.5rem; }
+.kx-file-upload__item { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; padding:.75rem; border:1px solid hsl(var(--border)); border-radius:var(--radius-control); }
+.kx-file-upload__metadata { flex:1 1 12rem; min-inline-size:0; }
+.kx-file-upload__name { display:block; overflow-wrap:anywhere; white-space:pre-wrap; }
+.kx-file-upload p { margin:.25rem 0; overflow-wrap:anywhere; }
+.kx-file-upload__help,.kx-file-upload__size { color:hsl(var(--muted-foreground)); }
+.kx-file-upload__error { color:hsl(var(--destructive)); }
+.kx-file-upload__actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.kx-file-upload__actions .kx-btn { min-block-size:2.75rem; }
+.kx-file-upload progress { inline-size:100%; max-inline-size:20rem; accent-color:hsl(var(--action)); }
+
+/* Preserve the browser-native file selector's complete intrinsic content at large text sizes.
+   Narrow layouts scroll this labelled region; neither filenames nor native status are suppressed. */
+.kx-file-upload__selector { max-inline-size:100%; min-inline-size:0; overflow-x:auto; }
+.kx-file-upload__selector:focus-visible,.kx-file-upload__selector:focus-within { outline:2px solid hsl(var(--ring)); outline-offset:3px; border-radius:var(--radius-control); }
+/* ResultState is a supplied outcome section; shared Button/Spinner contracts stay unchanged. */
+.kx-result-state { display: block; min-inline-size: 0; max-inline-size: 100%; }
+.kx-result-state__section { display: flex; flex-direction: column; gap: var(--spacing-5); inline-size: 100%; min-inline-size: 0; align-items: center; text-align: center; font: var(--text-body-md); color: hsl(var(--foreground)); }
+.kx-result-state__section[data-align="start"] { align-items: flex-start; text-align: start; }
+.kx-result-state__mark { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kx-result-state__mark:not(.kx-result-state__mark--media) { inline-size: var(--spacing-12); block-size: var(--spacing-12); border-radius: 50%; }
+.kx-result-state__mark--success { background: hsl(var(--success) / .15); color: hsl(var(--success-on-container)); }
+.kx-result-state__mark--error { background: hsl(var(--destructive) / .1); color: hsl(var(--destructive-on-container)); }
+.kx-result-state__mark--warning,.kx-result-state__mark--partial { background: hsl(var(--warning) / .15); color: hsl(var(--warning-on-container)); }
+.kx-result-state__mark--info { background: hsl(var(--info) / .1); color: hsl(var(--info-on-container)); }
+.kx-result-state__mark--pending { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+.kx-result-state__glyph { font-size: 1.5rem; line-height: 1; }
+.kx-result-state__mark--media { max-inline-size: 100%; }
+.kx-result-state__mark--media img,.kx-result-state__mark--media svg { max-inline-size: 100%; block-size: auto; }
+.kx-result-state__heading { display: flex; flex-direction: column; gap: var(--spacing-2); max-inline-size: min(65ch,100%); min-inline-size: 0; }
+.kx-result-state__heading h1,.kx-result-state__heading h2,.kx-result-state__heading h3,.kx-result-state__heading h4,.kx-result-state__heading h5,.kx-result-state__heading h6 { margin: 0; font: var(--text-headline-sm); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.kx-result-state__heading p { margin: 0; font: var(--text-body-md); color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.kx-result-state__reference { max-inline-size: 100%; overflow-wrap: anywhere; }
+.kx-result-state__details { inline-size: 100%; max-inline-size: 28rem; min-inline-size: 0; text-align: start; overflow-wrap: anywhere; }
+.kx-result-state__details:empty { display: none; }
+.kx-result-state__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-3); justify-content: center; inline-size: 100%; max-inline-size: 28rem; }
+.kx-result-state__section[data-align="start"] .kx-result-state__actions { justify-content: flex-start; }
+.kx-result-state__actions .kx-btn { min-block-size: 2.75rem; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .kx-result-state__mark .kx-spinner { animation: none; } }
+/* PassCard presents supplied facts/code media with no validity or scanning logic. */
+.kx-pass-card { display:flex; flex-direction:column; min-inline-size:0; inline-size:100%; border:1px solid hsl(var(--border)); border-radius:var(--radius-control); background:hsl(var(--card)); color:hsl(var(--card-foreground)); box-shadow:var(--shadow-md); font:var(--text-body-md); }
+.kx-pass-card__header { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:.5rem 1rem; padding:1.25rem 1.25rem .75rem; min-inline-size:0; }
+.kx-pass-card__title { margin:0; min-inline-size:0; overflow-wrap:anywhere; font:var(--text-title-md); font-weight:600; color:hsl(var(--foreground)); }
+.kx-pass-card__description { margin:.25rem 0 0; overflow-wrap:anywhere; font:var(--text-body-sm); color:hsl(var(--muted-foreground)); }
+.kx-pass-card__fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:1rem; margin:0; padding:.75rem 1.25rem; }
+.kx-pass-card__field { display:flex; flex-direction:column; gap:.125rem; min-inline-size:0; }
+.kx-pass-card__field dt { font:var(--text-label-sm); color:hsl(var(--muted-foreground)); overflow-wrap:anywhere; }
+.kx-pass-card__field dd { margin:0; font:var(--text-body-md); font-weight:500; white-space:pre-wrap; overflow-wrap:anywhere; }
+.kx-pass-card__field[data-emphasis=true] dd { font:var(--text-title-lg); font-weight:600; font-variant-numeric:tabular-nums; }
+.kx-pass-card__divider { margin:.25rem 1.25rem; border:0; border-block-start:2px dashed hsl(var(--border)); }
+.kx-pass-card__code { display:flex; flex-direction:column; align-items:center; gap:.5rem; min-inline-size:0; margin:0; padding:1rem 1.25rem; }
+.kx-pass-card__visual { max-inline-size:100%; min-inline-size:0; }
+.kx-pass-card__visual>img,.kx-pass-card__visual>svg { display:block; max-inline-size:100%; block-size:auto; }
+.kx-pass-card__value,.kx-pass-card__code>figcaption { max-inline-size:100%; white-space:pre-wrap; overflow-wrap:anywhere; text-align:center; font:var(--text-label-md); font-family:var(--font-family-mono,monospace); color:hsl(var(--muted-foreground)); }
+.kx-pass-card__footer { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.75rem 1.25rem; min-inline-size:0; border-block-start:1px solid hsl(var(--border)); font:var(--text-body-sm); color:hsl(var(--muted-foreground)); }
+/* Calendar: static Gregorian grid; logical layout, controlled state, no row animation. */
+.kx-calendar { display: block; inline-size: 100%; max-inline-size: 28rem; min-inline-size: 0; font-family: var(--font-family-sans); color: hsl(var(--foreground)); background: hsl(var(--background)); }
+.kx-calendar__content { padding: var(--spacing-1); }
+.kx-calendar__header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--spacing-1); margin-block-end: var(--spacing-2); }
+.kx-calendar__header .kx-btn { min-inline-size: 44px; min-block-size: 44px; }
+.kx-calendar__month { text-align: center; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.kx-calendar table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+.kx-calendar th { font-size: .75rem; font-weight: 500; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; padding-block: .5rem; }
+.kx-calendar td { padding: 1px; text-align: center; }
+.kx-calendar .kx-calendar__day { position: relative; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; block-size: auto; padding: .25rem 0; font: var(--text-body-sm); border: 2px solid transparent; border-radius: var(--radius-md); }
+.kx-calendar .kx-btn { transition: none; }
+.kx-calendar .kx-calendar__day[data-selected="true"] { background: hsl(var(--action)); color: hsl(var(--action-foreground)); font-weight: var(--font-weight-semibold); border-color: currentColor; }
+.kx-calendar .kx-calendar__day[data-today="true"] { text-decoration: underline; text-underline-offset: .25em; }
+.kx-calendar [data-outside="true"] .kx-calendar__day { color: hsl(var(--muted-foreground)); }
+.kx-calendar [data-outside="true"] .kx-calendar__day[data-selected="true"] { color: hsl(var(--action-foreground)); }
+.kx-calendar .kx-calendar__day[aria-disabled="true"] { text-decoration: line-through; opacity: var(--opacity-disabled); }
+.kx-calendar .kx-calendar__day:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; z-index: 1; }
+.kx-calendar__check { position: absolute; inset-block-start: 0; inset-inline-end: 0; font-size: .6rem; line-height: 1; }
+.kx-calendar__sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) { .kx-calendar .kx-calendar__day[data-selected="true"] { border: 3px solid Highlight; } .kx-calendar .kx-calendar__day:focus-visible { outline-color: Highlight; } }
+/* MessageBubble: supplied chat presentation; no implicit live conversation region. */
+.kx-message-bubble { display:flex; align-items:flex-end; gap:.5rem; min-inline-size:0; font-family:var(--font-family-sans); }
+.kx-message-bubble[data-variant='sent'] { flex-direction:row-reverse; }
+.kx-message-bubble__avatar { flex:none; align-self:flex-end; }
+.kx-message-bubble__column { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; min-inline-size:0; max-inline-size:75%; }
+.kx-message-bubble[data-variant='sent'] .kx-message-bubble__column { align-items:flex-end; }
+.kx-message-bubble__bubble { min-inline-size:0; max-inline-size:100%; border-radius:1rem; padding:.5rem .875rem; font:var(--text-body-sm); background:hsl(var(--muted)); color:hsl(var(--foreground)); }
+.kx-message-bubble[data-variant='sent'] .kx-message-bubble__bubble { background:hsl(var(--action)); color:hsl(var(--action-foreground)); }
+.kx-message-bubble[data-variant='sent'][data-grouped='true'] .kx-message-bubble__bubble { border-start-end-radius:.375rem; }
+.kx-message-bubble[data-variant='received'][data-grouped='true'] .kx-message-bubble__bubble { border-start-start-radius:.375rem; }
+.kx-message-bubble__content { white-space:pre-wrap; overflow-wrap:anywhere; }
+.kx-message-bubble__meta { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem; max-inline-size:100%; padding-inline:.25rem; font:var(--text-label-sm); color:hsl(var(--muted-foreground)); overflow-wrap:anywhere; }
+.kx-message-bubble__status { display:inline-flex; align-items:center; gap:.25rem; }
+.kx-message-bubble__tick { font-size:.875rem; }
+.kx-message-bubble__status[data-status='read'] .kx-message-bubble__tick { color:hsl(var(--action)); }
+.kx-typing-indicator { display:flex; inline-size:fit-content; gap:.25rem; border-radius:1rem; padding:.625rem .875rem; background:hsl(var(--muted)); }
+.kx-typing-indicator>span { inline-size:.375rem; block-size:.375rem; border-radius:9999px; background:hsl(var(--muted-foreground)); animation:kx-typing-dot 1.2s ease-in-out infinite; }
+.kx-typing-indicator>span:nth-child(2) { animation-delay:150ms; }
+.kx-typing-indicator>span:nth-child(3) { animation-delay:300ms; }
+@keyframes kx-typing-dot { 0%,60%,100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-3px); opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .kx-typing-indicator>span { animation:none; transform:none; opacity:.7; } }
+/* VirtualList: supplied fixed-height rows, native scrolling, no decorative motion. */
+.kx-virtual-list { display:block; min-inline-size:0; overflow:auto; position:relative; font:var(--text-body-sm); color:hsl(var(--foreground)); background:hsl(var(--background)); text-align:start; }
+.kx-virtual-list:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:-2px; }
+.kx-virtual-list__space { position:relative; min-inline-size:0; }
+.kx-virtual-list__item { position:absolute; inset-inline:0; box-sizing:border-box; min-inline-size:0; overflow-wrap:anywhere; }

@@ -1,0 +1,1 @@
+Actual ResultState fixture for strict packed Angular AOT/Chromium. Synthetic supplied outcomes only; no business confirmation authority. Parent controls every state. Templates preserve native actions and rich content. No ReferenceCode/FileUpload/Calendar dependency. Runtime limitations are recorded separately from source/build facts.

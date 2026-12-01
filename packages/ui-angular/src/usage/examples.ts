@@ -1796,3 +1796,15 @@ export class CarouselDemo {
 })
 export class ComparisonSliderDemo {}
 // kx-usage:end
+export { ReferenceCodeDemo } from './reference-code';
+export { FileUploadDemo } from './file-upload';
+
+export { ResultStateDemo } from './result-state';
+export { PassCardDemo } from './pass-card';
+
+// Existing Calendar documentation fixture; no new public component identity.
+export { CalendarDemo } from './calendar';
+
+export { MessageBubbleDemo } from './message-bubble';
+
+export { VirtualListDemo } from './virtual-list';

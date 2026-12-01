@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 80,
+    "Angular": 87,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -210,6 +210,7 @@
     ],
     "calendar": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -377,6 +378,7 @@
     ],
     "file-upload": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -488,6 +490,7 @@
     ],
     "message-bubble": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -557,7 +560,8 @@
       "Flutter"
     ],
     "pass-card": [
-      "React"
+      "React",
+      "Angular"
     ],
     "password-input": [
       "React",
@@ -608,7 +612,8 @@
       "Flutter"
     ],
     "reference-code": [
-      "React"
+      "React",
+      "Angular"
     ],
     "resizable": [
       "React",
@@ -618,7 +623,8 @@
       "Flutter"
     ],
     "result-state": [
-      "React"
+      "React",
+      "Angular"
     ],
     "scroll-area": [
       "React",
@@ -788,6 +794,7 @@
     ],
     "virtual-list": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -809,7 +816,7 @@
     "pass-card": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "phone-input": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "price-breakdown": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
-    "reference-code": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+    "reference-code": "React and Angular share supplied exact-reference presentation and truthful clipboard outcomes. Native compositions remain documented guidance, not implemented ReferenceCode ports.",
     "result-state": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "time-slot-picker": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
     "tour": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has"
@@ -870,12 +877,6 @@
       "Flutter": {
         "type": "composition",
         "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
-      }
-    },
-    "calendar": {
-      "Angular": {
-        "type": "planned",
-        "wave": "advanced"
       }
     },
     "chart": {
@@ -982,12 +983,6 @@
         "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
       }
     },
-    "file-upload": {
-      "Angular": {
-        "type": "planned",
-        "wave": "advanced"
-      }
-    },
     "form": {
       "Angular": {
         "type": "native-equivalent",
@@ -1054,12 +1049,6 @@
         "wave": "advanced"
       }
     },
-    "message-bubble": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      }
-    },
     "native-select": {
       "SwiftUI": {
         "type": "composition",
@@ -1089,10 +1078,6 @@
       }
     },
     "pass-card": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with an accessibilityLabel) composes the same pass; Apple Wallet passes are a separate PassKit concern."
@@ -1143,10 +1128,6 @@
       }
     },
     "reference-code": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native ReferenceCode yet. A Text with .textSelection(.enabled) plus a KinetixButton that writes to UIPasteboard and posts an accessibility announcement gives the same selectable, copyable, announced result."
@@ -1161,10 +1142,6 @@
       }
     },
     "result-state": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status glyph with an accessibilityLabel in KinetixEmptyMedia and state the outcome in the title."
@@ -1220,12 +1197,6 @@
       "Angular": {
         "type": "planned",
         "wave": "data"
-      }
-    },
-    "virtual-list": {
-      "Angular": {
-        "type": "planned",
-        "wave": "layout"
       }
     }
   },
@@ -1349,6 +1320,7 @@
     },
     "calendar": {
       "React": "experimental",
+      "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1516,6 +1488,7 @@
     },
     "file-upload": {
       "React": "experimental",
+      "Angular": "preview",
       "SwiftUI": "experimental",
       "Compose": "experimental",
       "Flutter": "experimental"
@@ -1629,7 +1602,8 @@
       "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
-      "Flutter": "experimental"
+      "Flutter": "experimental",
+      "Angular": "preview"
     },
     "metric": {
       "React": "experimental",
@@ -1696,7 +1670,8 @@
       "Flutter": "experimental"
     },
     "pass-card": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "password-input": {
       "React": "experimental",
@@ -1747,7 +1722,8 @@
       "Flutter": "experimental"
     },
     "reference-code": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "resizable": {
       "React": "experimental",
@@ -1757,7 +1733,8 @@
       "Flutter": "experimental"
     },
     "result-state": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "scroll-area": {
       "React": "experimental",
@@ -1929,7 +1906,8 @@
       "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
-      "Flutter": "experimental"
+      "Flutter": "experimental",
+      "Angular": "preview"
     }
   },
   "verificationCounts": {
@@ -1937,7 +1915,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 80
+      "preview": 87
     },
     "SwiftUI": {
       "experimental": 90
@@ -2052,6 +2030,7 @@
     },
     "calendar": {
       "React": [],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2219,6 +2198,7 @@
     },
     "file-upload": {
       "React": [],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2332,7 +2312,8 @@
       "React": [],
       "SwiftUI": [],
       "Compose": [],
-      "Flutter": []
+      "Flutter": [],
+      "Angular": []
     },
     "metric": {
       "React": [],
@@ -2399,7 +2380,8 @@
       "Flutter": []
     },
     "pass-card": {
-      "React": []
+      "React": [],
+      "Angular": []
     },
     "password-input": {
       "React": [],
@@ -2450,7 +2432,8 @@
       "Flutter": []
     },
     "reference-code": {
-      "React": []
+      "React": [],
+      "Angular": []
     },
     "resizable": {
       "React": [],
@@ -2460,7 +2443,8 @@
       "Flutter": []
     },
     "result-state": {
-      "React": []
+      "React": [],
+      "Angular": []
     },
     "scroll-area": {
       "React": [],
@@ -2632,7 +2616,8 @@
       "React": [],
       "SwiftUI": [],
       "Compose": [],
-      "Flutter": []
+      "Flutter": [],
+      "Angular": []
     }
   },
   "evidenceCounts": {

@@ -678,6 +678,17 @@
         "symbol": "Calendar",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/calendar.ts"
+        ],
+        "symbol": "KxCalendar",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -1862,6 +1873,17 @@
         "symbol": "FileUpload",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/file-upload.ts"
+        ],
+        "symbol": "KxFileUpload",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -2675,6 +2697,17 @@
           "packages/ui-flutter/lib/kinetix_ui.dart"
         ],
         "proof": "public Dart type and library export"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/message-bubble.ts"
+        ],
+        "symbol": "KxMessageBubble",
+        "proof": "local public export and implementation"
       }
     },
     "metric": {
@@ -3152,6 +3185,17 @@
         ],
         "symbol": "PassCard",
         "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/pass-card.ts"
+        ],
+        "symbol": "KxPassCard",
+        "proof": "local public export and implementation"
       }
     },
     "password-input": {
@@ -3503,6 +3547,17 @@
         ],
         "symbol": "ReferenceCode",
         "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/reference-code.ts"
+        ],
+        "symbol": "KxReferenceCode",
+        "proof": "local public export and implementation"
       }
     },
     "resizable": {
@@ -3567,6 +3622,17 @@
           "packages/ui/src/components/result-state.tsx"
         ],
         "symbol": "ResultState",
+        "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/result-state.ts"
+        ],
+        "symbol": "KxResultState",
         "proof": "local public export and implementation"
       }
     },
@@ -4820,6 +4886,17 @@
           "packages/ui-flutter/lib/kinetix_ui.dart"
         ],
         "proof": "public Dart type and library export"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/virtual-list.ts"
+        ],
+        "symbol": "KxVirtualList",
+        "proof": "local public export and implementation"
       }
     }
   },
@@ -4920,6 +4997,7 @@
     },
     "calendar": {
       "React": {},
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5087,6 +5165,7 @@
     },
     "file-upload": {
       "React": {},
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5200,7 +5279,8 @@
       "React": {},
       "SwiftUI": {},
       "Compose": {},
-      "Flutter": {}
+      "Flutter": {},
+      "Angular": {}
     },
     "metric": {
       "React": {},
@@ -5267,7 +5347,8 @@
       "Flutter": {}
     },
     "pass-card": {
-      "React": {}
+      "React": {},
+      "Angular": {}
     },
     "password-input": {
       "React": {},
@@ -5318,7 +5399,8 @@
       "Flutter": {}
     },
     "reference-code": {
-      "React": {}
+      "React": {},
+      "Angular": {}
     },
     "resizable": {
       "React": {},
@@ -5328,7 +5410,8 @@
       "Flutter": {}
     },
     "result-state": {
-      "React": {}
+      "React": {},
+      "Angular": {}
     },
     "scroll-area": {
       "React": {},
@@ -5500,7 +5583,8 @@
       "React": {},
       "SwiftUI": {},
       "Compose": {},
-      "Flutter": {}
+      "Flutter": {},
+      "Angular": {}
     }
   },
   "executedTotals": {
@@ -5643,8 +5727,8 @@
     },
     "Angular": {
       "build": 0,
-      "interaction": 80,
-      "accessibility": 80,
+      "interaction": 81,
+      "accessibility": 81,
       "rtl": 47,
       "largeText": 53,
       "reducedMotion": 23,
@@ -5691,8 +5775,8 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 29,
-      "source": 80,
+      "not-implemented": 22,
+      "source": 87,
       "build": 0,
       "headless": 0,
       "runtime": 0
@@ -6436,6 +6520,17 @@
           "stepper",
           "tab-bar",
           "table-of-contents"
+        ]
+      },
+      {
+        "file": "packages/ui-angular/src/lib/result-state.spec.ts",
+        "environment": "jsdom",
+        "kinds": [
+          "accessibility",
+          "interaction"
+        ],
+        "components": [
+          "result-state"
         ]
       },
       {
@@ -7361,6 +7456,7 @@
           "packages/ui/src/components-business.test.tsx:461-543"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -8148,6 +8244,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {
@@ -8644,6 +8741,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {
         "reducedMotion": [
           "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-68"
@@ -9001,7 +9099,8 @@
         "largeText": [
           "scripts/large-text.mjs:99-739"
         ]
-      }
+      },
+      "Angular": {}
     },
     "password-input": {
       "React": {
@@ -9289,7 +9388,8 @@
         "largeText": [
           "scripts/large-text.mjs:99-739"
         ]
-      }
+      },
+      "Angular": {}
     },
     "resizable": {
       "React": {
@@ -9339,6 +9439,14 @@
         ],
         "largeText": [
           "scripts/large-text.mjs:99-739"
+        ]
+      },
+      "Angular": {
+        "interaction": [
+          "packages/ui-angular/src/lib/result-state.spec.ts:8-26"
+        ],
+        "accessibility": [
+          "packages/ui-angular/src/lib/result-state.spec.ts:8-26"
         ]
       }
     },
@@ -10320,6 +10428,7 @@
           "scripts/a11y-browser.mjs:35-416"
         ]
       },
+      "Angular": {},
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -10586,7 +10695,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
@@ -11045,7 +11154,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
@@ -11351,7 +11460,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"
@@ -11538,7 +11647,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "not-implemented"
@@ -11691,7 +11800,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "not-implemented"
@@ -11725,7 +11834,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "not-implemented"
@@ -12167,7 +12276,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "source"

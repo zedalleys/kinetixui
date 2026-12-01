@@ -40,6 +40,9 @@
     "KxButtonGroupText",
     "KxButtonSize",
     "KxButtonVariant",
+    "KxCalendar",
+    "KxCalendarLabels",
+    "KxCalendarMonth",
     "KxCard",
     "KxCardContent",
     "KxCardDescription",
@@ -53,6 +56,7 @@
     "KxCarouselPrevious",
     "KxCheckbox",
     "KxCircularProgress",
+    "KxCivilDate",
     "KxCodeBlock",
     "KxCodeBlockFile",
     "KxCollapsible",
@@ -105,6 +109,8 @@
     "KxFieldLabel",
     "KxFieldMessage",
     "KxFieldMessageVariant",
+    "KxFileUpload",
+    "KxFileUploadLabels",
     "KxFooter",
     "KxFooterBottom",
     "KxFooterColumn",
@@ -146,6 +152,10 @@
     "KxMenubarContent",
     "KxMenubarMenu",
     "KxMenubarTrigger",
+    "KxMessageBubble",
+    "KxMessageStatus",
+    "KxMessageStatusLabels",
+    "KxMessageVariant",
     "KxMetric",
     "KxModal",
     "KxModalType",
@@ -174,6 +184,15 @@
     "KxPaginationLink",
     "KxPaginationNext",
     "KxPaginationPrevious",
+    "KxPassCard",
+    "KxPassCardCode",
+    "KxPassCardDescription",
+    "KxPassCardDivider",
+    "KxPassCardField",
+    "KxPassCardFields",
+    "KxPassCardFooter",
+    "KxPassCardHeader",
+    "KxPassCardTitle",
     "KxPasswordInput",
     "KxPopover",
     "KxPopoverAnchor",
@@ -185,10 +204,15 @@
     "KxRadio",
     "KxRadioGroup",
     "KxRating",
+    "KxReferenceCode",
     "KxResizableDirection",
     "KxResizableHandle",
     "KxResizablePanel",
     "KxResizablePanelGroup",
+    "KxResultState",
+    "KxResultStateContent",
+    "KxResultStateHeadingLevel",
+    "KxResultStateStatus",
     "KxScrollArea",
     "KxSegment",
     "KxSegmentedControl",
@@ -261,7 +285,12 @@
     "KxTooltipTrigger",
     "KxTour",
     "KxTourStep",
-    "KxTrend"
+    "KxTrend",
+    "KxTypingIndicator",
+    "KxUploadFile",
+    "KxVirtualItemContext",
+    "KxVirtualItemKey",
+    "KxVirtualList"
   ],
   "declarations": [
     {
@@ -644,6 +673,33 @@
       "selector": "kx-button-group-text",
       "inputs": [],
       "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxCalendar",
+      "kind": "component",
+      "selector": "kx-calendar",
+      "inputs": [
+        "aria-label",
+        "dir",
+        "disabled",
+        "disabledDates",
+        "labels",
+        "locale",
+        "maxDate",
+        "minDate",
+        "month",
+        "selectedDate",
+        "showOutsideDays",
+        "today",
+        "weekStartsOn"
+      ],
+      "outputs": [
+        "monthChange",
+        "selectedDateChange"
+      ],
       "projectsContent": true,
       "standalone": true,
       "exported": true
@@ -1376,6 +1432,31 @@
       "exported": true
     },
     {
+      "name": "KxFileUpload",
+      "kind": "component",
+      "selector": "kx-file-upload",
+      "inputs": [
+        "accept",
+        "disabled",
+        "error",
+        "files",
+        "helperText",
+        "label",
+        "labels",
+        "multiple",
+        "removable",
+        "retryable"
+      ],
+      "outputs": [
+        "filesSelected",
+        "remove",
+        "retry"
+      ],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxFloatingRoot",
       "kind": "directive",
       "selector": null,
@@ -1976,6 +2057,23 @@
       "exported": false
     },
     {
+      "name": "KxMessageBubble",
+      "kind": "component",
+      "selector": "kx-message-bubble",
+      "inputs": [
+        "avatar",
+        "grouped",
+        "status",
+        "statusLabels",
+        "timestamp",
+        "variant"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxMetric",
       "kind": "component",
       "selector": "kx-metric",
@@ -2408,6 +2506,106 @@
       "exported": true
     },
     {
+      "name": "KxPassCard",
+      "kind": "directive",
+      "selector": "article[kxPassCard]",
+      "inputs": [
+        "aria-label"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardCode",
+      "kind": "component",
+      "selector": "figure[kxPassCardCode]",
+      "inputs": [
+        "label",
+        "value"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardDescription",
+      "kind": "directive",
+      "selector": "p[kxPassCardDescription]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardDivider",
+      "kind": "directive",
+      "selector": "hr[kxPassCardDivider]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardField",
+      "kind": "component",
+      "selector": "div[kxPassCardField]",
+      "inputs": [
+        "emphasis",
+        "label"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardFields",
+      "kind": "directive",
+      "selector": "dl[kxPassCardFields]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardFooter",
+      "kind": "directive",
+      "selector": "[kxPassCardFooter]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardHeader",
+      "kind": "directive",
+      "selector": "[kxPassCardHeader]",
+      "inputs": [],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxPassCardTitle",
+      "kind": "directive",
+      "selector": "h2[kxPassCardTitle],h3[kxPassCardTitle],h4[kxPassCardTitle],h5[kxPassCardTitle],h6[kxPassCardTitle]",
+      "inputs": [
+        "id"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxPasswordInput",
       "kind": "component",
       "selector": "kx-password-input",
@@ -2574,6 +2772,28 @@
       "exported": true
     },
     {
+      "name": "KxReferenceCode",
+      "kind": "component",
+      "selector": "kx-reference-code",
+      "inputs": [
+        "copiedMessage",
+        "copyFailedMessage",
+        "copyLabel",
+        "copyable",
+        "disabled",
+        "label",
+        "pendingMessage",
+        "size",
+        "value"
+      ],
+      "outputs": [
+        "copied"
+      ],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxResizableHandle",
       "kind": "component",
       "selector": "kx-resizable-handle",
@@ -2611,6 +2831,30 @@
       "outputs": [
         "layoutChange"
       ],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxResultState",
+      "kind": "component",
+      "selector": "kx-result-state",
+      "inputs": [
+        "align",
+        "announce",
+        "description",
+        "details",
+        "headingLevel",
+        "icon",
+        "media",
+        "primaryAction",
+        "reference",
+        "secondaryAction",
+        "status",
+        "statusLabel",
+        "title"
+      ],
+      "outputs": [],
       "projectsContent": true,
       "standalone": true,
       "exported": true
@@ -3362,6 +3606,18 @@
       "exported": true
     },
     {
+      "name": "KxTypingIndicator",
+      "kind": "component",
+      "selector": "kx-typing-indicator",
+      "inputs": [
+        "label"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxValueBase",
       "kind": "directive",
       "selector": null,
@@ -3372,6 +3628,24 @@
       "projectsContent": false,
       "standalone": true,
       "exported": false
+    },
+    {
+      "name": "KxVirtualList",
+      "kind": "component",
+      "selector": "kx-virtual-list",
+      "inputs": [
+        "getItemKey",
+        "height",
+        "itemHeight",
+        "itemTemplate",
+        "items",
+        "label",
+        "overscan"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
     }
   ],
   "types": [
@@ -3398,6 +3672,14 @@
     {
       "name": "KxButtonVariant",
       "definition": "'Primary' | 'Secondary' | 'Outline' | 'Destructive' | 'Ghost' | 'Link'"
+    },
+    {
+      "name": "KxCalendarMonth",
+      "definition": "string"
+    },
+    {
+      "name": "KxCivilDate",
+      "definition": "string"
     },
     {
       "name": "KxCommandFilter",
@@ -3444,6 +3726,14 @@
       "definition": "'first' | 'last' | 'surface' | 'none'"
     },
     {
+      "name": "KxMessageStatus",
+      "definition": "'sent' | 'delivered' | 'read'"
+    },
+    {
+      "name": "KxMessageVariant",
+      "definition": "'sent' | 'received'"
+    },
+    {
       "name": "KxModalType",
       "definition": "'Info' | 'Confirmation' | 'Warning' | 'Destructive'"
     },
@@ -3458,6 +3748,18 @@
     {
       "name": "KxResizableDirection",
       "definition": "'horizontal' | 'vertical'"
+    },
+    {
+      "name": "KxResultStateContent",
+      "definition": "string | TemplateRef<unknown>"
+    },
+    {
+      "name": "KxResultStateHeadingLevel",
+      "definition": "1 | 2 | 3 | 4 | 5 | 6"
+    },
+    {
+      "name": "KxResultStateStatus",
+      "definition": "'success' | 'error' | 'warning' | 'pending' | 'info' | 'partial'"
     },
     {
       "name": "KxSelectionMode",
@@ -3510,6 +3812,10 @@
     {
       "name": "KxTrend",
       "definition": "'up' | 'down' | 'neutral'"
+    },
+    {
+      "name": "KxVirtualItemKey",
+      "definition": "string | number"
     }
   ]
 }
