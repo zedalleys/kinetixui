@@ -58,6 +58,8 @@ Guidance is deliberately never counted as coverage. The per-platform numbers on
 this site mean one thing — a real implementation — and that is the only reason
 they are worth printing.
 
+TimeSlotPicker has source on all five platforms in the local integration candidate; native runtime and distribution remain separate evidence dimensions.
+
 ### The standing non-ports
 
 These components are **not** ported to any native platform. Most are not ported by
@@ -87,7 +89,6 @@ ships:
 | `CountrySelect` | React-first beta (Phase 2); the native port waits on a roadmap decision | `KinetixSelect` over the product's own country list, names in the reader's language |
 | `PhoneInput` | React-first beta (Phase 2); the native port waits on a roadmap decision | a calling-code `KinetixSelect` and a phone-keyboard text field in one left-to-right row |
 | `DateRangeInput` | React-first beta (Phase 2); the native port waits on a roadmap decision | the platform's own date or date-range picker, stored as calendar dates |
-| `TimeSlotPicker` | React-first beta (Phase 2); the native port waits on a roadmap decision | a wrapping grid of `KinetixToggle` slots (SwiftUI, Compose) or `ChoiceChip`s (Flutter) in one exclusive group |
 | `AddressFields` | React-first beta (Phase 2); the native port waits on a roadmap decision | `KinetixField` + an input per field, with the platform's address autofill hints |
 
 Anything else that can't be ported cleanly is **scoped down and

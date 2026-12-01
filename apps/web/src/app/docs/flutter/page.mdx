@@ -336,6 +336,8 @@ Selection / expansion / presentation state is caller-owned — `value` +
 overlays and disclosures. Overlay widgets (`KinetixDialog`,
 `KinetixSheet`, `KinetixToaster`, …) are placed in a top-level `Stack`.
 
+`KinetixTimeSlotPicker` is present as local source in this integration candidate. This does not establish native rendered verification, integration into main, or published distribution. The product supplies labels, timezone and selection state.
+
 ## Not ported (deliberate)
 
 - **`Form`** — `KinetixField` (+ `Label` / `Description` / `Message`)
@@ -381,8 +383,6 @@ overlays and disclosures. Overlay widgets (`KinetixDialog`,
   a calling-code `KinetixSelect` and a `TextField` with `TextInputType.phone` in a left-to-right `Directionality`.
 - **`DateRangeInput`** — React-first beta, same decision. Compose
   `showDateRangePicker`, keeping the results date-only.
-- **`TimeSlotPicker`** — React-first beta, same decision. Compose
-  `ChoiceChip`s in one mutually exclusive group.
 - **`AddressFields`** — React-first beta, same decision. Compose a
   `KinetixField` per address field with the platform's autofill hints.
 

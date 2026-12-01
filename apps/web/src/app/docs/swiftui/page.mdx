@@ -290,6 +290,8 @@ thread a shared value through the way Radix does. Overlay views
 are placed in an `.overlay { }` or a top-level `ZStack` and driven by an
 `isPresented` / `isOpen` binding.
 
+`KinetixTimeSlotPicker` is present as local source in this integration candidate. This does not establish native rendered verification, integration into main, or published distribution. The product supplies labels, timezone and selection state.
+
 ## Not ported (deliberate)
 
 - **`Form`** — `KinetixField` (+ `Label` / `Description` / `Message`)
@@ -337,8 +339,6 @@ are placed in an `.overlay { }` or a top-level `ZStack` and driven by an
   a calling-code `KinetixSelect` and a `KinetixInput` with `.keyboardType(.phonePad)` in a left-to-right row.
 - **`DateRangeInput`** — React-first beta, same decision. Compose
   two date-only `DatePicker`s, the end bounded by the start.
-- **`TimeSlotPicker`** — React-first beta, same decision. Compose
-  `KinetixToggle` tiles in an adaptive `LazyVGrid`.
 - **`AddressFields`** — React-first beta, same decision. Compose a
   `KinetixField` per address field with the platform's autofill hints.
 
