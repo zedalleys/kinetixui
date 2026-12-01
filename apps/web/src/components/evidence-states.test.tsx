@@ -65,7 +65,7 @@ describe("evidenceStatus reads each count by the contract that produced it", () 
       for (const kind of KINDS) {
         if (evidenceStatus(platform, kind).state !== "not-yet-verified") continue;
         seen++;
-        const claiming = sources[platform].filter((s) => s.kinds.includes(kind)).map((s) => s.file);
+        const claiming = (verification.executionReceipts as {platform:string; observations:string[]; id:string}[]).filter(r => r.platform === platform && r.observations.includes(kind)).map(r => r.id);
         expect(claiming, `${platform} ${kind} is "not yet verified" but these passages claim it`).toEqual([]);
       }
     }
@@ -73,25 +73,18 @@ describe("evidenceStatus reads each count by the contract that produced it", () 
     expect(seen).toBeGreaterThan(0);
   });
 
-  it("keeps the limited threshold off today's data boundaries, so one more test cannot flip a card's wording", () => {
-    const shares = PLATFORMS.flatMap((p) => KINDS.filter((k) => claimable.has(k)).map((k) => evidenceStatus(p, k)))
-      .filter((e) => e.count > 0 && e.count < e.of)
-      .map((e) => e.count / e.of);
-    const below = Math.max(...shares.filter((x) => x < LIMITED_EVIDENCE_SHARE));
-    const above = Math.min(...shares.filter((x) => x >= LIMITED_EVIDENCE_SHARE));
-    // the premise: both sides are populated today (Compose RTL 1 of 90 is limited, React RTL 22 of 98 is partial)
-    expect(Number.isFinite(below) && Number.isFinite(above)).toBe(true);
-    expect(evidenceStatus("Compose", "rtl").state).toBe("limited");
-    expect(evidenceStatus("Compose", "rtl").summary).toBe("Tests record it for 1 Jetpack Compose entry so far.");
+  it("keeps static coverage out of receipt-backed maturity counts", () => {
+    expect(verification.components.button.React.accessibility.length).toBeGreaterThan(0);
+    expect(evidenceStatus("React","accessibility").count).toBe(0);
   });
 
-  it("reads publication from the platform's declared distribution, in factual words rather than maturity words", () => {
+  it("reads component publication from explicit artifact receipts, separately from package declarations", () => {
     for (const platform of PLATFORMS) {
       const e = evidenceStatus(platform, "published");
       const def = PLATFORM_DEFINITIONS[platform];
-      expect(e.state).toBe(def.distribution.published ? "registry-published" : "source-only");
+      expect(e.state).toBe(e.count > 0 ? "registry-published" : "source-only");
       expect(e.meter, "publication is a fact, not a score: no meter").toBe(false);
-      expect(e.label).not.toMatch(/verified|evidence|partial/i);
+      expect(e.label).not.toMatch(/\bverified\b|evidence|partial/i);
     }
   });
 });
@@ -108,7 +101,7 @@ describe("classifyEvidence: each state from a given count", () => {
   it("1. a test-claimed kind at 0 is 'Not yet verified', with a reason, no meter and no ratio", () => {
     const e = at("interaction", 0);
     expect([e.state, e.label, e.meter]).toEqual(["not-yet-verified", "Not yet verified", false]);
-    expect(e.summary).toBe("No SwiftUI test records this yet.");
+    expect(e.summary).toBe("No source-bound SwiftUI interaction execution receipt is recorded.");
   });
 
   it("2. 1 of 90 is limited evidence, singular, no meter", () => {
@@ -140,10 +133,10 @@ describe("classifyEvidence: each state from a given count", () => {
     expect(e.summary).not.toMatch(/certif|complian|conform|bug-free|fully accessible/i);
   });
 
-  it("6. publication declared false is 'Source checkout only', with what has not happened and what a reader can do", () => {
+  it("6. publication declared false is 'Distribution unverified', with what has not happened and what a reader can do", () => {
     const e = at("published", 0);
-    expect([e.state, e.label, e.meter]).toEqual(["source-only", "Source checkout only", false]);
-    expect(e.summary).toBe("SwiftUI is not published to Swift Package Manager yet; build it from a repository checkout.");
+    expect([e.state, e.label, e.meter]).toEqual(["source-only", "Distribution unverified", false]);
+    expect(e.summary).toBe("SwiftUI has no component-specific published artifact receipt; package publication and source availability are separate.");
   });
 
   it("7. publication declared true names the registry, never a maturity word", () => {
@@ -162,8 +155,8 @@ describe("8. native distribution wording", () => {
     const def = PLATFORM_DEFINITIONS[platform];
     expect(def.distribution.published, "premise: the native packages are not on a registry").toBe(false);
     const e = evidenceStatus(platform, "published");
-    expect(e.label).toBe("Source checkout only");
-    expect(e.summary).toBe(`${def.label} is not published to ${def.distribution.channel} yet; build it from a repository checkout.`);
+    expect(e.label).toBe("Distribution unverified");
+    expect(e.summary).toBe(`${def.label} has no component-specific published artifact receipt; package publication and source availability are separate.`);
   });
 
   it("no surface prints a standalone 'Not published' that could read as 'not available'", () => {
@@ -174,7 +167,7 @@ describe("8. native distribution wording", () => {
     ].join("\n");
     // allowed only as part of a precise phrase, e.g. "not published to Swift Package Manager yet"
     expect(surfaces).not.toMatch(/Not published(?! to )/);
-    expect(surfaces).toContain("Source checkout only");
+    expect(surfaces).toContain("Distribution unverified");
   });
 });
 
@@ -226,16 +219,16 @@ describe("/docs/platforms verification cards", () => {
     expect(gaps.length).toBeGreaterThan(0);
     for (const row of gaps) {
       expect(row).toContain("<dd>Not yet verified</dd>");
-      expect(row).toMatch(/No [^<]+ test records this yet\./);
+      expect(row).toMatch(/No [^<]+(?:test records this yet|execution receipt is recorded)\./);
       expect(row).not.toMatch(/\d+ \/ \d+/);
     }
     const limited = rows(html, "limited");
-    expect(limited.length).toBeGreaterThan(0);
+    expect(limited.length).toBe(0);
     for (const row of limited) expect(row).toMatch(/<dd>Limited evidence<span aria-hidden="true"[^>]*>\d+ \/ \d+<\/span><\/dd><dd class="[^"]*">Tests record it for \d+ [^<]+ so far\.<\/dd>/);
     // 6/8. the real zero of an unpublished package: factual words and the reason, visible and in the same row
     const source = rows(html, "source-only");
-    expect(source).toHaveLength(NATIVE_PLATFORMS.length);
-    for (const row of source) expect(row).toMatch(/<dd>Source checkout only<\/dd><dd class="[^"]*">[^<]+ is not published to [^<]+ yet; build it from a repository checkout\.<\/dd>/);
+    expect(source).toHaveLength(PLATFORMS.length);
+    for (const row of source) expect(row).toMatch(/<dd>Distribution unverified<\/dd><dd class="[^"]*">[^<]+ has no component-specific published artifact receipt; package publication and source availability are separate\.<\/dd>/);
     // 7. a published package says where
     for (const row of rows(html, "registry-published")) expect(row).toMatch(/<dd>On npm<span aria-hidden="true"[^>]*>\d+ \/ \d+<\/span><\/dd><dd class="[^"]*">\d+ of \d+ [^<]+ are published to npm\.<\/dd>/);
     expect(html).not.toMatch(/aria-valuenow/);

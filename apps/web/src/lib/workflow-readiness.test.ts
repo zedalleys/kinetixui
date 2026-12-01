@@ -29,7 +29,7 @@ import { levelFrom, skipIn } from "../../../../scripts/evidence-levels.mjs";
  */
 
 type Raw = Record<string, Partial<Record<Platform, Record<string, string[]>>>>;
-const RAW = verification.components as unknown as Raw;
+const RAW = verification.executedComponents as unknown as Raw;
 const DECLARED = manifest.components as unknown as Record<string, { platforms: string[] }>;
 const BLOCK_SOURCES = blocksManifest.blocks as unknown as Record<string, { sources: Partial<Record<Platform, string>> }>;
 const RAW_BLOCKS = verification.blocks as unknown as Record<string, { platforms: Record<Platform, BlockPlatformEvidence> }>;
@@ -162,8 +162,8 @@ describe("evidence levels: negative controls", () => {
     // receipt on Angular is compiled in CI but has no observed runtime; number-input there is runtime verified
     const r = readinessFor(w, "Angular", { components: ["number-input"], blocks: ["receipt"], iot: 0 });
     expect(r.weakestBlock).toBe(expectedBlock(RAW_BLOCKS.receipt!.platforms.Angular));
-    expect(r.weakestComponent).toBe("runtime");
-    expect(r.weakestBlock).toBe("build");
+    expect(r.weakestComponent).toBe("source");
+    expect(r.weakestBlock).toBe("source");
     expect(r.weakestImplemented).toBe(weakest([r.weakestBlock!, r.weakestComponent!])); // the overall floor counts both
   });
 
@@ -176,7 +176,7 @@ describe("evidence levels: negative controls", () => {
     expect(expectedBlock(half)).toBe("headless");
     expect(blockEvidenceNote(half)).toBe("Interaction observed in a browser; accessibility tested headless");
     expect(expectedBlock(block({}))).toBe("build");
-    expect(blockEvidenceNote(block({}))).toBe("No interaction or accessibility test");
+    expect(blockEvidenceNote(block({}))).toBe("No interaction or accessibility execution receipt");
     expect(expectedBlock(block({ build: [] }))).toBe("source");
     expect(expectedBlock({ level: "build" })).toBe("not-implemented"); // no source of its own, whatever it says
   });
@@ -184,14 +184,14 @@ describe("evidence levels: negative controls", () => {
   it("never lets a headless part ride up to a runtime floor, so the new rung cannot raise readiness", () => {
     const w = synthetic([{ title: "A", rows: [], status: "existing" }]);
     // on Angular, number-input was observed in a browser and badge only headless
-    expect(componentLevel("number-input", "Angular")).toBe("runtime");
-    expect(componentLevel("badge", "Angular")).toBe("headless");
+    expect(componentLevel("number-input", "Angular")).toBe("source");
+    expect(componentLevel("badge", "Angular")).toBe("source");
     const r = readinessFor(w, "Angular", { components: ["number-input", "badge"], blocks: [], iot: 0 });
-    expect(r.weakestComponent).toBe("headless");
-    expect(r.weakestRequired).toBe("headless");
+    expect(r.weakestComponent).toBe("source");
+    expect(r.weakestRequired).toBe("source");
     // and a block at build holds the overall floor at build, whatever its components reached
     const withBlock = readinessFor(w, "Angular", { components: ["number-input"], blocks: ["receipt"], iot: 0 });
-    expect(withBlock.weakestRequired).toBe("build");
+    expect(withBlock.weakestRequired).toBe("source");
     // every real floor is the minimum of its parts, read independently of the implementation
     for (const wf of WORKFLOWS)
       for (const x of workflowReadiness(wf)) {
@@ -203,7 +203,7 @@ describe("evidence levels: negative controls", () => {
 
   it("does not let a block borrow its components' evidence", () => {
     // order-summary composes number-input, which is runtime verified on Angular; the block itself is not
-    expect(componentLevel("number-input", "Angular")).toBe("runtime");
+    expect(componentLevel("number-input", "Angular")).toBe("source");
     expect(blockLevel("order-summary", "Angular")).toBe(expectedBlock(RAW_BLOCKS["order-summary"]!.platforms.Angular));
     expect(blockLevel("order-summary", "Angular")).not.toBe("runtime");
   });
@@ -275,18 +275,12 @@ describe("evidence levels: the real data", () => {
 });
 
 describe("component evidence notes", () => {
-  it("say where a component's tests ran, and match its tier", () => {
-    // React button: interaction in jsdom (Vitest), accessibility also in Chromium (a11y-browser)
-    const e = componentEvidence("button", "React");
-    expect(e.level).toBe(componentLevel("button", "React"));
-    expect(e.interaction!.every((r) => r.environment === "jsdom")).toBe(true);
-    expect(e.accessibility!.some((r) => r.environment === "chromium")).toBe(true);
-    expect(blockEvidenceNote(e)).toBe("Accessibility observed in a browser; interaction tested headless");
-    expect(e.level).toBe("headless");
-    // a native component's tests are headless, and the note says so; no native component is runtime verified
-    const flutter = Object.keys(verification.components).find((s) => componentLevel(s, "Flutter") === "headless")!;
-    expect(blockEvidenceNote(componentEvidence(flutter, "Flutter"))).toBe("Interaction and accessibility tested headless");
+  it("does not describe static coverage as executed component accessibility", () => {
+    const e=componentEvidence("button","React");
+    expect(e.level).toBe("source");
+    expect(e.interaction).toEqual([]);expect(e.accessibility).toEqual([]);
+    expect(blockEvidenceNote(e)).toBe("No interaction or accessibility execution receipt");
     for (const p of ["SwiftUI", "Compose", "Flutter"] as const)
-      for (const slug of Object.keys(verification.componentLevels)) expect(componentLevel(slug, p), `${slug} ${p}`).not.toBe("runtime");
+      for (const slug of Object.keys(verification.componentLevels)) expect(componentLevel(slug,p)).not.toBe("runtime");
   });
 });
