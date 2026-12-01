@@ -31,6 +31,10 @@ const ChartContext = React.createContext<ChartContextProps | null>(null);
  * Pressing one of these is what marks an inspection as keyboard-driven.
  */
 const ARROW_OR_ENTER = new Set(["ArrowLeft", "ArrowRight", "Enter"]);
+// The coalescing window for live-region publishing. 150 ms is below the ~200 ms
+// floor of deliberate repeated keypresses, so ordinary stepping is untouched,
+// while key-repeat (25-50 ms) collapses to its leading and final points.
+const ANNOUNCE_COALESCE_MS = 150;
 
 function useChart() {
   const context = React.useContext(ChartContext);
@@ -106,9 +110,45 @@ const ChartContainer = React.forwardRef<
   //
   // `setKeyboardDriven(false)` on an already-false state is a React bail-out, so
   // tracking the pointer costs no re-render on the common path.
+  //
+  // Publishing is COALESCED on a leading-plus-trailing window. A live region is
+  // read aloud, and `aria-live="polite"` queues rather than interrupts, so a user
+  // holding ArrowRight across a long axis would hear a backlog of points they had
+  // already left. Measured on a 40-point axis: a 20-press burst at 25 ms published
+  // all 21 points, one utterance each.
+  //
+  // Leading edge, not a plain debounce: the FIRST press after a pause still speaks
+  // immediately, because a deliberate single press must not feel delayed, and the
+  // trailing publish guarantees the point the user actually stopped on always
+  // arrives. Only superseded intermediate points are dropped. A traversal slower
+  // than the window is unaffected and still announces every point.
   const [announcement, setAnnouncement] = React.useState("");
   const [keyboardDriven, setKeyboardDriven] = React.useState(false);
-  const announce = React.useCallback((text: string) => setAnnouncement(text), []);
+  const lastPublishedAt = React.useRef(0);
+  const trailing = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const announce = React.useCallback((text: string) => {
+    if (trailing.current !== undefined) clearTimeout(trailing.current);
+    const now = Date.now();
+    if (now - lastPublishedAt.current >= ANNOUNCE_COALESCE_MS) {
+      lastPublishedAt.current = now;
+      setAnnouncement(text);
+      return;
+    }
+    trailing.current = setTimeout(() => {
+      trailing.current = undefined;
+      lastPublishedAt.current = Date.now();
+      setAnnouncement(text);
+    }, ANNOUNCE_COALESCE_MS);
+  }, []);
+  // A pending trailing publish must not outlive the chart: the mount/unmount leak
+  // arm counts one live region per cycle and a stray timer would set state after
+  // teardown.
+  React.useEffect(
+    () => () => {
+      if (trailing.current !== undefined) clearTimeout(trailing.current);
+    },
+    [],
+  );
 
   const chartContextValue = React.useMemo(() => ({ config, announce }), [config, announce]);
 

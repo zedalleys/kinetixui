@@ -63,7 +63,12 @@ beforeAll(() => {
   });
 });
 
-const settle = () => new Promise((r) => setTimeout(r, 60));
+// 60 ms was enough while publishing was synchronous. The live region now coalesces
+// on a 150 ms leading-plus-trailing window (chart.tsx, ANNOUNCE_COALESCE_MS), because
+// a 20-press burst at 25 ms was measured publishing all 21 points, one queued
+// utterance each. 220 ms clears that window with margin. Every assertion below is
+// unchanged: what moved is how long the instrument waits, not what it claims.
+const settle = () => new Promise((r) => setTimeout(r, 220));
 
 // Tue is a real 0 and Wed a missing reading: the two readings the announcement must not conflate.
 const readings = [
