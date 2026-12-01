@@ -169,10 +169,13 @@ function renderResults(res) {
     head.append(row);
     if (r.slug) head.append(text("p", "kx-card-description", r.slug));
     const body = text("div", "kx-card-content");
-    body.append(text("p", "why", `Matched because: ${explain(r, corpus)}`));
+    // With no query and no filter there is nothing to explain, and a bare "Matched because:" with an empty
+    // tail reads as a value that failed to load. The line appears only when it carries a reason.
+    const why = explain(r, corpus);
+    if (why) body.append(text("p", "why", `Matched because: ${why}`));
     body.append(platformLine(r));
     if (r.availability === "proposed") {
-      body.append(text("p", "why", "A roadmap proposal. Nothing is implemented, built, published or verified for it on any platform."));
+      body.append(text("p", "note", "A roadmap proposal. Nothing is implemented, built, published or verified for it on any platform."));
     }
     li.append(head, body);
     host.append(li);

@@ -80,6 +80,7 @@ const shownCount = () => page.textContent("#result-count");
 const cards = () => page.locator("#result-list > li").count();
 
 check("the harness renders with no page or console error", errors.length === 0, errors.join(" | ") || "none");
+check("the unfiltered view shows no empty explanation line", (await page.locator("#result-list .why").count()) === 0, `${await page.locator("#result-list .why").count()} explanation lines with nothing to explain`);
 check("the whole corpus is the default view", (await total()) === 226 && (await cards()) === 226, `${await total()} / ${await cards()} cards`);
 
 /* ---- the defect this harness exists to not repeat: a chip's number must be the grid it produces ---- */
@@ -92,6 +93,9 @@ const chipProbe = async (facet, label) => {
   await box.locator("input").uncheck();
   return { got, after };
 };
+await page.locator('fieldset[data-facet="industry"] .facet-option', { hasText: "Commerce" }).first().locator("input").check();
+check("a filtered result explains itself", (await page.locator("#result-list > li").first().locator(".why").textContent()).includes("Commerce"));
+await page.locator("#clear-all").click();
 for (const [facet, label] of [["industry", "Commerce"], ["industry", "IoT"], ["kind", "Block"], ["platform", "Angular"]]) {
   const { got, after } = await chipProbe(facet, label);
   check(`chip ${facet}/${label} promises exactly what it delivers`, got === after, `chip ${got}, grid ${after}`);
