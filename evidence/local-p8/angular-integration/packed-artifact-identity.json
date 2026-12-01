@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "source": "00c24a85813e5e1cbe1066c85e36643da3a9d488",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P8-integration/experiments/angular-integration-81c9eb1d69747492.tgz",
+  "tarSHA256": "81c9eb1d69747492dd2ea7a89f16db68be31fecc00fd039710169b17a219c944",
+  "consumers": [
+    {
+      "fixture": "p8-integration",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "692476001277993c973b60ad3836a6d70b8c9f02e6f4c73d2db9746bb8521c63",
+        "types/kinetixui-angular.d.ts": "82e9a4a238b14d6f34513b73ad803224e9189b78f855a152b0d14fda2c3ca579",
+        "styles.css": "b34df1ce76ef8501c4ba51ca61007863a304d03e33fe0e88f0ab1ec14d667e33"
+      }
+    }
+  ],
+  "scope": "One actual build/content-addressed package installed into one fresh exact-source seven-capability consumer after fixture contrast correction. Initial nine independent consumer regressions at the earlier fixture source remain separately retained; not publication or summed runtime totals."
+}

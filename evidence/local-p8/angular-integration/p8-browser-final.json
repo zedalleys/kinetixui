@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "source": "00c24a85813e5e1cbe1066c85e36643da3a9d488",
+  "cases": [
+    {
+      "id": "three-workspaces-seven-capabilities",
+      "result": "PASS"
+    },
+    {
+      "id": "supplied-file-date-and-reference-state",
+      "result": "PASS"
+    },
+    {
+      "id": "copy-feedback-and-cross-workspace-isolation",
+      "result": "PASS"
+    },
+    {
+      "id": "virtual-conversation-first-last-and-bound",
+      "result": "PASS"
+    },
+    {
+      "id": "keyed-conversation-focus-and-unrelated-updates",
+      "result": "PASS"
+    },
+    {
+      "id": "cross-workspace-keyboard-and-disabled",
+      "result": "PASS"
+    },
+    {
+      "id": "message-long-mixed-content-and-order",
+      "result": "PASS"
+    },
+    {
+      "id": "empty-and-error-workspace-states",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-logical-calendar-and-conversation",
+      "result": "PASS"
+    },
+    {
+      "id": "themes-responsive-200-percent",
+      "result": "PASS"
+    },
+    {
+      "id": "reduced-motion-and-automated-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 76,
+  "skips": 0,
+  "errors": [],
+  "measurements": [
+    {
+      "dir": "ltr",
+      "theme": "light",
+      "rootScale": 200,
+      "width": 360,
+      "rowHeight": 440
+    },
+    {
+      "dir": "ltr",
+      "theme": "dark",
+      "rootScale": 200,
+      "width": 360,
+      "rowHeight": 440
+    },
+    {
+      "dir": "rtl",
+      "theme": "light",
+      "rootScale": 200,
+      "width": 360,
+      "rowHeight": 440
+    },
+    {
+      "dir": "rtl",
+      "theme": "dark",
+      "rootScale": 200,
+      "width": 360,
+      "rowHeight": 440
+    }
+  ],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "Fresh installed content-addressed Angular package; strict direct ngc and production AOT; all seven capabilities in three synthetic application fixtures"
+  },
+  "limitations": [
+    "No network upload, reservation, message transport, specialist compliance or new public blocks",
+    "Clipboard outcomes use explicit deterministic adapter, not OS clipboard certification",
+    "Static fixed-height VirtualList requires caller-supplied sufficient row height; offscreen rows not simultaneously in accessibility DOM",
+    "DOM/keyboard/axe and root200%text scaling do not prove AT speech/device/browser zoom or continuous Button transition contrast"
+  ]
+}

@@ -1,4 +1,75 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/reference-code-build.receipt.json"
+    },
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/reference-code-browser.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/file-upload-build.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/file-upload-browser.receipt.json"
+    },
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/result-state-build.receipt.json"
+    },
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/result-state-browser.receipt.json"
+    },
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/pass-card-build.receipt.json"
+    },
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/pass-card-browser.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/calendar-build.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/calendar-browser.receipt.json"
+    },
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/message-bubble-build.receipt.json"
+    },
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/message-bubble-browser.receipt.json"
+    },
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/virtual-list-build.receipt.json"
+    },
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p8/angular-integration/virtual-list-browser.receipt.json"
+    }
+  ]
 }
