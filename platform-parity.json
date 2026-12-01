@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 80,
+    "Angular": 81,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -557,7 +557,8 @@
       "Flutter"
     ],
     "pass-card": [
-      "React"
+      "React",
+      "Angular"
     ],
     "password-input": [
       "React",
@@ -1089,10 +1090,6 @@
       }
     },
     "pass-card": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with an accessibilityLabel) composes the same pass; Apple Wallet passes are a separate PassKit concern."
@@ -1696,7 +1693,8 @@
       "Flutter": "experimental"
     },
     "pass-card": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "password-input": {
       "React": "experimental",
@@ -1937,7 +1935,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 80
+      "preview": 81
     },
     "SwiftUI": {
       "experimental": 90
@@ -2399,7 +2397,8 @@
       "Flutter": []
     },
     "pass-card": {
-      "React": []
+      "React": [],
+      "Angular": []
     },
     "password-input": {
       "React": [],

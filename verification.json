@@ -3152,6 +3152,17 @@
         ],
         "symbol": "PassCard",
         "proof": "local public export and implementation"
+      },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/pass-card.ts"
+        ],
+        "symbol": "KxPassCard",
+        "proof": "local public export and implementation"
       }
     },
     "password-input": {
@@ -5267,7 +5278,8 @@
       "Flutter": {}
     },
     "pass-card": {
-      "React": {}
+      "React": {},
+      "Angular": {}
     },
     "password-input": {
       "React": {},
@@ -5691,8 +5703,8 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 29,
-      "source": 80,
+      "not-implemented": 28,
+      "source": 81,
       "build": 0,
       "headless": 0,
       "runtime": 0
@@ -9001,7 +9013,8 @@
         "largeText": [
           "scripts/large-text.mjs:99-739"
         ]
-      }
+      },
+      "Angular": {}
     },
     "password-input": {
       "React": {
@@ -11538,7 +11551,7 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "source"
       },
       "SwiftUI": {
         "level": "not-implemented"
