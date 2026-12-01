@@ -37,9 +37,11 @@ import { cn } from "@/lib/utils";
  * alternating item on the start side aligns its text to the inline end, so
  * the layout mirrors under `dir="rtl"` without a direction prop.
  */
-export type TimelineStatus = "complete" | "current" | "pending" | "warning" | "error" | "neutral";
+export type TimelineStatus = "complete" | "current" | "pending" | "warning" | "error" | "neutral" | "skipped";
 
 export interface TimelineItem {
+  /** Stable event identity for reordered interactive events. */
+  id?: string;
   time?: React.ReactNode;
   title: React.ReactNode;
   content?: React.ReactNode;
@@ -67,6 +69,7 @@ const DEFAULT_STATUS_LABELS: Record<TimelineStatus, string> = {
   warning: "Needs attention",
   error: "Failed",
   neutral: "",
+  skipped: "Skipped",
 };
 
 /** Marker treatment per status: a distinct shape first, colour second. */
@@ -77,6 +80,7 @@ const MARKER: Record<TimelineStatus, string> = {
   warning: "bg-warning text-warning-foreground",
   error: "bg-destructive text-destructive-foreground",
   neutral: "bg-background",
+  skipped: "border border-dashed border-muted-foreground bg-background",
 };
 
 const GLYPH: Partial<Record<TimelineStatus, React.ReactNode>> = {
@@ -84,6 +88,7 @@ const GLYPH: Partial<Record<TimelineStatus, React.ReactNode>> = {
   warning: <AlertTriangle className="size-3" strokeWidth={2.5} />,
   error: <X className="size-3" strokeWidth={3} />,
   current: <span className="size-2 rounded-full bg-action" />,
+  skipped: <span aria-hidden>–</span>,
   neutral: <span className="size-2 rounded-full bg-muted-foreground" />,
 };
 
@@ -152,7 +157,7 @@ const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
           };
           if (!alternating) {
             return (
-              <li key={i} className="grid grid-cols-[auto_1fr] gap-x-3" {...itemProps}>
+              <li key={item.id ?? i} className="grid grid-cols-[auto_1fr] gap-x-3" {...itemProps}>
                 <Rail item={item} isLast={isLast} statusMode={statusMode} />
                 <Body item={item} align="start" spokenStatus={spoken(item)} />
               </li>
@@ -160,7 +165,7 @@ const Timeline = React.forwardRef<HTMLOListElement, TimelineProps>(
           }
           const onEndSide = i % 2 === 0;
           return (
-            <li key={i} className="grid grid-cols-[1fr_auto_1fr] gap-x-4" {...itemProps}>
+            <li key={item.id ?? i} className="grid grid-cols-[1fr_auto_1fr] gap-x-4" {...itemProps}>
               {onEndSide ? <div /> : <Body item={item} align="end" spokenStatus={spoken(item)} />}
               <Rail item={item} isLast={isLast} statusMode={statusMode} />
               {onEndSide ? <Body item={item} align="start" spokenStatus={spoken(item)} /> : <div />}
