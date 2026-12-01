@@ -38,6 +38,8 @@ export interface TimeSlot {
   label: string;
   /** The slot cannot be chosen. */
   unavailable?: boolean;
+  /** Supplied explanation; no availability calculation occurs here. */
+  unavailableReason?: string;
   /** A qualifier under the label — "2 left", "+SAR 15". */
   note?: string;
 }
@@ -59,6 +61,8 @@ export interface TimeSlotPickerProps
   timeZoneLabel?: React.ReactNode;
   /** Spoken after an unavailable slot's label. Default "Unavailable". */
   unavailableLabel?: string;
+  loadingMessage?: React.ReactNode;
+  errorMessage?: React.ReactNode;
 }
 
 const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Root>, TimeSlotPickerProps>(
@@ -70,11 +74,14 @@ const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
       emptyMessage = "No times are available.",
       timeZoneLabel,
       unavailableLabel = "Unavailable",
+      loadingMessage,
+      errorMessage,
       ...props
     },
     ref,
   ) => {
     const id = React.useId();
+    const slotRefs = React.useRef(new Map<string, HTMLButtonElement>());
     const labelId = `${id}-label`;
     const zoneId = `${id}-zone`;
     const hasAvailable = groups.some((g) => g.slots.some((s) => !s.unavailable));
@@ -91,6 +98,8 @@ const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
             </span>
           )}
         </div>
+        {loadingMessage && <p role="status">{loadingMessage}</p>}
+        {errorMessage && <p role="alert">{errorMessage}</p>}
         {hasAvailable ? (
           <RadioGroupPrimitive.Root
             ref={ref}
@@ -99,6 +108,9 @@ const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
             loop
             className="flex flex-col gap-4"
             {...props}
+            onValueChange={(value) => {
+              if (!loadingMessage && !errorMessage && groups.some(g => g.slots.some(s => s.value === value && !s.unavailable))) props.onValueChange?.(value);
+            }}
           >
             {groups.map((group, gi) => {
               const groupLabelId = `${id}-group-${gi}`;
@@ -119,7 +131,25 @@ const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
                       <RadioGroupPrimitive.Item
                         key={slot.value}
                         value={slot.value}
-                        disabled={slot.unavailable}
+                        ref={(node) => { if (node) slotRefs.current.set(slot.value, node); else slotRefs.current.delete(slot.value); }}
+                        onKeyDown={(event) => {
+                          if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+                          if (props.disabled || loadingMessage || errorMessage) return;
+                          const available = groups.flatMap(g => g.slots).filter(s => !s.unavailable);
+                          if (!available.length) return;
+                          const at = available.findIndex(s => s.value === slot.value);
+                          const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+                          const backward = event.key === 'ArrowUp' || event.key === (rtl ? 'ArrowRight' : 'ArrowLeft');
+                          const index = event.key === 'Home' ? 0 : event.key === 'End' ? available.length - 1 : (at + (backward ? -1 : 1) + available.length) % available.length;
+                          const target = available[index];
+                          if (!target) return;
+                          // Own this synchronous move: a short key press must not lose selection when a
+                          // dependency defers focus until after keyup. Stop its document key tracker too.
+                          event.preventDefault(); event.stopPropagation();
+                          slotRefs.current.get(target.value)?.focus();
+                          slotRefs.current.get(target.value)?.click();
+                        }}
+                        disabled={props.disabled || !!loadingMessage || !!errorMessage || slot.unavailable}
                         data-unavailable={slot.unavailable || undefined}
                         className={cn(
                           "group flex min-h-11 min-w-0 flex-col items-center justify-center rounded-md border border-muted-foreground/80 bg-background px-2 py-2 text-center text-foreground outline-none",
@@ -142,7 +172,7 @@ const TimeSlotPicker = React.forwardRef<React.ElementRef<typeof RadioGroupPrimit
                             {slot.note}
                           </span>
                         )}
-                        {slot.unavailable && <span className="sr-only">, {unavailableLabel}</span>}
+                        {slot.unavailable && <span className="text-body-sm">, {unavailableLabel}{slot.unavailableReason ? `: ${slot.unavailableReason}` : ""}</span>}
                       </RadioGroupPrimitive.Item>
                     ))}
                   </div>

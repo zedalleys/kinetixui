@@ -271,3 +271,5 @@ export type { KxVirtualItemContext, KxVirtualItemKey } from './lib/virtual-list'
 
 // Existing Table identity: native elements and its responsive container.
 export { KxTable, KxTableContainer, KxTableCaption, KxTableHeader, KxTableBody, KxTableFooter, KxTableRow, KxTableHead, KxTableCell } from './lib/table';
+
+export { KxTimeSlotPicker, type KxTimeSlot } from './lib/time-slot-picker';

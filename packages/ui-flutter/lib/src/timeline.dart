@@ -3,12 +3,29 @@ import 'package:flutter/material.dart';
 import 'app_text.dart';
 import 'theme.dart';
 
+enum KinetixTimelineStatus {
+  complete('Completed', '✓'),
+  current('Current', '◎'),
+  pending('Pending', '○'),
+  warning('Needs attention', '!'),
+  error('Failed', '×'),
+  neutral('', '•'),
+  skipped('Skipped', '–');
+
+  const KinetixTimelineStatus(this.label, this.glyph);
+  final String label;
+  final String glyph;
+}
+
 class KinetixTimelineItem {
-  const KinetixTimelineItem(this.title, {this.time, this.content});
+  const KinetixTimelineItem(this.title,
+      {this.time, this.content, this.status, this.statusLabel});
 
   final String title;
   final String? time;
   final String? content;
+  final KinetixTimelineStatus? status;
+  final String? statusLabel;
 }
 
 /// Mirrors `packages/ui/src/components/timeline.tsx`: ordered events down
@@ -19,16 +36,27 @@ class KinetixTimelineItem {
 /// connector genuinely stretch to fill the row here — no fixed-height
 /// fallback needed.
 class KinetixTimeline extends StatelessWidget {
-  const KinetixTimeline({super.key, required this.items, this.alternating = false});
+  const KinetixTimeline(
+      {super.key, required this.items, this.alternating = false});
 
   final List<KinetixTimelineItem> items;
   final bool alternating;
 
-  Widget _rail(BuildContext context, bool isLast) {
+  Widget _rail(
+      BuildContext context, bool isLast, KinetixTimelineStatus? status) {
     final c = KinetixTheme.of(context);
     return Column(
       children: [
-        Container(width: 10, height: 10, decoration: BoxDecoration(shape: BoxShape.circle, color: c.action)),
+        if (status != null)
+          ExcludeSemantics(
+              child: Text(status.glyph,
+                  style: AppText.labelMd.copyWith(color: c.foreground)))
+        else
+          Container(
+              width: 10,
+              height: 10,
+              decoration:
+                  BoxDecoration(shape: BoxShape.circle, color: c.action)),
         if (!isLast)
           Expanded(
             child: Container(
@@ -41,21 +69,30 @@ class KinetixTimeline extends StatelessWidget {
     );
   }
 
-  Widget _body(BuildContext context, KinetixTimelineItem item, CrossAxisAlignment align, TextAlign textAlign) {
+  Widget _body(BuildContext context, KinetixTimelineItem item,
+      CrossAxisAlignment align, TextAlign textAlign) {
     final c = KinetixTheme.of(context);
     return Column(
       crossAxisAlignment: align,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (item.status != null)
+          Text(item.statusLabel ?? item.status!.label,
+              style: AppText.labelSm.copyWith(color: c.foreground)),
         if (item.time != null)
-          Text(item.time!, textAlign: textAlign, style: AppText.labelSm.copyWith(color: c.mutedForeground)),
+          Text(item.time!,
+              textAlign: textAlign,
+              style: AppText.labelSm.copyWith(color: c.mutedForeground)),
         Text(
           item.title,
           textAlign: textAlign,
-          style: AppText.labelMd.copyWith(color: c.foreground, fontWeight: FontWeight.w500),
+          style: AppText.labelMd
+              .copyWith(color: c.foreground, fontWeight: FontWeight.w500),
         ),
         if (item.content != null)
-          Text(item.content!, textAlign: textAlign, style: AppText.bodySm.copyWith(color: c.mutedForeground)),
+          Text(item.content!,
+              textAlign: textAlign,
+              style: AppText.bodySm.copyWith(color: c.mutedForeground)),
       ],
     );
   }
@@ -72,12 +109,14 @@ class KinetixTimeline extends StatelessWidget {
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _rail(context, i == items.length - 1),
+                      _rail(context, i == items.length - 1, items[i].status),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Padding(
-                          padding: EdgeInsets.only(bottom: i == items.length - 1 ? 0 : 24),
-                          child: _body(context, items[i], CrossAxisAlignment.start, TextAlign.left),
+                          padding: EdgeInsets.only(
+                              bottom: i == items.length - 1 ? 0 : 24),
+                          child: _body(context, items[i],
+                              CrossAxisAlignment.start, TextAlign.start),
                         ),
                       ),
                     ],
@@ -89,16 +128,18 @@ class KinetixTimeline extends StatelessWidget {
                         child: i.isEven
                             ? const SizedBox.shrink()
                             : Align(
-                                alignment: Alignment.topRight,
-                                child: _body(context, items[i], CrossAxisAlignment.end, TextAlign.right),
+                                alignment: AlignmentDirectional.topEnd,
+                                child: _body(context, items[i],
+                                    CrossAxisAlignment.end, TextAlign.end),
                               ),
                       ),
                       const SizedBox(width: 16),
-                      _rail(context, i == items.length - 1),
+                      _rail(context, i == items.length - 1, items[i].status),
                       const SizedBox(width: 16),
                       Expanded(
                         child: i.isEven
-                            ? _body(context, items[i], CrossAxisAlignment.start, TextAlign.left)
+                            ? _body(context, items[i], CrossAxisAlignment.start,
+                                TextAlign.start)
                             : const SizedBox.shrink(),
                       ),
                     ],

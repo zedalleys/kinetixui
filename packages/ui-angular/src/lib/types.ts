@@ -53,4 +53,4 @@ export type KxDescriptionListLayout = 'row' | 'stacked';
 export type KxImageRatio = '1:1' | '3:2' | '4:3' | '3:4' | '3:1' | '16:9';
 
 /** A marker tone on a Timeline item. */
-export type KxTimelineStatus = 'default' | 'active' | 'success' | 'error';
+export type KxTimelineStatus = 'default' | 'active' | 'success' | 'error' | 'complete' | 'current' | 'pending' | 'warning' | 'neutral' | 'skipped';

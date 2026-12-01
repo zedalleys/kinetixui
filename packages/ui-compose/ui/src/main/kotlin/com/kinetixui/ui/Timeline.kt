@@ -27,6 +27,10 @@ import androidx.compose.ui.unit.sp
  * as [KinetixStepper]'s vertical orientation — Compose has no cheap
  * equivalent for React's `flex-1 self-stretch` without a custom layout.
  */
+enum class KinetixTimelineStatus(val label: String, val glyph: String) {
+    Complete("Completed", "✓"), Current("Current", "◎"), Pending("Pending", "○"), Warning("Needs attention", "!"), Error("Failed", "×"), Neutral("", "•"), Skipped("Skipped", "–")
+}
+
 data class KinetixTimelineItem(
     val title: String,
     val time: String? = null,
@@ -34,8 +38,16 @@ data class KinetixTimelineItem(
 )
 
 @Composable
+fun KinetixTimeline(items: List<KinetixTimelineItem>, modifier: Modifier = Modifier, alternating: Boolean = false) {
+    KinetixTimeline(items, emptyMap(), emptyMap(), modifier, alternating)
+}
+
+/** Additive overload preserves the old JVM descriptor and item data-class ABI. Keys are source indices. */
+@Composable
 fun KinetixTimeline(
     items: List<KinetixTimelineItem>,
+    statuses: Map<Int, KinetixTimelineStatus>,
+    statusLabels: Map<Int, String> = emptyMap(),
     modifier: Modifier = Modifier,
     alternating: Boolean = false,
 ) {
@@ -44,30 +56,30 @@ fun KinetixTimeline(
             val isLast = i == items.lastIndex
             if (!alternating) {
                 Row {
-                    TimelineRail(isLast)
+                    TimelineRail(isLast, statuses[i])
                     Column(
                         modifier = Modifier.padding(
                             start = dimensionResource(R.dimen.spacing_3),
                             bottom = if (!isLast) dimensionResource(R.dimen.spacing_6) else 0.dp,
                         ),
                     ) {
-                        TimelineBody(item, Alignment.Start)
+                        TimelineBody(item, Alignment.Start, statuses[i], statusLabels[i])
                     }
                 }
             } else {
                 val onRight = i % 2 == 0
                 Row(verticalAlignment = Alignment.Top) {
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.TopEnd) {
-                        if (!onRight) TimelineBody(item, Alignment.End)
+                        if (!onRight) TimelineBody(item, Alignment.End, statuses[i], statusLabels[i])
                     }
-                    TimelineRail(isLast)
+                    TimelineRail(isLast, statuses[i])
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .padding(start = dimensionResource(R.dimen.spacing_4)),
                         contentAlignment = Alignment.TopStart,
                     ) {
-                        if (onRight) TimelineBody(item, Alignment.Start)
+                        if (onRight) TimelineBody(item, Alignment.Start, statuses[i], statusLabels[i])
                     }
                 }
             }
@@ -76,11 +88,11 @@ fun KinetixTimeline(
 }
 
 @Composable
-private fun TimelineRail(isLast: Boolean) {
+private fun TimelineRail(isLast: Boolean, status: KinetixTimelineStatus?) {
     val colors = KinetixColorScheme.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         // dot size (10dp) isn't on the shared spacing scale — same call as KinetixBadge.
-        Box(modifier = Modifier.size(10.dp).background(colors.action, CircleShape))
+        if (status != null) Text(status.glyph, color = colors.foreground) else Box(modifier = Modifier.size(10.dp).background(colors.action, CircleShape))
         if (!isLast) {
             Box(
                 modifier = Modifier
@@ -94,9 +106,10 @@ private fun TimelineRail(isLast: Boolean) {
 }
 
 @Composable
-private fun TimelineBody(item: KinetixTimelineItem, horizontalAlignment: Alignment.Horizontal) {
+private fun TimelineBody(item: KinetixTimelineItem, horizontalAlignment: Alignment.Horizontal, status: KinetixTimelineStatus?, statusLabel: String?) {
     val colors = KinetixColorScheme.current
     Column(horizontalAlignment = horizontalAlignment) {
+        if (status != null) Text(statusLabel ?: status.label, color = colors.foreground)
         if (item.time != null) {
             Text(text = item.time, color = colors.mutedForeground, fontSize = dimensionResource(R.dimen.font_size_label_sm).value.sp)
         }

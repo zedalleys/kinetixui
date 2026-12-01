@@ -11,15 +11,34 @@
 
 import SwiftUI
 
+public enum KinetixTimelineStatus: String, CaseIterable {
+    case complete, current, pending, warning, error, neutral, skipped
+    public var label: String { switch self {
+    case .complete: return "Completed"; case .current: return "Current"; case .pending: return "Pending"
+    case .warning: return "Needs attention"; case .error: return "Failed"; case .neutral: return ""; case .skipped: return "Skipped"
+    } }
+    public var glyph: String { switch self {
+    case .complete: return "✓"; case .current: return "◎"; case .pending: return "○"
+    case .warning: return "!"; case .error: return "×"; case .neutral: return "•"; case .skipped: return "–"
+    } }
+}
 public struct KinetixTimelineItem {
     public let title: String
     public let time: String?
     public let content: String?
+    public let status: KinetixTimelineStatus?
+    public let statusLabel: String?
 
     public init(title: String, time: String? = nil, content: String? = nil) {
+        self.init(title: title, time: time, content: content, status: nil, statusLabel: nil)
+    }
+
+    public init(title: String, time: String? = nil, content: String? = nil, status: KinetixTimelineStatus?, statusLabel: String? = nil) {
         self.title = title
         self.time = time
         self.content = content
+        self.status = status
+        self.statusLabel = statusLabel
     }
 }
 
@@ -48,9 +67,11 @@ public struct KinetixTimeline: View {
     }
 
     @ViewBuilder
-    private func rail(isLast: Bool) -> some View {
+    private func rail(isLast: Bool, status: KinetixTimelineStatus?) -> some View {
         VStack(spacing: 4) {
-            Circle().fill(colors.action).frame(width: 10, height: 10)
+            if let status {
+                Text(status.glyph).font(.kinetixLabelMd).foregroundStyle(colors.foreground).accessibilityHidden(true)
+            } else { Circle().fill(colors.action).frame(width: 10, height: 10).accessibilityHidden(true) }
             if !isLast {
                 Rectangle()
                     .fill(colors.border)
@@ -66,6 +87,9 @@ public struct KinetixTimeline: View {
             if let time = item.time {
                 Text(time).font(.kinetixLabelSm).foregroundStyle(colors.mutedForeground)
             }
+            if let status = item.status {
+                Text(item.statusLabel ?? status.label).font(.kinetixLabelSm).foregroundStyle(colors.foreground)
+            }
             Text(item.title).font(.kinetixLabelMd.weight(.medium)).foregroundStyle(colors.foreground)
             if let content = item.content {
                 Text(content).font(.kinetixBodySm).foregroundStyle(colors.mutedForeground)
@@ -76,7 +100,7 @@ public struct KinetixTimeline: View {
     @ViewBuilder
     private func row(idx: Int, item: KinetixTimelineItem, isLast: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            rail(isLast: isLast)
+            rail(isLast: isLast, status: item.status)
             body(item, alignment: .leading)
                 .padding(.bottom, isLast ? 0 : 24)
         }
@@ -91,7 +115,7 @@ public struct KinetixTimeline: View {
             } else {
                 body(item, alignment: .trailing).frame(maxWidth: .infinity, alignment: .trailing)
             }
-            rail(isLast: isLast)
+            rail(isLast: isLast, status: item.status)
             if onRight {
                 body(item, alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
             } else {

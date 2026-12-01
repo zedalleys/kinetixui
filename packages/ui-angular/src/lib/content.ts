@@ -685,21 +685,27 @@ export class KxTimeline {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="kx-timeline__marker" [class]="'kx-timeline__marker--' + status()" aria-hidden="true">
-      <ng-content select="[kxTimelineIcon]" />
+      {{ glyph() }}<ng-content select="[kxTimelineIcon]" />
     </span>
     <span class="kx-timeline__content">
-      <span class="kx-timeline__title">{{ title() }}</span>
+      <span class="kx-timeline__title"><span class="kx-sr-only">{{ spokenStatus() ? spokenStatus() + ", " : "" }}</span>{{ title() }}</span>
       @if (description()) {
         <span class="kx-timeline__description">{{ description() }}</span>
       }
       <ng-content />
     </span>
   `,
-  host: { class: 'kx-timeline__item' },
+  host: { class: 'kx-timeline__item', '[attr.aria-current]': "status() === 'current' || status() === 'active' ? 'step' : null" },
 })
 export class KxTimelineItem {
+  readonly statusLabel = input<string | undefined>(undefined);
+  spokenStatus(): string {
+    return this.statusLabel() ?? ({default:'',neutral:'',active:'Current',current:'Current',success:'Completed',complete:'Completed',error:'Failed',pending:'Pending',warning:'Needs attention',skipped:'Skipped'} as Record<string,string>)[this.status()] ?? '';
+  }
+  glyph(): string { return ({success:'✓',complete:'✓',active:'◎',current:'◎',pending:'○',warning:'!',error:'×',skipped:'–'} as Record<string,string>)[this.status()] ?? '•'; }
+
   readonly title = input.required<string>();
   readonly description = input<string | undefined>(undefined);
-  readonly status = input<KxTimelineStatus>('default');
+  readonly status = input<KxTimelineStatus | 'complete' | 'current' | 'pending' | 'warning' | 'neutral' | 'skipped'>('default');
 }
 
