@@ -1692,7 +1692,7 @@ label.kx-rating__item { cursor: pointer; }
 }
 /* clip, not hidden: the height must clip while it animates, but a focus ring on content flush with the edge
    (4px: --shadow-focus's outer spread) must not be cut */
-.kx-disclosure__body { min-block-size: 0; overflow: clip; overflow-clip-margin: 4px; }
+.kx-disclosure__body { min-inline-size: 0; min-block-size: 0; overflow: clip; overflow-clip-margin: 4px; }
 
 /* ── accordion ──────────────────────────────────────────────────────────── */
 /* Items are divided, not boxed: one rule between them, no border around the whole, no shadow. */
