@@ -1,0 +1,4 @@
+# Local Flutter tool outputs; dependency snapshot retained with engineering evidence.
+.dart_tool/
+build/
+pubspec.lock
