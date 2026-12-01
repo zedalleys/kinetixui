@@ -251,3 +251,6 @@ export { KxResizableHandle, KxResizablePanel, KxResizablePanelGroup } from './li
 export { KxCarousel, KxCarouselContent, KxCarouselItem, KxCarouselNext, KxCarouselPrevious } from './lib/carousel';
 export { KxComparisonSlider } from './lib/comparison-slider';
 export { KxReferenceCode } from './lib/reference-code';
+
+export { KxFileUpload, formatFileSize } from './lib/file-upload';
+export type { KxUploadFile, KxFileUploadLabels } from './lib/file-upload';
