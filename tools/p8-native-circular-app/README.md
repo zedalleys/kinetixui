@@ -1,0 +1,3 @@
+# P8 CircularProgress native acceptance fixture
+
+Based on P7 CircularProgress effa873502878d201cfba0311cfc70b1a216b520. Production source is unchanged. Synthetic records only. No services, uploads, storage, AT activation or physical-device acceptance. Native integration_test target records actual rendered pixel/semantic/geometry/lifecycle evidence on the existing installed read-only emulator. The lib/main.dart target is a separate owner-operated manual acceptance fixture. Build with installed Flutter and offline Gradle; do not install or upgrade toolchains. Tracked wrapper mode is preserved: invoke via sh ./gradlew. Do not commit local.properties, signing keys, caches or build outputs.
