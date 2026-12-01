@@ -16,6 +16,8 @@ class KinetixCircularProgress extends StatelessWidget {
     this.strokeWidth = 4,
     this.showValue = false,
     this.label,
+    this.semanticLabel = 'Progress',
+    this.unavailableLabel = 'Unavailable',
   });
 
   final double value;
@@ -24,12 +26,21 @@ class KinetixCircularProgress extends StatelessWidget {
   final bool showValue;
   final String? label;
 
+  /// Localized context for the supplied percentage; no task completion authority.
+  final String semanticLabel;
+  final String unavailableLabel;
+
   @override
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
-    final double fraction = (value / 100).clamp(0.0, 1.0);
+    final available = value.isFinite;
+    final double percentage = available ? value.clamp(0.0, 100.0) : 0;
+    final fraction = percentage / 100;
+    final percentageText = percentage == percentage.roundToDouble()
+        ? percentage.toInt().toString()
+        : percentage.toString();
 
-    return SizedBox(
+    final ring = SizedBox(
       width: size,
       height: size,
       child: Stack(
@@ -44,13 +55,30 @@ class KinetixCircularProgress extends StatelessWidget {
               strokeWidth: strokeWidth,
             ),
           ),
-          if (showValue || label != null)
+          if ((showValue && available) || label != null)
             Text(
               label ?? '${(fraction * 100).round()}%',
               style: AppText.labelMd.copyWith(color: c.foreground),
             ),
         ],
       ),
+    );
+    return Semantics(
+      container: true,
+      label: semanticLabel,
+      value: available ? '$percentageText%' : unavailableLabel,
+      excludeSemantics: true,
+      child: available
+          ? ring
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ring,
+                const SizedBox(height: 4),
+                Text(unavailableLabel,
+                    style: AppText.labelSm.copyWith(color: c.mutedForeground))
+              ],
+            ),
     );
   }
 }
@@ -91,5 +119,6 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(_RingPainter oldDelegate) =>
       oldDelegate.fraction != fraction ||
       oldDelegate.indicator != indicator ||
-      oldDelegate.track != track;
+      oldDelegate.track != track ||
+      oldDelegate.strokeWidth != strokeWidth;
 }

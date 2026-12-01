@@ -274,3 +274,7 @@ analyze` + `flutter test`, path-filtered to `packages/ui-flutter/**` +
 `tokens/**` + `style-dictionary/**`) is the sole compiler feedback.
 `flutter analyze` here is fatal on `info`-level lints, not just
 errors/warnings.
+
+## Local P7 CircularProgress correctness candidate
+
+`KinetixCircularProgress` remains a read-only supplied percentage. Finite values retain0–100clamping and existing visible-label rounding; accessible percentages preserve fractional values. Optional `semanticLabel`/`unavailableLabel` let the product supply localized context. Nonfinite values draw no completed arc and show/announce unavailable, rather than inventing0% or100%. Caller-supplied `label` is still supplied display content, not completion authority. Stroke-width changes now repaint. Static rendering adds no animation or automatic per-tick live announcements. Indeterminate animation is outside this existing required-double contract. This is local engineering, not native AT/device certification or publication.
