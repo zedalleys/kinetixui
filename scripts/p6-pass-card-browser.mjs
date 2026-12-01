@@ -37,6 +37,7 @@ try{
   await set({value:'طلب-ABC / ٠١ ☀️'});ensure(await caption().textContent()==='طلب-ABC / ٠١ ☀️','unicode-reference-preserved');
   ensure(await caption().locator('bdi').getAttribute('dir')==='auto','reference-direction-isolation');
  });
+ await test('projection-and-ownership',async()=>{ensure(await page.locator('#rich figcaption strong').textContent()==='provided','rich-caption-projected');ensure(await page.locator('#owner').getAttribute('aria-labelledby')==='outer-title','outer-owned-title');ensure(await page.locator('#nested').getAttribute('aria-labelledby')==='inner-title','inner-owned-title');await set({showOuter:false});ensure(await page.locator('#owner').getAttribute('aria-labelledby')===null,'nested-title-not-borrowed');ensure(await page.locator('#nested').getAttribute('aria-labelledby')==='inner-title','nested-label-preserved');});
  await test('supplied-code-visual',async()=>{
   ensure(await code().locator('.kx-pass-card__visual').evaluate(e=>getComputedStyle(e).filter)==='none','code-not-inverted');
   const original=await code().locator('svg').getAttribute('viewBox');

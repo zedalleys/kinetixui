@@ -160,3 +160,9 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### PassCard: supplied pass presentation
+
+Use `article[kxPassCard]`, `h2`–`h6[kxPassCardTitle]`, header/description/fields/divider/footer parts and the native `div[kxPassCardField]` and `figure[kxPassCardCode]` components. One existing catalogue identity covers these composition helpers. A real heading determines the document outline (the usual equivalent of the React default is `h3`). The first title owned by that article names it; an explicit `aria-label` overrides the title. Nested articles do not borrow each other's titles. Supply a title or explicit name.
+
+Fields use native `dl > div > dt/dd`. Project exact text, `time`, links and native buttons; no business state is copied internally. A code is a caller-supplied visual marked `kxPassCardVisual`, with a required `label` and optional string/number `value`, including zero. For rich readable content, project a native `figcaption` instead of using `value`; do not supply both. Code media keeps its supplied colors/quiet zone in dark themes. This component does not encode/decode codes, determine expiry/validity, authorize admission or establish security/compliance. Static presentation adds no animation or network/storage dependency.
