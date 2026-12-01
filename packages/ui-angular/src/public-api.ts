@@ -262,3 +262,6 @@ export { KxPassCard, KxPassCardHeader, KxPassCardTitle, KxPassCardDescription, K
 // Existing Calendar identity: controlled Gregorian civil-date foundation.
 export { KxCalendar } from './lib/calendar';
 export type { KxCivilDate, KxCalendarMonth, KxCalendarLabels } from './lib/calendar';
+
+export { KxMessageBubble, KxTypingIndicator } from './lib/message-bubble';
+export type { KxMessageVariant, KxMessageStatus, KxMessageStatusLabels } from './lib/message-bubble';
