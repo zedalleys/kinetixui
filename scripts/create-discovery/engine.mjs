@@ -1,0 +1,298 @@
+/**
+ * engine.mjs — a pure, dependency-free search and facet engine over the normalised discovery corpus.
+ *
+ * Pure in the strict sense: no I/O, no clock, no randomness, no module state. `search(corpus, query)` is a
+ * function of its two arguments alone, so the same query always returns the same ordering — ranking is a
+ * product contract here, not an incidental property of the data's insertion order.
+ *
+ * Four decisions worth knowing before reading the code:
+ *
+ * 1. A FACET COUNT IS COMPUTED WITH THE OTHER FACETS APPLIED. The count beside "Commerce" is the number of
+ *    results you would get by clicking it, given everything already selected. The alternative — a count over
+ *    the whole corpus — is what `/components` ships today: two business chips both read `11` above a grid of
+ *    one, because `BUSINESS_COUNT` is memoised on `[facets]` and never narrowed. `countsMatchResults` in the
+ *    test suite asserts the property directly for every option of every facet.
+ *
+ * 2. AN UNKNOWN FACET VALUE MATCHES NOTHING; IT IS NOT IGNORED. Ignoring it silently widens the result set
+ *    and the reader cannot tell. Every unknown name or value is also reported in `diagnostics`.
+ *
+ * 3. A FACET WITH NO CANONICAL SOURCE IS REFUSED BY NAME. `pageType` and `device` are the two a Create
+ *    Studio user asks for first; neither exists in any canonical artifact, so the engine returns
+ *    `facet-unavailable` with the reason instead of approximating one.
+ *
+ * 4. EVERY RESULT CARRIES ITS OWN REASONS. `matches` lists the field, the namespace, the value and the
+ *    weight behind each contribution, so a reader can see why a payments component surfaced under
+ *    agriculture (a shared roadmap row) rather than inferring industry coverage that nobody declared.
+ */
+
+/** Facets the engine supports, and how a value is read off an entity. Nothing else is filterable. */
+export const FACETS = {
+  industry: { vocab: "industry", of: (e) => e.business.industry },
+  businessFunction: { vocab: "businessFunction", of: (e) => e.business.businessFunction },
+  workflow: { vocab: "workflow", of: (e) => e.business.workflow },
+  platform: { vocab: "platform", of: (e) => e.platforms },
+  platformFamily: { vocab: "platformFamily", of: (e, c) => [...new Set(e.platforms.map((p) => c.platformFamily[p]).filter(Boolean))] },
+  kind: { vocab: "kind", of: (e) => [e.kind] },
+  componentCategory: { vocab: "componentCategory", of: (e) => (e.category?.ns === "componentCategory" ? [e.category.id] : []) },
+  blockCategory: { vocab: "blockCategory", of: (e) => (e.category?.ns === "blockCategory" ? [e.category.id] : []) },
+  availability: { vocab: "availability", of: (e) => [e.availability] },
+  publishedOn: { vocab: "platform", of: (e) => Object.keys(e.evidence).filter((p) => (e.evidence[p].kinds?.published ?? 0) > 0) },
+  accessibilityEvidenceOn: { vocab: "platform", of: (e) => Object.keys(e.evidence).filter((p) => (e.evidence[p].kinds?.accessibility ?? 0) > 0) },
+};
+
+/** verification.json's own ordering, lowest first. `evidenceLevelAtLeast` is read against it. */
+export const EVIDENCE_LEVELS = ["not-implemented", "source", "build", "headless", "runtime"];
+
+/**
+ * The six capability states the product must keep apart, and how each is established. `integrated` is read
+ * from the corpus rather than inferred: a candidate that lives only in an open pull request is implemented
+ * but NOT integrated, and no amount of local test evidence changes that.
+ */
+export function capabilityState(entity, platform) {
+  const ev = entity.evidence?.[platform];
+  return {
+    registered: true,
+    proposed: entity.availability === "proposed",
+    implementedLocally: entity.availability === "implemented",
+    integrated: entity.integrated === true,
+    published: (ev?.kinds?.published ?? 0) > 0,
+    verifiedPlatformSupport: ev ? ev.level : "not-implemented",
+    declaredPlatform: entity.platforms.includes(platform),
+  };
+}
+
+const WEIGHTS = { slug: 6, title: 5, roadmapRow: 4, description: 3, category: 2, industry: 2, businessFunction: 2, workflow: 2 };
+
+export const tokenize = (s) =>
+  String(s ?? "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
+/** The searchable text of an entity, per field, with the vocabulary labels resolved. Field order is fixed. */
+function fieldsOf(entity, corpus) {
+  const label = (v, id) => corpus.vocab[v].find((x) => x.id === id)?.label ?? id;
+  const f = [];
+  if (entity.slug) f.push({ field: "slug", value: entity.slug });
+  f.push({ field: "title", value: entity.title });
+  if (entity.roadmap?.row) f.push({ field: "roadmapRow", value: entity.roadmap.row });
+  if (entity.description) f.push({ field: "description", value: entity.description });
+  if (entity.category) f.push({ field: "category", value: entity.category.id, ns: entity.category.ns });
+  for (const id of entity.business.industry) f.push({ field: "industry", value: label("industry", id), ns: "industry", id });
+  for (const id of entity.business.businessFunction) f.push({ field: "businessFunction", value: label("businessFunction", id), ns: "businessFunction", id });
+  for (const id of entity.business.workflow) f.push({ field: "workflow", value: label("workflow", id), ns: "workflow", id });
+  return f;
+}
+
+/** Index the corpus once. Throws on a duplicate key: a duplicate result is a data defect, not a UI problem. */
+export function indexCorpus(corpus) {
+  const seen = new Set();
+  const entries = corpus.entities.map((entity) => {
+    if (seen.has(entity.key)) throw new Error(`duplicate entity key: ${entity.key}`);
+    seen.add(entity.key);
+    const fields = fieldsOf(entity, corpus).map((f) => ({ ...f, tokens: tokenize(f.value) }));
+    return { entity, fields };
+  });
+  return { corpus, entries };
+}
+
+function keywordMatch(entry, tokens) {
+  if (!tokens.length) return { ok: true, score: 0, matches: [] };
+  const matches = [];
+  let score = 0;
+  for (const token of tokens) {
+    let best = null;
+    for (const f of entry.fields) {
+      const exact = f.tokens.includes(token);
+      const prefix = !exact && f.tokens.some((t) => t.startsWith(token));
+      if (!exact && !prefix) continue;
+      const w = (WEIGHTS[f.field] ?? 1) * (exact ? 2 : 1);
+      if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, value: f.value, kind: exact ? "exact" : "prefix", weight: w };
+    }
+    if (!best) return { ok: false, score: 0, matches: [] }; // every token must land somewhere
+    score += best.weight;
+    matches.push(best);
+  }
+  return { ok: true, score, matches };
+}
+
+function facetMatch(entry, corpus, facets) {
+  const matches = [];
+  for (const [name, values] of Object.entries(facets)) {
+    if (!values?.length) continue;
+    const spec = FACETS[name];
+    const have = spec.of(entry.entity, corpus);
+    const hit = values.filter((v) => have.includes(v));
+    if (!hit.length) return null;
+    for (const v of hit) matches.push({ reason: "facet", facet: name, value: v, weight: 0 });
+  }
+  return matches;
+}
+
+function evidenceMatch(entry, rule) {
+  if (!rule) return [];
+  const ev = entry.entity.evidence?.[rule.platform];
+  const level = ev?.level ?? "not-implemented";
+  if (EVIDENCE_LEVELS.indexOf(level) < EVIDENCE_LEVELS.indexOf(rule.level)) return null;
+  return [{ reason: "evidence", facet: "evidenceLevelAtLeast", value: `${rule.platform}:${level}`, weight: 0 }];
+}
+
+/** Normalise and validate a query. Unknown names, unknown values and unavailable facets are all reported. */
+export function normaliseQuery(corpus, query = {}) {
+  const diagnostics = [];
+  const facets = {};
+  let impossible = false;
+
+  for (const [name, raw] of Object.entries(query.facets ?? {})) {
+    const values = (Array.isArray(raw) ? raw : [raw]).filter((v) => v !== undefined && v !== null && v !== "");
+    if (!values.length) continue;
+    if (corpus.unavailableFacets?.[name]) {
+      diagnostics.push({ code: "facet-unavailable", facet: name, reason: corpus.unavailableFacets[name] });
+      impossible = true;
+      continue;
+    }
+    const spec = FACETS[name];
+    if (!spec) {
+      diagnostics.push({ code: "unknown-facet", facet: name, supported: Object.keys(FACETS) });
+      impossible = true;
+      continue;
+    }
+    const known = new Set(corpus.vocab[spec.vocab].map((o) => o.id));
+    const good = values.filter((v) => known.has(v));
+    for (const v of values.filter((v) => !known.has(v))) diagnostics.push({ code: "unknown-facet-value", facet: name, value: v });
+    if (!good.length) {
+      // Every value was unknown. Dropping the facet would silently widen the result set, so it stands and matches nothing.
+      impossible = true;
+      continue;
+    }
+    facets[name] = [...new Set(good)].sort();
+  }
+
+  let evidenceRule = null;
+  if (query.evidenceLevelAtLeast) {
+    const { platform, level } = query.evidenceLevelAtLeast;
+    const knownPlatform = corpus.vocab.platform.some((p) => p.id === platform);
+    if (!knownPlatform) {
+      diagnostics.push({ code: "unknown-facet-value", facet: "evidenceLevelAtLeast", value: String(platform) });
+      impossible = true;
+    } else if (!EVIDENCE_LEVELS.includes(level)) {
+      diagnostics.push({ code: "unknown-evidence-level", value: String(level), supported: EVIDENCE_LEVELS });
+      impossible = true;
+    } else evidenceRule = { platform, level };
+  }
+
+  const tokens = tokenize(query.q);
+  return { q: query.q ?? "", tokens, facets, evidenceRule, impossible, diagnostics, limit: query.limit ?? null, offset: query.offset ?? 0 };
+}
+
+function matchAll(index, nq, { skipFacet } = {}) {
+  const out = [];
+  const facets = skipFacet ? Object.fromEntries(Object.entries(nq.facets).filter(([k]) => k !== skipFacet)) : nq.facets;
+  for (const entry of index.entries) {
+    const kw = keywordMatch(entry, nq.tokens);
+    if (!kw.ok) continue;
+    const fm = facetMatch(entry, index.corpus, facets);
+    if (!fm) continue;
+    const em = skipFacet === "evidenceLevelAtLeast" ? [] : evidenceMatch(entry, nq.evidenceRule);
+    if (!em) continue;
+    out.push({ entry, score: kw.score, matches: [...kw.matches, ...fm, ...em] });
+  }
+  return out;
+}
+
+/**
+ * Deterministic order: score descending, then what you can install before what is only proposed, then the
+ * unique entity key ascending. The last key is total, so the ordering never depends on corpus order.
+ */
+const AVAILABILITY_RANK = { implemented: 0, proposed: 1 };
+const byRank = (a, b) =>
+  b.score - a.score ||
+  AVAILABILITY_RANK[a.entry.entity.availability] - AVAILABILITY_RANK[b.entry.entity.availability] ||
+  (a.entry.entity.key < b.entry.entity.key ? -1 : a.entry.entity.key > b.entry.entity.key ? 1 : 0);
+
+export function search(corpus, query = {}, prebuilt = null) {
+  const index = prebuilt ?? indexCorpus(corpus);
+  const nq = normaliseQuery(corpus, query);
+
+  if (nq.impossible) {
+    return { total: 0, results: [], facetCounts: emptyCounts(corpus), relaxations: [], diagnostics: nq.diagnostics, query: nq };
+  }
+
+  const hits = matchAll(index, nq).sort(byRank);
+  const sliced = nq.limit === null ? hits.slice(nq.offset) : hits.slice(nq.offset, nq.offset + nq.limit);
+
+  return {
+    total: hits.length,
+    results: sliced.map((h) => ({
+      key: h.entry.entity.key,
+      kind: h.entry.entity.kind,
+      slug: h.entry.entity.slug,
+      title: h.entry.entity.title,
+      availability: h.entry.entity.availability,
+      integrated: h.entry.entity.integrated,
+      platforms: h.entry.entity.platforms,
+      category: h.entry.entity.category,
+      lifecycle: h.entry.entity.lifecycle,
+      roadmap: h.entry.entity.roadmap,
+      business: h.entry.entity.business,
+      evidence: h.entry.entity.evidence,
+      score: h.score,
+      matches: h.matches,
+    })),
+    facetCounts: facetCounts(index, nq),
+    relaxations: hits.length ? [] : relaxations(index, nq),
+    diagnostics: nq.diagnostics,
+    query: nq,
+  };
+}
+
+function emptyCounts(corpus) {
+  return Object.fromEntries(Object.keys(FACETS).map((name) => [name, corpus.vocab[FACETS[name].vocab].map((o) => ({ ...o, count: 0 }))]));
+}
+
+/**
+ * For each facet, the count each option would yield WITH the other facets still applied — the number the
+ * reader is about to click. An option already selected reports the current result count for that option.
+ */
+export function facetCounts(index, nq) {
+  const out = {};
+  for (const [name, spec] of Object.entries(FACETS)) {
+    const pool = matchAll(index, nq, { skipFacet: name });
+    out[name] = index.corpus.vocab[spec.vocab].map((option) => ({
+      ...option,
+      count: pool.filter((h) => spec.of(h.entry.entity, index.corpus).includes(option.id)).length,
+    }));
+  }
+  return out;
+}
+
+/** Zero results: which single constraint, dropped, would produce some — ordered by how much it recovers. */
+export function relaxations(index, nq) {
+  const out = [];
+  const active = Object.keys(nq.facets);
+  for (const name of active) {
+    const n = matchAll(index, nq, { skipFacet: name }).length;
+    if (n > 0) out.push({ drop: name, values: nq.facets[name], would: n });
+  }
+  if (nq.evidenceRule) {
+    const n = matchAll(index, nq, { skipFacet: "evidenceLevelAtLeast" }).length;
+    if (n > 0) out.push({ drop: "evidenceLevelAtLeast", values: [`${nq.evidenceRule.platform}:${nq.evidenceRule.level}`], would: n });
+  }
+  if (nq.tokens.length) {
+    const n = matchAll(index, { ...nq, tokens: [] }).length;
+    if (n > 0) out.push({ drop: "q", values: [nq.q], would: n });
+  }
+  return out.sort((a, b) => b.would - a.would || (a.drop < b.drop ? -1 : 1));
+}
+
+/** One sentence per result explaining the match, for the harness and for a report. No invented coverage. */
+export function explain(result, corpus) {
+  const label = (v, id) => corpus.vocab[v]?.find((x) => x.id === id)?.label ?? id;
+  const parts = [];
+  for (const m of result.matches) {
+    if (m.reason === "keyword") parts.push(`“${m.token}” ${m.kind === "exact" ? "matches" : "starts"} its ${m.field}${m.value && m.field !== "slug" ? ` (${m.value})` : ""}`);
+    else if (m.reason === "facet") parts.push(`${m.facet} = ${label(FACETS[m.facet].vocab, m.value)}`);
+    else if (m.reason === "evidence") parts.push(`evidence level ${m.value}`);
+  }
+  return parts.join("; ");
+}

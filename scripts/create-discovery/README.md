@@ -1,0 +1,65 @@
+# Industry discovery — local search and facet foundation
+
+Finding a component or block by **business purpose** rather than by name: "what can I use for a healthcare
+appointment screen", "what ships on Angular for commerce", "what is only a proposal". Built for Create Studio's
+discovery need, independently testable, and local only.
+
+```
+node scripts/create-discovery/corpus.mjs                     provenance + shape summary
+node scripts/create-discovery/corpus.mjs --write-fixture      refresh the frozen fixture
+node --test scripts/create-discovery/test/run.mjs             29 engine assertions
+node scripts/create-discovery/harness/build.mjs               assemble the dev-only harness
+node scripts/create-discovery/test/browser.mjs                32 rendered assertions in Chromium
+node scripts/create-discovery/test/controls.mjs               12 negative controls
+```
+
+## What owns what
+
+| File | Role |
+|---|---|
+| `corpus.mjs` | READ-ONLY adapter: canonical artifacts → one normalised corpus. Writes nothing back. |
+| `engine.mjs` | Pure `search(corpus, query)`. No I/O, no clock, no randomness, no module state. |
+| `fixtures/corpus.fixture.json` | Frozen corpus with every source file's sha256. |
+| `harness/` | Development-only static page. Not a route, not in any site build. |
+| `test/` | The engine suite, the rendered gate, and the negative controls. |
+
+It adds no dependency, modifies no canonical artifact, and defines no identifier of its own: entity keys and
+vocabulary ids come from `scripts/create-schema/registries.mjs`, the repository's existing namespace registry,
+and `corpus.mjs` throws if it ever exposes an id that registry does not contain.
+
+## The four decisions
+
+**A facet count is computed with the other facets applied.** The number beside a chip is the number of results
+clicking it gives. A count over the whole corpus is what `/components` ships today — two business chips both
+reading `11` above a grid of one — and one assertion checks the property for every option of every facet.
+
+**An unknown value matches nothing; it is not ignored.** Ignoring it widens the view and the reader cannot
+tell. Every unknown name or value is also returned in `diagnostics`.
+
+**A facet with no canonical source is refused by name.** `pageType`, `device` and `industryMaturity` are the
+three a Create Studio user asks for first. No canonical artifact defines any of them, so the engine returns
+`facet-unavailable` with the reason. Approximating one would be indistinguishable from real coverage.
+
+**Every result carries its reasons.** `matches` names the field, the space, the value and the weight behind
+each contribution, so "why is a payments component under agriculture" has an answer (a shared roadmap row)
+rather than reading as declared industry coverage.
+
+## Six states, kept apart
+
+`capabilityState(entity, platform)` returns `registered`, `proposed`, `implementedLocally`, `integrated`,
+`published` and `verifiedPlatformSupport` separately. A proposal has no platforms, no evidence and
+`integrated: false`; the 95 roadmap proposals are searchable but can never read as installable. The eight
+`pro` rows carry no restriction and no privilege.
+
+## Honest limitations
+
+- The harness is painted by `@kinetixui/angular`'s published class contract and the canonical token sheets. It
+  does **not** instantiate Angular or React components, so its rendered evidence is about this page's layout,
+  keyboard behaviour, RTL and dark mode — never about a component's framework implementation. Two controls are
+  the harness's own because the package publishes no class for them (the skip link, and the facet checkbox,
+  since `.kx-checkbox` paints a button with `aria-checked`, not a native input); both spend the same tokens.
+- `browser.mjs` runs whatever Chromium is available locally and records its version. That is **not** the
+  repository's playwright pin, so no pinned verdict is claimed here.
+- `publishedOn` reads `verification.json`'s `published` kind, which exists for components and not for blocks,
+  so no block reports as published on any platform.
+- Live-region text is not screen-reader speech, and nothing here measures speech.
