@@ -65,7 +65,8 @@ function expectedComponent(slug: string, p: Platform): EvidenceLevel {
   const e = RAW[slug]?.[p] ?? {};
   // Execution environments belong to bound receipts, not static test-route filenames.
   const accepted = new Set([...verification.runtimeEnvironments, ...verification.headlessEnvironments]);
-  const envs = (k: string) => verification.executionReceipts
+  type OracleReceipt = { artifact: string; platform: string; observations: string[]; execution: { environment: string } };
+  const envs = (k: string) => (verification.executionReceipts as OracleReceipt[])
     .filter(receipt => receipt.artifact === `component:${slug}` && receipt.platform === p && receipt.observations.includes(k) && accepted.has(receipt.execution.environment))
     .map(receipt => receipt.execution.environment);
   return tier((e.build?.length ?? 0) > 0, envs("interaction"), envs("accessibility"));
