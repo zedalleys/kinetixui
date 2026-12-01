@@ -1,0 +1,5 @@
+# P9 synthetic business compositions
+
+Healthcare administration: native form embedding, Calendar, supplied ReferenceCode, generic FileUpload and ResultState. Enterprise: existing semantic Table, shared accepted files and supplied availability/status. Travel: existing PassCard/reference/result. Communication: MessageBubble/VirtualList/input/actions. These are engineering verification surfaces only, not public blocks, workflow completion, backend integrations or specialist approval.
+
+New acceptance exercises cross-component asynchronous isolation: a deterministic delayed clipboard adapter resolves an old reference after accepted file/date/status/record changes and must not mutate those authoritative facts or steal focus. Actual synthetic file selection and parent rejection are browser operations; delayed clipboard outcomes are explicitly adapter simulations, not OS clipboard acceptance. Fixture callbacks retain error/status until product-owned state explicitly changes. Owner eligibility remains unchanged at zero.

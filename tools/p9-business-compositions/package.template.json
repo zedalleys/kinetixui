@@ -1,0 +1,28 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@angular/core": "21.2.25",
+    "@angular/common": "21.2.25",
+    "@angular/compiler": "21.2.25",
+    "@angular/forms": "21.2.25",
+    "@angular/platform-browser": "21.2.25",
+    "rxjs": "7.8.2",
+    "tslib": "^2.8.1",
+    "@kinetixui/angular": "file:__CONTENT_ADDRESSED_ARTIFACT__",
+    "@kinetixui/tokens": "0.27.0"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "21.2.25",
+    "@analogjs/vite-plugin-angular": "2.8.0",
+    "typescript": "5.9.3",
+    "jsdom": "^28.0.0",
+    "zone.js": "^0.16.3",
+    "playwright": "1.64.0",
+    "axe-core": "4.14.0",
+    "vite": "8.3.4",
+    "@emnapi/core": "^1.7.1",
+    "@emnapi/runtime": "^1.7.1",
+    "@angular/build": "21.2.26"
+  }
+}
