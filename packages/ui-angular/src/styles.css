@@ -3707,3 +3707,20 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* PassCard presents supplied facts/code media with no validity or scanning logic. */
+.kx-pass-card { display:flex; flex-direction:column; min-inline-size:0; inline-size:100%; border:1px solid hsl(var(--border)); border-radius:var(--radius-control); background:hsl(var(--card)); color:hsl(var(--card-foreground)); box-shadow:var(--shadow-md); font:var(--text-body-md); }
+.kx-pass-card__header { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:.5rem 1rem; padding:1.25rem 1.25rem .75rem; min-inline-size:0; }
+.kx-pass-card__title { margin:0; min-inline-size:0; overflow-wrap:anywhere; font:var(--text-title-md); font-weight:600; color:hsl(var(--foreground)); }
+.kx-pass-card__description { margin:.25rem 0 0; overflow-wrap:anywhere; font:var(--text-body-sm); color:hsl(var(--muted-foreground)); }
+.kx-pass-card__fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:1rem; margin:0; padding:.75rem 1.25rem; }
+.kx-pass-card__field { display:flex; flex-direction:column; gap:.125rem; min-inline-size:0; }
+.kx-pass-card__field dt { font:var(--text-label-sm); color:hsl(var(--muted-foreground)); overflow-wrap:anywhere; }
+.kx-pass-card__field dd { margin:0; font:var(--text-body-md); font-weight:500; white-space:pre-wrap; overflow-wrap:anywhere; }
+.kx-pass-card__field[data-emphasis=true] dd { font:var(--text-title-lg); font-weight:600; font-variant-numeric:tabular-nums; }
+.kx-pass-card__divider { margin:.25rem 1.25rem; border:0; border-block-start:2px dashed hsl(var(--border)); }
+.kx-pass-card__code { display:flex; flex-direction:column; align-items:center; gap:.5rem; min-inline-size:0; margin:0; padding:1rem 1.25rem; }
+.kx-pass-card__visual { max-inline-size:100%; min-inline-size:0; }
+.kx-pass-card__visual>img,.kx-pass-card__visual>svg { display:block; max-inline-size:100%; block-size:auto; }
+.kx-pass-card__value,.kx-pass-card__code>figcaption { max-inline-size:100%; white-space:pre-wrap; overflow-wrap:anywhere; text-align:center; font:var(--text-label-md); font-family:var(--font-family-mono,monospace); color:hsl(var(--muted-foreground)); }
+.kx-pass-card__footer { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.75rem 1.25rem; min-inline-size:0; border-block-start:1px solid hsl(var(--border)); font:var(--text-body-sm); color:hsl(var(--muted-foreground)); }

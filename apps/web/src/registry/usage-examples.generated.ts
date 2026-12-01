@@ -7,6 +7,7 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/pass-card.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -192,6 +193,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "pagination-demo": {
     "angular": "@Component({\n  selector: 'app-pagination-demo',\n  imports: [KxPagination, KxPaginationContent, KxPaginationItem, KxPaginationLink, KxPaginationPrevious, KxPaginationNext, KxPaginationEllipsis],\n  template: `\n    <nav kxPagination>\n      <ul kxPaginationContent>\n        <li kxPaginationItem><a kxPaginationPrevious href=\"?page=1\">Previous</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=1\">1</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=2\" current>2</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=3\">3</a></li>\n        <li kxPaginationItem><kx-pagination-ellipsis /></li>\n        <li kxPaginationItem><a kxPaginationNext href=\"?page=3\">Next</a></li>\n      </ul>\n    </nav>\n  `,\n})\nexport class PaginationDemo {}",
+  },
+  "pass-card-demo": {
+    "angular": "@Component({selector:'kx-pass-card-demo',imports:[KxPassCard,KxPassCardHeader,KxPassCardTitle,KxPassCardDescription,KxPassCardFields,KxPassCardField,KxPassCardDivider,KxPassCardCode,KxPassCardFooter],template:`\n<article kxPassCard><header kxPassCardHeader><div><h3 kxPassCardTitle>Synthetic event pass</h3><p kxPassCardDescription>Supplied facts; not validity or admission authority</p></div></header><dl kxPassCardFields><div kxPassCardField label=\"Seat\" [emphasis]=\"true\">0</div><div kxPassCardField label=\"Date\"><time datetime=\"2026-12-01\">1 December 2026</time></div></dl><hr kxPassCardDivider><figure kxPassCardCode label=\"Supplied synthetic visual\" value=\"SYN-0001\"><svg kxPassCardVisual aria-hidden=\"true\" viewBox=\"0 0 100 100\" width=\"100\" style=\"background:white\"><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"black\"/></svg></figure><footer kxPassCardFooter>Synthetic illustration, not an encoded ticket.</footer></article>\n`})\nexport class PassCardDemo {}",
   },
   "password-input-demo": {
     "angular": "<kx-password-input [(value)]=\"password\" aria-label=\"Password\" />",
