@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { KxButton, KxVirtualList } from '../../src/public-api';
+import { KxButton, KxVirtualList } from '../../packages/ui-angular/src/public-api';
 interface Row { id: string; text: string; }
 @Component({selector:'p7-virtual-root',imports:[KxButton,KxVirtualList],changeDetection:ChangeDetectionStrategy.OnPush,template:`
 <h1>Supplied fixed-height records</h1><button id="before" kxButton type="button">Before</button>
