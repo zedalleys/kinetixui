@@ -219,14 +219,6 @@ function graphemes(text: string): string[] {
 const CHAR_RATIO = 0.62;
 /** Breathing room between two neighbouring labels, in CSS pixels. */
 const TICK_GUTTER_PX = 6;
-/**
- * The floor. An axis may never be reduced below this many labels, which is the
- * single rule that separates this mechanism from the defect it answers: at
- * 320px and 200% text Recharts removes the x axis ENTIRELY — 0 labels and 0
- * tick groups, measured, while all 12 bars and the y axis stay — so the chart
- * is left with a bare axis line and nothing on screen says which bar is which.
- */
-const MIN_SHOWN_LABELS = 2;
 /** A truncated label shorter than this says nothing useful. */
 const MIN_TRUNCATED_GRAPHEMES = 4;
 
@@ -257,6 +249,14 @@ export type CategoryAxisPlan = {
  * With 10 categories and the same step the final gap was ONE tick. The
  * crowded neighbour is therefore dropped, which keeps every gap at or above
  * `step` while still labelling both ends.
+ *
+ * THIS FUNCTION IS WHERE THE TWO-LABEL FLOOR LIVES. Index 0 and index n-1 are
+ * always returned, so no step any rung can choose produces fewer than two
+ * labels for two or more categories — and that floor is the single rule
+ * separating this mechanism from the defect it answers. At 320px and 200% text
+ * Recharts removes the x axis ENTIRELY: 0 labels and 0 tick groups, measured,
+ * while all 12 bars and the y axis stay, leaving a bare axis line with nothing
+ * on screen to say which bar is which.
  */
 export function plannedTickIndices(count: number, step: number): number[] {
   if (count <= 0) return [];
@@ -347,10 +347,13 @@ export function planCategoryAxis({
   const text = (i: number) => (labels[i] === null || labels[i] === undefined ? "" : String(labels[i]));
   const pitch = width / n;
 
-  // The floor is enforced here rather than left to arithmetic, so no later rung
-  // can reason its way down to a blank axis.
-  let coarsest = Math.max(1, n - 1);
-  while (coarsest > 1 && plannedTickIndices(n, coarsest).length < MIN_SHOWN_LABELS) coarsest -= 1;
+  // The coarsest step worth trying. The two-label FLOOR is not enforced here:
+  // `plannedTickIndices` always returns index 0 and index n-1, so no step can
+  // produce fewer than two labels for two or more categories. An earlier
+  // version carried a loop here to clamp the step toward that floor; a negative
+  // control deleted the loop and the suite stayed green, which showed the loop
+  // was enforcing nothing. The guard lives where it actually works.
+  const coarsest = Math.max(1, n - 1);
 
   /**
    * Does `step` leave room for the labels it would paint, as written?
