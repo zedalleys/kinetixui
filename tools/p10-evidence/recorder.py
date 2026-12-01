@@ -12,12 +12,17 @@ def create(args):
  rid=args.id or datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')+'-'+uuid.uuid4().hex[:12]
  if pathlib.Path(rid).name!=rid or rid in ['.','..']:raise ValueError('invalid run ID')
  d=root/rid;d.mkdir(exist_ok=False)
- cwd=pathlib.Path(args.cwd).resolve()
- def git(q):return subprocess.check_output(['git','-C',str(cwd),*q],text=True).strip()
- meta={'schema':'p10-local-run/v1','runId':rid,'timestampUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'classification':args.classification,'candidate':git(['rev-parse','HEAD']),'tree':git(['rev-parse','HEAD^{tree}']),'dirtyStatus':git(['status','--porcelain']),'command':args.command,'cwd':str(cwd),'environment':{'platform':platform.platform(),'python':sys.version,'PATH':os.environ.get('PATH','')},'testCounts':None,'state':'RUNNING'}
+ cwd=pathlib.Path(args.cwd).resolve();source_cwd=pathlib.Path(args.source_cwd or args.cwd).resolve()
+ def git(q):return subprocess.check_output(['git','-C',str(source_cwd),*q],text=True).strip()
+ identity_error=None
+ try:identity={'candidate':git(['rev-parse','HEAD']),'tree':git(['rev-parse','HEAD^{tree}']),'dirtyStatus':git(['status','--porcelain'])}
+ except (subprocess.CalledProcessError,FileNotFoundError)as e:identity={'candidate':None,'tree':None,'dirtyStatus':None};identity_error=repr(e)
+ meta={'schema':'p10-local-run/v1','runId':rid,'timestampUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'classification':args.classification,**identity,'sourceCwd':str(source_cwd),'identityError':identity_error,'command':args.command,'cwd':str(cwd),'environment':{'platform':platform.platform(),'python':sys.version,'PATH':os.environ.get('PATH','')},'testCounts':None,'state':'RUNNING'}
  (d/'start.json').write_text(json.dumps(meta,indent=2)+'\n')
  with (d/'stdout.log').open('xb') as out,(d/'stderr.log').open('xb') as err:
-  try:result=subprocess.run(args.command,cwd=cwd,stdout=out,stderr=err);code=result.returncode
+  try:
+   if identity_error:err.write(('SETUP REFUSED: '+identity_error+'\n').encode());code=126
+   else:result=subprocess.run(args.command,cwd=cwd,stdout=out,stderr=err);code=result.returncode
   except Exception as e:err.write((repr(e)+'\n').encode());code=125
  with (d/'exit.json').open('x') as f:json.dump({'exitCode':code,'candidate':meta['candidate'],'tree':meta['tree']},f)
  finish={**meta,'state':'FINISHED','finishedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exitCode':code,'outcome':'PASS' if code==0 else 'FAIL','historicalExecution':False,'artifacts':{}}
@@ -44,7 +49,7 @@ def verify(path):
  print('PASS verified '+str(d))
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();sp=p.add_subparsers(dest='action',required=True);a=sp.add_parser('run');a.add_argument('--root',required=True);a.add_argument('--id');a.add_argument('--cwd',required=True);a.add_argument('--classification',default='engineering');a.add_argument('command',nargs=argparse.REMAINDER);b=sp.add_parser('verify');b.add_argument('path');args=p.parse_args()
+ p=argparse.ArgumentParser();sp=p.add_subparsers(dest='action',required=True);a=sp.add_parser('run');a.add_argument('--root',required=True);a.add_argument('--id');a.add_argument('--cwd',required=True);a.add_argument('--source-cwd');a.add_argument('--classification',default='engineering');a.add_argument('command',nargs=argparse.REMAINDER);b=sp.add_parser('verify');b.add_argument('path');args=p.parse_args()
  try:
   if args.action=='run':
    if args.command[:1]==['--']:args.command=args.command[1:]
