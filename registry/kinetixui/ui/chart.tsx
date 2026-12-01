@@ -110,6 +110,93 @@ const MISSING_LABEL = "No data";
 const INVALID_LABEL = "Invalid value";
 
 /**
+ * A `tickFormatter` for a category axis whose labels are too long to fit.
+ *
+ * THE DEFECT THIS ANSWERS, measured in Chromium 158 with 30-character labels:
+ *
+ *   width   text    labels rendered
+ *   390px   100%    2
+ *   390px   200%    0      <- the whole category axis goes blank
+ *   320px   200%    0
+ *
+ * The cause is not a bug to repair. `ChartContainer` sets `text-xs`, which is
+ * `0.75rem`, and the SVG tick text inherits it — so at 200% text the labels
+ * genuinely double in width, which is exactly what someone who set 200% text
+ * asked for. Recharts then hides every label that would collide, and at that
+ * size none of them fit. The chart still draws all 12 marks; it simply has an
+ * unlabelled axis, and nothing on screen says so.
+ *
+ * WHAT WAS TRIED AND DID NOT WORK. `interval="preserveStartEnd"` still yields
+ * 0 labels, so Recharts' first-and-last guarantee does not survive the case.
+ * `interval={0}` and a -45 degree rotation do render labels, but they overlap
+ * each other AND spill outside the chart surface, which trades a blank axis for
+ * an illegible one. Shrinking the tick font would fight the user's text size,
+ * which is the opposite of the fix.
+ *
+ * What remains is to make each label narrower. With this formatter at a cap of
+ * 12 the same cases render 4 / 2 / 2 labels, none overlapping and none
+ * spilling, and all 12 marks are untouched — no value, scale, axis direction or
+ * geometry changes. The full text stays available on inspection: the tooltip
+ * reads the label from the data and not from this formatter, and the
+ * `srTable` prop carries every row for a screen reader.
+ *
+ * It is deliberately opt-in. Applying it by default would shorten labels on
+ * every chart in the system at every width, which is a visual decision for the
+ * design system's owner rather than a defect repair.
+ *
+ *   <XAxis dataKey="day" tickFormatter={truncateTickLabel(12)} />
+ *
+ * CHOOSE THE SIDE THAT TELLS THE CATEGORIES APART. Measured on the labels
+ * above, a cap of 12 keeping the start renders three ticks that all read
+ * "Northern ir…" — legible, distinct positions, and indistinguishable from each
+ * other, because what separates these categories is the zone number at the END.
+ * That is a worse failure than it looks, so `keep: "end"` is available and
+ * yields "…zone 1 AM". Neither side is right in general; the one that carries
+ * the distinguishing part is.
+ *
+ *   <XAxis dataKey="day" tickFormatter={truncateTickLabel(12, { keep: "end" })} />
+ *
+ * Truncation is by GRAPHEME, not by code unit, so an Arabic label with
+ * combining marks or an emoji is never cut in half. Under `dir="rtl"` the kept
+ * portion is still the start of the string, which the tick text's
+ * `unicode-bidi: plaintext` paints at the right-hand end — so the ellipsis
+ * lands on the side the text runs out, in either direction.
+ */
+export function truncateTickLabel(
+  max = 12,
+  { keep = "start", ellipsis = "\u2026" }: { keep?: "start" | "end"; ellipsis?: string } = {},
+): (value: unknown) => string {
+  if (!Number.isInteger(max) || max < 2) {
+    throw new RangeError(`truncateTickLabel: max must be an integer of at least 2, got ${max}`);
+  }
+  return (value: unknown) => {
+    const text = value === null || value === undefined ? "" : String(value);
+    const units = graphemes(text);
+    if (units.length <= max) return text;
+    if (keep === "end") {
+      return ellipsis + units.slice(units.length - (max - 1)).join("").trimStart();
+    }
+    return units.slice(0, max - 1).join("").trimEnd() + ellipsis;
+  };
+}
+
+/**
+ * Grapheme clusters, so truncation never splits a character a reader would
+ * think of as one. `Intl.Segmenter` is in every browser this package supports;
+ * the fallback keeps the function total in an environment without it rather
+ * than throwing inside a render.
+ */
+function graphemes(text: string): string[] {
+  const Segmenter = (Intl as { Segmenter?: typeof Intl.Segmenter }).Segmenter;
+  if (!Segmenter) return [...text]; // code points, which at least never split a surrogate pair
+  try {
+    return Array.from(new Segmenter(undefined, { granularity: "grapheme" }).segment(text), (s) => s.segment);
+  } catch {
+    return [...text];
+  }
+}
+
+/**
  * The single place a tooltip value becomes text. Both the painted tooltip and
  * the spoken announcement call it, so the two cannot disagree — a screen reader
  * hearing a value the tooltip does not show would be worse than silence.
