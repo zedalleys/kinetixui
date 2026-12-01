@@ -116,13 +116,20 @@ class KinetixFileUpload extends StatelessWidget {
                   ),
                 ),
                 if (onRemove != null)
-                  IconButton(
-                    tooltip: 'Remove ${file.name}',
-                    onPressed: () => onRemove!(file),
-                    iconSize: 16,
-                    color: c.mutedForeground,
-                    focusColor: c.ring.withValues(alpha: 0.2),
-                    icon: const Icon(Icons.close),
+                  Semantics(
+                    label: 'Remove ${file.name}',
+                    button: true,
+                    enabled: true,
+                    onTap: () => onRemove!(file),
+                    excludeSemantics: true,
+                    child: IconButton(
+                      tooltip: 'Remove ${file.name}',
+                      onPressed: () => onRemove!(file),
+                      iconSize: 16,
+                      color: c.mutedForeground,
+                      focusColor: c.ring.withValues(alpha: 0.2),
+                      icon: const Icon(Icons.close),
+                    ),
                   ),
               ],
             ),
