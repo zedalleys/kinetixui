@@ -5113,11 +5113,12 @@
       "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
       "result": "PASS",
       "skipped": 0,
-      "executed": 6,
+      "executed": 7,
       "assertions": [
         "all-five-native-semantics",
         "themes-responsive-large-text",
         "reduced-motion-and-scoped-accessibility",
+        "cross-component-focus-continuity",
         "reference-exact-pending-outcome",
         "reference-late-outcome-isolation",
         "actual-browser-clipboard-write"
@@ -5572,12 +5573,14 @@
       "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
       "result": "PASS",
       "skipped": 0,
-      "executed": 4,
+      "executed": 6,
       "assertions": [
         "all-five-native-semantics",
         "themes-responsive-large-text",
         "reduced-motion-and-scoped-accessibility",
-        "file-controlled-zero-identity"
+        "cross-component-focus-continuity",
+        "file-controlled-zero-identity",
+        "native-selection-reselection-error-persistence"
       ],
       "execution": {
         "origin": "local",
@@ -6029,11 +6032,12 @@
       "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
       "result": "PASS",
       "skipped": 0,
-      "executed": 4,
+      "executed": 5,
       "assertions": [
         "all-five-native-semantics",
         "themes-responsive-large-text",
         "reduced-motion-and-scoped-accessibility",
+        "cross-component-focus-continuity",
         "result-and-pass-update-isolation"
       ],
       "execution": {
@@ -6486,11 +6490,13 @@
       "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
       "result": "PASS",
       "skipped": 0,
-      "executed": 3,
+      "executed": 5,
       "assertions": [
         "all-five-native-semantics",
         "themes-responsive-large-text",
-        "reduced-motion-and-scoped-accessibility"
+        "reduced-motion-and-scoped-accessibility",
+        "cross-component-focus-continuity",
+        "result-and-pass-update-isolation"
       ],
       "execution": {
         "origin": "local",
@@ -6942,12 +6948,14 @@
       "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
       "result": "PASS",
       "skipped": 0,
-      "executed": 4,
+      "executed": 6,
       "assertions": [
         "all-five-native-semantics",
         "themes-responsive-large-text",
         "reduced-motion-and-scoped-accessibility",
-        "calendar-controlled-civil-boundaries"
+        "cross-component-focus-continuity",
+        "calendar-controlled-civil-boundaries",
+        "rtl-calendar-logical-keyboard"
       ],
       "execution": {
         "origin": "local",

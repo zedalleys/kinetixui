@@ -6,11 +6,13 @@
   "fixture": "packages/ui-angular/reference/p7-integration/host.ts",
   "result": "PASS",
   "skipped": 0,
-  "executed": 3,
+  "executed": 5,
   "assertions": [
     "all-five-native-semantics",
     "themes-responsive-large-text",
-    "reduced-motion-and-scoped-accessibility"
+    "reduced-motion-and-scoped-accessibility",
+    "cross-component-focus-continuity",
+    "result-and-pass-update-isolation"
   ],
   "execution": {
     "origin": "local",
