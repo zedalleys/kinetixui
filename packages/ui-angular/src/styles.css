@@ -245,7 +245,9 @@ button.kx-card:disabled { pointer-events: none; opacity: var(--opacity-disabled)
    invalid    `aria-invalid="true"` → `--destructive` edge and ring
    read-only  an inset `--muted` fill and full-strength text; no hover
    disabled   `--opacity-disabled`, inert
-   Motion: border-color, box-shadow and background-color over `--duration-instant`; none under reduce. */
+   Motion: border-color and box-shadow over `--duration-instant`; none under reduce.
+   Text and field fill switch atomically: interpolating the old surface under new theme text creates
+   unreadable intermediate pairs. NativeSelect already follows this contract; keep text/fill aligned. */
 .kx-input {
   display: block;
   inline-size: 100%;
@@ -259,8 +261,7 @@ button.kx-card:disabled { pointer-events: none; opacity: var(--opacity-disabled)
   font-family: var(--font-family-sans);
   transition:
     border-color var(--duration-instant) var(--easing-standard),
-    box-shadow var(--duration-instant) var(--easing-standard),
-    background-color var(--duration-instant) var(--easing-standard);
+    box-shadow var(--duration-instant) var(--easing-standard);
 }
 .kx-input::placeholder { color: hsl(var(--muted-foreground)); }
 .kx-input:focus-visible { outline: none; border-color: hsl(var(--action)); box-shadow: var(--shadow-focus); }
@@ -688,8 +689,7 @@ button.kx-card:disabled { pointer-events: none; opacity: var(--opacity-disabled)
   outline: none;
   transition:
     border-color var(--duration-instant) var(--easing-standard),
-    box-shadow var(--duration-instant) var(--easing-standard),
-    background-color var(--duration-instant) var(--easing-standard);
+    box-shadow var(--duration-instant) var(--easing-standard);
 }
 .kx-textarea::placeholder { color: hsl(var(--muted-foreground)); }
 .kx-textarea:focus-visible { border-color: hsl(var(--action)); box-shadow: var(--shadow-focus); }
