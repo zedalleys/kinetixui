@@ -63,7 +63,11 @@ const ENV: Record<string, string> = Object.fromEntries(
 function expectedComponent(slug: string, p: Platform): EvidenceLevel {
   if (!DECLARED[slug]?.platforms.includes(p)) return "not-implemented";
   const e = RAW[slug]?.[p] ?? {};
-  const envs = (k: string) => (e[k] ?? []).map((ref) => ENV[ref.replace(/:\d+-\d+$/, "")] ?? "");
+  // Execution environments belong to bound receipts, not static test-route filenames.
+  const accepted = new Set([...verification.runtimeEnvironments, ...verification.headlessEnvironments]);
+  const envs = (k: string) => verification.executionReceipts
+    .filter(receipt => receipt.artifact === `component:${slug}` && receipt.platform === p && receipt.observations.includes(k) && accepted.has(receipt.execution.environment))
+    .map(receipt => receipt.execution.environment);
   return tier((e.build?.length ?? 0) > 0, envs("interaction"), envs("accessibility"));
 }
 

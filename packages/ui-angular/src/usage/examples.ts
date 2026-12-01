@@ -1796,3 +1796,6 @@ export class CarouselDemo {
 })
 export class ComparisonSliderDemo {}
 // kx-usage:end
+
+// Existing Calendar documentation fixture; no new public component identity.
+export { CalendarDemo } from './calendar';

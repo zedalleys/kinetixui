@@ -40,6 +40,9 @@
     "KxButtonGroupText",
     "KxButtonSize",
     "KxButtonVariant",
+    "KxCalendar",
+    "KxCalendarLabels",
+    "KxCalendarMonth",
     "KxCard",
     "KxCardContent",
     "KxCardDescription",
@@ -53,6 +56,7 @@
     "KxCarouselPrevious",
     "KxCheckbox",
     "KxCircularProgress",
+    "KxCivilDate",
     "KxCodeBlock",
     "KxCodeBlockFile",
     "KxCollapsible",
@@ -644,6 +648,33 @@
       "selector": "kx-button-group-text",
       "inputs": [],
       "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
+      "name": "KxCalendar",
+      "kind": "component",
+      "selector": "kx-calendar",
+      "inputs": [
+        "aria-label",
+        "dir",
+        "disabled",
+        "disabledDates",
+        "labels",
+        "locale",
+        "maxDate",
+        "minDate",
+        "month",
+        "selectedDate",
+        "showOutsideDays",
+        "today",
+        "weekStartsOn"
+      ],
+      "outputs": [
+        "monthChange",
+        "selectedDateChange"
+      ],
       "projectsContent": true,
       "standalone": true,
       "exported": true
@@ -3398,6 +3429,14 @@
     {
       "name": "KxButtonVariant",
       "definition": "'Primary' | 'Secondary' | 'Outline' | 'Destructive' | 'Ghost' | 'Link'"
+    },
+    {
+      "name": "KxCalendarMonth",
+      "definition": "string"
+    },
+    {
+      "name": "KxCivilDate",
+      "definition": "string"
     },
     {
       "name": "KxCommandFilter",

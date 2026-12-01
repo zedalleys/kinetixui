@@ -160,3 +160,13 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### Calendar: controlled Gregorian civil dates
+
+`KxCalendar` is a single-date foundation under the existing Calendar identity. Supply `[month]="'2026-11'"`, `[selectedDate]="date"`, `(selectedDateChange)="date = $event"` and `(monthChange)="month = $event"`. Strings must be strict `YYYY-MM-DD` / `YYYY-MM`, supported years0001–9999; invalid dates/bounds throw without normalization. Both minimum and maximum are inclusive. Null means no selection. Selection and month are always parent-owned, never optimistic. Repeated activation emits once per event, including an already selected date. Outside-day selection emits a date without implicitly changing the supplied month.
+
+`today` is supplied explicitly or absent; no wall-clock default. `locale` (default en-US) localizes Gregorian names/numerals through Intl in UTC, including Arabic; no Hijri conversion. `weekStartsOn` is explicit Sunday0–Saturday6 (default Monday1), and `dir` is explicit ltr/rtl. Supply localized `labels` and `aria-label`, and set the document or component boundary `lang` to match the displayed language. `disabledDates`, inclusive `minDate`/`maxDate`, and `disabled` communicate supplied facts, not business eligibility.
+
+The labelled grid has full date names starting with the visible day number, selected cell semantics, today's current-date marker and unavailable states. One date is in the tab sequence; unavailable dates stay discoverable but cannot activate. Arrow keys move focus by day/week, Home/End within the explicit week, PageUp/PageDown by month with end-of-month clamping. In RTL, horizontal keys follow visual direction. Enter/Space use guarded native button activation. There are no undocumented modifier shortcuts, selection-on-focus, automatic scrolling or focus trapping. Keyboard crossing into another month requests parent navigation; focus moves only after acceptance while this Calendar still owns focus. External updates never emit intent or steal deliberate external focus.
+
+No ranges, multiple dates, DatePicker overlay, recurrence, booking authority or neutral contracts dependency. Static styling uses existing tokens; selected check/border, today underline and unavailable strike distinguish states without relying on color alone. See `reference/calendar` for synthetic controlled examples and packed browser acceptance.

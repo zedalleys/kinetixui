@@ -3707,3 +3707,24 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* Calendar: static Gregorian grid; logical layout, controlled state, no row animation. */
+.kx-calendar { display: block; inline-size: 100%; max-inline-size: 28rem; min-inline-size: 0; font-family: var(--font-family-sans); color: hsl(var(--foreground)); background: hsl(var(--background)); }
+.kx-calendar__content { padding: var(--spacing-1); }
+.kx-calendar__header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--spacing-1); margin-block-end: var(--spacing-2); }
+.kx-calendar__header .kx-btn { min-inline-size: 44px; min-block-size: 44px; }
+.kx-calendar__month { text-align: center; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.kx-calendar table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+.kx-calendar th { font-size: .75rem; font-weight: 500; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; padding-block: .5rem; }
+.kx-calendar td { padding: 1px; text-align: center; }
+.kx-calendar .kx-calendar__day { position: relative; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; block-size: auto; padding: .25rem 0; font: var(--text-body-sm); border: 2px solid transparent; border-radius: var(--radius-md); }
+.kx-calendar .kx-btn { transition: none; }
+.kx-calendar .kx-calendar__day[data-selected="true"] { background: hsl(var(--action)); color: hsl(var(--action-foreground)); font-weight: var(--font-weight-semibold); border-color: currentColor; }
+.kx-calendar .kx-calendar__day[data-today="true"] { text-decoration: underline; text-underline-offset: .25em; }
+.kx-calendar [data-outside="true"] .kx-calendar__day { color: hsl(var(--muted-foreground)); }
+.kx-calendar [data-outside="true"] .kx-calendar__day[data-selected="true"] { color: hsl(var(--action-foreground)); }
+.kx-calendar .kx-calendar__day[aria-disabled="true"] { text-decoration: line-through; opacity: var(--opacity-disabled); }
+.kx-calendar .kx-calendar__day:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; z-index: 1; }
+.kx-calendar__check { position: absolute; inset-block-start: 0; inset-inline-end: 0; font-size: .6rem; line-height: 1; }
+.kx-calendar__sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (forced-colors: active) { .kx-calendar .kx-calendar__day[data-selected="true"] { border: 3px solid Highlight; } .kx-calendar .kx-calendar__day:focus-visible { outline-color: Highlight; } }

@@ -678,6 +678,17 @@
         "symbol": "Calendar",
         "proof": "local public export and implementation"
       },
+      "Angular": {
+        "declared": true,
+        "implemented": true,
+        "exported": true,
+        "paths": [
+          "packages/ui-angular/src/public-api.ts",
+          "packages/ui-angular/src/lib/calendar.ts"
+        ],
+        "symbol": "KxCalendar",
+        "proof": "local public export and implementation"
+      },
       "SwiftUI": {
         "declared": true,
         "implemented": true,
@@ -4823,7 +4834,397 @@
       }
     }
   },
-  "executionReceipts": [],
+  "executionReceipts": [
+    {
+      "schemaVersion": 1,
+      "id": "p4-calendar-angular-build",
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "fixture": "packages/ui-angular/tsconfig.lib.json",
+      "result": "PASS",
+      "skipped": 0,
+      "executed": 2,
+      "assertions": [
+        "Angular package compilation",
+        "public Calendar declarations emitted"
+      ],
+      "execution": {
+        "origin": "local",
+        "environment": "ng-packagr",
+        "command": [
+          "node",
+          "node_modules/ng-packagr/src/cli/main.js",
+          "-p",
+          "ng-package.json",
+          "-c",
+          "tsconfig.lib.json"
+        ]
+      },
+      "source": {
+        "commit": "a3de83d74fd9a15fe7c03993b5bf2e76ce89238e",
+        "roots": [
+          "packages/ui-angular",
+          "packages/tokens",
+          "pnpm-lock.yaml",
+          "package.json",
+          "scripts/p4-calendar-browser.mjs",
+          "scripts/visual-harness.mjs"
+        ],
+        "files": {
+          "package.json": "288d083b77dbc20ad372baeefe5d4c9163c7977213533654209a44795f5263e2",
+          "packages/tokens/CHANGELOG.md": "5497a6c7c4c0445e7ea4ab4114425059fa8b88b10d844b09e6d8d964623b5c17",
+          "packages/tokens/package.json": "d04520dbe08c17b021451a79dbfcf2e17dfb43ec6287434364ef39c23964e88f",
+          "packages/tokens/README.md": "9fcd5bf1e3ddb486917b7a4764b345bd812211d28ff8d9ee52d4bcdc45c5194f",
+          "packages/ui-angular/.gitignore": "ed19d3c9c8a5e34d0179e0b1a9c2907d2e657738733e4a432a8cf81c76ce56f1",
+          "packages/ui-angular/browser/build.mjs": "2a55ea8dd922ae048fbe5edaf9183d4ef9b2e161ca4c2b5b78cbb11c03cb055f",
+          "packages/ui-angular/browser/harness.css": "242312e71e495e00b9cd99ac866f2a289ff4a0e99f761dbe7f23fe865336a1b9",
+          "packages/ui-angular/browser/index.html": "2a56a13519b5d93052cbe9290c1b94ac2cc3bfb78430dae3ee999e0983216d25",
+          "packages/ui-angular/browser/main.ts": "32c3e9b79bc7765ce396b8f1cd85f1735df44bfa83df6f2773133396ab787e0a",
+          "packages/ui-angular/browser/tsconfig.json": "a3011aba2617c52bf7c2681000b243aa65cf9ff70ba23970e2c8baf558b17229",
+          "packages/ui-angular/CHANGELOG.md": "225c5b021fae870a19aae12ffeac59b4f1db3aac81b63fc64b09ed481670c0ed",
+          "packages/ui-angular/ng-package.json": "cd359216f4bb50a86f34cb7397c7c3a4525234851b912b648f42920ecda37f6b",
+          "packages/ui-angular/package.json": "5ff1ba17ab9015611b19a246f5f2428fb4586526ac9ff10a725d7e71f9f63638",
+          "packages/ui-angular/public-api.json": "5184625a0c9d762ef7a07b27ffb763c5a34cd53525fdcf7a750fe47a21dfd113",
+          "packages/ui-angular/README.md": "a2bfda807ff13e131f0b3ebd05fc17f4b27d5b114f15777c9ca86453a9ee849c",
+          "packages/ui-angular/reference/calendar/consumer-build.mjs": "8bab9f130cd4303cefaaf3b32acb876135e556d6d5e91bb5d4efd8d3548a9b20",
+          "packages/ui-angular/reference/calendar/host.ts": "1a609cca90b4c14b6f8e347d7fe436977c900c2a2a1b67c0cbd007ee944c4e37",
+          "packages/ui-angular/reference/calendar/index.html": "9144ece166f859aa832887456f6796550557f952850676a09240e6b578e46a82",
+          "packages/ui-angular/reference/calendar/main.ts": "ca73dc261abec1fa41421d5b0e4dca0c07111adb5c5df71ad286bbba34bf0444",
+          "packages/ui-angular/reference/calendar/README.md": "8d1ecda93927ec25622952df3ddb558a7a8938ecd68bf37d3e460d0613773138",
+          "packages/ui-angular/scripts/check-dist.mjs": "1306a03fb23def63c13b22f97c7aa49818d7fa54ff69062c7ee85c96ee169db6",
+          "packages/ui-angular/src/examples/blocks/account-security.ts": "91a5ae2006f9d7d1c8f30d667769fdf4fe9eb117188f07be784c7a7f24ed7067",
+          "packages/ui-angular/src/examples/blocks/alert-stack.ts": "6229f9b612f6e0d612038aa816aecd99e1fcede42b59c67330d0824d94c19357",
+          "packages/ui-angular/src/examples/blocks/blocks.spec.ts": "9ef864c01c408e0c2c90eff2cef061f89291a0d211d9b0baad16a8080aeb07ea",
+          "packages/ui-angular/src/examples/blocks/boarding-pass.ts": "60f4027f1bb98e085b07fd173f0e22a44f72da3b02d427396082c4997d9abf5a",
+          "packages/ui-angular/src/examples/blocks/comment-box.ts": "29a879b6c0ef1363c8abea030da613b85cd1cdfe35a77a11a9bac7ac661cb91f",
+          "packages/ui-angular/src/examples/blocks/create-account.ts": "ab2733bc34c175cc03012a516eba730dfb2ce0722f5d176d5d094ac4e0d6f663",
+          "packages/ui-angular/src/examples/blocks/cta-banner.ts": "3a850410729db6a9b8b82986a74b1a962f34206dd3dc1ece7c5405c750ba365f",
+          "packages/ui-angular/src/examples/blocks/dashboard-tabs.ts": "89aa97497326e49d074000d6899eeb70dc9f48b940b8d9aa1a65dbc9fbfa9b6b",
+          "packages/ui-angular/src/examples/blocks/editor-toolbar.ts": "fd8a35cb10d80a570bdcde397ba7d6fb0c962b17a536084d28b68f5bb7ae60d6",
+          "packages/ui-angular/src/examples/blocks/empty-state.ts": "df7228fa419d2d9e5a074a50b3bed9ada1362c7f29cfa543c43ca1754d848d96",
+          "packages/ui-angular/src/examples/blocks/filter-panel.ts": "523ffa26e98d82b40133f98e43b2b5d57fe43300bd53700ef1c00b43fb50571f",
+          "packages/ui-angular/src/examples/blocks/loading-state.ts": "cba6de3d8952651863078ba7258e916ddf584f847e81425893b15fbac8e9f277",
+          "packages/ui-angular/src/examples/blocks/onboarding-checklist.ts": "e4f7dc36c23e43b8ea7ce95744e1992308b56dc67049a2a09c0615c4237ed4d0",
+          "packages/ui-angular/src/examples/blocks/order-summary.ts": "c4a742282434f296ad5fdc7f5dc2013fba399f63fd6fb1b67c1d760653b253cc",
+          "packages/ui-angular/src/examples/blocks/pricing-tier.ts": "c5107471276f3d6a4ce53a38771a6222d8ccac559ac31819d51cbaa80d557138",
+          "packages/ui-angular/src/examples/blocks/profile-form.ts": "cf9f47e1bf2836d3a694189548668282122093f0cde5b0b2f2284cae50a11619",
+          "packages/ui-angular/src/examples/blocks/receipt.ts": "4c742b27e8b7dfd95a53e9598164ce82af2132820ff29de72ef8f6c580ebf217",
+          "packages/ui-angular/src/examples/blocks/settings-list.ts": "f7b1f98ceae050ce271f00eda1bb3e7bcd57ca10036f373c2502692038e66cf0",
+          "packages/ui-angular/src/examples/blocks/sign-in.ts": "947d9e7d602e59bca090759c619b69b97996ab82a32f4a6009f0d83fdfca3da9",
+          "packages/ui-angular/src/examples/blocks/stat-cards.ts": "7f850d48eaa8bc792a87a58c3e1a0cc2fce4de8a354748fcfeb9b44621eca720",
+          "packages/ui-angular/src/examples/blocks/table-toolbar.ts": "fe88363bd8d1b4df82d9b8b8c48d985cc74143ffaa1d639207dfc8212058adf3",
+          "packages/ui-angular/src/examples/blocks/team-members.ts": "f7c05572be93b26f422faf63b2bc2389dc402ee5885bc3b950f207e3490c8131",
+          "packages/ui-angular/src/examples/blocks/testimonial.ts": "b0025a244c3207728eefb013031abbcb9155e5ae0435022d8a89238cf328be35",
+          "packages/ui-angular/src/fixtures/behaviour.ts": "0d4adffac9f09b44815e8832c54bc0d96d328d9582c9a52a512111e010db0be6",
+          "packages/ui-angular/src/fixtures/card.ts": "188ce34853bec6ebbfd76e720a848b82f47c141f44149fb45e839db7254a077b",
+          "packages/ui-angular/src/fixtures/collections.ts": "381799697dd61c0841e572b2bbc8919867d6ebbf09b6560ea0f0644e67c5cfc7",
+          "packages/ui-angular/src/fixtures/composite.ts": "11812b42217d1c937e19b87bf76d8337ecbb0edab54bf3831cf46811415314e2",
+          "packages/ui-angular/src/fixtures/compositions.ts": "2be623778e186cd66850cafb9912c2c4850c54ce5a481b31c40ea095eb8a0fc8",
+          "packages/ui-angular/src/fixtures/entry.ts": "b6f6ccd08d50e4671ee25ceed88fa6d4c762871c71de1aad6524ce7044c5bdc3",
+          "packages/ui-angular/src/fixtures/index.ts": "0eb4e8a177421a51769836ec1e791b7dc3133d9cfec18467a2f38ef55cacb55f",
+          "packages/ui-angular/src/fixtures/layout.ts": "f87c2a0134028776c3f4e6656ef27a9d9ed731e3d71ebd507e9f4fc0de3abb15",
+          "packages/ui-angular/src/fixtures/listboxes.ts": "2fcac9a28046138d8f46ad6a65cab34e868cde587abc53a368a009a20664bf4d",
+          "packages/ui-angular/src/fixtures/navigation.ts": "0a4c106df478aaaf6504bbaeed285073725e7d82f6df08651b61570f64f79dcb",
+          "packages/ui-angular/src/fixtures/notifications.ts": "2512a9c7881ce0ba1da9944e6ec03ac801f62d7127ebcce71ebb8bd832328c2b",
+          "packages/ui-angular/src/fixtures/overlay-compositions.ts": "e020d8510aa50879f7acc68e25dd89376c961fa79de9d0c7c355e4bfa9e5febb",
+          "packages/ui-angular/src/fixtures/overlays.ts": "222e7f7368b2bdb1746bb5eb21fa81ccebdde638d6e8b1106b711c5fc0d92504",
+          "packages/ui-angular/src/fixtures/selection-motion.ts": "c82c112797fc928a32fc16dc427bda8c5ca636a874f29182cd527cc2a740b1a1",
+          "packages/ui-angular/src/fixtures/selection.ts": "afe51a34ac2475b03040035bb23c4bbb633d0e4c5bebf987b4bd2c663cf9283a",
+          "packages/ui-angular/src/fixtures/usage.ts": "68d0347f688f68100197666c54f613064cb374b06de0b557205c0483d67303f8",
+          "packages/ui-angular/src/lib/button-disabled.spec.ts": "d43e4cede1c2f576f839b195aa8350861c3aaad1365834eaea4416c20764d71a",
+          "packages/ui-angular/src/lib/button.ts": "03b2bf4bb27a987a8281552800f00de9c71d251a410a2a1898bc01c976d2be55",
+          "packages/ui-angular/src/lib/calendar-date.spec.ts": "b1fb16d0aabd7a78ea4ccc7109440eacb3d74791eaa1f5b618c0e3e36ccfd542",
+          "packages/ui-angular/src/lib/calendar-date.ts": "6b6a13f3dde0684df6856104adecfb6af7ffd0ae6767979c1eb8ae475de79c5d",
+          "packages/ui-angular/src/lib/calendar.spec.ts": "d09affdef723c4a71616dfba0856d9cca870f5480db78c8b1a4a38ca0a2b28fc",
+          "packages/ui-angular/src/lib/calendar.ts": "98b70ca5af532559d19ce7a88999c234d3c4c1589edb7e689f660652e6b462e7",
+          "packages/ui-angular/src/lib/card-render.spec.ts": "540a443b5a3cf6d719e28e3b898c1999e61397fb9baeb35b34a1dd9a397dc86f",
+          "packages/ui-angular/src/lib/carousel.ts": "31f2b8c4509323dc3c7b38b0eeceef6e1ac96a14e63445747ebf10def0e13e6f",
+          "packages/ui-angular/src/lib/collection.spec.ts": "ef66616630fa4b766c3b292b3270da3a56c24ac31d9ef6808737369cb131e637",
+          "packages/ui-angular/src/lib/collection.ts": "14e2377bef063fb79a31effc258523a2949b9c0f2fd39be5eebd7582a1048de1",
+          "packages/ui-angular/src/lib/command.ts": "af5fcf6de660017b9c8a017e8009fbb7fce3dbcb5fd275f0f7554bfe0378569e",
+          "packages/ui-angular/src/lib/comparison-slider.ts": "7476272bbd632241c6a6cd38b1c91eda3dd1bc8572d57a402324d05490682b0a",
+          "packages/ui-angular/src/lib/composite-render.spec.ts": "75f790e16f8458c33a5fc17adbe865fb2dc61e83c7805e4cad487c3bc731e88f",
+          "packages/ui-angular/src/lib/content.spec.ts": "ed11774d62d34c525e7849c19b49bd552765881f7f60e10f509d140d7e13de57",
+          "packages/ui-angular/src/lib/content.ts": "1e2b39e9d19d4b75087c049973fe1185984a0c70750b4be017bcd48738f3adc5",
+          "packages/ui-angular/src/lib/dialog.ts": "9e7d2612e629797f6b42688434684ccf57ceb789a60f668921f6e4ffebabb3ce",
+          "packages/ui-angular/src/lib/disclosure.ts": "1be569591c73e9dc9f5e2570a8ed35a1036cd30d365cbf857abefa42c36b6a44",
+          "packages/ui-angular/src/lib/display-forms.spec.ts": "da0da7b173e53e0cf2e8af55d6330408d262488824646f4f475a195e285f2e34",
+          "packages/ui-angular/src/lib/display.ts": "4670f734bf029893128d0a9b66b1cf9af81a965bd7357355e6d8897195b96614",
+          "packages/ui-angular/src/lib/entry-render.spec.ts": "97d4d6e425cb3c8e412b37dd068f0299b46de56ea7dc6479e1a0a4316ab2353c",
+          "packages/ui-angular/src/lib/floating.ts": "e9061b7735149c0cda5e5c6889c9b8094d1180196162b77ab6dc66a0507435a5",
+          "packages/ui-angular/src/lib/forms.ts": "d2ea03af197a4158757f75797114556a326a8ea4297223b8d9adc68e7090949a",
+          "packages/ui-angular/src/lib/input-group.ts": "1c48e34b7b4dc52f5fb9b52dd81552669d38e8bac2b294890bd9946d152b0b00",
+          "packages/ui-angular/src/lib/input-otp.ts": "e820f3ce82e353a85bff337a274366c4bd862de960d08814a46704e1b15b2417",
+          "packages/ui-angular/src/lib/inputs.spec.ts": "2c4ed26cdb5aace81a94ca8c209729d2f4b8b9f0c4771f199d05724b62fe0d9a",
+          "packages/ui-angular/src/lib/kinetix-angular.spec.ts": "d5f1ac467f9f8fc4f406452bd0fbbd4f8bbb2dc9fe271ce4ea2401c50a0540e8",
+          "packages/ui-angular/src/lib/layout.spec.ts": "aea97ad1116028b2500be4cc69ce3b6719a16b0e3085c0070d8e2105e4bbea8c",
+          "packages/ui-angular/src/lib/listbox.spec.ts": "0eb2191817784c68ab6f6a5e9e43cde9248ca7948398c28ce49bde026f59aeb5",
+          "packages/ui-angular/src/lib/listbox.ts": "13b3d3e5d02f84aedb88b4e0c91d3f74040a25c1f50ae021128a174e7c8a1869",
+          "packages/ui-angular/src/lib/menu.spec.ts": "14343d92e496d09a1e9df03e0ac3995c62f025dd7778ff169dbe0995800411c2",
+          "packages/ui-angular/src/lib/menu.ts": "b7a6cc5b173b0d7672daa2b97d933f8c8bc6b6a5e0526c19348071de1d256b7a",
+          "packages/ui-angular/src/lib/multi-select.ts": "55e10b25cf53b0cb75765f50927e5a9f8eb5c972abba76c3d8f0fe3ce0ab8426",
+          "packages/ui-angular/src/lib/navigation-menu.ts": "dbb9cbfe452eaf7ae1b2c8f2317676c543a9b8b17ea3b2cbd864b9ed8d3ee442",
+          "packages/ui-angular/src/lib/navigation.spec.ts": "db44e452477f113b05b024aa6439293bac84fd5e24a7b0b10eb2ef387ea63508",
+          "packages/ui-angular/src/lib/navigation.ts": "dd1aff659f3e31582b8bd89842f74327c4d53133fdeab53b2f35cd8c1a8c8d8a",
+          "packages/ui-angular/src/lib/notification-center.ts": "9faf3c44b49c0dc419a62a47e4442eeea2c5b027e7c9f283f90de550a4953946",
+          "packages/ui-angular/src/lib/overlay.ts": "c3f804360656aad9643d978ae119d7e273549d7e6752cea52fdee5d93f7a7cbd",
+          "packages/ui-angular/src/lib/overlays.spec.ts": "6c79c40fd9bf81d6a6dcb0296bec41f542494b8fd549c62c2c8543d19b2f735a",
+          "packages/ui-angular/src/lib/pointer-drag.ts": "701d6fc138f8a6f076680e001a74fa24693242572fd8d4ab6cc7fd1f998f16ca",
+          "packages/ui-angular/src/lib/primitives.ts": "99cc05e07debdd9e746628bf575f3947ea3a8313701349ec2267c93863846e4c",
+          "packages/ui-angular/src/lib/rating.ts": "37a703f37ba404d91f8dba9a1ec7ad717fa0f1d66c55408989eb372d09a22c95",
+          "packages/ui-angular/src/lib/resizable.ts": "4b2f4e3ec4b6cfe774694c9f10a30ca0649c5afe780f59d2f8a842956590de93",
+          "packages/ui-angular/src/lib/scroll-area.ts": "c338ad0b0159a49ba1bac0e76f579f213ef295bdeb5a21d0da68a2d05e6f393d",
+          "packages/ui-angular/src/lib/select.ts": "6d701ed79c0eb6660f9007f254ae48b3b562eec730e7d4bd5f6b035c0930c143",
+          "packages/ui-angular/src/lib/selection-motion.spec.ts": "64791a355f6d6d63e3d51b3db48f52c820bc0c6b04ba996e70c67ba3d0e880a8",
+          "packages/ui-angular/src/lib/selection-render.spec.ts": "669675d939599453f80301f7cb74243a74c0352c7262390f9f439f2453b40e3e",
+          "packages/ui-angular/src/lib/sidebar.ts": "6beea63b3b9e7fd223ab6efcd360061f0394b8e1a2f309a59e3b209d11ef7972",
+          "packages/ui-angular/src/lib/sonner.ts": "c1b1422e3f1abdddddc0da95fb29edc0f8e4da1823e33ef7e2172a06548b7eed",
+          "packages/ui-angular/src/lib/tabs.ts": "37959a9698e20fe8a83794d10fb698364cebd3a11d0fd6598e21f25d3b1d77c6",
+          "packages/ui-angular/src/lib/toast-queue.spec.ts": "283f3deec17d5820da95dec611da5337afc8ab4dbd25b00f175f3e4f05d47266",
+          "packages/ui-angular/src/lib/toast-queue.ts": "a0bd3f95c4e5f4c54799e01b90e2f3db32d0719dcb9ce374abc0b2498ea1da78",
+          "packages/ui-angular/src/lib/toggles.ts": "9031ebaa961a48a2e4df289d61477f2ba947a76797703a80bec5b6f0909a8821",
+          "packages/ui-angular/src/lib/tour.ts": "b71285ed96a28e5eda40c7938bdff787ed3054a0bea0b1d62593c5d9551f1d30",
+          "packages/ui-angular/src/lib/types.ts": "6a43405f73563c811c1aeaf00152b8818ef2a8d1e9d4be837d595f30694523b5",
+          "packages/ui-angular/src/lib/wave-c3.spec.ts": "0b211638f5231cc169db480dc25374247da3d6e2624ce5b9c3e31bc715735c99",
+          "packages/ui-angular/src/public-api.ts": "6eb26a9be170d5e77aedd04b88c86a1ecf57d6fd2bbad4358f4f43d8b793111d",
+          "packages/ui-angular/src/styles.css": "c2c9a60cdb064e6fa4797a0ec1cc4ba323f0713f4aadbb11b8238c27fb0c70cf",
+          "packages/ui-angular/src/test-setup.ts": "0ab151c77f5f9a286759de5dcecbfbac2654e6f7978a7c7d22c6ce1ddf7d9cb0",
+          "packages/ui-angular/src/usage/calendar.ts": "e91b422177769c2918789e19233242eec53c3d903ff0eb8585f795fcf60426d9",
+          "packages/ui-angular/src/usage/examples.ts": "0c989c9a5107a561f316e887d988187359ddc0e38bac20bf7f50dd78bd59508b",
+          "packages/ui-angular/tsconfig.blocks.json": "468d5735665bdb1ccabfdc8af0fe0e43769ab625ec04c2481c4a18150c0d5b71",
+          "packages/ui-angular/tsconfig.lib.json": "5036cde1494493182ad10c8fee7d30612f190e7c81a7a050ceb3ae2863efdbbe",
+          "packages/ui-angular/tsconfig.spec.json": "f113691feaf43be186c6caa30c8e8e8de084c9851c484191edadd16f9c705813",
+          "packages/ui-angular/vitest.config.ts": "caa35859149b6ae007efcb5e7590abc524cdedccdc8e69ad8b194ef2c72207aa",
+          "pnpm-lock.yaml": "741882f6063c7b09e74f1d189bd27c9195b26e6d933bfeae47c707e14b7ed744",
+          "scripts/p4-calendar-browser.mjs": "4a1875f82e3c033f07a93f960a8dd715f2067c3d571fa9efbc487d846abbdb16",
+          "scripts/visual-harness.mjs": "cb54bcf052ffd017e162a15f0bd655ed65211f87faa6d575418d13222e674943"
+        }
+      },
+      "outputs": [
+        {
+          "path": "evidence/local-p4/calendar/calendar-angular-build.log",
+          "sha256": "a5af15ba10a36cabc661a2931bf81fb525757883e037140d5b3ceffa3b1c4fbf"
+        }
+      ],
+      "citation": "evidence/local-p4/calendar/calendar-angular-build.log:1-25",
+      "observations": [
+        "build"
+      ],
+      "observed": [],
+      "limitations": [
+        "Local Gregorian single-date Calendar; not hosted CI, independent certification, public distribution, AT speech, native or physical-device acceptance",
+        "Source-partition equivalence only; parent owns selection, month, availability and booking authority"
+      ],
+      "receiptFile": "evidence/local-p4/calendar/build.receipt.json",
+      "applicability": "source-partition-equivalent; not entire-candidate certification"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "p4-calendar-angular-browser",
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "fixture": "packages/ui-angular/reference/calendar/host.ts",
+      "result": "PASS",
+      "skipped": 0,
+      "executed": 109,
+      "assertions": [
+        "grid-semantics",
+        "civil-grid-boundaries",
+        "controlled-selection",
+        "disabled-bounds",
+        "controlled-month",
+        "keyboard-grid",
+        "month-focus",
+        "focus-ownership",
+        "stale-pending-focus",
+        "unavailable-and-outside",
+        "locale-rtl",
+        "rapid-external-updates",
+        "responsive-themes",
+        "focus-and-motion",
+        "synthetic-industries",
+        "automated-accessibility",
+        "timezone-invariance"
+      ],
+      "execution": {
+        "origin": "local",
+        "environment": "chromium",
+        "command": [
+          "node",
+          "scripts/p4-calendar-browser.mjs",
+          "--dir=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P4-angular-calendar/experiments/browser-dist",
+          "--consumer=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P4-angular-calendar/experiments/angular-consumer",
+          "--source=a3de83d74fd9a15fe7c03993b5bf2e76ce89238e"
+        ]
+      },
+      "source": {
+        "commit": "a3de83d74fd9a15fe7c03993b5bf2e76ce89238e",
+        "roots": [
+          "packages/ui-angular",
+          "packages/tokens",
+          "pnpm-lock.yaml",
+          "package.json",
+          "scripts/p4-calendar-browser.mjs",
+          "scripts/visual-harness.mjs"
+        ],
+        "files": {
+          "package.json": "288d083b77dbc20ad372baeefe5d4c9163c7977213533654209a44795f5263e2",
+          "packages/tokens/CHANGELOG.md": "5497a6c7c4c0445e7ea4ab4114425059fa8b88b10d844b09e6d8d964623b5c17",
+          "packages/tokens/package.json": "d04520dbe08c17b021451a79dbfcf2e17dfb43ec6287434364ef39c23964e88f",
+          "packages/tokens/README.md": "9fcd5bf1e3ddb486917b7a4764b345bd812211d28ff8d9ee52d4bcdc45c5194f",
+          "packages/ui-angular/.gitignore": "ed19d3c9c8a5e34d0179e0b1a9c2907d2e657738733e4a432a8cf81c76ce56f1",
+          "packages/ui-angular/browser/build.mjs": "2a55ea8dd922ae048fbe5edaf9183d4ef9b2e161ca4c2b5b78cbb11c03cb055f",
+          "packages/ui-angular/browser/harness.css": "242312e71e495e00b9cd99ac866f2a289ff4a0e99f761dbe7f23fe865336a1b9",
+          "packages/ui-angular/browser/index.html": "2a56a13519b5d93052cbe9290c1b94ac2cc3bfb78430dae3ee999e0983216d25",
+          "packages/ui-angular/browser/main.ts": "32c3e9b79bc7765ce396b8f1cd85f1735df44bfa83df6f2773133396ab787e0a",
+          "packages/ui-angular/browser/tsconfig.json": "a3011aba2617c52bf7c2681000b243aa65cf9ff70ba23970e2c8baf558b17229",
+          "packages/ui-angular/CHANGELOG.md": "225c5b021fae870a19aae12ffeac59b4f1db3aac81b63fc64b09ed481670c0ed",
+          "packages/ui-angular/ng-package.json": "cd359216f4bb50a86f34cb7397c7c3a4525234851b912b648f42920ecda37f6b",
+          "packages/ui-angular/package.json": "5ff1ba17ab9015611b19a246f5f2428fb4586526ac9ff10a725d7e71f9f63638",
+          "packages/ui-angular/public-api.json": "5184625a0c9d762ef7a07b27ffb763c5a34cd53525fdcf7a750fe47a21dfd113",
+          "packages/ui-angular/README.md": "a2bfda807ff13e131f0b3ebd05fc17f4b27d5b114f15777c9ca86453a9ee849c",
+          "packages/ui-angular/reference/calendar/consumer-build.mjs": "8bab9f130cd4303cefaaf3b32acb876135e556d6d5e91bb5d4efd8d3548a9b20",
+          "packages/ui-angular/reference/calendar/host.ts": "1a609cca90b4c14b6f8e347d7fe436977c900c2a2a1b67c0cbd007ee944c4e37",
+          "packages/ui-angular/reference/calendar/index.html": "9144ece166f859aa832887456f6796550557f952850676a09240e6b578e46a82",
+          "packages/ui-angular/reference/calendar/main.ts": "ca73dc261abec1fa41421d5b0e4dca0c07111adb5c5df71ad286bbba34bf0444",
+          "packages/ui-angular/reference/calendar/README.md": "8d1ecda93927ec25622952df3ddb558a7a8938ecd68bf37d3e460d0613773138",
+          "packages/ui-angular/scripts/check-dist.mjs": "1306a03fb23def63c13b22f97c7aa49818d7fa54ff69062c7ee85c96ee169db6",
+          "packages/ui-angular/src/examples/blocks/account-security.ts": "91a5ae2006f9d7d1c8f30d667769fdf4fe9eb117188f07be784c7a7f24ed7067",
+          "packages/ui-angular/src/examples/blocks/alert-stack.ts": "6229f9b612f6e0d612038aa816aecd99e1fcede42b59c67330d0824d94c19357",
+          "packages/ui-angular/src/examples/blocks/blocks.spec.ts": "9ef864c01c408e0c2c90eff2cef061f89291a0d211d9b0baad16a8080aeb07ea",
+          "packages/ui-angular/src/examples/blocks/boarding-pass.ts": "60f4027f1bb98e085b07fd173f0e22a44f72da3b02d427396082c4997d9abf5a",
+          "packages/ui-angular/src/examples/blocks/comment-box.ts": "29a879b6c0ef1363c8abea030da613b85cd1cdfe35a77a11a9bac7ac661cb91f",
+          "packages/ui-angular/src/examples/blocks/create-account.ts": "ab2733bc34c175cc03012a516eba730dfb2ce0722f5d176d5d094ac4e0d6f663",
+          "packages/ui-angular/src/examples/blocks/cta-banner.ts": "3a850410729db6a9b8b82986a74b1a962f34206dd3dc1ece7c5405c750ba365f",
+          "packages/ui-angular/src/examples/blocks/dashboard-tabs.ts": "89aa97497326e49d074000d6899eeb70dc9f48b940b8d9aa1a65dbc9fbfa9b6b",
+          "packages/ui-angular/src/examples/blocks/editor-toolbar.ts": "fd8a35cb10d80a570bdcde397ba7d6fb0c962b17a536084d28b68f5bb7ae60d6",
+          "packages/ui-angular/src/examples/blocks/empty-state.ts": "df7228fa419d2d9e5a074a50b3bed9ada1362c7f29cfa543c43ca1754d848d96",
+          "packages/ui-angular/src/examples/blocks/filter-panel.ts": "523ffa26e98d82b40133f98e43b2b5d57fe43300bd53700ef1c00b43fb50571f",
+          "packages/ui-angular/src/examples/blocks/loading-state.ts": "cba6de3d8952651863078ba7258e916ddf584f847e81425893b15fbac8e9f277",
+          "packages/ui-angular/src/examples/blocks/onboarding-checklist.ts": "e4f7dc36c23e43b8ea7ce95744e1992308b56dc67049a2a09c0615c4237ed4d0",
+          "packages/ui-angular/src/examples/blocks/order-summary.ts": "c4a742282434f296ad5fdc7f5dc2013fba399f63fd6fb1b67c1d760653b253cc",
+          "packages/ui-angular/src/examples/blocks/pricing-tier.ts": "c5107471276f3d6a4ce53a38771a6222d8ccac559ac31819d51cbaa80d557138",
+          "packages/ui-angular/src/examples/blocks/profile-form.ts": "cf9f47e1bf2836d3a694189548668282122093f0cde5b0b2f2284cae50a11619",
+          "packages/ui-angular/src/examples/blocks/receipt.ts": "4c742b27e8b7dfd95a53e9598164ce82af2132820ff29de72ef8f6c580ebf217",
+          "packages/ui-angular/src/examples/blocks/settings-list.ts": "f7b1f98ceae050ce271f00eda1bb3e7bcd57ca10036f373c2502692038e66cf0",
+          "packages/ui-angular/src/examples/blocks/sign-in.ts": "947d9e7d602e59bca090759c619b69b97996ab82a32f4a6009f0d83fdfca3da9",
+          "packages/ui-angular/src/examples/blocks/stat-cards.ts": "7f850d48eaa8bc792a87a58c3e1a0cc2fce4de8a354748fcfeb9b44621eca720",
+          "packages/ui-angular/src/examples/blocks/table-toolbar.ts": "fe88363bd8d1b4df82d9b8b8c48d985cc74143ffaa1d639207dfc8212058adf3",
+          "packages/ui-angular/src/examples/blocks/team-members.ts": "f7c05572be93b26f422faf63b2bc2389dc402ee5885bc3b950f207e3490c8131",
+          "packages/ui-angular/src/examples/blocks/testimonial.ts": "b0025a244c3207728eefb013031abbcb9155e5ae0435022d8a89238cf328be35",
+          "packages/ui-angular/src/fixtures/behaviour.ts": "0d4adffac9f09b44815e8832c54bc0d96d328d9582c9a52a512111e010db0be6",
+          "packages/ui-angular/src/fixtures/card.ts": "188ce34853bec6ebbfd76e720a848b82f47c141f44149fb45e839db7254a077b",
+          "packages/ui-angular/src/fixtures/collections.ts": "381799697dd61c0841e572b2bbc8919867d6ebbf09b6560ea0f0644e67c5cfc7",
+          "packages/ui-angular/src/fixtures/composite.ts": "11812b42217d1c937e19b87bf76d8337ecbb0edab54bf3831cf46811415314e2",
+          "packages/ui-angular/src/fixtures/compositions.ts": "2be623778e186cd66850cafb9912c2c4850c54ce5a481b31c40ea095eb8a0fc8",
+          "packages/ui-angular/src/fixtures/entry.ts": "b6f6ccd08d50e4671ee25ceed88fa6d4c762871c71de1aad6524ce7044c5bdc3",
+          "packages/ui-angular/src/fixtures/index.ts": "0eb4e8a177421a51769836ec1e791b7dc3133d9cfec18467a2f38ef55cacb55f",
+          "packages/ui-angular/src/fixtures/layout.ts": "f87c2a0134028776c3f4e6656ef27a9d9ed731e3d71ebd507e9f4fc0de3abb15",
+          "packages/ui-angular/src/fixtures/listboxes.ts": "2fcac9a28046138d8f46ad6a65cab34e868cde587abc53a368a009a20664bf4d",
+          "packages/ui-angular/src/fixtures/navigation.ts": "0a4c106df478aaaf6504bbaeed285073725e7d82f6df08651b61570f64f79dcb",
+          "packages/ui-angular/src/fixtures/notifications.ts": "2512a9c7881ce0ba1da9944e6ec03ac801f62d7127ebcce71ebb8bd832328c2b",
+          "packages/ui-angular/src/fixtures/overlay-compositions.ts": "e020d8510aa50879f7acc68e25dd89376c961fa79de9d0c7c355e4bfa9e5febb",
+          "packages/ui-angular/src/fixtures/overlays.ts": "222e7f7368b2bdb1746bb5eb21fa81ccebdde638d6e8b1106b711c5fc0d92504",
+          "packages/ui-angular/src/fixtures/selection-motion.ts": "c82c112797fc928a32fc16dc427bda8c5ca636a874f29182cd527cc2a740b1a1",
+          "packages/ui-angular/src/fixtures/selection.ts": "afe51a34ac2475b03040035bb23c4bbb633d0e4c5bebf987b4bd2c663cf9283a",
+          "packages/ui-angular/src/fixtures/usage.ts": "68d0347f688f68100197666c54f613064cb374b06de0b557205c0483d67303f8",
+          "packages/ui-angular/src/lib/button-disabled.spec.ts": "d43e4cede1c2f576f839b195aa8350861c3aaad1365834eaea4416c20764d71a",
+          "packages/ui-angular/src/lib/button.ts": "03b2bf4bb27a987a8281552800f00de9c71d251a410a2a1898bc01c976d2be55",
+          "packages/ui-angular/src/lib/calendar-date.spec.ts": "b1fb16d0aabd7a78ea4ccc7109440eacb3d74791eaa1f5b618c0e3e36ccfd542",
+          "packages/ui-angular/src/lib/calendar-date.ts": "6b6a13f3dde0684df6856104adecfb6af7ffd0ae6767979c1eb8ae475de79c5d",
+          "packages/ui-angular/src/lib/calendar.spec.ts": "d09affdef723c4a71616dfba0856d9cca870f5480db78c8b1a4a38ca0a2b28fc",
+          "packages/ui-angular/src/lib/calendar.ts": "98b70ca5af532559d19ce7a88999c234d3c4c1589edb7e689f660652e6b462e7",
+          "packages/ui-angular/src/lib/card-render.spec.ts": "540a443b5a3cf6d719e28e3b898c1999e61397fb9baeb35b34a1dd9a397dc86f",
+          "packages/ui-angular/src/lib/carousel.ts": "31f2b8c4509323dc3c7b38b0eeceef6e1ac96a14e63445747ebf10def0e13e6f",
+          "packages/ui-angular/src/lib/collection.spec.ts": "ef66616630fa4b766c3b292b3270da3a56c24ac31d9ef6808737369cb131e637",
+          "packages/ui-angular/src/lib/collection.ts": "14e2377bef063fb79a31effc258523a2949b9c0f2fd39be5eebd7582a1048de1",
+          "packages/ui-angular/src/lib/command.ts": "af5fcf6de660017b9c8a017e8009fbb7fce3dbcb5fd275f0f7554bfe0378569e",
+          "packages/ui-angular/src/lib/comparison-slider.ts": "7476272bbd632241c6a6cd38b1c91eda3dd1bc8572d57a402324d05490682b0a",
+          "packages/ui-angular/src/lib/composite-render.spec.ts": "75f790e16f8458c33a5fc17adbe865fb2dc61e83c7805e4cad487c3bc731e88f",
+          "packages/ui-angular/src/lib/content.spec.ts": "ed11774d62d34c525e7849c19b49bd552765881f7f60e10f509d140d7e13de57",
+          "packages/ui-angular/src/lib/content.ts": "1e2b39e9d19d4b75087c049973fe1185984a0c70750b4be017bcd48738f3adc5",
+          "packages/ui-angular/src/lib/dialog.ts": "9e7d2612e629797f6b42688434684ccf57ceb789a60f668921f6e4ffebabb3ce",
+          "packages/ui-angular/src/lib/disclosure.ts": "1be569591c73e9dc9f5e2570a8ed35a1036cd30d365cbf857abefa42c36b6a44",
+          "packages/ui-angular/src/lib/display-forms.spec.ts": "da0da7b173e53e0cf2e8af55d6330408d262488824646f4f475a195e285f2e34",
+          "packages/ui-angular/src/lib/display.ts": "4670f734bf029893128d0a9b66b1cf9af81a965bd7357355e6d8897195b96614",
+          "packages/ui-angular/src/lib/entry-render.spec.ts": "97d4d6e425cb3c8e412b37dd068f0299b46de56ea7dc6479e1a0a4316ab2353c",
+          "packages/ui-angular/src/lib/floating.ts": "e9061b7735149c0cda5e5c6889c9b8094d1180196162b77ab6dc66a0507435a5",
+          "packages/ui-angular/src/lib/forms.ts": "d2ea03af197a4158757f75797114556a326a8ea4297223b8d9adc68e7090949a",
+          "packages/ui-angular/src/lib/input-group.ts": "1c48e34b7b4dc52f5fb9b52dd81552669d38e8bac2b294890bd9946d152b0b00",
+          "packages/ui-angular/src/lib/input-otp.ts": "e820f3ce82e353a85bff337a274366c4bd862de960d08814a46704e1b15b2417",
+          "packages/ui-angular/src/lib/inputs.spec.ts": "2c4ed26cdb5aace81a94ca8c209729d2f4b8b9f0c4771f199d05724b62fe0d9a",
+          "packages/ui-angular/src/lib/kinetix-angular.spec.ts": "d5f1ac467f9f8fc4f406452bd0fbbd4f8bbb2dc9fe271ce4ea2401c50a0540e8",
+          "packages/ui-angular/src/lib/layout.spec.ts": "aea97ad1116028b2500be4cc69ce3b6719a16b0e3085c0070d8e2105e4bbea8c",
+          "packages/ui-angular/src/lib/listbox.spec.ts": "0eb2191817784c68ab6f6a5e9e43cde9248ca7948398c28ce49bde026f59aeb5",
+          "packages/ui-angular/src/lib/listbox.ts": "13b3d3e5d02f84aedb88b4e0c91d3f74040a25c1f50ae021128a174e7c8a1869",
+          "packages/ui-angular/src/lib/menu.spec.ts": "14343d92e496d09a1e9df03e0ac3995c62f025dd7778ff169dbe0995800411c2",
+          "packages/ui-angular/src/lib/menu.ts": "b7a6cc5b173b0d7672daa2b97d933f8c8bc6b6a5e0526c19348071de1d256b7a",
+          "packages/ui-angular/src/lib/multi-select.ts": "55e10b25cf53b0cb75765f50927e5a9f8eb5c972abba76c3d8f0fe3ce0ab8426",
+          "packages/ui-angular/src/lib/navigation-menu.ts": "dbb9cbfe452eaf7ae1b2c8f2317676c543a9b8b17ea3b2cbd864b9ed8d3ee442",
+          "packages/ui-angular/src/lib/navigation.spec.ts": "db44e452477f113b05b024aa6439293bac84fd5e24a7b0b10eb2ef387ea63508",
+          "packages/ui-angular/src/lib/navigation.ts": "dd1aff659f3e31582b8bd89842f74327c4d53133fdeab53b2f35cd8c1a8c8d8a",
+          "packages/ui-angular/src/lib/notification-center.ts": "9faf3c44b49c0dc419a62a47e4442eeea2c5b027e7c9f283f90de550a4953946",
+          "packages/ui-angular/src/lib/overlay.ts": "c3f804360656aad9643d978ae119d7e273549d7e6752cea52fdee5d93f7a7cbd",
+          "packages/ui-angular/src/lib/overlays.spec.ts": "6c79c40fd9bf81d6a6dcb0296bec41f542494b8fd549c62c2c8543d19b2f735a",
+          "packages/ui-angular/src/lib/pointer-drag.ts": "701d6fc138f8a6f076680e001a74fa24693242572fd8d4ab6cc7fd1f998f16ca",
+          "packages/ui-angular/src/lib/primitives.ts": "99cc05e07debdd9e746628bf575f3947ea3a8313701349ec2267c93863846e4c",
+          "packages/ui-angular/src/lib/rating.ts": "37a703f37ba404d91f8dba9a1ec7ad717fa0f1d66c55408989eb372d09a22c95",
+          "packages/ui-angular/src/lib/resizable.ts": "4b2f4e3ec4b6cfe774694c9f10a30ca0649c5afe780f59d2f8a842956590de93",
+          "packages/ui-angular/src/lib/scroll-area.ts": "c338ad0b0159a49ba1bac0e76f579f213ef295bdeb5a21d0da68a2d05e6f393d",
+          "packages/ui-angular/src/lib/select.ts": "6d701ed79c0eb6660f9007f254ae48b3b562eec730e7d4bd5f6b035c0930c143",
+          "packages/ui-angular/src/lib/selection-motion.spec.ts": "64791a355f6d6d63e3d51b3db48f52c820bc0c6b04ba996e70c67ba3d0e880a8",
+          "packages/ui-angular/src/lib/selection-render.spec.ts": "669675d939599453f80301f7cb74243a74c0352c7262390f9f439f2453b40e3e",
+          "packages/ui-angular/src/lib/sidebar.ts": "6beea63b3b9e7fd223ab6efcd360061f0394b8e1a2f309a59e3b209d11ef7972",
+          "packages/ui-angular/src/lib/sonner.ts": "c1b1422e3f1abdddddc0da95fb29edc0f8e4da1823e33ef7e2172a06548b7eed",
+          "packages/ui-angular/src/lib/tabs.ts": "37959a9698e20fe8a83794d10fb698364cebd3a11d0fd6598e21f25d3b1d77c6",
+          "packages/ui-angular/src/lib/toast-queue.spec.ts": "283f3deec17d5820da95dec611da5337afc8ab4dbd25b00f175f3e4f05d47266",
+          "packages/ui-angular/src/lib/toast-queue.ts": "a0bd3f95c4e5f4c54799e01b90e2f3db32d0719dcb9ce374abc0b2498ea1da78",
+          "packages/ui-angular/src/lib/toggles.ts": "9031ebaa961a48a2e4df289d61477f2ba947a76797703a80bec5b6f0909a8821",
+          "packages/ui-angular/src/lib/tour.ts": "b71285ed96a28e5eda40c7938bdff787ed3054a0bea0b1d62593c5d9551f1d30",
+          "packages/ui-angular/src/lib/types.ts": "6a43405f73563c811c1aeaf00152b8818ef2a8d1e9d4be837d595f30694523b5",
+          "packages/ui-angular/src/lib/wave-c3.spec.ts": "0b211638f5231cc169db480dc25374247da3d6e2624ce5b9c3e31bc715735c99",
+          "packages/ui-angular/src/public-api.ts": "6eb26a9be170d5e77aedd04b88c86a1ecf57d6fd2bbad4358f4f43d8b793111d",
+          "packages/ui-angular/src/styles.css": "c2c9a60cdb064e6fa4797a0ec1cc4ba323f0713f4aadbb11b8238c27fb0c70cf",
+          "packages/ui-angular/src/test-setup.ts": "0ab151c77f5f9a286759de5dcecbfbac2654e6f7978a7c7d22c6ce1ddf7d9cb0",
+          "packages/ui-angular/src/usage/calendar.ts": "e91b422177769c2918789e19233242eec53c3d903ff0eb8585f795fcf60426d9",
+          "packages/ui-angular/src/usage/examples.ts": "0c989c9a5107a561f316e887d988187359ddc0e38bac20bf7f50dd78bd59508b",
+          "packages/ui-angular/tsconfig.blocks.json": "468d5735665bdb1ccabfdc8af0fe0e43769ab625ec04c2481c4a18150c0d5b71",
+          "packages/ui-angular/tsconfig.lib.json": "5036cde1494493182ad10c8fee7d30612f190e7c81a7a050ceb3ae2863efdbbe",
+          "packages/ui-angular/tsconfig.spec.json": "f113691feaf43be186c6caa30c8e8e8de084c9851c484191edadd16f9c705813",
+          "packages/ui-angular/vitest.config.ts": "caa35859149b6ae007efcb5e7590abc524cdedccdc8e69ad8b194ef2c72207aa",
+          "pnpm-lock.yaml": "741882f6063c7b09e74f1d189bd27c9195b26e6d933bfeae47c707e14b7ed744",
+          "scripts/p4-calendar-browser.mjs": "4a1875f82e3c033f07a93f960a8dd715f2067c3d571fa9efbc487d846abbdb16",
+          "scripts/visual-harness.mjs": "cb54bcf052ffd017e162a15f0bd655ed65211f87faa6d575418d13222e674943"
+        }
+      },
+      "outputs": [
+        {
+          "path": "evidence/local-p4/calendar/calendar-browser-final.json",
+          "sha256": "4f65a7fc10cfbc01a36162ccfbbd31c2fc34720b5554868d28d3e3be75c15590"
+        }
+      ],
+      "citation": "evidence/local-p4/calendar/calendar-browser-final.json:1-83",
+      "observations": [
+        "interaction",
+        "accessibility",
+        "keyboard",
+        "automatedAccessibility",
+        "rtl",
+        "largeText",
+        "visual"
+      ],
+      "observed": [
+        "rendering",
+        "semantics"
+      ],
+      "limitations": [
+        "Local Gregorian single-date Calendar; not hosted CI, independent certification, public distribution, AT speech, native or physical-device acceptance",
+        "Source-partition equivalence only; parent owns selection, month, availability and booking authority"
+      ],
+      "receiptFile": "evidence/local-p4/calendar/browser.receipt.json",
+      "applicability": "source-partition-equivalent; not entire-candidate certification"
+    }
+  ],
   "executedComponents": {
     "accordion": {
       "React": {},
@@ -4920,6 +5321,26 @@
     },
     "calendar": {
       "React": {},
+      "Angular": {
+        "build": [
+          "evidence/local-p4/calendar/calendar-angular-build.log:1-25"
+        ],
+        "interaction": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "accessibility": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "rtl": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "largeText": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "visual": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ]
+      },
       "SwiftUI": {},
       "Compose": {},
       "Flutter": {}
@@ -5515,13 +5936,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 1,
+      "interaction": 1,
+      "accessibility": 1,
+      "rtl": 1,
+      "largeText": 1,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 1,
       "published": 0
     },
     "SwiftUI": {
@@ -5642,13 +6063,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 80,
-      "accessibility": 80,
-      "rtl": 47,
-      "largeText": 53,
+      "build": 1,
+      "interaction": 81,
+      "accessibility": 81,
+      "rtl": 48,
+      "largeText": 54,
       "reducedMotion": 23,
-      "visual": 0,
+      "visual": 1,
       "published": 0
     },
     "SwiftUI": {
@@ -5691,11 +6112,11 @@
       "runtime": 0
     },
     "Angular": {
-      "not-implemented": 29,
+      "not-implemented": 28,
       "source": 80,
       "build": 0,
       "headless": 0,
-      "runtime": 0
+      "runtime": 1
     },
     "SwiftUI": {
       "not-implemented": 19,
@@ -7359,6 +7780,26 @@
         ],
         "rtl": [
           "packages/ui/src/components-business.test.tsx:461-543"
+        ]
+      },
+      "Angular": {
+        "build": [
+          "evidence/local-p4/calendar/calendar-angular-build.log:1-25"
+        ],
+        "interaction": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "accessibility": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "rtl": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "largeText": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
+        ],
+        "visual": [
+          "evidence/local-p4/calendar/calendar-browser-final.json:1-83"
         ]
       },
       "SwiftUI": {},
@@ -10586,7 +11027,13 @@
         "level": "source"
       },
       "Angular": {
-        "level": "not-implemented"
+        "level": "runtime",
+        "interaction": [
+          "chromium"
+        ],
+        "accessibility": [
+          "chromium"
+        ]
       },
       "SwiftUI": {
         "level": "source"

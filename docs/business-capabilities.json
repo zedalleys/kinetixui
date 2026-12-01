@@ -2462,7 +2462,7 @@
           ],
           "dependsOn": [],
           "phase": null,
-          "notes": "Month calendar with single and range modes (react-day-picker on React). Angular planned."
+          "notes": "React single/range modes use react-day-picker; Angular provides a controlled single Gregorian civil-date grid. Native wrappers have narrower platform contracts. Execution evidence and public distribution remain independent."
         },
         {
           "name": "CalendarWeek / CalendarDay / CalendarEvent / CalendarResource",

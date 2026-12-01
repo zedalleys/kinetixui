@@ -250,3 +250,7 @@ export type { KxResizableDirection } from './lib/resizable';
 export { KxResizableHandle, KxResizablePanel, KxResizablePanelGroup } from './lib/resizable';
 export { KxCarousel, KxCarouselContent, KxCarouselItem, KxCarouselNext, KxCarouselPrevious } from './lib/carousel';
 export { KxComparisonSlider } from './lib/comparison-slider';
+
+// Existing Calendar identity: controlled Gregorian civil-date foundation.
+export { KxCalendar } from './lib/calendar';
+export type { KxCivilDate, KxCalendarMonth, KxCalendarLabels } from './lib/calendar';

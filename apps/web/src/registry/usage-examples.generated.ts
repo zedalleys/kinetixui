@@ -6,6 +6,7 @@
  * hand-written entries in platform-code.ts and fails if the two disagree.
  *
  * packages/ui/src/usage/icons.tsx
+ * packages/ui-angular/src/usage/calendar.ts
  * packages/ui-angular/src/usage/examples.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
@@ -53,6 +54,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "button-group-demo": {
     "angular": "@Component({\n  selector: 'app-button-group-demo',\n  imports: [KxButton, KxButtonGroup, KxButtonGroupText],\n  template: `\n    <div kxButtonGroup>\n      <kx-button-group-text>Qty</kx-button-group-text>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Decrease\">&minus;</button>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Increase\">+</button>\n    </div>\n  `,\n})\nexport class ButtonGroupDemo {}",
+  },
+  "calendar-demo": {
+    "angular": "@Component({\n  selector: 'app-calendar-demo',\n  imports: [KxCalendar],\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <kx-calendar\n      aria-label=\"Choose a supplied Gregorian date\"\n      [month]=\"month()\"\n      [selectedDate]=\"selected()\"\n      [today]=\"'2026-11-29'\"\n      [minDate]=\"'2026-11-01'\"\n      [maxDate]=\"'2026-12-31'\"\n      [disabledDates]=\"['2026-11-19']\"\n      [weekStartsOn]=\"1\"\n      locale=\"en-US\"\n      dir=\"ltr\"\n      (selectedDateChange)=\"selected.set($event)\"\n      (monthChange)=\"month.set($event)\"\n    />\n  `,\n})\nexport class CalendarDemo {\n  readonly month = signal('2026-11');\n  readonly selected = signal<string | null>('2026-11-18');\n}",
   },
   "card-demo": {
     "angular": "<kx-card>\n  <kx-card-header>\n    <kx-card-title>Create project</kx-card-title>\n    <kx-card-description>Deploy your new project in one click.</kx-card-description>\n  </kx-card-header>\n  <kx-card-content>\n    <label kxLabel for=\"name\">Name</label>\n    <input kxInput id=\"name\" placeholder=\"Name of your project\" />\n  </kx-card-content>\n  <kx-card-footer>\n    <button kxButton variant=\"Outline\">Cancel</button>\n    <button kxButton>Deploy</button>\n  </kx-card-footer>\n</kx-card>\n\n<!-- A card that is one action: kxCard on a real link (or button) gives it hover, pressed, focus and selected. -->\n<a kxCard href=\"#reports-q3\">\n  <kx-card-header>\n    <kx-card-title>Q3 report</kx-card-title>\n    <kx-card-description>Revenue, churn and cohort retention.</kx-card-description>\n  </kx-card-header>\n</a>",

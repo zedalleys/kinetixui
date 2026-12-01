@@ -363,16 +363,11 @@
       "since": "0.4.1",
       "platforms": [
         "React",
+        "Angular",
         "SwiftUI",
         "Compose",
         "Flutter"
-      ],
-      "platformGuidance": {
-        "Angular": {
-          "type": "planned",
-          "wave": "advanced"
-        }
-      }
+      ]
     },
     "card": {
       "category": "Layout & Structure",
