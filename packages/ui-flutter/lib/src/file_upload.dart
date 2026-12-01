@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'app_text.dart';
-import 'icon_control.dart';
 import 'theme.dart';
 
 enum KinetixFileStatus { pending, uploading, done, error }
 
 class KinetixFileItem {
-  const KinetixFileItem({required this.name, this.status = KinetixFileStatus.pending, this.detail});
+  const KinetixFileItem(
+      {required this.name,
+      this.status = KinetixFileStatus.pending,
+      this.detail});
 
   final String name;
   final KinetixFileStatus status;
@@ -46,19 +48,30 @@ class KinetixFileUpload extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onBrowse,
-          child: DottedBorderBox(
-            color: c.border,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32),
-              child: Column(
-                children: [
-                  Icon(Icons.upload_file_outlined, size: 28, color: c.mutedForeground),
-                  const SizedBox(height: 8),
-                  Text(prompt, style: AppText.bodyMd.copyWith(color: c.mutedForeground)),
-                ],
+        Semantics(
+          button: true,
+          enabled: true,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onBrowse,
+              borderRadius: BorderRadius.circular(8),
+              focusColor: c.ring.withValues(alpha: 0.2),
+              child: DottedBorderBox(
+                color: c.border,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 32),
+                  child: Column(
+                    children: [
+                      Icon(Icons.upload_file_outlined,
+                          size: 28, color: c.mutedForeground),
+                      const SizedBox(height: 8),
+                      Text(prompt,
+                          style: AppText.bodyMd
+                              .copyWith(color: c.mutedForeground)),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -96,17 +109,20 @@ class KinetixFileUpload extends StatelessWidget {
                         style: AppText.bodyMd.copyWith(color: c.foreground),
                       ),
                       if (file.detail != null)
-                        Text(file.detail!, style: AppText.bodySm.copyWith(color: c.mutedForeground)),
+                        Text(file.detail!,
+                            style: AppText.bodySm
+                                .copyWith(color: c.mutedForeground)),
                     ],
                   ),
                 ),
                 if (onRemove != null)
-                  IconControl(
-                    label: 'Remove ${file.name}',
-                    onTap: () => onRemove!(file),
-                    size: 12,
+                  IconButton(
+                    tooltip: 'Remove ${file.name}',
+                    onPressed: () => onRemove!(file),
+                    iconSize: 16,
                     color: c.mutedForeground,
-                    child: const Icon(Icons.close),
+                    focusColor: c.ring.withValues(alpha: 0.2),
+                    icon: const Icon(Icons.close),
                   ),
               ],
             ),
@@ -164,5 +180,6 @@ class _DashedRectPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DashedRectPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_DashedRectPainter oldDelegate) =>
+      oldDelegate.color != color;
 }
