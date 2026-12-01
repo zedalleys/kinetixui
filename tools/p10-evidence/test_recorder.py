@@ -1,13 +1,17 @@
-import unittest,tempfile,pathlib,subprocess,json,sys,shutil,hashlib
+import unittest,tempfile,pathlib,subprocess,json,sys,shutil,hashlib,os
 ROOT=pathlib.Path(__file__).resolve().parent
 REC=ROOT/'recorder.py'
 class EvidenceTests(unittest.TestCase):
  def setUp(self):
-  self.tmp=pathlib.Path(tempfile.mkdtemp(prefix='p10-evidence-control-'));self.root=self.tmp/'runs';self.cwd=ROOT.parents[1]
- def tearDown(self):shutil.rmtree(self.tmp)
+  store=pathlib.Path(os.environ['P10_EVIDENCE_CONTROL_ROOT']).resolve();store.mkdir(parents=True,exist_ok=True);self.tmp=pathlib.Path(tempfile.mkdtemp(prefix=self._testMethodName+'-',dir=store));self.root=self.tmp/'runs';self.cwd=ROOT.parents[1];self.sequence=0
+ def tearDown(self):(self.tmp/'CONTROL-NOTE.txt').write_text('Intentional negative-control mutations retained alongside pristine run copies. Not unmodified passing execution receipts.\n')
+ def execute(self,args):
+  self.sequence+=1;d=self.tmp/('detector-%03d'%self.sequence);d.mkdir();r=subprocess.run(args,capture_output=True,text=True);(d/'stdout.log').write_text(r.stdout);(d/'stderr.log').write_text(r.stderr);(d/'result.json').write_text(json.dumps({'command':args,'exitCode':r.returncode}));return r
  def run_record(self,rid='first',code=0,kind='engineering'):
-  return subprocess.run([sys.executable,str(REC),'run','--root',str(self.root),'--id',rid,'--cwd',str(self.cwd),'--classification',kind,'--',sys.executable,'-c',f"import sys;print('Tests 3 passed' if {code}==0 else 'Tests 1 failed');print('stderr preserved',file=sys.stderr);sys.exit({code})"],capture_output=True,text=True)
- def verify(self,rid='first'):return subprocess.run([sys.executable,str(REC),'verify',str(self.root/rid)],capture_output=True,text=True)
+  r=self.execute([sys.executable,str(REC),'run','--root',str(self.root),'--id',rid,'--cwd',str(self.cwd),'--classification',kind,'--',sys.executable,'-c',f"import sys;print('Tests 3 passed' if {code}==0 else 'Tests 1 failed');print('stderr preserved',file=sys.stderr);sys.exit({code})"])
+  if (self.root/rid).exists()and not (self.tmp/('pristine-'+rid)).exists():shutil.copytree(self.root/rid,self.tmp/('pristine-'+rid))
+  return r
+ def verify(self,rid='first'):return self.execute([sys.executable,str(REC),'verify',str(self.root/rid)])
  def edit(self,f):
   p=self.root/'first/receipt.json';v=json.loads(p.read_text());f(v);p.write_text(json.dumps(v))
  def test_legitimate_pass_and_failure_separate(self):
