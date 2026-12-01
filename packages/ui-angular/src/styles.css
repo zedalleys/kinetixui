@@ -52,11 +52,15 @@
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
+  /* Foreground and fill change together. Interpolating these theme token pairs crosses unreadable
+     intermediate colours even when both settled themes have sufficient contrast. Keep only edge/focus
+     feedback animated; do not fade text or fill through an unrelated theme's colour pair. */
   transition:
-    background-color var(--duration-fast) var(--easing-standard),
-    color var(--duration-fast) var(--easing-standard),
     border-color var(--duration-fast) var(--easing-standard),
     box-shadow var(--duration-fast) var(--easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kx-btn { transition: none; }
 }
 .kx-btn:focus-visible {
   outline: none;
