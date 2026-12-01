@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
@@ -10,6 +8,7 @@ Widget host(Widget child,
         double scale = 1,
         Brightness brightness = Brightness.light}) =>
     MaterialApp(
+        theme: ThemeData(brightness: brightness),
         home: Directionality(
             textDirection: direction,
             child: MediaQuery(
@@ -17,6 +16,7 @@ Widget host(Widget child,
                 child: KinetixTheme(
                     brightness: brightness,
                     child: Scaffold(
+                        backgroundColor: (brightness == Brightness.dark ? KinetixColors.dark : KinetixColors.light).background,
                         body: SizedBox(
                             width: 300, height: 500, child: child))))));
 void main() {
@@ -28,7 +28,7 @@ void main() {
     await t.pumpWidget(host(KinetixFileUpload(
         onBrowse: () => calls++, prompt: 'Choose synthetic files')));
     final s = t.getSemantics(find.text('Choose synthetic files'));
-    expect(s.getSemanticsData().hasFlag(SemanticsFlag.isButton), isTrue,
+    expect(s.getSemanticsData().flagsCollection.isButton, isTrue,
         reason: 'P10-file-browse-button-role');
     await t.sendKeyEvent(LogicalKeyboardKey.tab);
     await t.pump();
