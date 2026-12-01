@@ -200,3 +200,40 @@ Import `KxMessageBubble` and the existing family helper `KxTypingIndicator`. The
 `KxVirtualList<T>` presents supplied readonly `items` through a required `TemplateRef<KxVirtualItemContext<T>>` (`$implicit`, absolute `index`), fixed positive `itemHeight`, and pixel-number or CSS `height`. Optional `overscan` defaults to4; `getItemKey(item,index)` preserves caller keys (index fallback follows React). Keys must be unique strings or finite numbers. Supply `label` to name the native list. The component validates invalid geometry rather than fabricating rows, scrolls natively, observes viewport resizing and exposes full-set positions for mounted list items. It never fetches, sorts or mutates supplied data.
 
 Set a row height that accommodates localized content and text scaling. This primitive does not estimate variable heights or become a DataGrid. Off-window focused rows remain mounted (one maximum); deleting an owned focused row returns focus to the list unless the user deliberately moved elsewhere. Parent replacement of content inside a surviving row remains a product focus concern. No global keyboard shortcuts, row selection model, loading engine or decorative row motion. Existing product controls and supplied empty/loading/error messages compose around it. Source availability and exact execution evidence are separately coordinated before integration/publication.
+## Local Table candidate (not released)
+
+This candidate adds the existing Table identity on Angular. Import `KxTable`, `KxTableContainer`,
+`KxTableCaption`, `KxTableHeader`, `KxTableBody`, `KxTableFooter`, `KxTableRow`, `KxTableHead`,
+and `KxTableCell` from `@kinetixui/angular`. These are one component family, not nine catalogue identities.
+
+```html
+<kx-table-container label="Supplied records">
+  <table kxTable>
+    <caption kxTableCaption>Supplied records</caption>
+    <thead kxTableHeader><tr kxTableRow><th kxTableHead>Reference</th><th kxTableHead>Status</th></tr></thead>
+    <tbody kxTableBody>
+      @for (row of rows(); track row.id) {
+        <tr kxTableRow><th kxTableHead scope="row">{{row.reference}}</th><td kxTableCell>{{row.status}}</td></tr>
+      }
+    </tbody>
+  </table>
+</kx-table-container>
+```
+
+Rows and columns are caller-owned. Track stable supplied IDs, not labels, values or positions.
+Native `id`, `headers`, `scope`, `colspan`, `rowspan` and ARIA attributes remain available.
+`KxTableHead` defaults to `scope="col"`; supply `row`, `rowgroup`, `colgroup` or null explicitly as appropriate.
+For multi-level headers the product supplies explicit `id`/`headers` associations; no header graph is inferred.
+Use native links/buttons within cells; cells are not focus stops. The optional container requires a meaningful
+label and adds a named group/Tab stop only for horizontal overflow. It preserves focus for surviving controls
+moved inside the same table; removing/replacing the focused record requires a product-owned destination.
+Unrelated updates, deliberate focus departures and static tables receive no automatic focus movement.
+
+Table is static semantic presentation. There is no sorting/filtering/selection/virtualization, data copy or
+fetching engine. Empty/loading/error/stale content is supplied composition, as shown in `reference/table`.
+Use both documented token sheets (including extras) and styles.css. Layout is logical in RTL and permits
+horizontal table scrolling without hiding data. No motion is added.
+
+Canonical Angular availability/evidence integration is held separately: the generator's generic publication
+claim cannot be assigned to this unpublished port. Existing public catalogue counts are not advanced here.
+No DataTable/DataGrid, Calendar, FileUpload, neutral contracts or new public identity accompanies this port.

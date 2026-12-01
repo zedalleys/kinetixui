@@ -3825,3 +3825,27 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
 .kx-virtual-list:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:-2px; }
 .kx-virtual-list__space { position:relative; min-inline-size:0; }
 .kx-virtual-list__item { position:absolute; inset-inline:0; box-sizing:border-box; min-inline-size:0; overflow-wrap:anywhere; }
+/* ── semantic Table: native layout, no grid/selection engine or row animation ── */
+.kx-table-container {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: auto;
+}
+.kx-table-container:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.kx-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  caption-side: bottom;
+  font: var(--text-body-sm);
+  color: hsl(var(--foreground));
+}
+.kx-table-caption { padding-block-start: var(--spacing-4); color: hsl(var(--muted-foreground)); text-align: start; }
+.kx-table-header .kx-table-row, .kx-table-row { border-block-end: 1px solid hsl(var(--border)); }
+.kx-table-body > .kx-table-row:last-child { border-block-end: 0; }
+.kx-table-footer { border-block-start: 1px solid hsl(var(--border)); background: hsl(var(--muted) / .5); font-weight: var(--font-weight-medium); }
+.kx-table-head { padding: var(--spacing-2); text-align: start; vertical-align: middle; font-weight: var(--font-weight-medium); color: hsl(var(--muted-foreground)); }
+.kx-table-cell { padding: var(--spacing-2); text-align: start; vertical-align: middle; }
+.kx-table-row:hover { background: hsl(var(--muted) / .5); }
+.kx-table-row[data-state='selected'] { background: hsl(var(--muted)); }

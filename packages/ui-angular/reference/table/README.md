@@ -1,0 +1,1 @@
+Synthetic reference composition only. Native Table directives own semantic styling and optional scroll access; caller @for tracking/data/header IDs, supplied labels/states and removal focus policy remain product-owned. No financial arithmetic/services or new public blocks. No real documents or patient/citizen data.

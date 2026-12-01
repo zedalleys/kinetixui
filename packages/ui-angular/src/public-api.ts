@@ -268,3 +268,6 @@ export type { KxMessageVariant, KxMessageStatus, KxMessageStatusLabels } from '.
 
 export { KxVirtualList } from './lib/virtual-list';
 export type { KxVirtualItemContext, KxVirtualItemKey } from './lib/virtual-list';
+
+// Existing Table identity: native elements and its responsive container.
+export { KxTable, KxTableContainer, KxTableCaption, KxTableHeader, KxTableBody, KxTableFooter, KxTableRow, KxTableHead, KxTableCell } from './lib/table';
