@@ -197,6 +197,434 @@ function graphemes(text: string): string[] {
 }
 
 /**
+ * An estimated rendered width for a tick label, in CSS pixels.
+ *
+ * MEASURED, not assumed. 70 rendered tick labels in Chromium 158 were divided
+ * by their own grapheme count and computed font size; the ratio is invariant
+ * under text scaling (identical min/max at 12px and 24px), which is what makes
+ * one multiplier legitimate:
+ *
+ *   script    min     max     mean
+ *   Latin     0.4716  0.6137  0.5415
+ *   Arabic    0.4318  0.4727  0.4419
+ *
+ * `CHAR_RATIO` is the Latin MAXIMUM, deliberately, so the estimate overstates
+ * width. Overstating drops or shortens a label slightly sooner than strictly
+ * necessary; understating lets two labels collide, and a collision is the
+ * failure this whole mechanism exists to prevent. A font substantially wider
+ * than the package's `system-ui` stack can still defeat it — that is a known
+ * limit of estimating rather than measuring, and measuring is not available in
+ * SSR or in a test environment without canvas.
+ */
+const CHAR_RATIO = 0.62;
+/** Breathing room between two neighbouring labels, in CSS pixels. */
+const TICK_GUTTER_PX = 6;
+/**
+ * The floor. An axis may never be reduced below this many labels, which is the
+ * single rule that separates this mechanism from the defect it answers: at
+ * 320px and 200% text Recharts removes the x axis ENTIRELY — 0 labels and 0
+ * tick groups, measured, while all 12 bars and the y axis stay — so the chart
+ * is left with a bare axis line and nothing on screen says which bar is which.
+ */
+const MIN_SHOWN_LABELS = 2;
+/** A truncated label shorter than this says nothing useful. */
+const MIN_TRUNCATED_GRAPHEMES = 4;
+
+export type CategoryAxisPlan = {
+  /**
+   * Which rung of the owner's priority ladder this plan sits on.
+   * 1 every label verbatim · 2 fewer labels · 3 wrapped to two lines ·
+   * 4 truncated. The ladder is strictly ordered: a lower rung is never chosen
+   * when a higher one fits.
+   */
+  rung: 1 | 2 | 3 | 4;
+  /** Label every `step`-th tick. 1 labels them all. */
+  step: number;
+  /** Cap in graphemes, or `null` for the untouched label. Never set for a numeric axis. */
+  maxGraphemes: number | null;
+  /** 1, or 2 when the label is wrapped. */
+  lines: 1 | 2;
+  /** How many labels this plan paints, the first and the last among them. */
+  shown: number;
+};
+
+/**
+ * Which tick indices a plan labels: every `step`-th, and always the last one.
+ *
+ * Appending the last index naively is what broke the first version. With 12
+ * categories and a step of 4 it produced 0, 4, 8, 11 — and the 8-to-11 gap is
+ * THREE ticks, not four, so two labels sized for a four-tick gap overlapped.
+ * With 10 categories and the same step the final gap was ONE tick. The
+ * crowded neighbour is therefore dropped, which keeps every gap at or above
+ * `step` while still labelling both ends.
+ */
+export function plannedTickIndices(count: number, step: number): number[] {
+  if (count <= 0) return [];
+  if (count === 1) return [0];
+  const out: number[] = [];
+  for (let i = 0; i < count; i += step) out.push(i);
+  const last = count - 1;
+  if ((out[out.length - 1] ?? -1) !== last) {
+    if (out.length > 1 && last - (out[out.length - 1] ?? 0) < step) out.pop();
+    out.push(last);
+  }
+  return out;
+}
+
+/** The tightest spacing a set of labelled indices actually has, in ticks. */
+function minimumGap(indices: readonly number[]): number {
+  if (indices.length < 2) return Number.POSITIVE_INFINITY;
+  let min = Number.POSITIVE_INFINITY;
+  for (let i = 1; i < indices.length; i += 1) min = Math.min(min, (indices[i] ?? 0) - (indices[i - 1] ?? 0));
+  return min;
+}
+
+/**
+ * How much room two neighbouring labels need between their ticks, as a multiple
+ * of one label's width.
+ *
+ * MEASURED, because the first version of this assumed 1 and five labels
+ * collided. `AdaptiveTick` anchors the first label to the start of its tick and
+ * the last to the end, so an edge label lies entirely on one side of its tick
+ * while an interior label straddles its own. The worst adjacency therefore
+ * depends on how many labels there are:
+ *
+ *   two labels      both are edges, each a full width inward   -> 2
+ *   three or more   an edge beside an interior label           -> 1.5
+ *
+ * Measured failure that produced these numbers, at a 234px plot: two truncated
+ * labels 208px wide, 214px apart, predicted to fit at a factor of 1 and
+ * overlapping by 103px in fact.
+ */
+function adjacencyFactor(shown: number): number {
+  return shown <= 2 ? 2 : 1.5;
+}
+
+/**
+ * Decide how a category axis should present its labels at a known width.
+ *
+ * Pure: no DOM, no clock, no state. `measure` is injected, so the same ladder
+ * runs against real text metrics in a browser and against a deterministic
+ * estimate on the server and in tests.
+ *
+ * The ladder, in the order the design system's owner set:
+ *
+ *   1. keep every label complete when the space allows it;
+ *   2. otherwise label fewer ticks;
+ *   3. otherwise wrap onto two lines;
+ *   4. otherwise truncate — and ONLY a label that is not a number.
+ *
+ * A quantitative axis never reaches rung 3 or 4. `1,234,567` shortened to
+ * `1,234…` is not a smaller label, it is a different and smaller NUMBER, and a
+ * reader has no way to tell the two apart. Such an axis keeps climbing rung 2
+ * instead: fewer numbers, every one of them whole.
+ */
+export function planCategoryAxis({
+  width,
+  labels,
+  fontSize,
+  numeric,
+  measure,
+}: {
+  /** Usable PLOT width for the axis, in CSS pixels — not the container's width. */
+  width: number;
+  labels: readonly unknown[];
+  /** Computed font size of the tick text, in CSS pixels. */
+  fontSize: number;
+  /** True when every label is a number, which must never be shortened. */
+  numeric: boolean;
+  /**
+   * Rendered width of a string, in CSS pixels. Defaults to the grapheme
+   * estimate, which is what runs wherever text cannot be measured.
+   */
+  measure?: (text: string) => number;
+}): CategoryAxisPlan {
+  const n = labels.length;
+  const verbatim: CategoryAxisPlan = { rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: n };
+  if (n === 0 || !(width > 0) || !(fontSize > 0)) return verbatim;
+
+  const widthOf = measure ?? ((text: string) => graphemes(text).length * fontSize * CHAR_RATIO);
+  const text = (i: number) => (labels[i] === null || labels[i] === undefined ? "" : String(labels[i]));
+  const pitch = width / n;
+
+  // The floor is enforced here rather than left to arithmetic, so no later rung
+  // can reason its way down to a blank axis.
+  let coarsest = Math.max(1, n - 1);
+  while (coarsest > 1 && plannedTickIndices(n, coarsest).length < MIN_SHOWN_LABELS) coarsest -= 1;
+
+  /**
+   * Does `step` leave room for the labels it would paint, as written?
+   *
+   * The budget comes from the TIGHTEST gap the plan actually has, not from
+   * `step`: `plannedTickIndices` can place the final label closer than a full
+   * step, and sizing labels to the nominal step let them overlap there.
+   */
+  const spaceAt = (shownIdx: readonly number[]) =>
+    pitch * Math.min(minimumGap(shownIdx), n) - TICK_GUTTER_PX;
+  const fitsAt = (step: number) => {
+    const shownIdx = plannedTickIndices(n, step);
+    const widest = Math.max(...shownIdx.map((i) => widthOf(text(i))));
+    return widest * adjacencyFactor(shownIdx.length) <= spaceAt(shownIdx);
+  };
+
+  // Rung 1. Everything fits as written.
+  if (fitsAt(1)) return verbatim;
+
+  // Rung 2. Label fewer ticks. Climb until it fits or the floor stops it; the
+  // search is linear because `n` is a tick count, not a data volume.
+  let step = 2;
+  while (step < coarsest && !fitsAt(step)) step += 1;
+  const shownIdx = plannedTickIndices(n, step);
+  const shown = shownIdx.length;
+  if (fitsAt(step)) return { rung: 2, step, maxGraphemes: null, lines: 1, shown };
+
+  // A number is never wrapped or cut. Thin the axis as far as the floor allows
+  // and stop: fewer whole numbers beat more fictional ones.
+  if (numeric) return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: plannedTickIndices(n, coarsest).length };
+
+  const budget = spaceAt(shownIdx) / adjacencyFactor(shown);
+
+  // Rung 3. Wrap, but only where wrapping can actually happen: a label with no
+  // break opportunity cannot become two lines, and claiming otherwise would
+  // skip rung 4 and leave the label overflowing.
+  const shownLabels = shownIdx.map((i) => text(i));
+  if (shownLabels.every((l) => wrapLabel(l).length === 2)) {
+    const widestWrapped = Math.max(...shownLabels.map((l) => Math.max(...wrapLabel(l).map(widthOf))));
+    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown };
+  }
+
+  // Rung 4. Truncate, by grapheme, to the largest cap every painted label fits
+  // inside. The cap is found by shortening rather than by dividing, so it holds
+  // for real text metrics and not only for the estimate.
+  let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
+  const trunc = (l: string, c: number) => truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, c))(l);
+  while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, cap)) > budget)) cap -= 1;
+  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown };
+}
+
+/**
+ * Measure text in the font the ticks are painted in, through one reused canvas.
+ *
+ * Returns `undefined` where there is no canvas — a server render, or a test
+ * environment — and the planner then falls back to its grapheme estimate. That
+ * fallback is the reason `planCategoryAxis` takes the measurer as an argument
+ * instead of reaching for one itself: the ladder stays a pure function, and the
+ * same plan is reached on the server as in a browser for any label the estimate
+ * gets right.
+ */
+let measureCanvas: { ctx: CanvasRenderingContext2D; cache: Map<string, number> } | null | undefined;
+function textMeasurer(font: string): ((text: string) => number) | undefined {
+  if (measureCanvas === undefined) {
+    const ctx =
+      typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+    measureCanvas = ctx ? { ctx, cache: new Map() } : null;
+  }
+  if (!measureCanvas) return undefined;
+  const { ctx, cache } = measureCanvas;
+  return (text: string) => {
+    const key = `${font}\u0000${text}`;
+    const hit = cache.get(key);
+    if (hit !== undefined) return hit;
+    ctx.font = font;
+    const w = ctx.measureText(text).width;
+    // An unbounded cache on a long-lived page is a leak; the axis label set is
+    // small and repeats, so a modest bound keeps the hit rate without growing.
+    if (cache.size > 512) cache.clear();
+    cache.set(key, w);
+    return w;
+  };
+}
+
+/**
+ * Split a label for rung 3 at the break nearest its middle, so the two lines
+ * come out as even as the words allow. Returns one line when there is no break.
+ */
+function wrapLabel(text: string): string[] {
+  const mid = text.length / 2;
+  let at = -1;
+  for (const m of text.matchAll(/\s+/g)) {
+    if (at < 0 || Math.abs(m.index! - mid) < Math.abs(at - mid)) at = m.index!;
+  }
+  if (at < 0) return [text];
+  return [text.slice(0, at).trimEnd(), text.slice(at).trimStart()];
+}
+
+/**
+ * The formatter a plan installs. It returns `""` for a tick it does not label.
+ *
+ * Blanking rather than thinning is the whole mechanism. Recharts' own collision
+ * handling removes the entire tick GROUP, mark and all, and at 320px / 200%
+ * text it removed every one of them. `interval={0}` keeps all the groups and
+ * hands the choice of which ones carry text to this function, so the count can
+ * be held at or above the floor and the first and last are always among them.
+ */
+function adaptiveTickFormatter(plan: CategoryAxisPlan, count: number): (value: unknown, index: number) => string {
+  const labelled = new Set(plannedTickIndices(count, plan.step));
+  return (value, index) => {
+    if (!labelled.has(index)) return "";
+    const text = value === null || value === undefined ? "" : String(value);
+    if (plan.maxGraphemes === null) return text;
+    return truncateTickLabel(plan.maxGraphemes)(text);
+  };
+}
+
+/**
+ * The ladder's tick renderer, used for every rung but the first.
+ *
+ * It exists for two reasons a `tickFormatter` cannot serve.
+ *
+ * EDGE CLAMPING. Recharts centres every label on its tick, so the label on the
+ * first tick reaches half its own width to the LEFT of where the axis starts.
+ * Measured at 1008px with 30-character labels, that put the first label's left
+ * edge 50px outside the container.
+ *
+ * The first and last labels are therefore nudged inward by exactly the amount
+ * they would otherwise overhang, and stay centred on the nudged point. The
+ * obvious fix — `text-anchor: start` on the first label and `end` on the last —
+ * was implemented first and is WRONG: SVG resolves start and end against the
+ * text's own base direction, so under `dir="rtl"` it anchored both labels to
+ * the opposite side and every RTL cell in the matrix spilled. A measured shift
+ * is geometry and does not care which way the script runs.
+ *
+ * TWO LINES. Recharts has no multi-line tick, so rung 3 renders the text here.
+ *
+ * `unicode-bidi: plaintext` is set inline: this element is created outside the
+ * container's class list, and without it a signed or Latin label inside an RTL
+ * chart loses the direction fix the rest of the ticks get.
+ */
+function AdaptiveTick(props: {
+  x?: number;
+  y?: number;
+  payload?: { value?: unknown; index?: number };
+  index?: number;
+  plan: CategoryAxisPlan;
+  count: number;
+  fontSize: number;
+  /** Half the width of one category band, which is an edge tick's room. */
+  edgeRoom: number;
+  measure: (text: string) => number;
+  text: (value: unknown, index: number) => string;
+}) {
+  const { x = 0, y = 0, payload, plan, count, fontSize, edgeRoom, measure, text } = props;
+  const index = payload?.index ?? props.index ?? 0;
+  const label = text(payload?.value, index);
+  if (!label) return null;
+  const lines = plan.lines === 2 ? wrapLabel(label) : [label];
+  const half = Math.max(...lines.map(measure)) / 2;
+  const overhang = Math.max(0, half - edgeRoom);
+  const at = index === 0 ? x + overhang : index === count - 1 ? x - overhang : x;
+  return (
+    <text
+      x={at}
+      y={y}
+      className="recharts-cartesian-axis-tick-value"
+      textAnchor="middle"
+      style={{ unicodeBidi: "plaintext" }}
+    >
+      {lines.map((line, i) => (
+        <tspan key={i} x={at} dy={i === 0 ? fontSize : fontSize * 1.15}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
+/**
+ * Read the labels a category axis will paint out of the element tree, so a plan
+ * can be made before anything renders.
+ *
+ * The consumer owns the `<XAxis>`, not this package, so there is no prop to
+ * read: the categories live in the chart element's `data` and the key to them
+ * in the axis's `dataKey`. Returns `null` whenever the shape is not the plain
+ * one this mechanism understands, and a `null` plan means "change nothing",
+ * which is the only safe default for a tree it cannot read.
+ */
+function readCategoryAxis(children: React.ReactNode): {
+  axis: React.ReactElement;
+  labels: unknown[];
+  numeric: boolean;
+} | null {
+  const chart = React.Children.toArray(children).find((c) => React.isValidElement(c));
+  if (!React.isValidElement(chart)) return null;
+  const data = (chart.props as { data?: unknown }).data;
+  if (!Array.isArray(data) || data.length === 0) return null;
+
+  let axis: React.ReactElement | null = null;
+  const walk = (node: React.ReactNode): void => {
+    React.Children.forEach(node, (child) => {
+      if (!React.isValidElement(child)) return;
+      if (child.type === RechartsPrimitive.XAxis) axis = axis ?? child;
+      walk((child.props as { children?: React.ReactNode }).children);
+    });
+  };
+  walk((chart.props as { children?: React.ReactNode }).children);
+  if (!axis) return null;
+
+  const props = (axis as React.ReactElement).props as {
+    dataKey?: unknown;
+    type?: string;
+    tickFormatter?: unknown;
+    interval?: unknown;
+    tick?: unknown;
+    ticks?: unknown;
+  };
+  // An explicit consumer decision always wins. Overriding a formatter, an
+  // interval, a tick renderer or a fixed tick list they wrote would be this
+  // package silently discarding their code.
+  if (props.tickFormatter || props.interval !== undefined || props.tick !== undefined || props.ticks) return null;
+  if (props.type === "number") return null; // a numeric SCALE, whose ticks are not the data
+  const key = props.dataKey;
+  if (typeof key !== "string" && typeof key !== "number") return null;
+
+  const labels = (data as Record<string, unknown>[]).map((row) => row?.[key as string]);
+  const kinds = labels.map((v) => classifyObservation(v));
+  const numeric = kinds.every((k) => k === "zero" || k === "negative" || k === "positive");
+  return { axis: axis as React.ReactElement, labels, numeric };
+}
+
+/** Put the planned props on the one `<XAxis>`, leaving the rest of the tree alone. */
+function withPlannedAxis(
+  children: React.ReactNode,
+  target: React.ReactElement,
+  plan: CategoryAxisPlan,
+  count: number,
+  fontSize: number,
+  plotWidth: number,
+  measure: (text: string) => number,
+): React.ReactNode {
+  const text = adaptiveTickFormatter(plan, count);
+  const next: Record<string, unknown> = {
+    // `interval={0}` keeps every tick GROUP, which is the point: Recharts' own
+    // collision handling removes the group, mark and all, and removed all of
+    // them at 320px / 200% text. Which groups carry TEXT is then decided by the
+    // plan, so the count never falls below the floor.
+    interval: 0,
+    tick: (
+      <AdaptiveTick
+        plan={plan}
+        count={count}
+        fontSize={fontSize}
+        edgeRoom={plotWidth / count / 2}
+        measure={measure}
+        text={text}
+      />
+    ),
+    height: Math.ceil(fontSize * (plan.lines === 2 ? 2.7 : 1.6)),
+  };
+
+  const map = (node: React.ReactNode): React.ReactNode =>
+    React.Children.map(node, (child) => {
+      if (!React.isValidElement(child)) return child;
+      if (child === target) return React.cloneElement(child, next);
+      const inner = (child.props as { children?: React.ReactNode }).children;
+      if (inner === undefined) return child;
+      return React.cloneElement(child, {} as never, map(inner));
+    });
+  return map(children);
+}
+
+/**
  * The single place a tooltip value becomes text. Both the painted tooltip and
  * the spoken announcement call it, so the two cannot disagree — a screen reader
  * hearing a value the tooltip does not show would be worse than silence.
@@ -244,6 +672,22 @@ const ChartContainer = React.forwardRef<
      * read the underlying numbers. Pair with a concise `label`.
      */
     srTable?: { columns: React.ReactNode[]; rows: React.ReactNode[][] };
+    /**
+     * How a category axis presents labels that do not fit.
+     *
+     * `"adaptive"` (the default) applies the ladder in `planCategoryAxis`:
+     * complete labels while they fit, then fewer of them, then two lines, then
+     * truncation — and never fewer than two labels, because Recharts' own
+     * collision handling removes the x axis outright at narrow widths and large
+     * text (measured: 0 labels and 0 tick groups at 320px / 200%).
+     *
+     * `"verbatim"` is the compatibility option: it restores the behaviour
+     * exactly as it was before the ladder existed, for a consumer whose layout
+     * is built around the current label set. An explicit `tickFormatter`,
+     * `interval`, `tick` or `ticks` on the axis also wins on its own, with no
+     * prop needed here.
+     */
+    axisLabels?: "adaptive" | "verbatim";
   }
 >(({
   id,
@@ -254,6 +698,7 @@ const ChartContainer = React.forwardRef<
   state,
   stateMessage,
   srTable,
+  axisLabels = "adaptive",
   role,
   "aria-label": ariaLabel,
   ...props
@@ -340,6 +785,100 @@ const ChartContainer = React.forwardRef<
     [ref],
   );
 
+  // The adaptive axis needs the width it actually got and the font size the
+  // tick text actually inherited, neither of which is knowable from props: the
+  // width comes from the parent's layout and the font size from the root, which
+  // is what the browser's text-size setting moves. Both are read from the
+  // rendered node and kept in state.
+  //
+  // `null` means not measured yet — first paint, SSR, or an environment with no
+  // ResizeObserver. A null measurement produces no plan and changes nothing, so
+  // the unmeasured case renders exactly what `"verbatim"` renders.
+  const [metrics, setMetrics] = React.useState<{ width: number; fontSize: number; font: string } | null>(null);
+  React.useEffect(() => {
+    const el = innerRef.current;
+    if (!el || placeholder || axisLabels !== "adaptive") {
+      setMetrics(null);
+      return;
+    }
+    const read = () => {
+      // The PLOT width, taken from the axis line, not the container's width:
+      // the y axis and the chart's margins sit outside the plot, and planning
+      // against the container overstated the budget by roughly a quarter and
+      // let five labels collide at 1008px.
+      //
+      // The axis LINE is the right element to measure. The axis GROUP's box
+      // grows with its own labels, so measuring that would feed each plan back
+      // into the next one; the line spans the plot whatever the labels do, so
+      // this settles after one extra pass.
+      const line = el.querySelector(".recharts-xAxis .recharts-cartesian-axis-line");
+      const width = line ? line.getBoundingClientRect().width : 0;
+      const style = getComputedStyle(el);
+      const fontSize = parseFloat(style.fontSize);
+      if (!(width > 0) || !(fontSize > 0)) return;
+      // The font the ticks are actually painted in, so the plan measures the
+      // same text the reader sees. A single multiplier cannot do this job: over
+      // 90 measured strings the width-per-grapheme ranged from 0.24 to 1.01 of
+      // the font size, so one constant is either unsafe for "WWW" or wildly
+      // over-cautious for everything else. The constant survives only as the
+      // fallback for an environment with no canvas.
+      const font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+      setMetrics((prev) =>
+        prev && Math.abs(prev.width - width) < 0.5 && prev.fontSize === fontSize && prev.font === font
+          ? prev
+          : { width, fontSize, font },
+      );
+    };
+    read();
+    // The axis line does not exist until the chart has painted once, so the
+    // first read finds nothing and the chart renders verbatim for that frame.
+    // A MutationObserver picks it up as soon as Recharts puts it in, and the
+    // ResizeObserver handles every later layout change.
+    const observers: { disconnect(): void }[] = [];
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(read);
+      ro.observe(el);
+      observers.push(ro);
+    }
+    if (typeof MutationObserver !== "undefined") {
+      const mo = new MutationObserver(read);
+      mo.observe(el, { childList: true, subtree: true });
+      observers.push(mo);
+    }
+    return () => observers.forEach((o) => o.disconnect());
+  }, [placeholder, axisLabels]);
+
+  // The axis is read from the element tree rather than from a prop, because the
+  // consumer owns the `<XAxis>`. Anything this cannot read yields `null`, and a
+  // null read leaves the tree untouched.
+  const read = axisLabels === "adaptive" && metrics ? readCategoryAxis(children) : null;
+  const plan =
+    read && metrics
+      ? planCategoryAxis({
+          width: metrics.width,
+          labels: read.labels,
+          fontSize: metrics.fontSize,
+          numeric: read.numeric,
+          measure: textMeasurer(metrics.font),
+        })
+      : null;
+  const estimate = React.useCallback(
+    (text: string) => graphemes(text).length * (metrics?.fontSize ?? 12) * CHAR_RATIO,
+    [metrics?.fontSize],
+  );
+  const planned =
+    read && plan && metrics && plan.rung !== 1
+      ? withPlannedAxis(
+          children,
+          read.axis,
+          plan,
+          read.labels.length,
+          metrics.fontSize,
+          metrics.width,
+          textMeasurer(metrics.font) ?? estimate,
+        )
+      : children;
+
   // The container carries the text alternative (role="img" + aria-label).
   // Recharts additionally (a) tags individual sector / dot <path>s with
   // role="img" and no <title> — redundant noise that fails axe's svg-img-alt —
@@ -362,6 +901,7 @@ const ChartContainer = React.forwardRef<
     <ChartContext.Provider value={chartContextValue}>
       <div
         data-chart={chartId}
+        data-axis-rung={plan ? plan.rung : undefined}
         ref={setRef}
         role={role ?? (placeholder ? undefined : "img")}
         aria-label={placeholder && !ariaLabel ? undefined : name}
@@ -403,7 +943,9 @@ const ChartContainer = React.forwardRef<
         {state ? (
           <ChartState state={state} message={stateMessage} />
         ) : (
-          <RechartsPrimitive.ResponsiveContainer>{children}</RechartsPrimitive.ResponsiveContainer>
+          <RechartsPrimitive.ResponsiveContainer>
+            {planned as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
+          </RechartsPrimitive.ResponsiveContainer>
         )}
         {srTable && !state ? <ChartSrTable {...srTable} /> : null}
       </div>

@@ -42,6 +42,12 @@
           "type": "{ columns: React.ReactNode[]; rows: React.ReactNode[][]; }",
           "required": false,
           "description": "Visually-hidden `<table>` rendered after the chart so a screen reader can read the underlying numbers. Pair with a concise `label`."
+        },
+        {
+          "name": "axisLabels",
+          "type": "\"adaptive\" | \"verbatim\"",
+          "required": false,
+          "description": "How a category axis presents labels that do not fit. `\"adaptive\"` (the default) applies the ladder in `planCategoryAxis`: complete labels while they fit, then fewer of them, then two lines, then trun…"
         }
       ]
     },
