@@ -1112,14 +1112,9 @@
         "React",
         "SwiftUI",
         "Compose",
-        "Flutter"
+        "Flutter",
+        "Angular"
       ],
-      "platformGuidance": {
-        "Angular": {
-          "type": "planned",
-          "wave": "data"
-        }
-      },
       "sourceNames": {
         "React": "TypingIndicator"
       }
@@ -1895,14 +1890,9 @@
         "React",
         "SwiftUI",
         "Compose",
-        "Flutter"
-      ],
-      "platformGuidance": {
-        "Angular": {
-          "type": "planned",
-          "wave": "layout"
-        }
-      }
+        "Flutter",
+        "Angular"
+      ]
     }
   }
 }

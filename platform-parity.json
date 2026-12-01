@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 85,
+    "Angular": 87,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -490,6 +490,7 @@
     ],
     "message-bubble": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -793,6 +794,7 @@
     ],
     "virtual-list": [
       "React",
+      "Angular",
       "SwiftUI",
       "Compose",
       "Flutter"
@@ -1047,12 +1049,6 @@
         "wave": "advanced"
       }
     },
-    "message-bubble": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      }
-    },
     "native-select": {
       "SwiftUI": {
         "type": "composition",
@@ -1201,12 +1197,6 @@
       "Angular": {
         "type": "planned",
         "wave": "data"
-      }
-    },
-    "virtual-list": {
-      "Angular": {
-        "type": "planned",
-        "wave": "layout"
       }
     }
   },
@@ -1612,7 +1602,8 @@
       "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
-      "Flutter": "experimental"
+      "Flutter": "experimental",
+      "Angular": "preview"
     },
     "metric": {
       "React": "experimental",
@@ -1915,7 +1906,8 @@
       "React": "experimental",
       "SwiftUI": "experimental",
       "Compose": "experimental",
-      "Flutter": "experimental"
+      "Flutter": "experimental",
+      "Angular": "preview"
     }
   },
   "verificationCounts": {
@@ -1923,7 +1915,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 85
+      "preview": 87
     },
     "SwiftUI": {
       "experimental": 90
@@ -2038,14 +2030,7 @@
     },
     "calendar": {
       "React": [],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl",
-        "visual"
-      ],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2213,14 +2198,7 @@
     },
     "file-upload": {
       "React": [],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl",
-        "visual"
-      ],
+      "Angular": [],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2334,7 +2312,8 @@
       "React": [],
       "SwiftUI": [],
       "Compose": [],
-      "Flutter": []
+      "Flutter": [],
+      "Angular": []
     },
     "metric": {
       "React": [],
@@ -2402,14 +2381,7 @@
     },
     "pass-card": {
       "React": [],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl",
-        "visual"
-      ]
+      "Angular": []
     },
     "password-input": {
       "React": [],
@@ -2461,14 +2433,7 @@
     },
     "reference-code": {
       "React": [],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl",
-        "visual"
-      ]
+      "Angular": []
     },
     "resizable": {
       "React": [],
@@ -2479,14 +2444,7 @@
     },
     "result-state": {
       "React": [],
-      "Angular": [
-        "accessibility",
-        "build",
-        "interaction",
-        "largeText",
-        "rtl",
-        "visual"
-      ]
+      "Angular": []
     },
     "scroll-area": {
       "React": [],
@@ -2658,7 +2616,8 @@
       "React": [],
       "SwiftUI": [],
       "Compose": [],
-      "Flutter": []
+      "Flutter": [],
+      "Angular": []
     }
   },
   "evidenceCounts": {
@@ -2673,13 +2632,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 5,
-      "interaction": 5,
-      "accessibility": 5,
-      "rtl": 5,
-      "largeText": 5,
+      "build": 0,
+      "interaction": 0,
+      "accessibility": 0,
+      "rtl": 0,
+      "largeText": 0,
       "reducedMotion": 0,
-      "visual": 5,
+      "visual": 0,
       "published": 0
     },
     "SwiftUI": {
