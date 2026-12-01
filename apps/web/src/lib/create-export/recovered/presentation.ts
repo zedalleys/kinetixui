@@ -2,8 +2,9 @@
  * presentation.ts — RECOVERED, not written here.
  *
  * Byte-recovered from PR #575 at head `2e93a02d2dc9fac8bd379d0fd6de915caba9e92e`, path
- * `apps/web/src/lib/create-studio/presentation.ts`, blob `1528d0d424bdd62f18a04dbbdd1a90f188ffe734`. One line differs: the import
- * specifiers, rewritten for this directory. See `react-export.ts` for why the copy sits here.
+ * `apps/web/src/lib/create-studio/presentation.ts`, blob `1528d0d424bdd62f18a04dbbdd1a90f188ffe734`.
+ * Two lines differ: the `./registry` and `./model` import specifiers, rewritten for this
+ * directory. See `react-export.ts` for why the copy sits here.
  */
 import { SPACING, adapterFor } from "../../create-studio/registry";
 import type { Node } from "../../create-studio/model";

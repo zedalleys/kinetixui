@@ -5,8 +5,9 @@
  * export`) at head `2e93a02d2dc9fac8bd379d0fd6de915caba9e92e`, path
  * `apps/web/src/lib/create-studio/export.ts`, blob `54c2916296f9dfad055499227bec4f561fcb8b3b`.
  *
- * Exactly two lines differ from that blob: the two relative import specifiers, rewritten from
- * `./model` / `./registry` / `./presentation` to this directory's paths. Nothing else — no logic,
+ * Exactly two lines differ from that blob: `./model` becomes `../../create-studio/model` and
+ * `./registry` becomes `../../create-studio/registry`. The third relative import, `./presentation`,
+ * is unchanged, because the recovered helper sits beside this file. Nothing else — no logic,
  * no formatting, no renaming — because the point of recovering an implementation is that it stays
  * the implementation that was reviewed, and a "small improvement" made in passing is how a
  * recovered candidate quietly becomes a competing one.
