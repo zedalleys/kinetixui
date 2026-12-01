@@ -1,4 +1,105 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/reference-code-build.receipt.json"
+    },
+    {
+      "artifact": "component:reference-code",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/reference-code-browser.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/file-upload-build.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/file-upload-browser.receipt.json"
+    },
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/result-state-build.receipt.json"
+    },
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/result-state-browser.receipt.json"
+    },
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/pass-card-build.receipt.json"
+    },
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/pass-card-browser.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/calendar-build.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/calendar-browser.receipt.json"
+    },
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/message-bubble-build.receipt.json"
+    },
+    {
+      "artifact": "component:message-bubble",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/message-bubble-browser.receipt.json"
+    },
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/virtual-list-build.receipt.json"
+    },
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/virtual-list-browser.receipt.json"
+    },
+    {
+      "artifact": "component:table",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/table-build.receipt.json"
+    },
+    {
+      "artifact": "component:table",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/table-browser.receipt.json"
+    },
+    {
+      "artifact": "component:time-slot-picker",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/time-slot-picker-build.receipt.json"
+    },
+    {
+      "artifact": "component:time-slot-picker",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/time-slot-picker-browser.receipt.json"
+    },
+    {
+      "artifact": "component:timeline",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/timeline-build.receipt.json"
+    },
+    {
+      "artifact": "component:timeline",
+      "platform": "Angular",
+      "file": "evidence/local-p9/prerequisites/timeline-browser.receipt.json"
+    }
+  ]
 }

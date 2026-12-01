@@ -1,0 +1,185 @@
+[
+  {
+    "id": "angular-build",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "node_modules/ng-packagr/src/cli/main.js",
+      "-p",
+      "ng-package.json",
+      "-c",
+      "tsconfig.lib.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p9-integration/kinetixui/packages/ui-angular",
+    "exit": 0
+  },
+  {
+    "id": "angular-dist-check",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "scripts/check-dist.mjs"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p9-integration/kinetixui/packages/ui-angular",
+    "exit": 0
+  },
+  {
+    "id": "angular-pack",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "pack",
+      "--out",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/angular-prerequisites.tgz"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p9-integration/kinetixui/packages/ui-angular/dist",
+    "exit": 0
+  },
+  {
+    "id": "p9-prerequisites-install",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-prerequisites-typecheck",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-prerequisites-ngc",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-prerequisites-aot",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer/src/consumer-build.mjs",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-browser-dist"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-prerequisites-frozen-install",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-prerequisites-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-table-install",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-table-typecheck",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-table-ngc",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-table-aot",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "node",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer/src/consumer-build.mjs",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-browser-dist"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+    "exit": 0
+  },
+  {
+    "id": "p9-table-frozen-install",
+    "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/p9-table-consumer",
+    "exit": 0
+  }
+]

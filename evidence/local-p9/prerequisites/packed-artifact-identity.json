@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "source": "a1b694f0f13aabe140566c8dea1065b531d2df33",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P9-integration/final-source/experiments/angular-prerequisites-8130c4329a034a4c.tgz",
+  "tarSHA256": "8130c4329a034a4c12b3562e6c7b772c058bef0bf3711e601fe9a0e2e5e2015f",
+  "consumers": [
+    {
+      "fixture": "p9-prerequisites",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "680e27ed6894b56f64eb768d0775fac869d2e00f6c35519626df491815a4a53d",
+        "types/kinetixui-angular.d.ts": "9aedf40c8da51d3145d81d2eb0586c4108cd690ca5d6db3f21b70ff7ff88d956",
+        "styles.css": "28ef2fdf3bc916a239d4ff8fbd16448d83a8ede753a50fce4ec32cea515a421e"
+      }
+    },
+    {
+      "fixture": "p9-table",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "680e27ed6894b56f64eb768d0775fac869d2e00f6c35519626df491815a4a53d",
+        "types/kinetixui-angular.d.ts": "9aedf40c8da51d3145d81d2eb0586c4108cd690ca5d6db3f21b70ff7ff88d956",
+        "styles.css": "28ef2fdf3bc916a239d4ff8fbd16448d83a8ede753a50fce4ec32cea515a421e"
+      }
+    }
+  ],
+  "scope": "One actual89-source Angular package installed in two fresh strict/directngc/AOT consumers; no publication/hosted claims"
+}

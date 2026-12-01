@@ -2016,7 +2016,14 @@
     },
     "calendar": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2184,7 +2191,14 @@
     },
     "file-upload": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2299,7 +2313,14 @@
       "SwiftUI": [],
       "Compose": [],
       "Flutter": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "metric": {
       "React": [],
@@ -2367,7 +2388,14 @@
     },
     "pass-card": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "password-input": {
       "React": [],
@@ -2419,7 +2447,14 @@
     },
     "reference-code": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "resizable": {
       "React": [],
@@ -2430,7 +2465,14 @@
     },
     "result-state": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "scroll-area": {
       "React": [],
@@ -2525,7 +2567,14 @@
     },
     "table": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2560,14 +2609,28 @@
     },
     "time-slot-picker": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
     },
     "timeline": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2608,7 +2671,14 @@
       "SwiftUI": [],
       "Compose": [],
       "Flutter": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     }
   },
   "evidenceCounts": {
@@ -2623,13 +2693,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 10,
+      "interaction": 10,
+      "accessibility": 10,
+      "rtl": 10,
+      "largeText": 10,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 10,
       "published": 0
     },
     "SwiftUI": {
