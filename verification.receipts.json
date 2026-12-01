@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p6/result-state/build.receipt.json"
+    },
+    {
+      "artifact": "component:result-state",
+      "platform": "Angular",
+      "file": "evidence/local-p6/result-state/browser.receipt.json"
+    }
+  ]
 }

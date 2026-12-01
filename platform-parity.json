@@ -109,7 +109,7 @@
   },
   "coverage": {
     "React": 109,
-    "Angular": 80,
+    "Angular": 81,
     "SwiftUI": 90,
     "Compose": 90,
     "Flutter": 90
@@ -618,7 +618,8 @@
       "Flutter"
     ],
     "result-state": [
-      "React"
+      "React",
+      "Angular"
     ],
     "scroll-area": [
       "React",
@@ -1161,10 +1162,6 @@
       }
     },
     "result-state": {
-      "Angular": {
-        "type": "planned",
-        "wave": "data"
-      },
       "SwiftUI": {
         "type": "composition",
         "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status glyph with an accessibilityLabel in KinetixEmptyMedia and state the outcome in the title."
@@ -1757,7 +1754,8 @@
       "Flutter": "experimental"
     },
     "result-state": {
-      "React": "experimental"
+      "React": "experimental",
+      "Angular": "preview"
     },
     "scroll-area": {
       "React": "experimental",
@@ -1937,7 +1935,7 @@
       "experimental": 109
     },
     "Angular": {
-      "preview": 80
+      "preview": 81
     },
     "SwiftUI": {
       "experimental": 90
@@ -2460,7 +2458,15 @@
       "Flutter": []
     },
     "result-state": {
-      "React": []
+      "React": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "scroll-area": {
       "React": [],
@@ -2647,13 +2653,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 1,
+      "interaction": 1,
+      "accessibility": 1,
+      "rtl": 1,
+      "largeText": 1,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 1,
       "published": 0
     },
     "SwiftUI": {

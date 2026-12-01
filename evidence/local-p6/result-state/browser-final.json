@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "sourceSHA": "ed150e9fa9f7eee021a1856aa97d8737d525d0fe",
+  "cases": [
+    {
+      "id": "section-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "six-controlled-statuses",
+      "result": "PASS"
+    },
+    {
+      "id": "heading-and-announcements",
+      "result": "PASS"
+    },
+    {
+      "id": "rich-content-and-media",
+      "result": "PASS"
+    },
+    {
+      "id": "reference-and-details",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-actions",
+      "result": "PASS"
+    },
+    {
+      "id": "disabled-product-policy",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-and-rapid-updates",
+      "result": "PASS"
+    },
+    {
+      "id": "error-persistence-and-empty-actions",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-and-responsive",
+      "result": "PASS"
+    },
+    {
+      "id": "reduced-motion-preference",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility-and-industry-reuse",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 89,
+  "skipped": 0,
+  "errors": [],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "Actual packed strict Angular AOT Chromium; synthetic supplied outcomes only"
+  },
+  "limitations": [
+    "No workflow/booking/payment authority or real product service",
+    "DOM/keyboard/scoped axe only; no AT speech, native/device acceptance, hostedCI, distribution or independent certification"
+  ]
+}
