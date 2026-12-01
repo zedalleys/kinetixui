@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "sourceSHA": "e5a835f37bfc4825f91bfef1889fb0337d8be389",
+  "cases": [
+    {
+      "id": "native-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-naming",
+      "result": "PASS"
+    },
+    {
+      "id": "code-value",
+      "result": "PASS"
+    },
+    {
+      "id": "projection-and-ownership",
+      "result": "PASS"
+    },
+    {
+      "id": "supplied-code-visual",
+      "result": "PASS"
+    },
+    {
+      "id": "native-actions-focus",
+      "result": "PASS"
+    },
+    {
+      "id": "error-and-context",
+      "result": "PASS"
+    },
+    {
+      "id": "rtl-and-long-data",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 51,
+  "skipped": 0,
+  "errors": [],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "Actual content-addressed packed Angular strict AOT Chromium; supplied synthetic facts/media only"
+  },
+  "limitations": [
+    "No barcode/QR generation, decoding, admission or expiry authority",
+    "No AT speech, native/device acceptance, hosted CI, publication or independent certification"
+  ]
+}

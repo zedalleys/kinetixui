@@ -2398,7 +2398,14 @@
     },
     "pass-card": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "password-input": {
       "React": [],
@@ -2646,13 +2653,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 1,
+      "interaction": 1,
+      "accessibility": 1,
+      "rtl": 1,
+      "largeText": 1,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 1,
       "published": 0
     },
     "SwiftUI": {

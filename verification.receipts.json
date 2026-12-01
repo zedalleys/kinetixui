@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p6/pass-card/build.receipt.json"
+    },
+    {
+      "artifact": "component:pass-card",
+      "platform": "Angular",
+      "file": "evidence/local-p6/pass-card/browser.receipt.json"
+    }
+  ]
 }
