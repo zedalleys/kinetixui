@@ -26,6 +26,7 @@ class KinetixMessageBubble extends StatelessWidget {
     this.status,
     this.grouped = false,
     this.avatar,
+    this.statusLabels = const {},
   });
 
   final String text;
@@ -35,6 +36,19 @@ class KinetixMessageBubble extends StatelessWidget {
   final bool grouped;
   final Widget? avatar;
 
+  /// Caller-localized visible status words. Missing entries use the English
+  /// defaults. These supplied presentation labels do not establish delivery
+  /// authority, and do not turn the bubble into a live announcement region.
+  final Map<KinetixMessageStatus, String> statusLabels;
+
+  String _statusLabel(KinetixMessageStatus status) =>
+      statusLabels[status] ??
+      switch (status) {
+        KinetixMessageStatus.sent => 'Sent',
+        KinetixMessageStatus.delivered => 'Delivered',
+        KinetixMessageStatus.read => 'Read',
+      };
+
   @override
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
@@ -42,11 +56,11 @@ class KinetixMessageBubble extends StatelessWidget {
 
     const radius = Radius.circular(16);
     const smallRadius = Radius.circular(8);
-    final borderRadius = BorderRadius.only(
-      topLeft: !sent && grouped ? smallRadius : radius,
-      topRight: sent && grouped ? smallRadius : radius,
-      bottomLeft: radius,
-      bottomRight: radius,
+    final borderRadius = BorderRadiusDirectional.only(
+      topStart: !sent && grouped ? smallRadius : radius,
+      topEnd: sent && grouped ? smallRadius : radius,
+      bottomStart: radius,
+      bottomEnd: radius,
     );
 
     final bubble = Container(
@@ -63,23 +77,28 @@ class KinetixMessageBubble extends StatelessWidget {
     final Widget? meta = (timestamp != null || (sent && status != null))
         ? Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 if (timestamp != null)
                   Text(timestamp!,
                       style:
                           AppText.labelSm.copyWith(color: c.mutedForeground)),
                 if (sent && status != null) ...[
-                  if (timestamp != null) const SizedBox(width: 4),
-                  Text(
+                  Text(_statusLabel(status!),
+                      style:
+                          AppText.labelSm.copyWith(color: c.mutedForeground)),
+                  ExcludeSemantics(
+                      child: Text(
                     status == KinetixMessageStatus.sent ? '✓' : '✓✓',
                     style: AppText.labelSm.copyWith(
                       color: status == KinetixMessageStatus.read
                           ? c.action
                           : c.mutedForeground,
                     ),
-                  ),
+                  )),
                 ],
               ],
             ),
@@ -91,7 +110,8 @@ class KinetixMessageBubble extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         if (!sent && avatar != null)
-          Padding(padding: const EdgeInsets.only(right: 8), child: avatar),
+          Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8), child: avatar),
         Flexible(
           child: Column(
             crossAxisAlignment:

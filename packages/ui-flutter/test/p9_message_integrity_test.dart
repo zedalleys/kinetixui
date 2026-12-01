@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kinetix_ui/kinetix_ui.dart';
+
+Widget host(Widget child,
+        {TextDirection direction = TextDirection.ltr,
+        double scale = 1,
+        Brightness brightness = Brightness.light,
+        bool reduced = false,
+        double width = 280}) =>
+    MaterialApp(
+        home: Directionality(
+            textDirection: direction,
+            child: MediaQuery(
+                data: MediaQueryData(
+                    textScaler: TextScaler.linear(scale),
+                    disableAnimations: reduced),
+                child: KinetixTheme(
+                    brightness: brightness,
+                    child: Builder(
+                        builder: (context) => Scaffold(
+                            backgroundColor:
+                                KinetixTheme.of(context).background,
+                            body: SingleChildScrollView(
+                                child: Center(
+                                    child: SizedBox(
+                                        width: width, child: child)))))))));
+
+Finder bubble() => find.descendant(
+    of: find.byType(KinetixMessageBubble),
+    matching: find.byWidgetPredicate((w) =>
+        w is Container &&
+        w.decoration is BoxDecoration &&
+        (w.decoration as BoxDecoration).borderRadius != null));
+void main() {
+  testWidgets(
+      'P9 status has distinct supplied semantic words, not only tick color',
+      (tester) async {
+    final h = tester.ensureSemantics();
+    try {
+      for (final status in KinetixMessageStatus.values) {
+        final word = switch (status) {
+          KinetixMessageStatus.sent => 'Sent',
+          KinetixMessageStatus.delivered => 'Delivered',
+          KinetixMessageStatus.read => 'Read'
+        };
+        await tester.pumpWidget(host(KinetixMessageBubble('Synthetic message',
+            variant: KinetixMessageVariant.sent, status: status)));
+        expect(find.text(word), findsOneWidget,
+            reason: 'P9-message-status-words');
+        expect(tester.getSemantics(find.text(word)).label, word,
+            reason: 'P9-message-status-semantic');
+        expect(find.bySemanticsLabel(RegExp(r'^✓{1,2}$')), findsNothing,
+            reason: 'P9-message-ticks-decorative');
+      }
+    } finally {
+      h.dispose();
+    }
+  });
+  testWidgets('P9 grouped corner follows logical RTL leading and trailing',
+      (tester) async {
+    for (final direction in TextDirection.values) {
+      for (final variant in KinetixMessageVariant.values) {
+        await tester.pumpWidget(host(
+            KinetixMessageBubble('Synthetic', variant: variant, grouped: true),
+            direction: direction));
+        final w = tester.widget<Container>(bubble().first);
+        final radius =
+            (w.decoration as BoxDecoration).borderRadius!.resolve(direction);
+        final smallLeft = variant == KinetixMessageVariant.received
+            ? direction == TextDirection.ltr
+            : direction == TextDirection.rtl;
+        expect(radius.topLeft.x, smallLeft ? 8 : 16,
+            reason: 'P9-message-rtl-corner');
+        expect(radius.topRight.x, smallLeft ? 16 : 8,
+            reason: 'P9-message-rtl-corner');
+      }
+    }
+  });
+  testWidgets('P9 long timestamp and supplied text survive narrow 200percent',
+      (tester) async {
+    await tester.pumpWidget(host(
+        KinetixMessageBubble(
+            'سطر أول\nLong synthetic message https://synthetic.invalid/averylongunbrokenreference0000000000000000000000',
+            variant: KinetixMessageVariant.sent,
+            status: KinetixMessageStatus.read,
+            timestamp: 'Supplied timestamp 2026-12-01 12:34 synthetic only'),
+        direction: TextDirection.rtl,
+        scale: 2,
+        width: 180,
+        brightness: Brightness.dark));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull,
+        reason: 'P9-message-metadata-no-overflow');
+    expect(find.textContaining('Supplied timestamp'), findsOneWidget);
+  });
+  testWidgets('P9 supplied Arabic status and exact text preserve caller facts',
+      (tester) async {
+    const text = '  000 / مختلط LATIN-01  ';
+    await tester.pumpWidget(host(
+        const KinetixMessageBubble(text,
+            variant: KinetixMessageVariant.sent,
+            status: KinetixMessageStatus.delivered,
+            statusLabels: {KinetixMessageStatus.delivered: 'تم التسليم'}),
+        direction: TextDirection.rtl));
+    expect(find.text(text), findsOneWidget);
+    expect(find.text('تم التسليم'), findsOneWidget);
+    expect(find.text('Delivered'), findsNothing);
+  });
+  testWidgets(
+      'P9 received status remains absent and no live region is invented',
+      (tester) async {
+    final h = tester.ensureSemantics();
+    try {
+      await tester.pumpWidget(host(const KinetixMessageBubble('Received',
+          status: KinetixMessageStatus.read, timestamp: '12:34')));
+      expect(find.text('Read'), findsNothing);
+      expect(find.text('✓✓'), findsNothing);
+      expect(
+          find.byWidgetPredicate(
+              (w) => w is Semantics && w.properties.liveRegion == true),
+          findsNothing);
+    } finally {
+      h.dispose();
+    }
+  });
+  testWidgets('P9 rapid supplied updates and mount lifecycle keep final status',
+      (tester) async {
+    for (var i = 0; i < 20; i++) {
+      await tester.pumpWidget(host(
+          KinetixMessageBubble('Synthetic $i',
+              variant: KinetixMessageVariant.sent,
+              status: i % 2 == 0
+                  ? KinetixMessageStatus.sent
+                  : KinetixMessageStatus.read),
+          reduced: i % 2 == 1));
+      expect(find.text(i % 2 == 0 ? 'Sent' : 'Read'), findsOneWidget);
+      expect(tester.binding.transientCallbackCount, 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(host(const KinetixMessageBubble('Final',
+        variant: KinetixMessageVariant.sent,
+        status: KinetixMessageStatus.delivered)));
+    expect(find.text('Delivered'), findsOneWidget);
+  });
+}

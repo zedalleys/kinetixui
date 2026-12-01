@@ -274,3 +274,7 @@ analyze` + `flutter test`, path-filtered to `packages/ui-flutter/**` +
 `tokens/**` + `style-dictionary/**`) is the sole compiler feedback.
 `flutter analyze` here is fatal on `info`-level lints, not just
 errors/warnings.
+
+## MessageBubble status and direction contract
+
+`KinetixMessageBubble` preserves supplied text/timestamps and existing constructor arguments. Sent messages with a supplied `KinetixMessageStatus` show distinct Sent/Delivered/Read words as well as decorative ticks. Optional `statusLabels` maps enum values to caller-localized labels; omitted entries use English defaults. These are supplied presentation facts, not delivery authority or a live announcement service. Received bubbles do not invent outgoing status. Grouped corners/avatar spacing follow logical direction and metadata wraps at larger text sizes. The parent owns conversation scrolling and any focusable actions; the read-only bubble does not steal focus.
