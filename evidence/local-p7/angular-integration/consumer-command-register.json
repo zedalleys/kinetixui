@@ -1,0 +1,123 @@
+[
+  {
+    "id": "angular-build",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "node",
+      "node_modules/ng-packagr/src/cli/main.js",
+      "-p",
+      "ng-package.json",
+      "-c",
+      "tsconfig.lib.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-integration-evidence/kinetixui/packages/ui-angular",
+    "exit": 0,
+    "seconds": 2.2303295000456274
+  },
+  {
+    "id": "angular-dist-check",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "node",
+      "scripts/check-dist.mjs"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-integration-evidence/kinetixui/packages/ui-angular",
+    "exit": 0,
+    "seconds": 0.0443514579674229
+  },
+  {
+    "id": "angular-pack",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "pack",
+      "--out",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/angular-integration.tgz"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/Codex/worktrees/m614-p7-integration-evidence/kinetixui/packages/ui-angular/dist",
+    "exit": 0,
+    "seconds": 0.7120073329424486
+  },
+  {
+    "id": "p7-integration-install",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--force",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+    "exit": 0,
+    "seconds": 1.4787753339624032
+  },
+  {
+    "id": "p7-integration-typecheck",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "node",
+      "node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+    "exit": 0,
+    "seconds": 0.438385916990228
+  },
+  {
+    "id": "p7-integration-ngc",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "node",
+      "node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js",
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+    "exit": 0,
+    "seconds": 0.7077775419456884
+  },
+  {
+    "id": "p7-integration-aot",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "node",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer/src/consumer-build.mjs",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+      "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-browser-dist"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+    "exit": 0,
+    "seconds": 3.7657642499543726
+  },
+  {
+    "id": "p7-integration-frozen-install",
+    "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=pnpm@12.3.1",
+      "--",
+      "pnpm",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ],
+    "cwd": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/p7-integration-consumer",
+    "exit": 0,
+    "seconds": 0.7551656250143424
+  }
+]

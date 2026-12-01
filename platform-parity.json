@@ -2038,7 +2038,14 @@
     },
     "calendar": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2206,7 +2213,14 @@
     },
     "file-upload": {
       "React": [],
-      "Angular": [],
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ],
       "SwiftUI": [],
       "Compose": [],
       "Flutter": []
@@ -2388,7 +2402,14 @@
     },
     "pass-card": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "password-input": {
       "React": [],
@@ -2440,7 +2461,14 @@
     },
     "reference-code": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "resizable": {
       "React": [],
@@ -2451,7 +2479,14 @@
     },
     "result-state": {
       "React": [],
-      "Angular": []
+      "Angular": [
+        "accessibility",
+        "build",
+        "interaction",
+        "largeText",
+        "rtl",
+        "visual"
+      ]
     },
     "scroll-area": {
       "React": [],
@@ -2638,13 +2673,13 @@
       "published": 0
     },
     "Angular": {
-      "build": 0,
-      "interaction": 0,
-      "accessibility": 0,
-      "rtl": 0,
-      "largeText": 0,
+      "build": 5,
+      "interaction": 5,
+      "accessibility": 5,
+      "rtl": 5,
+      "largeText": 5,
       "reducedMotion": 0,
-      "visual": 0,
+      "visual": 5,
       "published": 0
     },
     "SwiftUI": {

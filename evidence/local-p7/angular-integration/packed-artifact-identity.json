@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "source": "f474dd3608601f67a591961228b7f2abcbef8526",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-integration/evidence-acceptance/experiments/angular-integration-5cfb7f1206553ba5.tgz",
+  "tarSHA256": "5cfb7f1206553ba5ee8558ae87d07c45b0b670b66265a8938b23873a88a08acc",
+  "consumers": [
+    {
+      "fixture": "p7-integration",
+      "installedBuiltBytesEqual": {
+        "fesm2022/kinetixui-angular.mjs": "0043fc5985b646c3fa72793fd2a93cfa8c289c7fc8cd48e4b78b44d4190d78b8",
+        "types/kinetixui-angular.d.ts": "ec94845ff957fc89c84163d1cc8e6d813e8a8c8b15984d6f4b95f488bb43e4e8",
+        "styles.css": "2458433ff4e7012e4db5845d72985523a7f47ee061fb77d53f14504ddec7b32b"
+      }
+    }
+  ],
+  "scope": "One actual combined package build, content-addressed tarball, six fresh isolated strict/AOT installed consumers. Main P7 consumer imports/renders allfive together; other five run inherited regressions at combined source. Not publication or independently added totals."
+}
