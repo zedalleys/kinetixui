@@ -3,23 +3,25 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
 
-Widget host(
-  Widget child, {
-  TextDirection direction = TextDirection.ltr,
-  double scale = 1,
-  Brightness brightness = Brightness.light,
-}) => MaterialApp(
-  home: Directionality(
-    textDirection: direction,
-    child: MediaQuery(
-      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-      child: KinetixTheme(
-        brightness: brightness,
-        child: Scaffold(body: SizedBox(width: 300, height: 500, child: child)),
-      ),
-    ),
-  ),
-);
+Widget host(Widget child,
+        {TextDirection direction = TextDirection.ltr,
+        double scale = 1,
+        Brightness brightness = Brightness.light}) =>
+    MaterialApp(
+        theme: ThemeData(brightness: brightness),
+        home: Directionality(
+            textDirection: direction,
+            child: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+                child: KinetixTheme(
+                    brightness: brightness,
+                    child: Scaffold(
+                        backgroundColor: (brightness == Brightness.dark
+                                ? KinetixColors.dark
+                                : KinetixColors.light)
+                            .background,
+                        body: SizedBox(
+                            width: 300, height: 500, child: child))))));
 
 class RowProbe extends StatefulWidget {
   const RowProbe(this.id, {super.key});
@@ -39,10 +41,10 @@ class _RowProbeState extends State<RowProbe> {
 
   @override
   Widget build(BuildContext c) => TextButton(
-    focusNode: node,
-    onPressed: () => setState(() => count++),
-    child: Text('${widget.id}:$count'),
-  );
+        focusNode: node,
+        onPressed: () => setState(() => count++),
+        child: Text('${widget.id}:$count'),
+      );
 }
 
 void main() {
@@ -140,7 +142,47 @@ void main() {
       expect(list.itemExtent, 60);
     },
   );
- testWidgets('P10 native VirtualList reaches first and last items and collection positions',(t)async{await t.pumpWidget(host(KinetixVirtualList<int>(items:List.generate(1000,(i)=>i),itemKey:ValueKey.new,itemExtent:60,itemBuilder:(c,id,i)=>Text('Synthetic row $id'))));expect(find.text('Synthetic row 0'),findsOneWidget);expect(find.text('Synthetic row 999'),findsNothing);await t.scrollUntilVisible(find.text('Synthetic row 999'),3000,maxScrolls:30);await t.pumpAndSettle();expect(find.text('Synthetic row 999'),findsOneWidget,reason:'P10-virtual-last-reachable');final list=t.widget<ListView>(find.byType(ListView));expect(list.semanticChildCount,1000,reason:'P10-virtual-collection-size');await t.drag(find.byType(ListView),const Offset(0,65000));await t.pumpAndSettle();expect(find.text('Synthetic row 0'),findsOneWidget,reason:'P10-virtual-first-reachable');});
- testWidgets('P10 native VirtualList RTL dark 200 screenshot',(t)async{await t.pumpWidget(host(KinetixVirtualList<String>(items:const['إجراء LATIN-000','Long synthetic supplied content','Record 0'],itemKey:ValueKey.new,itemBuilder:(c,id,i)=>Padding(padding:const EdgeInsets.all(8),child:Text(id))),direction:TextDirection.rtl,scale:2,brightness:Brightness.dark));await t.pumpAndSettle();expect(t.takeException(),isNull);await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p10-virtual-rtl-dark-200');});
- 
+  testWidgets(
+      'P10 native VirtualList reaches first and last items and collection positions',
+      (t) async {
+    await t.pumpWidget(host(KinetixVirtualList<int>(
+        items: List.generate(1000, (i) => i),
+        itemKey: ValueKey.new,
+        itemExtent: 60,
+        itemBuilder: (c, id, i) => Text('Synthetic row $id'))));
+    expect(find.text('Synthetic row 0'), findsOneWidget);
+    expect(find.text('Synthetic row 999'), findsNothing);
+    await t.scrollUntilVisible(find.text('Synthetic row 999'), 3000,
+        maxScrolls: 30);
+    await t.pumpAndSettle();
+    expect(find.text('Synthetic row 999'), findsOneWidget,
+        reason: 'P10-virtual-last-reachable');
+    final list = t.widget<ListView>(find.byType(ListView));
+    expect(list.semanticChildCount, 1000,
+        reason: 'P10-virtual-collection-size');
+    await t.drag(find.byType(ListView), const Offset(0, 65000));
+    await t.pumpAndSettle();
+    expect(find.text('Synthetic row 0'), findsOneWidget,
+        reason: 'P10-virtual-first-reachable');
+  });
+  testWidgets('P10 native VirtualList RTL dark 200 screenshot', (t) async {
+    await t.pumpWidget(host(
+        KinetixVirtualList<String>(
+            items: const [
+              'إجراء LATIN-000',
+              'Long synthetic supplied content',
+              'Record 0'
+            ],
+            itemKey: ValueKey.new,
+            itemBuilder: (c, id, i) =>
+                Padding(padding: const EdgeInsets.all(8), child: Text(id))),
+        direction: TextDirection.rtl,
+        scale: 2,
+        brightness: Brightness.dark));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p10-virtual-rtl-dark-200');
+  });
 }

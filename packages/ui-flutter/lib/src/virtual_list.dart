@@ -30,9 +30,8 @@ class KinetixVirtualList<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final keyFor = itemKey;
-    final keys = keyFor == null
-        ? null
-        : items.map(keyFor).toList(growable: false);
+    final keys =
+        keyFor == null ? null : items.map(keyFor).toList(growable: false);
     final indices = <Key, int>{};
     if (keys != null) {
       for (var index = 0; index < keys.length; index++) {

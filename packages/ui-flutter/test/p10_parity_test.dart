@@ -2,23 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
 
-Widget host(
-  Widget child, {
-  TextDirection direction = TextDirection.ltr,
-  double scale = 1,
-  Brightness brightness = Brightness.light,
-}) => MaterialApp(
-  home: Directionality(
-    textDirection: direction,
-    child: MediaQuery(
-      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-      child: KinetixTheme(
-        brightness: brightness,
-        child: Scaffold(body: SizedBox(width: 300, height: 500, child: child)),
-      ),
-    ),
-  ),
-);
+Widget host(Widget child,
+        {TextDirection direction = TextDirection.ltr,
+        double scale = 1,
+        Brightness brightness = Brightness.light}) =>
+    MaterialApp(
+        theme: ThemeData(brightness: brightness),
+        home: Directionality(
+            textDirection: direction,
+            child: MediaQuery(
+                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+                child: KinetixTheme(
+                    brightness: brightness,
+                    child: Scaffold(
+                        backgroundColor: (brightness == Brightness.dark
+                                ? KinetixColors.dark
+                                : KinetixColors.light)
+                            .background,
+                        body: SizedBox(
+                            width: 300, height: 500, child: child))))));
 
 class RowProbe extends StatefulWidget {
   const RowProbe(this.id, {super.key});
@@ -38,10 +40,10 @@ class _RowProbeState extends State<RowProbe> {
 
   @override
   Widget build(BuildContext c) => TextButton(
-    focusNode: node,
-    onPressed: () => setState(() => count++),
-    child: Text('${widget.id}:$count'),
-  );
+        focusNode: node,
+        onPressed: () => setState(() => count++),
+        child: Text('${widget.id}:$count'),
+      );
 }
 
 void main() {
