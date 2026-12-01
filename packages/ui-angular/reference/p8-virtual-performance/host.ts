@@ -8,7 +8,7 @@ interface Row { id: string; text: string; }
 <h2 id="list-heading">{{label()}}</h2>
 @if(loading()){<p role="status">Supplied loading state</p>}@if(error()){<p role="alert">{{error()}}</p>}@if(!rows().length){<p id="empty">No supplied records</p>}
 <kx-virtual-list [label]="label()" [items]="rows()" [itemHeight]="rowHeight()" [height]="height()" [overscan]="overscan()" [getItemKey]="key" [itemTemplate]="row" />
-<ng-template #row let-item let-index="index"><div class="sample-row"><bdi>{{item.text}}</bdi><button kxButton variant="Outline" type="button" [attr.data-id]="item.id" [disabled]="disabled()" (click)="activate(item.id)">Open {{item.id}}</button></div></ng-template>
+<ng-template #row let-item let-index="index"><div class="sample-row"><bdi>{{item.text}}</bdi><button kxButton variant="Outline" size="sm" type="button" [attr.data-id]="item.id" [disabled]="disabled()" (click)="activate(item.id)">Open {{item.id}}</button></div></ng-template>
 </section><button id="after" kxButton type="button">After</button><output id="last-intent">{{last()}}</output>
 <p>The product supplies fixed row height, display facts, and actions. No data fetching, workflow authority or variable-height engine.</p>
 `})
