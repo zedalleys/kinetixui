@@ -133,8 +133,16 @@ describe("ChartTooltipContent · missing observations", () => {
     render(chart(3)); // Fri: moisture NaN
     await settle();
     const text = tooltipText();
-    expect(text).toContain("NaN");
+    // The CLAIM here is unchanged from CH-02: an invalid reading must be
+    // distinguishable from both a real 0 and a missing observation. What changed
+    // is the wording. CH-02 printed the raw `String(NaN)`, which leaks a
+    // JavaScript internal to someone reading a soil-moisture chart; the
+    // observation contract now names it instead, and the raw token must NOT
+    // appear at all.
+    expect(text).toContain("Invalid value");
+    expect(text).not.toContain("NaN");
     expect(text).not.toContain("No data");
+    expect(text).not.toMatch(/\b0\b/);
   });
 
   it("states the missing series when only one of several is missing", async () => {

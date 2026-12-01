@@ -36,6 +36,97 @@ const ARROW_OR_ENTER = new Set(["ArrowLeft", "ArrowRight", "Enter"]);
 // while key-repeat (25-50 ms) collapses to its leading and final points.
 const ANNOUNCE_COALESCE_MS = 150;
 
+/**
+ * The chart's OBSERVATION CONTRACT.
+ *
+ * A dataset arriving from a device, an API or a spreadsheet carries more than
+ * numbers, and the distinctions below are the ones that change what a reader is
+ * told. They are kept separate even where two of them print the same words,
+ * because collapsing them in the classifier is how a contract stops being
+ * testable:
+ *
+ *   zero             a real measurement of 0. NOT missing. Prints "0".
+ *   negative         a real measurement below 0. Prints with its sign.
+ *   positive         any other finite number.
+ *   missing          null or undefined — the observation was never taken.
+ *   nan              NaN, usually a failed parse upstream.
+ *   positiveInfinity Infinity, usually a division by zero upstream.
+ *   negativeInfinity -Infinity, likewise.
+ *   malformed        a value that is not a number at all: an object, a boolean,
+ *                    a string that does not parse. Recharts' types allow these.
+ *
+ * Two rules follow, and both are asserted in the tests:
+ *   - A missing observation NEVER becomes 0, and a 0 is never reported as
+ *     missing. Nor is a gap interpolated: the chart draws no mark and the
+ *     tooltip says so.
+ *   - A non-finite or malformed value NEVER appears as valid numeric data. It
+ *     is named as invalid rather than printed, because `String(NaN)` leaks a
+ *     JavaScript internal to someone reading a soil-moisture chart.
+ *
+ * A numeric STRING is treated as the number it parses to, because Recharts
+ * accepts one and charts it; rejecting it here would disagree with the mark the
+ * chart actually drew.
+ */
+export type ObservationKind =
+  | "zero"
+  | "negative"
+  | "positive"
+  | "missing"
+  | "nan"
+  | "positiveInfinity"
+  | "negativeInfinity"
+  | "malformed";
+
+export function classifyObservation(value: unknown): ObservationKind {
+  if (value === null || value === undefined) return "missing";
+  let n: number;
+  if (typeof value === "number") n = value;
+  else if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) n = Number(value);
+  else return "malformed";
+  if (Number.isNaN(n)) return "nan";
+  if (n === Number.POSITIVE_INFINITY) return "positiveInfinity";
+  if (n === Number.NEGATIVE_INFINITY) return "negativeInfinity";
+  if (n === 0) return "zero"; // covers -0, which is a real zero
+  return n < 0 ? "negative" : "positive";
+}
+
+/** The kinds that carry no usable number, so must never be printed as one. */
+const NOT_A_VALUE = new Set<ObservationKind>([
+  "missing",
+  "nan",
+  "positiveInfinity",
+  "negativeInfinity",
+  "malformed",
+]);
+
+/**
+ * English defaults. The project has no translation layer and deliberately does
+ * not grow one here: user-visible strings are overridden through individual
+ * optional props, the same convention as `stateMessage` on this component and
+ * `emptyMessage` / `unavailableLabel` elsewhere in the package. An Arabic app
+ * passes `missingLabel="لا توجد بيانات"` and `invalidLabel="قيمة غير صالحة"`.
+ */
+const MISSING_LABEL = "No data";
+const INVALID_LABEL = "Invalid value";
+
+/**
+ * The single place a tooltip value becomes text. Both the painted tooltip and
+ * the spoken announcement call it, so the two cannot disagree — a screen reader
+ * hearing a value the tooltip does not show would be worse than silence.
+ *
+ * `formatter` is deliberately NOT called for a kind that carries no number: a
+ * consumer's formatter is written for a value and need not survive NaN.
+ */
+function observationText(
+  value: unknown,
+  labels: { missing: string; invalid: string },
+): { text: string; kind: ObservationKind; isValue: boolean } {
+  const kind = classifyObservation(value);
+  if (kind === "missing") return { text: labels.missing, kind, isValue: false };
+  if (NOT_A_VALUE.has(kind)) return { text: labels.invalid, kind, isValue: false };
+  return { text: Number(value).toLocaleString(), kind, isValue: true };
+}
+
 function useChart() {
   const context = React.useContext(ChartContext);
   if (!context) throw new Error("useChart must be used within a <ChartContainer />");
@@ -431,10 +522,42 @@ const ChartTooltipContent = React.forwardRef<
       indicator?: "line" | "dot" | "dashed";
       nameKey?: string;
       labelKey?: string;
+      /**
+       * Wording for an observation that was never taken (null / undefined).
+       * Defaults to "No data". The package has no translation layer, so this
+       * follows the same convention as `stateMessage` here and `emptyMessage`
+       * elsewhere: an Arabic app passes "لا توجد بيانات".
+       */
+      missingLabel?: string;
+      /**
+       * Wording for a value that carries no usable number — NaN, positive or
+       * negative Infinity, or something that is not a number at all. Defaults
+       * to "Invalid value"; in Arabic, "قيمة غير صالحة". It is deliberately a
+       * SEPARATE string from `missingLabel`: "we never measured this" and "the
+       * number that arrived is not one" are different facts about the data, and
+       * a reader who cannot tell them apart cannot tell a sensor gap from a
+       * broken feed.
+       */
+      invalidLabel?: string;
     }
 >(
   (
-    { active, payload, className, indicator = "dot", hideLabel = false, hideIndicator = false, label, labelFormatter, formatter, nameKey, labelKey, includeHidden = false },
+    {
+      active,
+      payload,
+      className,
+      indicator = "dot",
+      hideLabel = false,
+      hideIndicator = false,
+      label,
+      labelFormatter,
+      formatter,
+      nameKey,
+      labelKey,
+      includeHidden = false,
+      missingLabel: missingText = MISSING_LABEL,
+      invalidLabel: invalidText = INVALID_LABEL,
+    },
     ref,
   ) => {
     const { config, announce } = useChart();
@@ -465,12 +588,12 @@ const ChartTooltipContent = React.forwardRef<
           nameKey,
         );
         const itemName = config[key]?.label ?? item.name ?? key;
-        const itemValue = item.value == null ? "No data" : item.value.toLocaleString();
-        return `${String(itemName)}: ${itemValue}`;
+        const { text } = observationText(item.value, { missing: missingText, invalid: invalidText });
+        return `${String(itemName)}: ${text}`;
       });
       const head = labelValue == null || labelValue === "" ? "" : String(labelValue);
       return head ? `${head}. ${spoken.join(". ")}` : spoken.join(". ");
-    }, [active, payload, includeHidden, labelValue, config, nameKey]);
+    }, [active, payload, includeHidden, labelValue, config, nameKey, missingText, invalidText]);
 
     React.useEffect(() => {
       announce?.(announcement);
@@ -526,16 +649,27 @@ const ChartTooltipContent = React.forwardRef<
                 )}
                 <div className="flex flex-1 justify-between leading-none">
                   <span className="text-muted-foreground">{itemConfig?.label || item.name}</span>
-                  {item.value == null ? (
-                    // A missing observation is STATED — never blank, never 0.
-                    // `formatter` is deliberately not called here: a consumer's
-                    // formatter is written for a value and need not survive null.
-                    <span className="text-muted-foreground">No data</span>
-                  ) : (
-                    <span className="font-mono font-medium tabular-nums text-foreground">
-                      {formatter ? formatter(item.value, item.name!, item, i, rows) : item.value.toLocaleString()}
-                    </span>
-                  )}
+                  {(() => {
+                    // One resolver for the painted value and the spoken one, so
+                    // the tooltip and the live region cannot diverge. A kind
+                    // carrying no number is NAMED, never blank and never 0.
+                    const obs = observationText(item.value, { missing: missingText, invalid: invalidText });
+                    if (!obs.isValue) {
+                      return (
+                        <span className="text-muted-foreground" data-observation={obs.kind}>
+                          {obs.text}
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        className="font-mono font-medium tabular-nums text-foreground"
+                        data-observation={obs.kind}
+                      >
+                        {formatter ? formatter(item.value, item.name!, item, i, rows) : obs.text}
+                      </span>
+                    );
+                  })()}
                 </div>
               </div>
             );

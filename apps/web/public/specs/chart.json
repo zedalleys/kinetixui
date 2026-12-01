@@ -76,6 +76,18 @@
           "name": "labelKey",
           "type": "string",
           "required": false
+        },
+        {
+          "name": "missingLabel",
+          "type": "string",
+          "required": false,
+          "description": "Wording for an observation that was never taken (null / undefined). Defaults to \"No data\". The package has no translation layer, so this follows the same convention as `stateMessage` here and `emptyM…"
+        },
+        {
+          "name": "invalidLabel",
+          "type": "string",
+          "required": false,
+          "description": "Wording for a value that carries no usable number — NaN, positive or negative Infinity, or something that is not a number at all. Defaults to \"Invalid value\"; in Arabic, \"قيمة غير صالحة\". It is delib…"
         }
       ]
     },
