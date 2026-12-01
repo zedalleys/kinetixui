@@ -3709,7 +3709,7 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
 }
 
 /* MessageBubble: supplied chat presentation; no implicit live conversation region. */
-.kx-message-bubble { display:flex; align-items:flex-end; gap:.5rem; min-inline-size:0; font-family:var(--font-sans); }
+.kx-message-bubble { display:flex; align-items:flex-end; gap:.5rem; min-inline-size:0; font-family:var(--font-family-sans); }
 .kx-message-bubble[data-variant='sent'] { flex-direction:row-reverse; }
 .kx-message-bubble__avatar { flex:none; align-self:flex-end; }
 .kx-message-bubble__column { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; min-inline-size:0; max-inline-size:75%; }
