@@ -22,7 +22,7 @@
  * the tooltip forced open with `active defaultIndex`, because jsdom performs no
  * layout and Recharts v3 measures in effects. These are component-contract
  * assertions; the rendered counterpart is in
- * /mnt/project-files/m5.51-overnight/receipts/. This earns `headless`, not
+ * /mnt/project-files/m5.51-overnight/charts/receipts/. This earns `headless`, not
  * `runtime`.
  */
 import * as React from "react";

@@ -2,7 +2,7 @@
  * `truncateTickLabel` — the answer to a category axis that goes blank at 200% text.
  *
  * MEASURED DEFECT (Chromium 158, 30-character labels, receipts in
- * /mnt/project-files/m5.51-overnight/receipts/c3-tick-labels.txt):
+ * /mnt/project-files/m5.51-overnight/charts/receipts/c3-tick-labels.txt):
  *
  *   width   text    labels rendered
  *   390px   100%    2
