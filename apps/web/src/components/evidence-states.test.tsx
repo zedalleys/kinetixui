@@ -223,7 +223,9 @@ describe("/docs/platforms verification cards", () => {
       expect(row).not.toMatch(/\d+ \/ \d+/);
     }
     const limited = rows(html, "limited");
-    expect(limited.length).toBe(0);
+    const expectedLimited = PLATFORMS.flatMap(platform => KINDS.filter(kind => claimable.has(kind)).map(kind => evidenceStatus(platform, kind)))
+      .filter(e => e.count > 0 && e.count < e.of && e.count / e.of < LIMITED_EVIDENCE_SHARE).length;
+    expect(limited).toHaveLength(expectedLimited);
     for (const row of limited) expect(row).toMatch(/<dd>Limited evidence<span aria-hidden="true"[^>]*>\d+ \/ \d+<\/span><\/dd><dd class="[^"]*">Tests record it for \d+ [^<]+ so far\.<\/dd>/);
     // 6/8. the real zero of an unpublished package: factual words and the reason, visible and in the same row
     const source = rows(html, "source-only");
