@@ -1,0 +1,127 @@
+{
+  "result": "PASS",
+  "sourceSHA": "0212c0ebfc555c74e3f5da504d79518ad5a34114",
+  "cases": [
+    {
+      "id": "semantic-window",
+      "result": "PASS"
+    },
+    {
+      "id": "scroll-window",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-keyed-updates",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-continuity",
+      "result": "PASS"
+    },
+    {
+      "id": "removed-focus-fallback",
+      "result": "PASS"
+    },
+    {
+      "id": "deliberate-blur",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-and-product-actions",
+      "result": "PASS"
+    },
+    {
+      "id": "resize-and-css-height",
+      "result": "PASS"
+    },
+    {
+      "id": "empty-loading-error",
+      "result": "PASS"
+    },
+    {
+      "id": "layout-ltr-light",
+      "result": "PASS"
+    },
+    {
+      "id": "layout-ltr-dark",
+      "result": "PASS"
+    },
+    {
+      "id": "layout-rtl-light",
+      "result": "PASS"
+    },
+    {
+      "id": "layout-rtl-dark",
+      "result": "PASS"
+    },
+    {
+      "id": "reduced-motion-static",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 66,
+  "skips": 0,
+  "errors": [],
+  "diagnostics": [
+    {
+      "direction": "ltr",
+      "theme": "light",
+      "geometry": {
+        "row": 240,
+        "content": 240,
+        "align": "start",
+        "dir": "ltr",
+        "overflow": "visible"
+      }
+    },
+    {
+      "direction": "ltr",
+      "theme": "dark",
+      "geometry": {
+        "row": 240,
+        "content": 240,
+        "align": "start",
+        "dir": "ltr",
+        "overflow": "visible"
+      }
+    },
+    {
+      "direction": "rtl",
+      "theme": "light",
+      "geometry": {
+        "row": 240,
+        "content": 240,
+        "align": "start",
+        "dir": "rtl",
+        "overflow": "visible"
+      }
+    },
+    {
+      "direction": "rtl",
+      "theme": "dark",
+      "geometry": {
+        "row": 240,
+        "content": 240,
+        "align": "start",
+        "dir": "rtl",
+        "overflow": "visible"
+      }
+    },
+    {
+      "axeViolations": []
+    }
+  ],
+  "environment": {
+    "browser": "156.0.8078.4",
+    "method": "Actual installed packed Angular AOT Chromium; synthetic supplied rows, native keyboard scrolling and DOM semantics; not AT speech or device acceptance"
+  },
+  "limitations": [
+    "Fixed-height rows; caller must choose sufficient itemHeight for localized/scaled content",
+    "Off-window content is unmounted except one focused surviving row; no full-list find-in-page or variable-height contract",
+    "No backend, conversation authority, DataGrid, hosted review or public distribution"
+  ]
+}

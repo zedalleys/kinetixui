@@ -7,6 +7,7 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/virtual-list.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -282,5 +283,8 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "tour-demo": {
     "angular": "@Component({\n  selector: 'app-tour-demo',\n  imports: [KxButton, KxTour],\n  template: `\n    <button kxButton size=\"sm\" (click)=\"start()\">Start tour</button>\n    <div class=\"row\">\n      <button kxButton variant=\"Outline\" size=\"sm\" data-tour-demo=\"save\">Save</button>\n      <button kxButton variant=\"Outline\" size=\"sm\" data-tour-demo=\"share\">Share</button>\n      <button kxButton variant=\"Ghost\" size=\"sm\" data-tour-demo=\"settings\">Settings</button>\n    </div>\n    <kx-tour [steps]=\"steps\" [(open)]=\"open\" [(stepIndex)]=\"step\" />\n  `,\n  styles: `\n    :host { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }\n    .row { display: flex; gap: var(--spacing-3); }\n  `,\n})\nexport class TourDemo {\n  open = false;\n  step = 0;\n  readonly steps: KxTourStep[] = [\n    { target: '[data-tour-demo=\"save\"]', title: 'Save your work', content: 'Changes save automatically, but you can force a save here.' },\n    { target: '[data-tour-demo=\"share\"]', title: 'Invite others', content: 'Share this project with your team.' },\n    { target: '[data-tour-demo=\"settings\"]', title: 'Fine-tune settings', content: 'Adjust preferences for this workspace.' },\n  ];\n\n  start(): void {\n    this.step = 0;\n    this.open = true;\n  }\n}",
+  },
+  "virtual-list-demo": {
+    "angular": "<kx-virtual-list label=\"Supplied records\" [items]=\"records\" [itemHeight]=\"64\" [height]=\"256\" [getItemKey]=\"key\" [itemTemplate]=\"record\" />\n<ng-template #record let-item>{{item.text}}</ng-template>",
   },
 };

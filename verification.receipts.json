@@ -1,4 +1,15 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p7/virtual-list/build.receipt.json"
+    },
+    {
+      "artifact": "component:virtual-list",
+      "platform": "Angular",
+      "file": "evidence/local-p7/virtual-list/browser.receipt.json"
+    }
+  ]
 }

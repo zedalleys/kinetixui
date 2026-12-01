@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P7-virtual-list/descendant-acceptance-2/experiments/angular-virtual-list-cb4220a8a5e1acb2.tgz",
+  "tarSHA256": "cb4220a8a5e1acb27ebbfbf0807a85f5b2ca42263125496c8ce4d1389d5d4880",
+  "installedBuiltBytesEqual": {
+    "fesm2022/kinetixui-angular.mjs": "e933d290cd8f4d4084c2ae54d1cbb1c2149ea52970b14e4ae16895deb1993230",
+    "types/kinetixui-angular.d.ts": "bcb2aaf1373cd723560cdc99ea54240a239b4d94b850d177d83119dcb93bb63e",
+    "styles.css": "20c2519582317d44d6b9610584b73b76210c67834df9f8b7e4e5c940d694480d"
+  },
+  "scope": "Actual built, packed, installed strict AOT consumer; no npm publication"
+}
