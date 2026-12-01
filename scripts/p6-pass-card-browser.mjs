@@ -48,7 +48,7 @@ try{
   await screen('english-dark');
  });
  await test('native-actions-focus',async()=>{
-  await page.locator('#before').focus();await page.keyboard.press('Tab');ensure(await details().evaluate(e=>document.activeElement===e),'keyboard-reaches-action');
+  await page.locator('#before').focus();await page.keyboard.press('Tab');ensure(await details().count()===1&&await details().evaluate(e=>document.activeElement===e),'keyboard-reaches-action');
   await page.keyboard.press('Enter');await page.keyboard.press('Space');ensure(await page.evaluate(()=>window.passTest.clicks())===2,'native-action-activation');
   await set({field:'B-22',description:'Updated unrelated facts'});ensure(await details().evaluate(e=>document.activeElement===e),'parent-update-focus-stable');
   await page.keyboard.press('Tab');ensure(await card().getByRole('link',{name:'Terms'}).evaluate(e=>document.activeElement===e),'native-link-reachable');
