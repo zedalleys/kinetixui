@@ -160,3 +160,9 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### ResultState supplied outcomes
+
+`KxResultState` ports the existing `result-state` identity. Required `status` is one of `success`, `error`, `warning`, `pending`, `info`, `partial`; required `title` states the supplied outcome. `title` and optional `description` accept strings or `TemplateRef<unknown>` for rich inline content. Optional template inputs `icon`, `media`, `reference`, `details`, `primaryAction` and `secondaryAction` preserve caller content and native controls. Default projected content is the details fallback. `statusLabel` localizes the named status mark; `headingLevel` defaults to2 and supports1–6; `align` is center/start. `announce` is opt-in for in-place updates. Routers/products own navigation and focus, and status never implicitly disables an action.
+
+This is presentation of caller-supplied facts, not confirmation, booking/payment execution, validation or workflow authority. No ReferenceCode/FileUpload/Calendar dependency is introduced. There is no independent internal business-state copy or controlled/uncontrolled outcome engine. Pending uses the existing visual Spinner with duplicate semantics hidden and a component-scoped static reduced-motion presentation; shared Spinner/Button source is unchanged. Native/AT/device/hosted/publication acceptance remain separate from this local Angular candidate.

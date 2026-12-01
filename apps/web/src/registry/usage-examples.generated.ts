@@ -7,6 +7,7 @@
  *
  * packages/ui/src/usage/icons.tsx
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/result-state.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -213,6 +214,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "resizable-demo": {
     "angular": "@Component({\n  selector: 'app-resizable-demo',\n  imports: [KxResizablePanelGroup, KxResizablePanel, KxResizableHandle],\n  template: `\n    <kx-resizable-panel-group direction=\"horizontal\" class=\"frame\">\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">One</div></kx-resizable-panel>\n      <kx-resizable-handle withHandle />\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">Two</div></kx-resizable-panel>\n    </kx-resizable-panel-group>\n  `,\n  styles: `\n    .frame { max-inline-size: 28rem; block-size: 8rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg); }\n    .pane { display: grid; place-items: center; block-size: 100%; padding: var(--spacing-6); font: var(--text-body-sm); }\n  `,\n})\nexport class ResizableDemo {}",
+  },
+  "result-state-demo": {
+    "angular": "@Component({selector:'app-result-state-demo',imports:[KxResultState,KxButton],template:`\n<ng-template #next><button kxButton type=\"button\">Review request</button></ng-template>\n<kx-result-state status=\"success\" title=\"Request received\" description=\"This is a supplied synthetic outcome.\" [primaryAction]=\"next\" />\n`})\nexport class ResultStateDemo {}",
   },
   "scroll-area-demo": {
     "angular": "@Component({\n  selector: 'app-scroll-area-demo',\n  imports: [KxScrollArea],\n  template: `\n    <kx-scroll-area label=\"Tags\" class=\"tags\">\n      @for (tag of tags; track tag) {\n        <div class=\"tag\">{{ tag }}</div>\n      }\n    </kx-scroll-area>\n  `,\n  styles: `\n    .tags { block-size: 10rem; inline-size: min(14rem, 100%); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }\n    .tag { padding: var(--spacing-1) var(--spacing-4); font: var(--text-body-sm); }\n  `,\n})\nexport class ScrollAreaDemo {\n  readonly tags = Array.from({ length: 20 }, (_, i) => `Tag ${i + 1}`);\n}",

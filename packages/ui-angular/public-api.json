@@ -189,6 +189,10 @@
     "KxResizableHandle",
     "KxResizablePanel",
     "KxResizablePanelGroup",
+    "KxResultState",
+    "KxResultStateContent",
+    "KxResultStateHeadingLevel",
+    "KxResultStateStatus",
     "KxScrollArea",
     "KxSegment",
     "KxSegmentedControl",
@@ -2616,6 +2620,30 @@
       "exported": true
     },
     {
+      "name": "KxResultState",
+      "kind": "component",
+      "selector": "kx-result-state",
+      "inputs": [
+        "align",
+        "announce",
+        "description",
+        "details",
+        "headingLevel",
+        "icon",
+        "media",
+        "primaryAction",
+        "reference",
+        "secondaryAction",
+        "status",
+        "statusLabel",
+        "title"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxScrollArea",
       "kind": "component",
       "selector": "kx-scroll-area",
@@ -3458,6 +3486,18 @@
     {
       "name": "KxResizableDirection",
       "definition": "'horizontal' | 'vertical'"
+    },
+    {
+      "name": "KxResultStateContent",
+      "definition": "string | TemplateRef<unknown>"
+    },
+    {
+      "name": "KxResultStateHeadingLevel",
+      "definition": "1 | 2 | 3 | 4 | 5 | 6"
+    },
+    {
+      "name": "KxResultStateStatus",
+      "definition": "'success' | 'error' | 'warning' | 'pending' | 'info' | 'partial'"
     },
     {
       "name": "KxSelectionMode",
