@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy,Component,signal} from '@angular/core';
 import {bootstrapApplication} from '@angular/platform-browser';
-import {KxButton,KxMessageBubble} from '../../src/public-api';
-import type {KxMessageStatus,KxMessageVariant} from '../../src/public-api';
+import {KxButton,KxMessageBubble} from '../../packages/ui-angular/src/public-api';
+import type {KxMessageStatus,KxMessageVariant} from '../../packages/ui-angular/src/public-api';
 interface Message {id:string;body:string;variant:KxMessageVariant;status:KxMessageStatus|null;timestamp:string;attachment?:string;url?:string;}
 @Component({selector:'p8-message-root',imports:[KxButton,KxMessageBubble],changeDetection:ChangeDetectionStrategy.OnPush,template:`
 <h1>Supplied conversation quality</h1><button id="before">Before conversation</button>
