@@ -3707,3 +3707,28 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* ResultState is a supplied outcome section; shared Button/Spinner contracts stay unchanged. */
+.kx-result-state { display: block; min-inline-size: 0; max-inline-size: 100%; }
+.kx-result-state__section { display: flex; flex-direction: column; gap: var(--spacing-5); inline-size: 100%; min-inline-size: 0; align-items: center; text-align: center; font: var(--text-body-md); color: hsl(var(--foreground)); }
+.kx-result-state__section[data-align="start"] { align-items: flex-start; text-align: start; }
+.kx-result-state__mark { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kx-result-state__mark:not(.kx-result-state__mark--media) { inline-size: var(--spacing-12); block-size: var(--spacing-12); border-radius: 50%; }
+.kx-result-state__mark--success { background: hsl(var(--success) / .15); color: hsl(var(--success-on-container)); }
+.kx-result-state__mark--error { background: hsl(var(--destructive) / .1); color: hsl(var(--destructive-on-container)); }
+.kx-result-state__mark--warning,.kx-result-state__mark--partial { background: hsl(var(--warning) / .15); color: hsl(var(--warning-on-container)); }
+.kx-result-state__mark--info { background: hsl(var(--info) / .1); color: hsl(var(--info-on-container)); }
+.kx-result-state__mark--pending { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+.kx-result-state__glyph { font-size: 1.5rem; line-height: 1; }
+.kx-result-state__mark--media { max-inline-size: 100%; }
+.kx-result-state__mark--media img,.kx-result-state__mark--media svg { max-inline-size: 100%; block-size: auto; }
+.kx-result-state__heading { display: flex; flex-direction: column; gap: var(--spacing-2); max-inline-size: min(65ch,100%); min-inline-size: 0; }
+.kx-result-state__heading h1,.kx-result-state__heading h2,.kx-result-state__heading h3,.kx-result-state__heading h4,.kx-result-state__heading h5,.kx-result-state__heading h6 { margin: 0; font: var(--text-headline-sm); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.kx-result-state__heading p { margin: 0; font: var(--text-body-md); color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.kx-result-state__reference { max-inline-size: 100%; overflow-wrap: anywhere; }
+.kx-result-state__details { inline-size: 100%; max-inline-size: 28rem; min-inline-size: 0; text-align: start; overflow-wrap: anywhere; }
+.kx-result-state__details:empty { display: none; }
+.kx-result-state__actions { display: flex; flex-wrap: wrap; gap: var(--spacing-3); justify-content: center; inline-size: 100%; max-inline-size: 28rem; }
+.kx-result-state__section[data-align="start"] .kx-result-state__actions { justify-content: flex-start; }
+.kx-result-state__actions .kx-btn { min-block-size: 2.75rem; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .kx-result-state__mark .kx-spinner { animation: none; } }
