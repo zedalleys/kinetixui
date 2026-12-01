@@ -72,7 +72,13 @@ export class KxVirtualList<T = unknown> {
   protected measure(): void { if (this.destroyRef.destroyed) return; this.measuredHeight.set(this.element.clientHeight); this.scrollTop.set(this.element.scrollTop); }
   protected departed(event: FocusEvent): void {
     const target = event.target as HTMLElement;
-    if (target.isConnected && (!event.relatedTarget || !this.element.contains(event.relatedTarget as Node))) { this.ownsFocus = false; this.focusedKey.set(null); }
+    const related = event.relatedTarget as Node | null;
+    const row = target.closest<HTMLElement>('[data-virtual-index]');
+    const key = this.focusedKey();
+    const current = this.entries().find(entry => entry.key === key);
+    // Chromium emits focusout during a keyed DOM move, before the node disconnects.
+    const structuralChange = key !== null && row && (!current || current.index !== Number(row.dataset['virtualIndex']));
+    if ((related && !this.element.contains(related)) || (!related && target.isConnected && !structuralChange)) { this.ownsFocus = false; this.focusedKey.set(null); }
   }
   protected focused(event: FocusEvent): void {
     this.ownsFocus = true; const node = event.target as HTMLElement; this.focusedElement = node; const row = node.closest<HTMLElement>('[data-virtual-index]');
