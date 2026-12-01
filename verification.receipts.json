@@ -4,12 +4,17 @@
     {
       "artifact": "component:file-upload",
       "platform": "Angular",
-      "file": "evidence/local-p5/file-upload/build.receipt.json"
+      "file": "evidence/local-p6/file-upload-quality/build.receipt.json"
     },
     {
       "artifact": "component:file-upload",
       "platform": "Angular",
-      "file": "evidence/local-p5/file-upload/browser.receipt.json"
+      "file": "evidence/local-p6/file-upload-quality/legacy.receipt.json"
+    },
+    {
+      "artifact": "component:file-upload",
+      "platform": "Angular",
+      "file": "evidence/local-p6/file-upload-quality/quality.receipt.json"
     }
   ]
 }

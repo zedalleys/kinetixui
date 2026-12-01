@@ -1,0 +1,17 @@
+[
+  {
+    "artifact": "component:file-upload",
+    "platform": "Angular",
+    "file": "evidence/local-p6/file-upload-quality/build.receipt.json"
+  },
+  {
+    "artifact": "component:file-upload",
+    "platform": "Angular",
+    "file": "evidence/local-p6/file-upload-quality/legacy.receipt.json"
+  },
+  {
+    "artifact": "component:file-upload",
+    "platform": "Angular",
+    "file": "evidence/local-p6/file-upload-quality/quality.receipt.json"
+  }
+]

@@ -1,0 +1,337 @@
+{
+  "result": "PASS",
+  "source": "f5c8165f13130a806289530994917eab56c3a06b",
+  "cases": [
+    {
+      "id": "allocation-320-100-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-100-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-100-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-100-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-200-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-200-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-200-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-320-200-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-100-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-100-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-100-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-100-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-200-light-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-200-light-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-200-dark-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "allocation-960-200-dark-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-scroll-ltr",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-scroll-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "resize-focus-continuity",
+      "result": "PASS"
+    },
+    {
+      "id": "scoped-accessibility",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 102,
+  "skips": 0,
+  "measurements": [
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "light",
+      "direction": "ltr",
+      "actual": 289,
+      "intrinsic": 289,
+      "scrollWidth": 289,
+      "clientWidth": 288,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "light",
+      "direction": "rtl",
+      "actual": 289,
+      "intrinsic": 289,
+      "scrollWidth": 289,
+      "clientWidth": 288,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "dark",
+      "direction": "ltr",
+      "actual": 289,
+      "intrinsic": 289,
+      "scrollWidth": 289,
+      "clientWidth": 288,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 100,
+      "theme": "dark",
+      "direction": "rtl",
+      "actual": 289,
+      "intrinsic": 289,
+      "scrollWidth": 289,
+      "clientWidth": 288,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "light",
+      "direction": "ltr",
+      "actual": 575,
+      "intrinsic": 575,
+      "scrollWidth": 575,
+      "clientWidth": 256,
+      "overflowX": "auto",
+      "role": "region",
+      "tabindex": "0",
+      "labelledby": "kx-file-upload-0-label",
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "light",
+      "direction": "rtl",
+      "actual": 575,
+      "intrinsic": 575,
+      "scrollWidth": 575,
+      "clientWidth": 256,
+      "overflowX": "auto",
+      "role": "region",
+      "tabindex": "0",
+      "labelledby": "kx-file-upload-0-label",
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "dark",
+      "direction": "ltr",
+      "actual": 575,
+      "intrinsic": 575,
+      "scrollWidth": 575,
+      "clientWidth": 256,
+      "overflowX": "auto",
+      "role": "region",
+      "tabindex": "0",
+      "labelledby": "kx-file-upload-0-label",
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "theme": "dark",
+      "direction": "rtl",
+      "actual": 575,
+      "intrinsic": 575,
+      "scrollWidth": 575,
+      "clientWidth": 256,
+      "overflowX": "auto",
+      "role": "region",
+      "tabindex": "0",
+      "labelledby": "kx-file-upload-0-label",
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "light",
+      "direction": "ltr",
+      "actual": 672,
+      "intrinsic": 289,
+      "scrollWidth": 672,
+      "clientWidth": 672,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "light",
+      "direction": "rtl",
+      "actual": 672,
+      "intrinsic": 289,
+      "scrollWidth": 672,
+      "clientWidth": 672,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "dark",
+      "direction": "ltr",
+      "actual": 672,
+      "intrinsic": 289,
+      "scrollWidth": 672,
+      "clientWidth": 672,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 100,
+      "theme": "dark",
+      "direction": "rtl",
+      "actual": 672,
+      "intrinsic": 289,
+      "scrollWidth": 672,
+      "clientWidth": 672,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "light",
+      "direction": "ltr",
+      "actual": 896,
+      "intrinsic": 575,
+      "scrollWidth": 896,
+      "clientWidth": 896,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "light",
+      "direction": "rtl",
+      "actual": 896,
+      "intrinsic": 575,
+      "scrollWidth": 896,
+      "clientWidth": 896,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "dark",
+      "direction": "ltr",
+      "actual": 896,
+      "intrinsic": 575,
+      "scrollWidth": 896,
+      "clientWidth": 896,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    },
+    {
+      "width": 960,
+      "scale": 200,
+      "theme": "dark",
+      "direction": "rtl",
+      "actual": 896,
+      "intrinsic": 575,
+      "scrollWidth": 896,
+      "clientWidth": 896,
+      "overflowX": "auto",
+      "role": null,
+      "tabindex": null,
+      "labelledby": null,
+      "label": "kx-file-upload-0-label"
+    }
+  ],
+  "errors": [],
+  "environment": "156.0.8078.4",
+  "limitations": [
+    "Chromium native file input only; no OS-picker automation or real files",
+    "Horizontal region preserves native one-line content; Firefox/WebKit binaries unavailable locally",
+    "DOM/keyboard/scopedaxe only, not assistive-technology speech/device certification"
+  ]
+}
