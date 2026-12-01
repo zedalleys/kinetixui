@@ -1,0 +1,83 @@
+{
+  "result": "PASS",
+  "sourceSHA": "de15a0e9b48028bafd5e995eaa0e4b7c3c2f4f99",
+  "environment": "Actual content-addressed packed Angular AOT Chromium",
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "id": "grid-semantics",
+      "result": "PASS"
+    },
+    {
+      "id": "civil-grid-boundaries",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-selection",
+      "result": "PASS"
+    },
+    {
+      "id": "disabled-bounds",
+      "result": "PASS"
+    },
+    {
+      "id": "controlled-month",
+      "result": "PASS"
+    },
+    {
+      "id": "keyboard-grid",
+      "result": "PASS"
+    },
+    {
+      "id": "month-focus",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-ownership",
+      "result": "PASS"
+    },
+    {
+      "id": "stale-pending-focus",
+      "result": "PASS"
+    },
+    {
+      "id": "unavailable-and-outside",
+      "result": "PASS"
+    },
+    {
+      "id": "locale-rtl",
+      "result": "PASS"
+    },
+    {
+      "id": "rapid-external-updates",
+      "result": "PASS"
+    },
+    {
+      "id": "responsive-themes",
+      "result": "PASS"
+    },
+    {
+      "id": "focus-and-motion",
+      "result": "PASS"
+    },
+    {
+      "id": "synthetic-industries",
+      "result": "PASS"
+    },
+    {
+      "id": "automated-accessibility",
+      "result": "PASS"
+    },
+    {
+      "id": "timezone-invariance",
+      "result": "PASS"
+    }
+  ],
+  "assertions": 109,
+  "skipped": 0,
+  "limitations": [
+    "No AT speech, native or physical-device acceptance",
+    "Root text200% and CSS layout zoom; no host/browser chrome zoom changes",
+    "Gregorian calendar only; no business eligibility, booking or complete industry workflows"
+  ]
+}

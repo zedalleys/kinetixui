@@ -1,4 +1,20 @@
 {
   "schemaVersion": 1,
-  "receipts": []
+  "receipts": [
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p6/calendar/build.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p6/calendar/browser-core.receipt.json"
+    },
+    {
+      "artifact": "component:calendar",
+      "platform": "Angular",
+      "file": "evidence/local-p6/calendar/browser-form.receipt.json"
+    }
+  ]
 }

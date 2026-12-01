@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "artifact": "/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/angular-calendar-3de50d77fe47c95b.tgz",
+  "tarSHA256": "3de50d77fe47c95b84c4b6e61e83aee851df4bbc01b97692e1e96e0f5498da64",
+  "installedBuiltBytesEqual": {
+    "fesm2022/kinetixui-angular.mjs": "ca130e061a92256bdd45989fcdbbf82919943732bfdb4a4dd4879c7280dea5c1",
+    "types/kinetixui-angular.d.ts": "a638939de744d77a9efc24f5152105acad728714f7873b4164bfd1489129bb5a",
+    "styles.css": "c2c9a60cdb064e6fa4797a0ec1cc4ba323f0713f4aadbb11b8238c27fb0c70cf"
+  },
+  "scope": "Actual built, packed, installed AOT consumer; no npm publication"
+}

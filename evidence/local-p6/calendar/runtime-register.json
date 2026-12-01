@@ -1,0 +1,32 @@
+[
+  {
+    "id": "calendar-browser",
+    "source": "de15a0e9b48028bafd5e995eaa0e4b7c3c2f4f99",
+    "command": [
+      "node",
+      "scripts/p4-calendar-browser.mjs",
+      "--dir=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/browser-dist",
+      "--consumer=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/angular-consumer",
+      "--source=de15a0e9b48028bafd5e995eaa0e4b7c3c2f4f99",
+      "--output=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/receipts/calendar-browser.json",
+      "--screenshots=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/screenshots"
+    ],
+    "exit": 0,
+    "seconds": 4.862460958072916
+  },
+  {
+    "id": "calendar-form-browser",
+    "source": "de15a0e9b48028bafd5e995eaa0e4b7c3c2f4f99",
+    "command": [
+      "node",
+      "scripts/p6-calendar-integration-browser.mjs",
+      "--dir=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/browser-dist",
+      "--consumer=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/angular-consumer",
+      "--source=de15a0e9b48028bafd5e995eaa0e4b7c3c2f4f99",
+      "--report=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/receipts/calendar-form-browser.json",
+      "--screenshots=/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P6-calendar/experiments/screenshots"
+    ],
+    "exit": 0,
+    "seconds": 1.3240722080226988
+  }
+]
