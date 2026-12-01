@@ -16,7 +16,10 @@ Widget host(Widget child,
                 child: KinetixTheme(
                     brightness: brightness,
                     child: Scaffold(
-                        backgroundColor: (brightness == Brightness.dark ? KinetixColors.dark : KinetixColors.light).background,
+                        backgroundColor: (brightness == Brightness.dark
+                                ? KinetixColors.dark
+                                : KinetixColors.light)
+                            .background,
                         body: SizedBox(
                             width: 300, height: 500, child: child))))));
 void main() {

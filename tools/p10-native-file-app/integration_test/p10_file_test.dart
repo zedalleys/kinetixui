@@ -17,7 +17,10 @@ Widget host(Widget child,
                 child: KinetixTheme(
                     brightness: brightness,
                     child: Scaffold(
-                        backgroundColor: (brightness == Brightness.dark ? KinetixColors.dark : KinetixColors.light).background,
+                        backgroundColor: (brightness == Brightness.dark
+                                ? KinetixColors.dark
+                                : KinetixColors.light)
+                            .background,
                         body: SizedBox(
                             width: 300, height: 500, child: child))))));
 void main() {
@@ -83,7 +86,60 @@ void main() {
     expect(find.text('مرفق-LATIN-000.txt'), findsOneWidget);
     expect(find.byTooltip('Remove مرفق-LATIN-000.txt'), findsOneWidget);
   });
- testWidgets('P10 native FileUpload actual focus survives parent reorder and external departure',(t)async{final list=ValueNotifier<List<KinetixFileItem>>(const[KinetixFileItem(name:'first.txt'),KinetixFileItem(name:'second.txt')]);final outside=FocusNode();await t.pumpWidget(host(Column(children:[TextButton(focusNode:outside,onPressed:(){},child:const Text('Outside action')),ValueListenableBuilder<List<KinetixFileItem>>(valueListenable:list,builder:(c,v,_)=>KinetixFileUpload(files:v,onBrowse:(){},onRemove:(_){}))])));await t.sendKeyEvent(LogicalKeyboardKey.tab);await t.sendKeyEvent(LogicalKeyboardKey.tab);await t.pump();final focused=FocusManager.instance.primaryFocus;expect(focused, isNot(outside));list.value=const[KinetixFileItem(name:'second.txt'),KinetixFileItem(name:'first.txt')];await t.pump();expect(FocusManager.instance.primaryFocus, same(focused),reason:'P10-file-browse-focus-parentupdate');outside.requestFocus();await t.pump();list.value=[];await t.pump();expect(outside.hasFocus,isTrue,reason:'P10-file-no-focus-theft');await t.pumpWidget(const SizedBox());outside.dispose();list.dispose();});
- testWidgets('P10 native FileUpload RTL dark 200 screenshot',(t)async{await t.pumpWidget(host(KinetixFileUpload(files:const[KinetixFileItem(name:'مرفق-LATIN-000.txt',detail:'Supplied error remains',status:KinetixFileStatus.error)],prompt:'اختر ملفات synthetic',onBrowse:(){},onRemove:(_){}),direction:TextDirection.rtl,scale:2,brightness:Brightness.dark));await t.pumpAndSettle();expect(t.takeException(),isNull);await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p10-file-rtl-dark-200');});
- 
+  testWidgets(
+      'P10 native FileUpload actual focus survives parent reorder and external departure',
+      (t) async {
+    final list = ValueNotifier<List<KinetixFileItem>>(const [
+      KinetixFileItem(name: 'first.txt'),
+      KinetixFileItem(name: 'second.txt')
+    ]);
+    final outside = FocusNode();
+    await t.pumpWidget(host(Column(children: [
+      TextButton(
+          focusNode: outside,
+          onPressed: () {},
+          child: const Text('Outside action')),
+      ValueListenableBuilder<List<KinetixFileItem>>(
+          valueListenable: list,
+          builder: (c, v, _) =>
+              KinetixFileUpload(files: v, onBrowse: () {}, onRemove: (_) {}))
+    ])));
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    final focused = FocusManager.instance.primaryFocus;
+    expect(focused, isNot(outside));
+    list.value = const [
+      KinetixFileItem(name: 'second.txt'),
+      KinetixFileItem(name: 'first.txt')
+    ];
+    await t.pump();
+    expect(FocusManager.instance.primaryFocus, same(focused),
+        reason: 'P10-file-browse-focus-parentupdate');
+    outside.requestFocus();
+    await t.pump();
+    list.value = [];
+    await t.pump();
+    expect(outside.hasFocus, isTrue, reason: 'P10-file-no-focus-theft');
+    await t.pumpWidget(const SizedBox());
+    outside.dispose();
+    list.dispose();
+  });
+  testWidgets('P10 native FileUpload RTL dark 200 screenshot', (t) async {
+    await t.pumpWidget(host(
+        KinetixFileUpload(files: const [
+          KinetixFileItem(
+              name: 'مرفق-LATIN-000.txt',
+              detail: 'Supplied error remains',
+              status: KinetixFileStatus.error)
+        ], prompt: 'اختر ملفات synthetic', onBrowse: () {}, onRemove: (_) {}),
+        direction: TextDirection.rtl,
+        scale: 2,
+        brightness: Brightness.dark));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p10-file-rtl-dark-200');
+  });
 }
