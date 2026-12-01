@@ -1806,3 +1806,5 @@ export { PassCardDemo } from './pass-card';
 export { CalendarDemo } from './calendar';
 
 export { MessageBubbleDemo } from './message-bubble';
+
+export { VirtualListDemo } from './virtual-list';

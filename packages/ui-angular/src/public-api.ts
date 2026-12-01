@@ -265,3 +265,6 @@ export type { KxCivilDate, KxCalendarMonth, KxCalendarLabels } from './lib/calen
 
 export { KxMessageBubble, KxTypingIndicator } from './lib/message-bubble';
 export type { KxMessageVariant, KxMessageStatus, KxMessageStatusLabels } from './lib/message-bubble';
+
+export { KxVirtualList } from './lib/virtual-list';
+export type { KxVirtualItemContext, KxVirtualItemKey } from './lib/virtual-list';

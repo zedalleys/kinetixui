@@ -3820,3 +3820,8 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
 .kx-typing-indicator>span:nth-child(3) { animation-delay:300ms; }
 @keyframes kx-typing-dot { 0%,60%,100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-3px); opacity:1; } }
 @media(prefers-reduced-motion:reduce) { .kx-typing-indicator>span { animation:none; transform:none; opacity:.7; } }
+/* VirtualList: supplied fixed-height rows, native scrolling, no decorative motion. */
+.kx-virtual-list { display:block; min-inline-size:0; overflow:auto; position:relative; font:var(--text-body-sm); color:hsl(var(--foreground)); background:hsl(var(--background)); text-align:start; }
+.kx-virtual-list:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:-2px; }
+.kx-virtual-list__space { position:relative; min-inline-size:0; }
+.kx-virtual-list__item { position:absolute; inset-inline:0; box-sizing:border-box; min-inline-size:0; overflow-wrap:anywhere; }
