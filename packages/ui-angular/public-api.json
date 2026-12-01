@@ -146,6 +146,10 @@
     "KxMenubarContent",
     "KxMenubarMenu",
     "KxMenubarTrigger",
+    "KxMessageBubble",
+    "KxMessageStatus",
+    "KxMessageStatusLabels",
+    "KxMessageVariant",
     "KxMetric",
     "KxModal",
     "KxModalType",
@@ -261,7 +265,8 @@
     "KxTooltipTrigger",
     "KxTour",
     "KxTourStep",
-    "KxTrend"
+    "KxTrend",
+    "KxTypingIndicator"
   ],
   "declarations": [
     {
@@ -1976,6 +1981,23 @@
       "exported": false
     },
     {
+      "name": "KxMessageBubble",
+      "kind": "component",
+      "selector": "kx-message-bubble",
+      "inputs": [
+        "avatar",
+        "grouped",
+        "status",
+        "statusLabels",
+        "timestamp",
+        "variant"
+      ],
+      "outputs": [],
+      "projectsContent": true,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxMetric",
       "kind": "component",
       "selector": "kx-metric",
@@ -3362,6 +3384,18 @@
       "exported": true
     },
     {
+      "name": "KxTypingIndicator",
+      "kind": "component",
+      "selector": "kx-typing-indicator",
+      "inputs": [
+        "label"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
+    },
+    {
       "name": "KxValueBase",
       "kind": "directive",
       "selector": null,
@@ -3442,6 +3476,14 @@
     {
       "name": "KxMenuFocus",
       "definition": "'first' | 'last' | 'surface' | 'none'"
+    },
+    {
+      "name": "KxMessageStatus",
+      "definition": "'sent' | 'delivered' | 'read'"
+    },
+    {
+      "name": "KxMessageVariant",
+      "definition": "'sent' | 'received'"
     },
     {
       "name": "KxModalType",

@@ -3707,3 +3707,25 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* MessageBubble: supplied chat presentation; no implicit live conversation region. */
+.kx-message-bubble { display:flex; align-items:flex-end; gap:.5rem; min-inline-size:0; font-family:var(--font-sans); }
+.kx-message-bubble[data-variant='sent'] { flex-direction:row-reverse; }
+.kx-message-bubble__avatar { flex:none; align-self:flex-end; }
+.kx-message-bubble__column { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; min-inline-size:0; max-inline-size:75%; }
+.kx-message-bubble[data-variant='sent'] .kx-message-bubble__column { align-items:flex-end; }
+.kx-message-bubble__bubble { min-inline-size:0; max-inline-size:100%; border-radius:1rem; padding:.5rem .875rem; font:var(--text-body-sm); background:hsl(var(--muted)); color:hsl(var(--foreground)); }
+.kx-message-bubble[data-variant='sent'] .kx-message-bubble__bubble { background:hsl(var(--action)); color:hsl(var(--action-foreground)); }
+.kx-message-bubble[data-variant='sent'][data-grouped='true'] .kx-message-bubble__bubble { border-start-end-radius:.375rem; }
+.kx-message-bubble[data-variant='received'][data-grouped='true'] .kx-message-bubble__bubble { border-start-start-radius:.375rem; }
+.kx-message-bubble__content { white-space:pre-wrap; overflow-wrap:anywhere; }
+.kx-message-bubble__meta { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem; max-inline-size:100%; padding-inline:.25rem; font:var(--text-label-sm); color:hsl(var(--muted-foreground)); overflow-wrap:anywhere; }
+.kx-message-bubble__status { display:inline-flex; align-items:center; gap:.25rem; }
+.kx-message-bubble__tick { font-size:.875rem; }
+.kx-message-bubble__status[data-status='read'] .kx-message-bubble__tick { color:hsl(var(--action)); }
+.kx-typing-indicator { display:flex; inline-size:fit-content; gap:.25rem; border-radius:1rem; padding:.625rem .875rem; background:hsl(var(--muted)); }
+.kx-typing-indicator>span { inline-size:.375rem; block-size:.375rem; border-radius:9999px; background:hsl(var(--muted-foreground)); animation:kx-typing-dot 1.2s ease-in-out infinite; }
+.kx-typing-indicator>span:nth-child(2) { animation-delay:150ms; }
+.kx-typing-indicator>span:nth-child(3) { animation-delay:300ms; }
+@keyframes kx-typing-dot { 0%,60%,100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-3px); opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .kx-typing-indicator>span { animation:none; transform:none; opacity:.7; } }

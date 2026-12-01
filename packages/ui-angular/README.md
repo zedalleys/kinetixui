@@ -160,3 +160,9 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+## MessageBubble (local candidate)
+
+Import `KxMessageBubble` and the existing family helper `KxTypingIndicator`. The parent supplies `variant` (`received` default or `sent`), `grouped`, `status` (`sent`, `delivered`, `read`, or null), `timestamp` (exact string or template), optional avatar template and projected body/actions. Avatar and delivery status belong only to the applicable received/sent side. The parent owns message identity, consecutive-run detection and actual transport/delivery facts. There is no internal message buffer, sending operation or optimistic acknowledgement.
+
+`statusLabels` supplies all three localized visible status words; decorative ticks are hidden from AT. The message is not an automatic live region. Give projected controls their own names, disabled/busy/error state; status/body changes do not restore focus or simulate submission. `KxTypingIndicator` is a separately named status; its three dots are decorative. Its canonical1.2s/150ms loop stops dynamically under reduced motion. No timer or animation dependency is introduced. Layout uses logical grouping corners and preserves mixed-direction text with automatic content direction; timestamps are isolated. Long text wraps without hidden truncation. Existing Button theme-transient limitations remain separate.
