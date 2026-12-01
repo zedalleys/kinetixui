@@ -400,7 +400,7 @@ section is stale or if any row cites evidence that does not exist. **Status** us
 
 | Capability | Parts | Layer | Core/Pro | Platform target | Status | Evidence | Depends on | Phase | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Calendar | CalendarMonth | L1 Core primitive | Core | Cross-platform Core | existing | ui:calendar | — | — | Month calendar with single and range modes (react-day-picker on React). Angular planned. |
+| Calendar | CalendarMonth | L1 Core primitive | Core | Cross-platform Core | existing | ui:calendar | — | — | React single/range modes use react-day-picker; Angular provides a controlled single Gregorian civil-date grid. Native wrappers have narrower platform contracts. Execution evidence and public distribution remain independent. |
 | CalendarWeek / CalendarDay / CalendarEvent / CalendarResource | — | L2 Enterprise | Core | Web-first Enterprise | planned | — | Calendar | 8 | A time-grid view; keyboard model and event density at 200% text are the hard part. |
 | Scheduler / AvailabilityGrid / TimelinePlanner | — | L2 Enterprise | Core | Web-first Enterprise | planned | — | CalendarWeek, DataGrid | 8 |  |
 | Gantt | — | L2 Enterprise | Pro | Pro candidate | Pro candidate | — | TimelinePlanner | 10 | Pro candidate. |

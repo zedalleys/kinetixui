@@ -6,7 +6,12 @@
  * hand-written entries in platform-code.ts and fails if the two disagree.
  *
  * packages/ui/src/usage/icons.tsx
+ * packages/ui-angular/src/usage/calendar.ts
  * packages/ui-angular/src/usage/examples.ts
+ * packages/ui-angular/src/usage/file-upload.ts
+ * packages/ui-angular/src/usage/pass-card.ts
+ * packages/ui-angular/src/usage/reference-code.ts
+ * packages/ui-angular/src/usage/result-state.ts
  * packages/ui-swiftui/Tests/KinetixUITests/Usage/UsageExamples.swift
  * packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/usage/UsageExamplesTest.kt
  * packages/ui-flutter/test/usage/usage_examples_test.dart
@@ -53,6 +58,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "button-group-demo": {
     "angular": "@Component({\n  selector: 'app-button-group-demo',\n  imports: [KxButton, KxButtonGroup, KxButtonGroupText],\n  template: `\n    <div kxButtonGroup>\n      <kx-button-group-text>Qty</kx-button-group-text>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Decrease\">&minus;</button>\n      <button kxButton variant=\"Outline\" type=\"button\" aria-label=\"Increase\">+</button>\n    </div>\n  `,\n})\nexport class ButtonGroupDemo {}",
+  },
+  "calendar-demo": {
+    "angular": "@Component({\n  selector: 'app-calendar-demo',\n  imports: [KxCalendar],\n  changeDetection: ChangeDetectionStrategy.OnPush,\n  template: `\n    <kx-calendar\n      aria-label=\"Choose a supplied Gregorian date\"\n      [month]=\"month()\"\n      [selectedDate]=\"selected()\"\n      [today]=\"'2026-11-29'\"\n      [minDate]=\"'2026-11-01'\"\n      [maxDate]=\"'2026-12-31'\"\n      [disabledDates]=\"['2026-11-19']\"\n      [weekStartsOn]=\"1\"\n      locale=\"en-US\"\n      dir=\"ltr\"\n      (selectedDateChange)=\"selected.set($event)\"\n      (monthChange)=\"month.set($event)\"\n    />\n  `,\n})\nexport class CalendarDemo {\n  readonly month = signal('2026-11');\n  readonly selected = signal<string | null>('2026-11-18');\n}",
   },
   "card-demo": {
     "angular": "<kx-card>\n  <kx-card-header>\n    <kx-card-title>Create project</kx-card-title>\n    <kx-card-description>Deploy your new project in one click.</kx-card-description>\n  </kx-card-header>\n  <kx-card-content>\n    <label kxLabel for=\"name\">Name</label>\n    <input kxInput id=\"name\" placeholder=\"Name of your project\" />\n  </kx-card-content>\n  <kx-card-footer>\n    <button kxButton variant=\"Outline\">Cancel</button>\n    <button kxButton>Deploy</button>\n  </kx-card-footer>\n</kx-card>\n\n<!-- A card that is one action: kxCard on a real link (or button) gives it hover, pressed, focus and selected. -->\n<a kxCard href=\"#reports-q3\">\n  <kx-card-header>\n    <kx-card-title>Q3 report</kx-card-title>\n    <kx-card-description>Revenue, churn and cohort retention.</kx-card-description>\n  </kx-card-header>\n</a>",
@@ -113,6 +121,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   },
   "field-demo": {
     "angular": "<kx-field>\n  <label kxFieldLabel for=\"email\">Email</label>\n  <input kxInput id=\"email\" type=\"email\" aria-describedby=\"email-hint\" aria-invalid=\"true\" />\n  <p kxFieldDescription id=\"email-hint\">We only use this to sign you in.</p>\n  <kx-field-message variant=\"error\">Enter a valid address.</kx-field-message>\n</kx-field>",
+  },
+  "file-upload-demo": {
+    "angular": "<kx-file-upload label=\"Supporting attachments\" [multiple]=\"true\" [files]=\"files()\" (filesSelected)=\"selection($event)\" (remove)=\"remove($event)\" />",
   },
   "footer-demo": {
     "angular": "@Component({\n  selector: 'app-footer-demo',\n  imports: [KxFooter, KxFooterColumns, KxFooterColumn, KxFooterLink, KxFooterBottom],\n  template: `\n    <footer kxFooter>\n      <div kxFooterColumns>\n        <kx-footer-column title=\"Product\">\n          <a kxFooterLink href=\"/pricing\">Pricing</a>\n          <a kxFooterLink href=\"/changelog\">Changelog</a>\n        </kx-footer-column>\n        <kx-footer-column title=\"Company\">\n          <a kxFooterLink href=\"/about\">About</a>\n          <a kxFooterLink href=\"/careers\">Careers</a>\n        </kx-footer-column>\n      </div>\n      <div kxFooterBottom>\n        <span>&copy; 2026 Acme, Inc.</span>\n        <a kxFooterLink href=\"/privacy\">Privacy</a>\n      </div>\n    </footer>\n  `,\n})\nexport class FooterDemo {}",
@@ -193,6 +204,9 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "pagination-demo": {
     "angular": "@Component({\n  selector: 'app-pagination-demo',\n  imports: [KxPagination, KxPaginationContent, KxPaginationItem, KxPaginationLink, KxPaginationPrevious, KxPaginationNext, KxPaginationEllipsis],\n  template: `\n    <nav kxPagination>\n      <ul kxPaginationContent>\n        <li kxPaginationItem><a kxPaginationPrevious href=\"?page=1\">Previous</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=1\">1</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=2\" current>2</a></li>\n        <li kxPaginationItem><a kxPaginationLink href=\"?page=3\">3</a></li>\n        <li kxPaginationItem><kx-pagination-ellipsis /></li>\n        <li kxPaginationItem><a kxPaginationNext href=\"?page=3\">Next</a></li>\n      </ul>\n    </nav>\n  `,\n})\nexport class PaginationDemo {}",
   },
+  "pass-card-demo": {
+    "angular": "@Component({selector:'kx-pass-card-demo',imports:[KxPassCard,KxPassCardHeader,KxPassCardTitle,KxPassCardDescription,KxPassCardFields,KxPassCardField,KxPassCardDivider,KxPassCardCode,KxPassCardFooter],template:`\n<article kxPassCard><header kxPassCardHeader><div><h3 kxPassCardTitle>Synthetic event pass</h3><p kxPassCardDescription>Supplied facts; not validity or admission authority</p></div></header><dl kxPassCardFields><div kxPassCardField label=\"Seat\" [emphasis]=\"true\">0</div><div kxPassCardField label=\"Date\"><time datetime=\"2026-12-01\">1 December 2026</time></div></dl><hr kxPassCardDivider><figure kxPassCardCode label=\"Supplied synthetic visual\" value=\"SYN-0001\"><svg kxPassCardVisual aria-hidden=\"true\" viewBox=\"0 0 100 100\" width=\"100\" style=\"background:white\"><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"black\"/></svg></figure><footer kxPassCardFooter>Synthetic illustration, not an encoded ticket.</footer></article>\n`})\nexport class PassCardDemo {}",
+  },
   "password-input-demo": {
     "angular": "<kx-password-input [(value)]=\"password\" aria-label=\"Password\" />",
   },
@@ -211,8 +225,14 @@ export const usageExamples: Record<string, Partial<Record<"react" | "angular" | 
   "rating-demo": {
     "angular": "<kx-rating [(value)]=\"rating\" aria-label=\"Rate this article\" />\n<kx-rating [value]=\"4\" readonly size=\"sm\" />",
   },
+  "reference-code-demo": {
+    "angular": "@Component({selector:'kx-reference-code-demo',imports:[KxReferenceCode],template:`\n<kx-reference-code label=\"Application reference\" value=\"APP-SYNTH-2026-0042\" />\n`})\nexport class ReferenceCodeDemo {}",
+  },
   "resizable-demo": {
     "angular": "@Component({\n  selector: 'app-resizable-demo',\n  imports: [KxResizablePanelGroup, KxResizablePanel, KxResizableHandle],\n  template: `\n    <kx-resizable-panel-group direction=\"horizontal\" class=\"frame\">\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">One</div></kx-resizable-panel>\n      <kx-resizable-handle withHandle />\n      <kx-resizable-panel [defaultSize]=\"50\"><div class=\"pane\">Two</div></kx-resizable-panel>\n    </kx-resizable-panel-group>\n  `,\n  styles: `\n    .frame { max-inline-size: 28rem; block-size: 8rem; border: 1px solid hsl(var(--border)); border-radius: var(--radius-lg); }\n    .pane { display: grid; place-items: center; block-size: 100%; padding: var(--spacing-6); font: var(--text-body-sm); }\n  `,\n})\nexport class ResizableDemo {}",
+  },
+  "result-state-demo": {
+    "angular": "@Component({selector:'app-result-state-demo',imports:[KxResultState,KxButton],template:`\n<ng-template #next><button kxButton type=\"button\">Review request</button></ng-template>\n<kx-result-state status=\"success\" title=\"Request received\" description=\"This is a supplied synthetic outcome.\" [primaryAction]=\"next\" />\n`})\nexport class ResultStateDemo {}",
   },
   "scroll-area-demo": {
     "angular": "@Component({\n  selector: 'app-scroll-area-demo',\n  imports: [KxScrollArea],\n  template: `\n    <kx-scroll-area label=\"Tags\" class=\"tags\">\n      @for (tag of tags; track tag) {\n        <div class=\"tag\">{{ tag }}</div>\n      }\n    </kx-scroll-area>\n  `,\n  styles: `\n    .tags { block-size: 10rem; inline-size: min(14rem, 100%); border: 1px solid hsl(var(--border)); border-radius: var(--radius-md); }\n    .tag { padding: var(--spacing-1) var(--spacing-4); font: var(--text-body-sm); }\n  `,\n})\nexport class ScrollAreaDemo {\n  readonly tags = Array.from({ length: 20 }, (_, i) => `Tag ${i + 1}`);\n}",
