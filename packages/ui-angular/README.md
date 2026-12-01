@@ -160,3 +160,9 @@ The per-component, per-kind evidence table is at
 ## License
 
 MIT
+
+### VirtualList (local parity candidate)
+
+`KxVirtualList<T>` presents supplied readonly `items` through a required `TemplateRef<KxVirtualItemContext<T>>` (`$implicit`, absolute `index`), fixed positive `itemHeight`, and pixel-number or CSS `height`. Optional `overscan` defaults to4; `getItemKey(item,index)` preserves caller keys (index fallback follows React). Keys must be unique strings or finite numbers. Supply `label` to name the native list. The component validates invalid geometry rather than fabricating rows, scrolls natively, observes viewport resizing and exposes full-set positions for mounted list items. It never fetches, sorts or mutates supplied data.
+
+Set a row height that accommodates localized content and text scaling. This primitive does not estimate variable heights or become a DataGrid. Off-window focused rows remain mounted (one maximum); deleting an owned focused row returns focus to the list unless the user deliberately moved elsewhere. Parent replacement of content inside a surviving row remains a product focus concern. No global keyboard shortcuts, row selection model, loading engine or decorative row motion. Existing product controls and supplied empty/loading/error messages compose around it. Source availability and exact execution evidence are separately coordinated before integration/publication.

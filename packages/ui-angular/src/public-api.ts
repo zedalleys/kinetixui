@@ -250,3 +250,6 @@ export type { KxResizableDirection } from './lib/resizable';
 export { KxResizableHandle, KxResizablePanel, KxResizablePanelGroup } from './lib/resizable';
 export { KxCarousel, KxCarouselContent, KxCarouselItem, KxCarouselNext, KxCarouselPrevious } from './lib/carousel';
 export { KxComparisonSlider } from './lib/comparison-slider';
+
+export { KxVirtualList } from './lib/virtual-list';
+export type { KxVirtualItemContext, KxVirtualItemKey } from './lib/virtual-list';

@@ -261,7 +261,10 @@
     "KxTooltipTrigger",
     "KxTour",
     "KxTourStep",
-    "KxTrend"
+    "KxTrend",
+    "KxVirtualItemContext",
+    "KxVirtualItemKey",
+    "KxVirtualList"
   ],
   "declarations": [
     {
@@ -3372,6 +3375,24 @@
       "projectsContent": false,
       "standalone": true,
       "exported": false
+    },
+    {
+      "name": "KxVirtualList",
+      "kind": "component",
+      "selector": "kx-virtual-list",
+      "inputs": [
+        "getItemKey",
+        "height",
+        "itemHeight",
+        "itemTemplate",
+        "items",
+        "label",
+        "overscan"
+      ],
+      "outputs": [],
+      "projectsContent": false,
+      "standalone": true,
+      "exported": true
     }
   ],
   "types": [
@@ -3510,6 +3531,10 @@
     {
       "name": "KxTrend",
       "definition": "'up' | 'down' | 'neutral'"
+    },
+    {
+      "name": "KxVirtualItemKey",
+      "definition": "string | number"
     }
   ]
 }

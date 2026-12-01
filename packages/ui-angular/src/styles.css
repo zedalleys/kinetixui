@@ -3707,3 +3707,9 @@ a.kx-app-bar__brand:focus-visible { outline: none; box-shadow: var(--shadow-focu
     color: SelectedItemText;
   }
 }
+
+/* VirtualList: supplied fixed-height rows, native scrolling, no decorative motion. */
+.kx-virtual-list { display:block; min-inline-size:0; overflow:auto; position:relative; font:var(--text-body-sm); color:hsl(var(--foreground)); background:hsl(var(--background)); text-align:start; }
+.kx-virtual-list:focus-visible { outline:2px solid hsl(var(--ring)); outline-offset:-2px; }
+.kx-virtual-list__space { position:relative; min-inline-size:0; }
+.kx-virtual-list__item { position:absolute; inset-inline:0; box-sizing:border-box; min-inline-size:0; overflow-wrap:anywhere; }
