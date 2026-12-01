@@ -61,12 +61,29 @@ describe("truncateTickLabel", () => {
     expect(out).not.toContain("‍…");
   });
 
-  it("truncates Arabic by grapheme too, keeping combining marks whole", () => {
+  it("truncates Arabic by grapheme too", () => {
     const ar = "منطقة الري الشمالية";
     const out = truncateTickLabel(5)(ar);
     expect([...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(out)]).toHaveLength(5);
     expect(out.endsWith("…")).toBe(true);
     expect(ar.startsWith(out.slice(0, -1))).toBe(true); // a real prefix, not mangled
+  });
+
+  it("keeps Arabic combining marks attached to their letter", () => {
+    // The previous assertion does NOT prove grapheme safety for Arabic: every
+    // letter in that string is a single UTF-16 code unit, so code-unit slicing
+    // would pass it. A negative control showed exactly that — breaking the
+    // segmenter failed only the emoji arm. Vowelled Arabic is the real case: a
+    // letter plus its harakat is several code units and one grapheme, and
+    // slicing by code unit strands the mark on the ellipsis.
+    const vowelled = "مَنْطِقَةُ"; // 5 letters, each carrying a diacritic
+    const out = truncateTickLabel(3)(vowelled);
+    const clusters = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(out)];
+    expect(clusters).toHaveLength(3);
+    // no cluster of the output may be a bare combining mark
+    const COMBINING = /^[\u064B-\u065F\u0670]+$/;
+    for (const c of clusters) expect(COMBINING.test(c.segment)).toBe(false);
+    expect(vowelled.startsWith(out.slice(0, -1))).toBe(true);
   });
 
   it("puts the ellipsis on the leading side when the end is kept", () => {
