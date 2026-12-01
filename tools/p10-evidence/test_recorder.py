@@ -36,6 +36,10 @@ class EvidenceTests(unittest.TestCase):
   self.run_record();self.edit(lambda v:v['artifacts'].pop('stdout.log'));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('required artifacts',r.stderr)
  def test_identity_tamper(self):
   self.run_record();self.edit(lambda v:v.update(candidate='0'*40));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('execution identity changed',r.stderr)
+ def test_external_consumer_source_identity(self):
+  r=self.execute([sys.executable,str(REC),'run','--root',str(self.root),'--id','external','--cwd',str(self.tmp),'--source-cwd',str(self.cwd),'--',sys.executable,'-c','print("consumer ran")']);self.assertEqual(r.returncode,0);self.assertEqual(self.verify('external').returncode,0);v=json.loads((self.root/'external/receipt.json').read_text());self.assertEqual(v['cwd'],str(self.tmp));self.assertEqual(v['sourceCwd'],str(self.cwd))
+ def test_missing_git_preserves_setup_refusal(self):
+  r=self.execute([sys.executable,str(REC),'run','--root',str(self.root),'--id','no-git','--cwd',str(self.tmp),'--',sys.executable,'-c','print("MUST NOT RUN")']);self.assertEqual(r.returncode,126);self.assertEqual(self.verify('no-git').returncode,0);v=json.loads((self.root/'no-git/receipt.json').read_text());self.assertEqual(v['outcome'],'FAIL');self.assertIn('SETUP REFUSED',(self.root/'no-git/stderr.log').read_text());self.assertNotIn('MUST NOT RUN',(self.root/'no-git/stdout.log').read_text())
  def test_testcounts_retained_raw(self):
   self.run_record();v=json.loads((self.root/'first/receipt.json').read_text());self.assertIn('Tests 3 passed',v['testCounts']['lines']);self.assertTrue((self.root/'first/start.json').exists());self.assertEqual(self.verify().returncode,0)
 if __name__=='__main__':unittest.main(verbosity=2)
