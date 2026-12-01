@@ -118,6 +118,23 @@ describe("the ladder picks the highest rung that fits", () => {
     expect(plan.maxGraphemes).not.toBeNull();
     expect(plan.maxGraphemes!).toBeGreaterThanOrEqual(4);
   });
+
+  it("will not cut a label below four characters however little room there is", () => {
+    // At 80px the honest cap is 3 and the floor lifts it to 4. The fixture
+    // above never reached the floor — its natural cap was already above it, so
+    // a negative control that deleted the floor left the suite green. This is
+    // the width where the floor is the only thing holding.
+    for (const width of [40, 60, 80, 100]) {
+      const plan = planCategoryAxis({
+        width,
+        labels: Array.from({ length: 12 }, (_, i) => `Unbreakablelabel${i}`),
+        fontSize: 12,
+        numeric: false,
+        measure,
+      });
+      expect(plan.maxGraphemes, `at ${width}px`).toBeGreaterThanOrEqual(4);
+    }
+  });
 });
 
 describe("the invariants that hold on every rung", () => {
