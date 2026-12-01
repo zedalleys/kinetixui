@@ -1,0 +1,37 @@
+import unittest,tempfile,pathlib,subprocess,json,sys,shutil,hashlib
+ROOT=pathlib.Path(__file__).resolve().parent
+REC=ROOT/'recorder.py'
+class EvidenceTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=pathlib.Path(tempfile.mkdtemp(prefix='p10-evidence-control-'));self.root=self.tmp/'runs';self.cwd=ROOT.parents[1]
+ def tearDown(self):shutil.rmtree(self.tmp)
+ def run_record(self,rid='first',code=0,kind='engineering'):
+  return subprocess.run([sys.executable,str(REC),'run','--root',str(self.root),'--id',rid,'--cwd',str(self.cwd),'--classification',kind,'--',sys.executable,'-c',f"import sys;print('Tests 3 passed' if {code}==0 else 'Tests 1 failed');print('stderr preserved',file=sys.stderr);sys.exit({code})"],capture_output=True,text=True)
+ def verify(self,rid='first'):return subprocess.run([sys.executable,str(REC),'verify',str(self.root/rid)],capture_output=True,text=True)
+ def edit(self,f):
+  p=self.root/'first/receipt.json';v=json.loads(p.read_text());f(v);p.write_text(json.dumps(v))
+ def test_legitimate_pass_and_failure_separate(self):
+  self.assertEqual(self.run_record('first',1).returncode,1);h=hashlib.sha256((self.root/'first/stdout.log').read_bytes()).hexdigest();self.assertEqual(self.run_record('retry',0).returncode,0);self.assertEqual(self.verify('first').returncode,0);self.assertEqual(self.verify('retry').returncode,0);self.assertEqual(h,hashlib.sha256((self.root/'first/stdout.log').read_bytes()).hexdigest())
+ def test_duplicate_refused_without_overwrite(self):
+  self.run_record(code=1);p=self.root/'first/stdout.log';b=p.read_bytes();r=self.run_record();self.assertEqual(r.returncode,64);self.assertIn('FileExistsError',r.stderr);self.assertEqual(p.read_bytes(),b)
+ def test_missing_artifact(self):
+  self.run_record();(self.root/'first/stderr.log').unlink();r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('missing artifact',r.stderr)
+ def test_checksum_changed(self):
+  self.run_record();(self.root/'first/stdout.log').write_text('replaced');r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('checksum mismatch',r.stderr)
+ def test_failed_promoted(self):
+  self.run_record(code=1);self.edit(lambda v:v.update(outcome='PASS'));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('outcome promotion',r.stderr)
+ def test_exit_and_outcome_promoted(self):
+  self.run_record(code=1);self.edit(lambda v:v.update(outcome='PASS',exitCode=0));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('exit promotion',r.stderr)
+ def test_skip_cannot_pass(self):
+  self.run_record(kind='skipped');r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('unsupported passing classification',r.stderr)
+ def test_historical_cannot_pass(self):
+  self.run_record(kind='historical');r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('unsupported passing classification',r.stderr)
+ def test_historical_marker_rejected(self):
+  self.run_record();self.edit(lambda v:v.update(historicalExecution=True));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('historical cannot be new',r.stderr)
+ def test_artifact_inventory_omitted(self):
+  self.run_record();self.edit(lambda v:v['artifacts'].pop('stdout.log'));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('required artifacts',r.stderr)
+ def test_identity_tamper(self):
+  self.run_record();self.edit(lambda v:v.update(candidate='0'*40));r=self.verify();self.assertEqual(r.returncode,64);self.assertIn('execution identity changed',r.stderr)
+ def test_testcounts_retained_raw(self):
+  self.run_record();v=json.loads((self.root/'first/receipt.json').read_text());self.assertIn('Tests 3 passed',v['testCounts']['lines']);self.assertTrue((self.root/'first/start.json').exists());self.assertEqual(self.verify().returncode,0)
+if __name__=='__main__':unittest.main(verbosity=2)
