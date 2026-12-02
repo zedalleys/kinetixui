@@ -2,7 +2,17 @@
 import json,hashlib,base64,re
 from pathlib import Path
 class InvalidMetadata(ValueError): pass
+def validate_standard(headers,meta):
+ if not isinstance(headers,dict)or not isinstance(meta,dict)or not isinstance(meta.get('versions'),dict):raise InvalidMetadata('invalid standard metadata schema')
+ for version,obj in meta['versions'].items():
+  if not isinstance(obj,dict)or obj.get('version')!=version or obj.get('name',meta.get('name'))!=meta.get('name'):raise InvalidMetadata('package or version identity mismatch')
+ return headers,meta
+
 def decode(data):
+ if data.startswith(b'{'):
+  try:head,body=data.split(b'\n',1);return validate_standard(json.loads(head),json.loads(body))
+  except InvalidMetadata:raise
+  except Exception as exc:raise InvalidMetadata('invalid standard pnpm JSONL')from exc
  try:head,body=data.split(b'\n',1);magic,a,b=head.decode('ascii').split();a,b=int(a),int(b)
  except Exception as exc:raise InvalidMetadata('invalid pacquet header')from exc
  if magic!='pacquet-meta-v1'or a<2 or b<2 or a+b>len(body):raise InvalidMetadata('invalid metadata length or format')
@@ -40,11 +50,13 @@ def convert(source,dest):
  return {'source':str(source),'sourceSHA256':hashlib.sha256(raw).hexdigest(),'derived':str(dest),'derivedSHA256':hashlib.sha256(out).hexdigest(),'name':meta['name'],'versionsPreserved':len(meta['versions']),'sourceVersionsFiltered':False}
 if __name__=='__main__':
  import sys
- O=Path(sys.argv[1]);plan=json.loads(Path(sys.argv[2]).read_text());root=Path('/Users/ziadfteha/Library/Caches/pnpm');dest=O/'experiments/offline-cache/metadata';results=[];missing=[]
+ O=Path(sys.argv[1]);tag=sys.argv[3]if len(sys.argv)>3 else'initial';
+ if not re.fullmatch('[a-z0-9-]+',tag):raise InvalidMetadata('invalid output tag')
+ plan=json.loads(Path(sys.argv[2]).read_text());root=Path('/Users/ziadfteha/Library/Caches/pnpm');dest=O/('experiments/offline-cache/metadata-'+tag);results=[];missing=[]
  for name in sorted(r['name']for r in plan['requirements']):
   if not re.fullmatch(r'(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*',name):raise InvalidMetadata('invalid dependency name/path')
   for folder in ['v11/metadata','v11/metadata-full']:
    src=root/folder/'registry.npmjs.org'/(name+'.jsonl');out=dest/folder/'registry.npmjs.org'/(name+'.jsonl')
    if src.exists():results.append(convert(src,out))
    else:missing.append({'name':name,'cacheVariant':folder,'sourceExpected':str(src)})
- (O/'receipts/metadata-conversion.json').write_text(json.dumps({'converted':results,'missingVariants':missing,'originalCacheModified':False,'policy':'All existing versions preserved; no cached-version filtering, no new manifests/integrities'},indent=2)+'\n');print(json.dumps({'converted':len(results),'missingVariants':len(missing)}))
+ (O/('receipts/metadata-conversion-'+tag+'.json')).write_text(json.dumps({'converted':results,'missingVariants':missing,'originalCacheModified':False,'policy':'All existing versions preserved; no cached-version filtering, no new manifests/integrities'},indent=2)+'\n');print(json.dumps({'converted':len(results),'missingVariants':len(missing)}))
