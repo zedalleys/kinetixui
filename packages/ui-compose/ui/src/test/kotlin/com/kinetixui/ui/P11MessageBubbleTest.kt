@@ -1,0 +1,56 @@
+package com.kinetixui.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class P11MessageBubbleTest {
+    @get:Rule val rule = createComposeRule()
+
+    @Test fun delivery_status_is_not_only_a_colored_tick() {
+        val status = mutableStateOf(KinetixMessageStatus.Delivered)
+        rule.setContent { KinetixTheme(darkTheme = false) {
+            KinetixMessageBubble("Synthetic message", variant = KinetixMessageVariant.Sent, timestamp = "14:20", status = status.value)
+        } }
+        rule.onNodeWithText("Delivered").assertExists()
+        rule.runOnIdle { status.value = KinetixMessageStatus.Read }
+        rule.onNodeWithText("Delivered").assertDoesNotExist()
+        rule.onNodeWithText("Read").assertExists()
+        rule.onAllNodesWithText("✓✓").assertCountEquals(0)
+    }
+
+    @Test fun large_rtl_metadata_does_not_overflow_a_narrow_parent() {
+        rule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalDensity provides Density(1f, fontScale = 2f)) {
+                KinetixTheme(darkTheme = true) {
+                    Box(Modifier.width(180.dp)) {
+                        KinetixMessageBubble("رسالة synthetic ABC-123", variant = KinetixMessageVariant.Sent, timestamp = "14:20 — Synthetic context", status = KinetixMessageStatus.Read)
+                    }
+                }
+            }
+        }
+        val bounds = rule.onNodeWithText("14:20 — Synthetic context").getBoundsInRoot()
+        assertTrue("timestamp fits supplied 180dp container: $bounds", bounds.left >= 0.dp && bounds.right <= 180.dp)
+    }
+}
