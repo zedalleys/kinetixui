@@ -70,9 +70,10 @@ void main() {
           repeated.add(timer.elapsedMicroseconds);
         }
         expect(t.widget<ListView>(find.byType(ListView)).semanticChildCount, n);
-        if (run > 0) {
+        {
           observations.add({
             'run': run,
+            'isWarmup': run == 0,
             'initialMicros': initial,
             'lastJumpMicros': last,
             'replaceMicros': update,
