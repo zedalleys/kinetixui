@@ -49,7 +49,7 @@ class ProbeActivity: ComponentActivity() {
   val dark=intent.getBooleanExtra("dark",false)
   setContent {
    CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density,scale), LocalLayoutDirection provides (if(rtl) LayoutDirection.Rtl else LayoutDirection.Ltr)) {
-    KinetixTheme(darkTheme=dark) { Surface { Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+    KinetixTheme(darkTheme=dark) { Surface(color=KinetixColorScheme.current.background, contentColor=KinetixColorScheme.current.foreground) { Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
      if(mode=="minimal") { Text("P11 minimal Compose"); Button(onClick={}) { Text("Synthetic action") }; Checkbox(checked=true,onCheckedChange={}); Button(enabled=false,onClick={}) { Text("Disabled action") } }
      else { COMPONENT }
     } } }
