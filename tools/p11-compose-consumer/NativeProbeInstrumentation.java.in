@@ -1,0 +1,67 @@
+package com.kinetixui.p11.KIND;
+
+import android.app.Instrumentation;
+import android.app.Activity;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.content.Intent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Rect;
+import android.graphics.Bitmap;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+
+/** Own-app, synthetic OS accessibility probe. Does not enable an accessibility service or speak. */
+public final class NativeProbeInstrumentation extends Instrumentation {
+ private Bundle args;
+ private int assertions = 0;
+ private JSONArray snapshots = new JSONArray();
+ @Override public void onCreate(Bundle arguments) { super.onCreate(arguments); args=arguments; start(); }
+ private void require(boolean value,String name) { assertions++; if(!value) throw new AssertionError(name); }
+ private AccessibilityNodeInfo root() throws Exception {
+  getUiAutomation().waitForIdle(250,7000);
+  AccessibilityNodeInfo n=getUiAutomation().getRootInActiveWindow();
+  require(n!=null,"own app OS root exists"); return n;
+ }
+ private ArrayList<AccessibilityNodeInfo> flatten(AccessibilityNodeInfo n) {
+  ArrayList<AccessibilityNodeInfo> list=new ArrayList<>();list.add(n);
+  for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo c=n.getChild(i);if(c!=null)list.addAll(flatten(c));}return list;
+ }
+ private String text(AccessibilityNodeInfo n){return String.valueOf(n.getText());}
+ private JSONObject node(AccessibilityNodeInfo n)throws Exception {
+  JSONObject o=new JSONObject();Rect b=new Rect();n.getBoundsInScreen(b);
+  o.put("class",String.valueOf(n.getClassName()));o.put("text",text(n));o.put("description",String.valueOf(n.getContentDescription()));o.put("stateDescription",String.valueOf(n.getStateDescription()));o.put("enabled",n.isEnabled());o.put("clickable",n.isClickable());o.put("focused",n.isFocused());o.put("selected",n.isSelected());o.put("bounds",b.toShortString());
+  AccessibilityNodeInfo.RangeInfo r=n.getRangeInfo();if(r!=null){JSONObject q=new JSONObject();q.put("current",r.getCurrent());q.put("min",r.getMin());q.put("max",r.getMax());o.put("range",q);}return o;
+ }
+ private ArrayList<AccessibilityNodeInfo> snapshot(String stage)throws Exception {
+  ArrayList<AccessibilityNodeInfo> ns=flatten(root());JSONObject o=new JSONObject();o.put("stage",stage);JSONArray a=new JSONArray();for(AccessibilityNodeInfo n:ns)a.put(node(n));o.put("nodes",a);snapshots.put(o);return ns;
+ }
+ private AccessibilityNodeInfo find(ArrayList<AccessibilityNodeInfo> ns,String value){for(AccessibilityNodeInfo n:ns)if(text(n).contains(value)||String.valueOf(n.getContentDescription()).contains(value))return n;return null;}
+ private void click(String label)throws Exception {
+  for(int attempt=0;attempt<4;attempt++){
+   ArrayList<AccessibilityNodeInfo> ns=flatten(root());AccessibilityNodeInfo n=find(ns,label);
+   if(n!=null){while(n!=null&&!n.isClickable())n=n.getParent();require(n!=null,"clickable ancestor for "+label);require(n.isEnabled(),"enabled action "+label);require(n.performAction(AccessibilityNodeInfo.ACTION_CLICK),"native action "+label);SystemClock.sleep(200);return;}
+   boolean scrolled=false;for(AccessibilityNodeInfo x:ns)if(x.isScrollable()){scrolled=x.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);if(scrolled)break;}
+   if(!scrolled)break;SystemClock.sleep(150);
+  }
+  throw new AssertionError("missing own action "+label);
+ }
+ private AccessibilityNodeInfo upload(ArrayList<AccessibilityNodeInfo> ns,String state){for(AccessibilityNodeInfo n:ns)if(String.valueOf(n.getStateDescription()).equals(state)&& (text(n).contains("zero-synthetic")||String.valueOf(n.getContentDescription()).contains("zero-synthetic")))return n;return null;}
+ @Override public void onStart(){Bundle result=new Bundle();try{
+  String pkg=getTargetContext().getPackageName();Intent intent=new Intent();intent.setClassName(pkg,pkg+".ProbeActivity");intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);intent.putExtra("rtl",Boolean.parseBoolean(args.getString("rtl","false")));intent.putExtra("dark",Boolean.parseBoolean(args.getString("dark","false")));intent.putExtra("scale",Float.parseFloat(args.getString("scale","1")));
+  startActivitySync(intent);waitForIdleSync();SystemClock.sleep(400);
+  if(pkg.endsWith(".file")){
+   ArrayList<AccessibilityNodeInfo> ns=snapshot("supplied25");AccessibilityNodeInfo p=upload(ns,"Uploading");require(p!=null,"OS upload state associated with exact file");AccessibilityNodeInfo.RangeInfo range=p.getRangeInfo();require(range!=null,"OS determinate range exposed");require(Math.abs(range.getCurrent()-.25f)<.001f&&range.getMin()==0f&&range.getMax()==1f,"OS25percent correct bounds");require(find(ns,"0 B")!=null,"OS known zero text");
+   click("Bytes complete; still uploading");ns=snapshot("bytes100-notacknowledged");p=upload(ns,"Uploading");require(p!=null&&p.getRangeInfo()!=null&&p.getRangeInfo().getCurrent()==1f,"OS100percent remains Uploading");
+   click("Invalid progress");ns=snapshot("invalid-notcomplete");p=upload(ns,"Uploading");require(p!=null,"OS invalid data retains supplied Uploading state");require(p.getRangeInfo()==null||p.getRangeInfo().getCurrent()!=1f,"OS invalid progress not false100");
+  }else{
+   ArrayList<AccessibilityNodeInfo> ns=snapshot("suppliedDelivered");require(find(ns,"Delivered — تم التسليم")!=null,"OS supplied delivery words");require(find(ns,"✓✓")==null,"decorative ticks not OS text");
+   click("Set Read");ns=snapshot("suppliedRead");require(find(ns,"Read — تمت القراءة")!=null,"OS Read words after controlled update");require(find(ns,"Delivered — تم التسليم")==null,"OS no stale Delivered");
+   click("Replace body");ns=snapshot("replacement");require(find(ns,"Replacement synthetic — بديل")!=null,"OS exact new body");require(find(ns,"Read — تمت القراءة")!=null,"OS independent supplied status retained");
+  }
+  Bitmap image=getUiAutomation().takeScreenshot();require(image!=null,"native screenshot available");File file=new File(getTargetContext().getFilesDir(),"p11-native-probe.png");try(FileOutputStream f=new FileOutputStream(file)){image.compress(Bitmap.CompressFormat.PNG,100,f);}result.putString("result","PASS");result.putInt("assertions",assertions);result.putString("snapshots",snapshots.toString());finish(Activity.RESULT_OK,result);
+ }catch(Throwable e){result.putString("result","FAIL");result.putInt("assertionsBeforeFailure",assertions);result.putString("error",e.toString());result.putString("snapshots",snapshots.toString());finish(Activity.RESULT_CANCELED,result);}}
+}

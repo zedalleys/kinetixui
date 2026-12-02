@@ -26,7 +26,7 @@ dependencies {
 }
 '''%(a.kind,a.kind,h))
 S=D/'app/src/main';(S/'java/com/kinetixui/p11'/a.kind).mkdir(parents=True)
-(S/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="P11 Compose '+a.kind+'" android:theme="@android:style/Theme.Material.Light.NoActionBar"><activity android:name=".ProbeActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>')
+(S/'AndroidManifest.xml').write_text('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:label="P11 Compose '+a.kind+'" android:theme="@android:style/Theme.Material.Light.NoActionBar"><activity android:name=".ProbeActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application><instrumentation android:name=".NativeProbeInstrumentation" android:targetPackage="com.kinetixui.p11.'+a.kind+'" android:functionalTest="true" /></manifest>')
 common='''package com.kinetixui.p11.KIND
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -79,6 +79,7 @@ KinetixButton(onClick={status=KinetixMessageStatus.Read}) { Text("Set Read") }
 KinetixButton(onClick={status=KinetixMessageStatus.Delivered}) { Text("Set Delivered") }
 KinetixButton(onClick={text="Replacement synthetic — بديل"}) { Text("Replace body") }'''
 (S/'java/com/kinetixui/p11'/a.kind/'ProbeActivity.kt').write_text(common.replace('COMPONENT',file if a.kind=='file'else message))
+(S/'java/com/kinetixui/p11'/a.kind/'NativeProbeInstrumentation.java').write_text((Path(__file__).parent/'NativeProbeInstrumentation.java.in').read_text().replace('KIND',a.kind))
 gradle=Path('/Users/ziadfteha/.gradle/wrapper/dists/gradle-9.8.1-bin/a2l6ltp3k1vth6lwipzm5p2jp/gradle-9.8.1/bin/gradle')
 cmd=[str(gradle),':app:assembleDebug','--offline','--no-daemon','-Pandroid.builder.sdkDownload=false']
 r=subprocess.run(cmd,cwd=D);assert r.returncode==0,'consumer build failed'
