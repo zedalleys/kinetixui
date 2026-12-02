@@ -57,12 +57,19 @@ class _KinetixPopoverState extends State<KinetixPopover> {
     super.dispose();
   }
 
+  void _handleClose() {
+    widget.onDismiss();
+    // Native dismissal is an intent; the parent owns the supplied visible value.
+    // Reconcile after parent acceptance, rejection or delay, with lifecycle guards.
+    if (mounted) _syncAfterFrame();
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
     return MenuAnchor(
       controller: _controller,
-      onClose: widget.onDismiss,
+      onClose: _handleClose,
       style: MenuStyle(
         backgroundColor: WidgetStatePropertyAll(c.popover),
         surfaceTintColor: const WidgetStatePropertyAll(Color(0x00000000)),
