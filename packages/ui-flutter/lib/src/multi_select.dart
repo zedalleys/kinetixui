@@ -119,6 +119,7 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
             const SizedBox(height: 8), // spacing/2
             Flexible(
               child: SingleChildScrollView(
+                primary: false,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
