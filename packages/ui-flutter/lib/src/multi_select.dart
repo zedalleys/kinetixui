@@ -141,11 +141,18 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
                               child: Text('No results.', style: AppText.bodySm.copyWith(color: c.mutedForeground)),
                             ),
                     for (final option in visibleOptions)
-                      GestureDetector(
-                        onTap: () => _toggle(option.value),
-                        behavior: HitTestBehavior.opaque,
-                        child: Padding(
+                      TextButton(
+                        key: ValueKey(option.value),
+                        onPressed: () => _toggle(option.value),
+                        style: TextButton.styleFrom(
+                          foregroundColor: c.foreground,
+                          alignment: AlignmentDirectional.centerStart,
                           padding: const EdgeInsets.symmetric(vertical: 8),
+                        ),
+                        child: Semantics(
+                          selected: widget.selected.contains(option.value),
+                          label: option.label,
+                          excludeSemantics: true,
                           child: Row(
                             children: [
                               SizedBox(
@@ -156,7 +163,8 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Text(option.label, style: AppText.bodySm.copyWith(color: c.foreground)),
+                              Flexible(child: Text(option.label,
+                                style: AppText.bodySm.copyWith(color: c.foreground))),
                             ],
                           ),
                         ),
