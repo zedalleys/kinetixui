@@ -1,6 +1,6 @@
 import SwiftUI
 import KinetixUI
-@main struct BusinessHost: App { var body: some Scene { WindowGroup { FileFixture() } } }
+@main struct BusinessHost: App { var body: some Scene { WindowGroup { KinetixTheme { FileFixture() }.preferredColorScheme(ProcessInfo.processInfo.arguments.contains("--dark") ? .dark:.light) } } }
 struct FileFixture: View {
  @State private var files = [KinetixFileItem(name: "same.txt", status: .done, detail: "Record A"), KinetixFileItem(name: "same.txt", status: .error, detail: "Record B")]
  @State private var browses=0
