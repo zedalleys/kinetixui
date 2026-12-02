@@ -19,14 +19,17 @@ export interface MessageBubbleProps extends React.HTMLAttributes<HTMLDivElement>
   variant?: "sent" | "received";
   timestamp?: React.ReactNode;
   status?: "sent" | "delivered" | "read";
+  /** Localized delivery wording; blank uses the supplied status default. Not a live announcement. */
+  statusLabel?: string;
   /** part of a consecutive run of bubbles from the same sender */
   grouped?: boolean;
   avatar?: React.ReactNode;
 }
 
 const MessageBubble = React.forwardRef<HTMLDivElement, MessageBubbleProps>(
-  ({ className, variant = "received", timestamp, status, grouped = false, avatar, children, ...props }, ref) => {
+  ({ className, variant = "received", timestamp, status, statusLabel, grouped = false, avatar, children, ...props }, ref) => {
     const sent = variant === "sent";
+    const deliveryLabel = statusLabel?.trim() ? statusLabel : status === "sent" ? "Sent" : status === "delivered" ? "Delivered" : status === "read" ? "Read" : undefined;
     return (
       <div ref={ref} className={cn("flex items-end gap-2 font-sans", sent && "flex-row-reverse", className)} {...props}>
         {avatar && !sent && <div className="shrink-0 self-end">{avatar}</div>}
@@ -42,11 +45,14 @@ const MessageBubble = React.forwardRef<HTMLDivElement, MessageBubbleProps>(
             {children}
           </div>
           {(timestamp || (sent && status)) && (
-            <div className="flex items-center gap-1 px-1 text-label-sm text-muted-foreground">
+            <div className="flex min-w-0 flex-wrap items-center gap-1 px-1 text-label-sm text-muted-foreground">
               {timestamp}
               {sent && status && (
-                <span className={cn(status === "read" && "text-action")}>
-                  {status === "sent" ? <Check className="size-3.5" /> : <CheckCheck className="size-3.5" />}
+                <span className={cn("inline-flex min-w-0 items-center gap-1", status === "read" && "text-action")}>
+                  <span aria-hidden="true" className="shrink-0">
+                    {status === "sent" ? <Check className="size-3.5" /> : <CheckCheck className="size-3.5" />}
+                  </span>
+                  <span data-slot="message-delivery" dir="auto" className="min-w-0 break-words">{deliveryLabel}</span>
                 </span>
               )}
             </div>

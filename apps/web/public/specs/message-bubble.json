@@ -31,6 +31,12 @@
           "required": false
         },
         {
+          "name": "statusLabel",
+          "type": "string",
+          "required": false,
+          "description": "Localized delivery wording; blank uses the supplied status default. Not a live announcement."
+        },
+        {
           "name": "grouped",
           "type": "boolean",
           "required": false,
