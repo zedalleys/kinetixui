@@ -1,0 +1,241 @@
+/**
+ * purpose.mjs — assertions for the M5.53 additions: the business-purpose vocabulary, the Arabic
+ * normalisation it needs, purpose-query matching, and IoT module exports as discoverable entities.
+ *
+ * The M5.52 suite in `run.mjs` is unchanged and still runs; it measures the engine these additions sit
+ * on top of, and nothing here relaxes it.
+ *
+ *   node --test scripts/create-discovery/test/purpose.mjs
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildCorpus } from "../corpus.mjs";
+import { indexCorpus, search, capabilityState } from "../engine.mjs";
+import { contentTokens, foldArabic, loadPurposeVocabulary, purposeCoverage, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/purpose.mjs";
+import { runEvaluation } from "../evaluation/evaluate.mjs";
+import { readFileSync } from "node:fs";
+
+const SPEC = JSON.parse(readFileSync(new URL("../evaluation/queries.json", import.meta.url), "utf8"));
+
+const bare = buildCorpus();
+const corpus = withPurpose(bare);
+const index = indexCorpus(corpus);
+const find = (res, key) => res.results.find((r) => r.key === key);
+
+/* --------------------------------------------------------------------------------- Arabic normalisation */
+
+test("Arabic marks and letter forms fold to one spelling", () => {
+  assert.deepEqual(tokenizeMultilingual("مَوَاعِيد"), ["مواعيد"], "tashkeel removed");
+  assert.deepEqual(tokenizeMultilingual("مــواعيد"), ["مواعيد"], "tatweel removed");
+  assert.equal(foldArabic("إجمالي"), "اجمالي", "hamzated alef folds to bare alef");
+  assert.equal(foldArabic("مستوى"), "مستوي", "alef maqsura folds to ya");
+  assert.equal(foldArabic("تذكرة"), "تذكره", "ta marbuta folds to ha");
+});
+
+test("the definite article strips where a stem survives, and NOT where the word only looks like it", () => {
+  // The gain.
+  assert.deepEqual(tokenizeMultilingual("المريض"), ["مريض"]);
+  assert.deepEqual(tokenizeMultilingual("الطلاب"), ["طلاب"]);
+  assert.deepEqual(tokenizeMultilingual("الحقل"), ["حقل"], "a three-letter stem is a real root and must survive");
+  // The over-strip this ordering exists to prevent: ألوان begins with hamza-on-alef, not with the
+  // article. Fold first and it becomes الوان, the article strips, and the word is وان.
+  assert.deepEqual(tokenizeMultilingual("ألوان"), ["الوان"]);
+  assert.equal(stripArabicArticle("الو"), "الو", "below the floor, nothing is stripped");
+});
+
+test("stopwords are dropped from a query and never from the decision about understanding it", () => {
+  assert.deepEqual(contentTokens("book an appointment slot"), ["book", "appointment", "slot"]);
+  assert.deepEqual(contentTokens("قراءات المستشعرات في الحقل"), ["قراءات", "مستشعرات", "حقل"]);
+});
+
+/* ------------------------------------------------------------- a query that means nothing matches nothing */
+
+test("a non-empty query the tokeniser cannot read matches NOTHING, in both modes", () => {
+  // The M5.52 defect, in its general form. An Arabic query used to tokenise to zero tokens, and a
+  // zero-token query trivially matched all 226 entities ranked by key — 18 of 24 Arabic baseline
+  // queries did exactly that. Arabic now tokenises; a script that still does not must fail closed.
+  for (const mode of ["strict", "purpose"]) {
+    const res = search(corpus, { q: "測試文字", mode }, index);
+    assert.equal(res.total, 0, `${mode}: an unreadable query must not match the corpus`);
+    assert.ok(res.diagnostics.some((d) => d.code === "query-not-understood"), `${mode}: and it must say so`);
+  }
+  // An EMPTY query is different: it is "no query", and browsing the whole corpus is correct.
+  assert.equal(search(corpus, { q: "" }, index).total, corpus.entities.length);
+});
+
+test("an unknown mode is refused by name rather than silently treated as strict", () => {
+  const res = search(corpus, { q: "appointment", mode: "fuzzy" }, index);
+  assert.equal(res.total, 0);
+  assert.deepEqual(res.diagnostics.map((d) => d.code), ["unknown-mode"]);
+});
+
+/* ------------------------------------------------------------------------------ the two matching rules */
+
+test("strict mode still requires every token; purpose mode requires half, rounded up", () => {
+  const q = "gradebook of student scores";
+  assert.equal(search(corpus, { q, mode: "strict" }, index).total, 0, "no entry contains all four words");
+  const loose = search(corpus, { q, mode: "purpose" }, index);
+  assert.ok(loose.total > 0);
+  assert.equal(loose.query.minCoverage, 2, "three content tokens -> ceil(3/2)");
+  for (const r of loose.results) {
+    const landed = new Set(r.matches.filter((m) => m.reason === "keyword").map((m) => m.token));
+    assert.ok(landed.size >= loose.query.minCoverage, `${r.key} must clear the threshold it was admitted by`);
+  }
+});
+
+test("every purpose result reports the reader's words it did NOT match", () => {
+  const res = search(corpus, { q: "turn an irrigation valve on remotely", mode: "purpose" }, index);
+  assert.ok(res.total > 0);
+  const power = find(res, "iot:DevicePowerControl");
+  assert.ok(power, "the control that does this must be in the result set");
+  assert.ok(Array.isArray(power.unmatchedTokens));
+  // Every token is accounted for exactly once: matched or reported unmatched.
+  for (const r of res.results) {
+    const landed = r.matches.filter((m) => m.reason === "keyword").map((m) => m.token);
+    assert.deepEqual([...landed, ...r.unmatchedTokens].sort(), [...res.query.tokens].sort(), `${r.key}`);
+  }
+  // Strict mode admits nothing partial, so its unmatched list is empty by construction.
+  for (const r of search(corpus, { q: "telemetry", mode: "strict" }, index).results) assert.deepEqual(r.unmatchedTokens, []);
+});
+
+/* ------------------------------------------------------------------------------- the vocabulary itself */
+
+test("the vocabulary covers every implemented entry in both languages, and no proposal", () => {
+  const cov = purposeCoverage(corpus);
+  const implemented = corpus.entities.filter((e) => e.availability === "implemented");
+  const vocab = loadPurposeVocabulary();
+  assert.equal(Object.keys(vocab.entries).length, 167);
+  for (const e of implemented) {
+    const v = vocab.entries[e.key];
+    assert.ok(v, `${e.key} has no purpose line`);
+    assert.ok(v.en?.purpose && v.ar?.purpose, `${e.key} must carry both languages`);
+    assert.ok((v.en.terms ?? []).length && (v.ar.terms ?? []).length, `${e.key} must carry terms in both`);
+  }
+  // A proposal deliberately has none: it does not exist yet, and writing what it would be for would
+  // read as editorial intent the roadmap row does not carry.
+  for (const e of corpus.entities.filter((e) => e.availability === "proposed")) assert.equal(vocab.entries[e.key], undefined);
+  assert.equal(cov["module-export"].covered, 36);
+  assert.equal(cov["module-export"].en, 36);
+  assert.equal(cov["module-export"].ar, 36);
+});
+
+test("a vocabulary key that names no entity is an error, not a warning", () => {
+  const stale = { meta: {}, entries: { "component:does-not-exist": { en: { purpose: "x", terms: [] } } } };
+  assert.throws(() => withPurpose(bare, stale), /not in the corpus/);
+});
+
+test("a purpose term is a word a team would type, not a word that matches everything", () => {
+  const banned = new Set(["component", "components", "element", "ui", "widget", "control", "thing", "عنصر", "مكون", "واجهة"]);
+  const vocab = loadPurposeVocabulary();
+  for (const [key, v] of Object.entries(vocab.entries)) {
+    for (const lang of ["en", "ar"]) {
+      for (const term of v[lang].terms ?? []) {
+        assert.ok(term.trim().length > 1, `${key}/${lang}: an empty term`);
+        assert.ok(!banned.has(term.trim().toLowerCase()), `${key}/${lang}: "${term}" would match everything`);
+      }
+    }
+  }
+});
+
+/* ------------------------------------------------------------------------------- IoT module exports */
+
+test("IoT module exports are a separate kind that leaves the catalogue counts alone", () => {
+  const kinds = {};
+  for (const e of corpus.entities) kinds[e.kind] = (kinds[e.kind] ?? 0) + 1;
+  assert.equal(kinds["module-export"], 36);
+  // The M5.52 preservation figures, re-asserted against the live manifests through the corpus.
+  const catalogue = corpus.entities.filter((e) => e.availability === "implemented" && e.kind !== "module-export");
+  assert.equal(catalogue.filter((e) => e.kind === "component" || e.kind === "recipe").length, 109);
+  assert.equal(catalogue.filter((e) => e.kind === "block").length, 22);
+  assert.equal(corpus.entities.filter((e) => e.availability === "proposed").length, 95);
+});
+
+test("a module export claims React only, no verification, and no place in the CLI registry", () => {
+  for (const e of corpus.entities.filter((e) => e.kind === "module-export")) {
+    assert.deepEqual(e.platforms, ["React"]);
+    assert.equal(e.inCliRegistry, false);
+    assert.equal(e.integrated, false, "shipped in a package is not integrated into the catalogue");
+    assert.deepEqual(e.evidence, {});
+    assert.match(e.platformNote, /Experimental/);
+    const state = capabilityState(e, "React");
+    assert.equal(state.verifiedPlatformSupport, "not-implemented");
+    assert.equal(state.published, false);
+    assert.equal(state.installable, true, "it is a real export of a real package");
+  }
+});
+
+test("the iot industry now reaches installable entries, which was the P1 gap", () => {
+  const res = search(corpus, { facets: { industry: ["iot"] }, limit: null }, index);
+  const installable = res.results.filter((r) => r.installable);
+  assert.ok(installable.length >= 36, `iot reached ${installable.length} installable entries; M5.52 measured 0`);
+  // And every one of them says what it is: a module export, not a catalogue component.
+  for (const r of installable) assert.equal(r.kind, "module-export");
+});
+
+test("the four queries M5.52 measured at zero now return something buildable", () => {
+  for (const q of ["telemetry", "device monitoring", "sensor readings", "inventory"]) {
+    const res = search(corpus, { q, mode: "purpose" }, index);
+    assert.ok(res.total > 0, `"${q}" returned nothing`);
+    assert.ok(res.results.some((r) => r.installable), `"${q}" returned only proposals`);
+  }
+});
+
+/* --------------------------------------------------------------------------- the frozen evaluation */
+
+test("the frozen query set passes its own rule, and the vocabulary is what passes it", () => {
+  const withVocab = runEvaluation({ mode: "purpose" });
+  assert.equal(withVocab.rows.length, 48);
+  assert.ok(withVocab.passes, `pass rule not met: ${JSON.stringify(withVocab.pass)}`);
+  assert.ok(withVocab.overall.answered >= 40);
+  assert.equal(withVocab.overall.empty, 0);
+  assert.equal(withVocab.overall.wrong, 0);
+
+  // Attribution: the same queries, the same mode, no vocabulary. This is the baseline re-measured, and
+  // a pass that did not depend on the vocabulary would be a pass the vocabulary did not earn.
+  const without = runEvaluation({ mode: "purpose", vocabulary: false });
+  assert.ok(!without.passes, "the vocabulary-free arm must NOT pass");
+  assert.ok(without.overall.answered < withVocab.overall.answered);
+});
+
+test("the evaluation is deterministic: the same tree gives the same verdicts", () => {
+  const a = runEvaluation({ mode: "purpose" });
+  const b = runEvaluation({ mode: "purpose" });
+  assert.deepEqual(a.rows, b.rows);
+});
+
+test("no term is a copy of a frozen query string", () => {
+  // The contamination rule 4 of CRITERIA.md exists to catch. Committing the queries first proves the
+  // ORDER; it does not prove that no answer was later written into the data. This does. Five terms
+  // failed this when it was first run and were removed; the pass rule held at 42 of 48 either way,
+  // so they were not load-bearing — which is the only reason the run before them still stands.
+  const norm = (x) => x.toLowerCase().replace(/\s+/g, " ").trim();
+  const queries = new Set(SPEC.intents.flatMap((i) => [norm(i.en), norm(i.ar)]));
+  const vocab = loadPurposeVocabulary();
+  for (const [key, v] of Object.entries(vocab.entries)) {
+    for (const lang of ["en", "ar"]) {
+      for (const term of v[lang].terms ?? []) {
+        assert.ok(!queries.has(norm(term)), `${key}/${lang}: "${term}" is a test query written into the data`);
+      }
+    }
+  }
+});
+
+test("the term lists are load-bearing, and the sentences alone are not enough — measured, not assumed", () => {
+  // Strip every term list and re-run the frozen set. This attributes the result between the two halves
+  // of the vocabulary instead of claiming one of them works.
+  //
+  // MEASURED: sentences alone answer 13 of 48, with 24 empty and 7 wrong, against 42 of 48 for the
+  // whole vocabulary and 0 of 48 for no vocabulary at all. So recall lives in the term lists, and a
+  // one-line purpose sentence per entry would NOT have been enough. That is a finding about the shape
+  // of the ask — a product team's words are mostly synonyms for a component's name — and it is the
+  // number the Codex handoff has to carry, because a manifest that gains a description field and no
+  // synonym field buys about a third of this.
+  const vocab = loadPurposeVocabulary();
+  const sentencesOnly = { meta: vocab.meta, entries: Object.fromEntries(Object.entries(vocab.entries).map(([k, v]) => [k, { en: { purpose: v.en.purpose, terms: [] }, ar: { purpose: v.ar.purpose, terms: [] } }])) };
+  const run = runEvaluation({ mode: "purpose", corpus: withPurpose(bare, sentencesOnly) });
+  assert.ok(run.overall.answered > 0, "the sentences must contribute something");
+  assert.ok(run.overall.answered < 40, "if sentences alone passed, the terms would be unexplained weight");
+  assert.ok(!run.passes, "sentences alone must not meet the pass rule");
+  const full = runEvaluation({ mode: "purpose" });
+  assert.ok(full.overall.answered > run.overall.answered * 2, "the terms more than double the answered count");
+});

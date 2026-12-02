@@ -71,7 +71,12 @@
     },
     "kind": {
       "prefix": "kind",
-      "source": "components.manifest.json → components[].kind, plus blocks",
+      "source": "components.manifest.json → components[].kind, plus blocks and IoT module exports",
+      "inCanonicalRegistry": false
+    },
+    "iotModuleExport": {
+      "prefix": "iot",
+      "source": "discovery-index.json → domains[].iot, each checked against a module in packages/iot/src/react",
       "inCanonicalRegistry": false
     },
     "availability": {
@@ -18005,6 +18010,1049 @@
           }
         }
       }
+    },
+    {
+      "key": "iot:ActivityTimeline",
+      "kind": "module-export",
+      "slug": "activity-timeline",
+      "title": "ActivityTimeline",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot",
+          "saas-admin"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:AlertCard",
+      "kind": "module-export",
+      "slug": "alert-card",
+      "title": "AlertCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:AlertList",
+      "kind": "module-export",
+      "slug": "alert-list",
+      "title": "AlertList",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:CameraDeviceCard",
+      "kind": "module-export",
+      "slug": "camera-device-card",
+      "title": "CameraDeviceCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:CommandFeedback",
+      "kind": "module-export",
+      "slug": "command-feedback",
+      "title": "CommandFeedback",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:CommandLifecycle",
+      "kind": "module-export",
+      "slug": "command-lifecycle",
+      "title": "CommandLifecycle",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:CommandStatus",
+      "kind": "module-export",
+      "slug": "command-status",
+      "title": "CommandStatus",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:ConnectionHealth",
+      "kind": "module-export",
+      "slug": "connection-health",
+      "title": "ConnectionHealth",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceActivity",
+      "kind": "module-export",
+      "slug": "device-activity",
+      "title": "DeviceActivity",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceBattery",
+      "kind": "module-export",
+      "slug": "device-battery",
+      "title": "DeviceBattery",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceCard",
+      "kind": "module-export",
+      "slug": "device-card",
+      "title": "DeviceCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceColorControl",
+      "kind": "module-export",
+      "slug": "device-color-control",
+      "title": "DeviceColorControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceConnection",
+      "kind": "module-export",
+      "slug": "device-connection",
+      "title": "DeviceConnection",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceControlCard",
+      "kind": "module-export",
+      "slug": "device-control-card",
+      "title": "DeviceControlCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceGroupCard",
+      "kind": "module-export",
+      "slug": "device-group-card",
+      "title": "DeviceGroupCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceLevelControl",
+      "kind": "module-export",
+      "slug": "device-level-control",
+      "title": "DeviceLevelControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceListItem",
+      "kind": "module-export",
+      "slug": "device-list-item",
+      "title": "DeviceListItem",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceLockControl",
+      "kind": "module-export",
+      "slug": "device-lock-control",
+      "title": "DeviceLockControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceMediaControl",
+      "kind": "module-export",
+      "slug": "device-media-control",
+      "title": "DeviceMediaControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceModeControl",
+      "kind": "module-export",
+      "slug": "device-mode-control",
+      "title": "DeviceModeControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DevicePowerControl",
+      "kind": "module-export",
+      "slug": "device-power-control",
+      "title": "DevicePowerControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceSetpointControl",
+      "kind": "module-export",
+      "slug": "device-setpoint-control",
+      "title": "DeviceSetpointControl",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:DeviceStateSummary",
+      "kind": "module-export",
+      "slug": "device-state-summary",
+      "title": "DeviceStateSummary",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:EnergySummary",
+      "kind": "module-export",
+      "slug": "energy-summary",
+      "title": "EnergySummary",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:FirmwareStatus",
+      "kind": "module-export",
+      "slug": "firmware-status",
+      "title": "FirmwareStatus",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:LastSync",
+      "kind": "module-export",
+      "slug": "last-sync",
+      "title": "LastSync",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:PairingFailure",
+      "kind": "module-export",
+      "slug": "pairing-failure",
+      "title": "PairingFailure",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:PairingMethodPicker",
+      "kind": "module-export",
+      "slug": "pairing-method-picker",
+      "title": "PairingMethodPicker",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:PairingStepper",
+      "kind": "module-export",
+      "slug": "pairing-stepper",
+      "title": "PairingStepper",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:RoutineCard",
+      "kind": "module-export",
+      "slug": "routine-card",
+      "title": "RoutineCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:SpaceBreadcrumb",
+      "kind": "module-export",
+      "slug": "space-breadcrumb",
+      "title": "SpaceBreadcrumb",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:SpaceRollup",
+      "kind": "module-export",
+      "slug": "space-rollup",
+      "title": "SpaceRollup",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:TelemetryCard",
+      "kind": "module-export",
+      "slug": "telemetry-card",
+      "title": "TelemetryCard",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:TelemetryGrid",
+      "kind": "module-export",
+      "slug": "telemetry-grid",
+      "title": "TelemetryGrid",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:TelemetryMetric",
+      "kind": "module-export",
+      "slug": "telemetry-metric",
+      "title": "TelemetryMetric",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
+    },
+    {
+      "key": "iot:TelemetryTrend",
+      "kind": "module-export",
+      "slug": "telemetry-trend",
+      "title": "TelemetryTrend",
+      "description": "",
+      "category": null,
+      "lifecycle": "experimental",
+      "since": null,
+      "platforms": [
+        "React"
+      ],
+      "availability": "implemented",
+      "integrated": false,
+      "installable": true,
+      "inCliRegistry": false,
+      "platformNote": "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      "roadmap": null,
+      "business": {
+        "industry": [
+          "agriculture",
+          "iot"
+        ],
+        "businessFunction": [],
+        "workflow": [],
+        "buildsToward": []
+      },
+      "evidence": {}
     }
   ]
 }

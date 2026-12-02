@@ -186,7 +186,10 @@ test("every identifier comes from the repository's own namespace registry, and t
   // do is expose a canonical vocabulary the registry has assigned no prefix to, and it must say which.
   assert.deepEqual(
     Object.entries(fixture.spaces).filter(([, s]) => !s.inCanonicalRegistry).map(([k]) => k).sort(),
-    ["availability", "capabilityRow", "componentCategory", "kind", "platform", "platformFamily", "workflow"],
+    // `iotModuleExport` joins this list in M5.53. It is here, not in the registry, because assigning a
+    // canonical prefix to a package export is a metadata decision for the owner of the registry — the
+    // request is in the Codex handoff. The pin is what stops a new local space arriving unannounced.
+    ["availability", "capabilityRow", "componentCategory", "iotModuleExport", "kind", "platform", "platformFamily", "workflow"],
   );
   assert.equal(fixture.spaces.blockCategory.prefix, "block-category");
   assert.equal(fixture.spaces.domain.prefix, "domain");
@@ -194,7 +197,7 @@ test("every identifier comes from the repository's own namespace registry, and t
 });
 
 test("every entity key is namespaced, and no two vocabularies share an id", () => {
-  for (const e of fixture.entities) assert.match(e.key, /^(component|block|capability-row):/);
+  for (const e of fixture.entities) assert.match(e.key, /^(component|block|capability-row|iot):/);
   const ids = Object.entries(fixture.vocab).flatMap(([ns, opts]) => opts.map((o) => `${ns}:${o.id}`));
   assert.equal(new Set(ids).size, ids.length);
 });

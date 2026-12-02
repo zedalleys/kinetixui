@@ -16,6 +16,7 @@
 import { readFileSync } from "node:fs";
 import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search } from "../engine.mjs";
+import { withPurpose } from "../vocabulary/purpose.mjs";
 
 const SPEC = JSON.parse(readFileSync(new URL("./queries.json", import.meta.url), "utf8"));
 
@@ -36,10 +37,15 @@ export function verdictFor(intent, lang, result) {
   else verdict = "answered";
 
   return { id: intent.id, lang, app: intent.app, query: intent[lang], verdict, total: result.total, top, found, missing,
-    unmatchedTokens: result.diagnostics?.filter((d) => d.kind === "token-unmatched").map((d) => d.token) ?? [] };
+    unmatchedTokens: result.results[0]?.unmatchedTokens ?? [] };
 }
 
-export function runEvaluation({ corpus = buildCorpus(), mode = undefined } = {}) {
+/**
+ * `vocabulary: false` runs the same frozen queries against a corpus with NO purpose layer. That arm is
+ * how the vocabulary's contribution is attributed rather than asserted — it is the baseline, re-measured
+ * on demand, and it is one of the negative controls.
+ */
+export function runEvaluation({ vocabulary = true, mode = undefined, corpus = vocabulary ? withPurpose(buildCorpus()) : buildCorpus() } = {}) {
   const index = indexCorpus(corpus);
   const rows = [];
   for (const intent of SPEC.intents) {
@@ -61,18 +67,19 @@ export function runEvaluation({ corpus = buildCorpus(), mode = undefined } = {})
     noWrong: overall.wrong === 0,
     parityWithin2: Math.abs(tally("en").answered - tally("ar").answered) <= 2,
   };
-  return { mode: mode ?? "default", rows, overall, en: tally("en"), ar: tally("ar"), pass,
+  return { mode: mode ?? "strict", vocabulary, rows, overall, en: tally("en"), ar: tally("ar"), pass,
     passes: Object.values(pass).every(Boolean), provenance: corpus.provenance, base: SPEC.base };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const label = process.argv.includes("--label") ? process.argv[process.argv.indexOf("--label") + 1] : "run";
   const mode = process.argv.includes("--mode") ? process.argv[process.argv.indexOf("--mode") + 1] : undefined;
-  const out = { label, ...runEvaluation({ mode }) };
+  const vocabulary = !process.argv.includes("--no-vocabulary");
+  const out = { label, ...runEvaluation({ mode, vocabulary }) };
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(out, null, 2));
   } else {
-    console.log(`# ${label} (mode: ${out.mode})`);
+    console.log(`# ${label} (mode: ${out.mode}, vocabulary: ${out.vocabulary})`);
     for (const r of out.rows) {
       const miss = r.missing.length ? `  missing: ${r.missing.join(", ")}` : "";
       console.log(`${r.verdict.padEnd(8)} ${r.id}/${r.lang}  total=${String(r.total).padEnd(4)} top=${r.top ?? "-"}${miss}`);

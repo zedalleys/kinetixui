@@ -34,7 +34,7 @@
  * reference the same identifier. `spaces` below records, per vocabulary, whether the registry actually
  * defines a prefix for it — three of them it does not, and that is a finding, not a licence to make one up.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { loadRegistries, kebab } from "../create-schema/registries.mjs";
@@ -79,7 +79,8 @@ export const SPACES = {
   capabilityRow: { prefix: "capability-row", source: "docs/business-capabilities.json → families[].capabilities[].name", inCanonicalRegistry: false },
   platform: { prefix: "platform", source: "components.manifest.json → platformDefinitions", inCanonicalRegistry: false },
   platformFamily: { prefix: "platform-family", source: "components.manifest.json → platformDefinitions[].family", inCanonicalRegistry: false },
-  kind: { prefix: "kind", source: "components.manifest.json → components[].kind, plus blocks", inCanonicalRegistry: false },
+  kind: { prefix: "kind", source: "components.manifest.json → components[].kind, plus blocks and IoT module exports", inCanonicalRegistry: false },
+  iotModuleExport: { prefix: "iot", source: "discovery-index.json → domains[].iot, each checked against a module in packages/iot/src/react", inCanonicalRegistry: false },
   availability: { prefix: "availability", source: "derived in this adapter from roadmap status", inCanonicalRegistry: false },
 };
 
@@ -302,6 +303,72 @@ export function buildCorpus() {
     });
   }
 
+  /**
+   * IoT module exports, as a FOURTH entity kind beside component, recipe and block.
+   *
+   * M5.52 Track C measured the gap this closes: `discovery-index.json` gives the `iot` domain
+   * `components: []` and `blocks: []` while nine of its twelve capability rows ship, so an industry
+   * filter on `iot` surfaced zero installable entries and `telemetry` returned nothing across the whole
+   * corpus. The capability exists; it is just not a catalogue entry.
+   *
+   * Three things make this honest rather than a count inflation:
+   *
+   * 1. **The names are canonical, not invented here.** Every one comes from a domain's own `iot` list in
+   *    `discovery-index.json`, and each is checked against a real module in `packages/iot/src/react/`
+   *    below. A name in the index with no module is an error, not a silent skip.
+   * 2. **They are a separate kind in a separate space.** `kind: "module-export"`, key `iot:<Export>`.
+   *    The 109 catalogue entries and 22 blocks are unchanged and still counted as themselves; the test
+   *    suite asserts both numbers against the live manifests.
+   * 3. **They claim no verification.** `verification.json` has no entry for a module export, so
+   *    `verifiedPlatformSupport` is `not-implemented` for all of them, and the package's own source calls
+   *    itself Experimental — which is carried through as `platformNote` rather than dropped.
+   *
+   * The `iot:` prefix is LOCAL to discovery, like `capability-row:`. Assigning it a canonical space is
+   * part of the Codex handoff, not something this adapter may do.
+   */
+  const iotByDomain = new Map();
+  for (const d of di.domains) for (const name of d.iot ?? []) {
+    if (!iotByDomain.has(name)) iotByDomain.set(name, []);
+    iotByDomain.get(name).push(d.id);
+  }
+  const iotModuleFiles = new Set(readdirSync(`${ROOT}packages/iot/src/react`).filter((f) => f.endsWith(".tsx") && !f.includes(".test.") && !f.includes(".stories.")));
+  const missingModules = [];
+  for (const [name, domains] of [...iotByDomain].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    const slug = kebab(name);
+    if (!iotModuleFiles.has(`${slug}.tsx`)) {
+      missingModules.push({ name, expected: `packages/iot/src/react/${slug}.tsx` });
+      continue;
+    }
+    entities.push({
+      key: `iot:${name}`,
+      kind: "module-export",
+      slug,
+      title: name,
+      description: "",
+      category: null,
+      lifecycle: "experimental",
+      since: null,
+      // The package ships React only; there is no SwiftUI, Compose or Flutter IoT package at this commit.
+      platforms: ["React"],
+      availability: "implemented",
+      // Shipped inside a published package rather than integrated into the component catalogue.
+      integrated: false,
+      installable: true,
+      // These are package exports, not CLI-installable catalogue entries; the registry does not list them.
+      inCliRegistry: false,
+      platformNote: "An export of @kinetixui/iot/react, which its own source marks Experimental: the API may change without a major version. It is not a catalogue component and carries no verification entry.",
+      roadmap: null,
+      business: {
+        industry: uniq(domains),
+        businessFunction: [],
+        workflow: [],
+        buildsToward: [],
+      },
+      evidence: {},
+    });
+  }
+  if (missingModules.length) throw new Error(`discovery-index.json names IoT exports with no module in packages/iot/src/react: ${JSON.stringify(missingModules)}`);
+
   entities.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
 
   /* Every id this adapter exposes for a space the canonical registry owns must be a member of it. */
@@ -314,7 +381,9 @@ export function buildCorpus() {
   checkSpace("capability", "capability", vocab.businessFunction.map((o) => o.id));
   checkSpace("blockCategory", "block-category", vocab.blockCategory.map((o) => o.id));
   checkSpace("block", "block", entities.filter((e) => e.kind === "block" && e.slug).map((e) => e.slug));
-  checkSpace("component", "component", entities.filter((e) => e.slug && e.kind !== "block").map((e) => e.slug));
+  // A module export's slug lives in the local `iot:` space, not the component space, so it is excluded
+  // here on purpose: checking it against components.manifest.json would reject every one of them.
+  checkSpace("component", "component", entities.filter((e) => e.slug && e.kind !== "block" && e.kind !== "module-export").map((e) => e.slug));
   if (unregistered.length) throw new Error(`identifier not in the canonical registry: ${JSON.stringify(unregistered)}`);
 
   return {

@@ -23,7 +23,25 @@
  * 4. EVERY RESULT CARRIES ITS OWN REASONS. `matches` lists the field, the namespace, the value and the
  *    weight behind each contribution, so a reader can see why a payments component surfaced under
  *    agriculture (a shared roadmap row) rather than inferring industry coverage that nobody declared.
+ *
+ * ## Two query modes (added in M5.53)
+ *
+ * `mode: "strict"` (the default, and what every M5.52 assertion measures) requires EVERY token to land
+ * on some field. It is the right rule for a known-item search: a reader who types two words means both.
+ *
+ * `mode: "purpose"` is for the query a Create Studio user actually types — a sentence describing what
+ * they are building. It drops stopwords, then requires at least half the remaining content tokens to
+ * land, and every result reports which of the reader's words it did NOT match. The threshold is a
+ * product decision with a cost: a looser rule surfaces more and ranks worse, so the unmatched list is
+ * not a nicety, it is how the reader sees the looseness they are being given.
+ *
+ * A non-empty query that yields no tokens at all is now `impossible`, in both modes. It used to match
+ * the whole corpus: `tokenize` kept only `[a-z0-9]`, so every Arabic query produced zero tokens, and a
+ * zero-token query trivially matched all 226 entities, ranked by key. The baseline in
+ * `evaluation/CRITERIA.md` records 18 of 24 Arabic queries doing exactly that.
  */
+
+import { contentTokens, tokenizeMultilingual } from "./vocabulary/purpose.mjs";
 
 /** Facets the engine supports, and how a value is read off an entity. Nothing else is filterable. */
 export const FACETS = {
@@ -63,13 +81,18 @@ export function capabilityState(entity, platform) {
   };
 }
 
-const WEIGHTS = { slug: 6, title: 5, roadmapRow: 4, description: 3, category: 2, industry: 2, businessFunction: 2, workflow: 2 };
+/**
+ * Field weights. `purposeTerm` sits just under `title` because a domain word a team actually types
+ * ("gradebook", "سلة الشراء") identifies an entry about as well as its own name does, and better than
+ * its category. `purpose` sits with `description` because a sentence matches loosely by nature.
+ */
+const WEIGHTS = { slug: 6, title: 5, purposeTerm: 5, roadmapRow: 4, description: 3, purpose: 3, category: 2, industry: 2, businessFunction: 2, workflow: 2 };
 
-export const tokenize = (s) =>
-  String(s ?? "")
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
+/**
+ * Tokenise. Latin and Arabic both survive; see `vocabulary/purpose.mjs` for the Arabic normalisation
+ * and why the definite article is stripped before the hamza fold rather than after.
+ */
+export const tokenize = (s) => tokenizeMultilingual(s);
 
 /** The searchable text of an entity, per field, with the vocabulary labels resolved. Field order is fixed. */
 function fieldsOf(entity, corpus) {
@@ -79,6 +102,16 @@ function fieldsOf(entity, corpus) {
   f.push({ field: "title", value: entity.title });
   if (entity.roadmap?.row) f.push({ field: "roadmapRow", value: entity.roadmap.row });
   if (entity.description) f.push({ field: "description", value: entity.description });
+  // The additive purpose vocabulary, when a corpus carries one. Absent, these fields simply do not
+  // exist and the engine behaves exactly as it did before — which is what the vocabulary-free arm of
+  // the negative controls re-measures.
+  const purpose = corpus.purpose?.entries?.[entity.key];
+  for (const lang of ["en", "ar"]) {
+    const p = purpose?.[lang];
+    if (!p) continue;
+    if (p.purpose) f.push({ field: "purpose", value: p.purpose, lang });
+    for (const term of p.terms ?? []) f.push({ field: "purposeTerm", value: term, lang });
+  }
   if (entity.category) f.push({ field: "category", value: entity.category.id, ns: entity.category.ns });
   for (const id of entity.business.industry) f.push({ field: "industry", value: label("industry", id), ns: "industry", id });
   for (const id of entity.business.businessFunction) f.push({ field: "businessFunction", value: label("businessFunction", id), ns: "businessFunction", id });
@@ -98,9 +131,21 @@ export function indexCorpus(corpus) {
   return { corpus, entries };
 }
 
-function keywordMatch(entry, tokens) {
-  if (!tokens.length) return { ok: true, score: 0, matches: [] };
+/**
+ * Score an entry against the query tokens.
+ *
+ * `minCoverage` is how many of the tokens must land. In strict mode it is all of them, which is the
+ * right rule when the reader names a thing. In purpose mode it is half, rounded up, because a sentence
+ * describing a product carries words no catalogue entry will ever contain ("remotely", "daily"), and
+ * requiring those is what made 24 of 24 English purpose queries return nothing at the baseline.
+ *
+ * The tokens that did NOT land are returned, not discarded. A result that matched 2 of 5 of the
+ * reader's words has to be able to say so.
+ */
+function keywordMatch(entry, tokens, minCoverage = tokens.length) {
+  if (!tokens.length) return { ok: true, score: 0, matches: [], unmatched: [] };
   const matches = [];
+  const unmatched = [];
   let score = 0;
   for (const token of tokens) {
     let best = null;
@@ -109,13 +154,17 @@ function keywordMatch(entry, tokens) {
       const prefix = !exact && f.tokens.some((t) => t.startsWith(token));
       if (!exact && !prefix) continue;
       const w = (WEIGHTS[f.field] ?? 1) * (exact ? 2 : 1);
-      if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, value: f.value, kind: exact ? "exact" : "prefix", weight: w };
+      if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, lang: f.lang, value: f.value, kind: exact ? "exact" : "prefix", weight: w };
     }
-    if (!best) return { ok: false, score: 0, matches: [] }; // every token must land somewhere
+    if (!best) {
+      unmatched.push(token);
+      continue;
+    }
     score += best.weight;
     matches.push(best);
   }
-  return { ok: true, score, matches };
+  if (matches.length < minCoverage) return { ok: false, score: 0, matches: [], unmatched };
+  return { ok: true, score, matches, unmatched };
 }
 
 function facetMatch(entry, corpus, facets) {
@@ -183,21 +232,35 @@ export function normaliseQuery(corpus, query = {}) {
     } else evidenceRule = { platform, level };
   }
 
-  const tokens = tokenize(query.q);
-  return { q: query.q ?? "", tokens, facets, evidenceRule, impossible, diagnostics, limit: query.limit ?? null, offset: query.offset ?? 0 };
+  const mode = query.mode ?? "strict";
+  if (mode !== "strict" && mode !== "purpose") {
+    diagnostics.push({ code: "unknown-mode", value: String(mode), supported: ["strict", "purpose"] });
+    impossible = true;
+  }
+  const tokens = mode === "purpose" ? contentTokens(query.q) : tokenize(query.q);
+  const hasQueryText = String(query.q ?? "").trim() !== "";
+  if (hasQueryText && !tokens.length) {
+    // The reader typed something the tokeniser could make nothing of. Treating that as "no query" is
+    // what returned the entire corpus for every Arabic query before Arabic tokenised at all; saying so
+    // and matching nothing is the honest reading, in both modes.
+    diagnostics.push({ code: "query-not-understood", q: String(query.q), mode });
+    impossible = true;
+  }
+  const minCoverage = mode === "purpose" ? Math.max(1, Math.ceil(tokens.length / 2)) : tokens.length;
+  return { q: query.q ?? "", mode, tokens, minCoverage, facets, evidenceRule, impossible, diagnostics, limit: query.limit ?? null, offset: query.offset ?? 0 };
 }
 
 function matchAll(index, nq, { skipFacet } = {}) {
   const out = [];
   const facets = skipFacet ? Object.fromEntries(Object.entries(nq.facets).filter(([k]) => k !== skipFacet)) : nq.facets;
   for (const entry of index.entries) {
-    const kw = keywordMatch(entry, nq.tokens);
+    const kw = keywordMatch(entry, nq.tokens, nq.minCoverage ?? nq.tokens.length);
     if (!kw.ok) continue;
     const fm = facetMatch(entry, index.corpus, facets);
     if (!fm) continue;
     const em = skipFacet === "evidenceLevelAtLeast" ? [] : evidenceMatch(entry, nq.evidenceRule);
     if (!em) continue;
-    out.push({ entry, score: kw.score, matches: [...kw.matches, ...fm, ...em] });
+    out.push({ entry, score: kw.score, matches: [...kw.matches, ...fm, ...em], unmatchedTokens: kw.unmatched });
   }
   return out;
 }
@@ -243,6 +306,8 @@ export function search(corpus, query = {}, prebuilt = null) {
       evidence: h.entry.entity.evidence,
       score: h.score,
       matches: h.matches,
+      /** The reader's own words this result did not match. Empty in strict mode by construction. */
+      unmatchedTokens: h.unmatchedTokens ?? [],
     })),
     facetCounts: facetCounts(index, nq),
     relaxations: hits.length ? [] : relaxations(index, nq),
