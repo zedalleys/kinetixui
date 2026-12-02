@@ -124,4 +124,18 @@ class P12MultiSelectTest {
         rule.runOnIdle { assertEquals(1, layouts.size); assertEquals(2f, layouts.single().layoutInput.density.fontScale); assertEquals(LayoutDirection.Rtl, layouts.single().layoutInput.layoutDirection) }
     }
 
+    @Test fun open_popup_updates_when_parent_text_scale_and_direction_change() {
+        val scale = mutableStateOf(1f)
+        val direction = mutableStateOf(LayoutDirection.Ltr)
+        rule.setContent { CompositionLocalProvider(LocalLayoutDirection provides direction.value, LocalDensity provides Density(1f,scale.value)) {
+            KinetixTheme(darkTheme = false) { KinetixMultiSelect(options, emptySet(), {}, placeholder = "Pick services") }
+        } }
+        rule.onNodeWithText("Pick services").performClick()
+        rule.runOnIdle { scale.value = 2f; direction.value = LayoutDirection.Rtl }
+        val layouts = mutableListOf<TextLayoutResult>()
+        rule.onNodeWithText("Alpha service").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        rule.runOnIdle { assertEquals(2f, layouts.single().layoutInput.density.fontScale); assertEquals(LayoutDirection.Rtl, layouts.single().layoutInput.layoutDirection) }
+        rule.onNodeWithText("Alpha service").assertIsOff()
+    }
+
 }

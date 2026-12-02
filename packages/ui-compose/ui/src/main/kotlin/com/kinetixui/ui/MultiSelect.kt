@@ -103,65 +103,65 @@ fun KinetixMultiSelect(
         },
     ) {
         CompositionLocalProvider(LocalDensity provides density, LocalLayoutDirection provides layoutDirection) {
-        Column(modifier = Modifier.widthIn(min = 240.dp)) {
-            KinetixInput(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = "Search…",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.spacing_2)),
-            )
-            Column(modifier = Modifier.heightIn(max = 240.dp)) {
-                if (visibleOptions.isEmpty()) {
-                    if (canCreate) {
-                        Text(
-                            text = "Create “$trimmed”",
-                            color = colors.foreground,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    toggle(trimmed)
-                                    query = ""
-                                }
-                                .padding(dimensionResource(R.dimen.spacing_3)),
-                        )
-                    } else {
-                        Text(
-                            text = "No results.",
-                            color = colors.mutedForeground,
-                            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_3)),
-                        )
-                    }
-                }
-                visibleOptions.forEach { option ->
-                    key(option.value) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .toggleable(
-                                    value = option.value in selected,
-                                    role = Role.Checkbox,
-                                    onValueChange = { toggle(option.value) },
-                                )
-                                .padding(
-                                    horizontal = dimensionResource(R.dimen.spacing_3),
-                                    vertical = dimensionResource(R.dimen.spacing_2),
-                                ),
-                            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_2)),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
+            Column(modifier = Modifier.widthIn(min = 240.dp)) {
+                KinetixInput(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = "Search…",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(dimensionResource(R.dimen.spacing_2)),
+                )
+                Column(modifier = Modifier.heightIn(max = 240.dp)) {
+                    if (visibleOptions.isEmpty()) {
+                        if (canCreate) {
                             Text(
-                                text = if (option.value in selected) "✓" else "",
-                                color = colors.action,
-                                modifier = Modifier.width(16.dp).clearAndSetSemantics {},
+                                text = "Create “$trimmed”",
+                                color = colors.foreground,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        toggle(trimmed)
+                                        query = ""
+                                    }
+                                    .padding(dimensionResource(R.dimen.spacing_3)),
                             )
-                            Text(text = option.label, color = colors.foreground)
+                        } else {
+                            Text(
+                                text = "No results.",
+                                color = colors.mutedForeground,
+                                modifier = Modifier.padding(dimensionResource(R.dimen.spacing_3)),
+                            )
+                        }
+                    }
+                    visibleOptions.forEach { option ->
+                        key(option.value) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .toggleable(
+                                        value = option.value in selected,
+                                        role = Role.Checkbox,
+                                        onValueChange = { toggle(option.value) },
+                                    )
+                                    .padding(
+                                        horizontal = dimensionResource(R.dimen.spacing_3),
+                                        vertical = dimensionResource(R.dimen.spacing_2),
+                                    ),
+                                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_2)),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = if (option.value in selected) "✓" else "",
+                                    color = colors.action,
+                                    modifier = Modifier.width(16.dp).clearAndSetSemantics {},
+                                )
+                                Text(text = option.label, color = colors.foreground)
+                            }
                         }
                     }
                 }
             }
-        }
         }
     }
 }
