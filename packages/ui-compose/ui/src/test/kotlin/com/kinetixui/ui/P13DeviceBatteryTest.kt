@@ -34,8 +34,13 @@ class P13DeviceBatteryValueTest {
         assertEquals("23.456789", formatDeviceBatteryPercent(23.456789))
         assertEquals(Double.MIN_VALUE, formatDeviceBatteryPercent(Double.MIN_VALUE).toDouble(), 0.0)
     }
-    @Test fun invalid_is_not_clamped_or_called_unknown() {
-        for (v in listOf(-1.0, -0.0000001, 100.0000001, 101.0, Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)) assertEquals(KinetixBatteryValidity.Invalid, classifyDeviceBatteryValue(v))
+    @Test fun out_of_range_is_invalid_without_tolerance() {
+        for (v in listOf(-1.0, -Double.MIN_VALUE, -0.0000001, 100.0000001, 101.0)) assertEquals("out-of-range supplied value $v", KinetixBatteryValidity.Invalid, classifyDeviceBatteryValue(v))
+    }
+    @Test fun non_finite_is_invalid_not_unknown() {
+        for (v in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)) assertEquals("non-finite supplied value $v", KinetixBatteryValidity.Invalid, classifyDeviceBatteryValue(v))
+    }
+    @Test fun missing_value_is_unknown_not_a_zero_measurement() {
         assertEquals(KinetixBatteryValidity.Unknown, classifyDeviceBatteryValue(null))
     }
     @Test fun formatter_refuses_invalid_values_instead_of_fabricating_percent() {
