@@ -10,6 +10,11 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -80,6 +85,38 @@ class P11FileUploadSemanticsTest {
         rule.onNodeWithContentDescription("Remove alpha.txt").assertIsFocused()
         rule.runOnIdle { files.value = files.value.reversed() }
         rule.onNodeWithContentDescription("Remove alpha.txt").assertIsFocused()
+    }
+
+    @Test fun duplicate_names_emit_exact_ids_and_parent_rejection_remains_authoritative() {
+        val files = mutableStateOf(listOf(KinetixUploadFile("a", "same.txt"), KinetixUploadFile("b", "same.txt")))
+        var lastIntent: String? = null
+        rule.setContent { KinetixTheme(darkTheme = false) {
+            KinetixFileUpload(onBrowse = {}, files = files.value, onRemove = { lastIntent = it })
+        } }
+        rule.onAllNodesWithContentDescription("Remove same.txt")[1].performClick()
+        rule.runOnIdle { assertEquals("b", lastIntent) }
+        rule.onAllNodesWithContentDescription("Remove same.txt").assertCountEquals(2)
+        rule.runOnIdle { files.value = files.value.filterNot { it.id == lastIntent } }
+        rule.onAllNodesWithContentDescription("Remove same.txt").assertCountEquals(1)
+    }
+
+    @Test fun unrelated_updates_do_not_clear_supplied_error() {
+        val files = mutableStateOf(listOf(KinetixUploadFile("failed", "error.txt", status = KinetixUploadStatus.Error, error = "Supplied rejection")))
+        rule.setContent { KinetixTheme(darkTheme = true) {
+            KinetixFileUpload(onBrowse = {}, files = files.value)
+        } }
+        rule.runOnIdle { files.value = files.value + KinetixUploadFile("other", "other.txt", 0L) }
+        rule.onNodeWithText("Supplied rejection").assertExists()
+        rule.onNodeWithText("error.txt").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Upload error"))
+    }
+
+    @Test fun disabled_browse_does_not_emit_selection_intent() {
+        var count = 0
+        rule.setContent { KinetixTheme(darkTheme = false) {
+            KinetixFileUpload(onBrowse = { count++ }, enabled = false)
+        } }
+        rule.onNodeWithText("Browse files").assertIsNotEnabled().performClick()
+        rule.runOnIdle { assertEquals(0, count) }
     }
 
 }
