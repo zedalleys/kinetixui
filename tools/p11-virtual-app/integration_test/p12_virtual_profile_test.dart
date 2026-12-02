@@ -21,7 +21,8 @@ Widget host(Widget child,
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   for (final n in [100, 1000, 10000, 50000]) {
-    testWidgets('P12 PROFILE VirtualList bounded population and timings $n', (t) async {
+    testWidgets('P12 PROFILE VirtualList bounded population and timings $n',
+        (t) async {
       expect(kProfileMode, isTrue, reason: 'P12-must-be-actual-profile-mode');
       final measuredFrames = <FrameTiming>[];
       void observer(List<FrameTiming> values) => measuredFrames.addAll(values);
@@ -117,7 +118,10 @@ void main() {
             'Actual PROFILE Android emulator, wall stopwatch and whole-process RSS; no universal device guarantee',
         'count': n,
         'buildMode': kProfileMode ? 'profile' : 'not-profile',
-        'displayRefreshRate': View.of(t.element(find.byType(KinetixVirtualList<int>))).display.refreshRate,
+        'displayRefreshRate':
+            View.of(t.element(find.byType(KinetixVirtualList<int>)))
+                .display
+                .refreshRate,
         'warmup': 1,
         'measuredRuns': 5,
         'viewport': '320x480',
@@ -156,7 +160,8 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
-  testWidgets('P12 PROFILE native screenshot and scoped rendered content', (t) async {
+  testWidgets('P12 PROFILE native screenshot and scoped rendered content',
+      (t) async {
     await t.pumpWidget(host(
         KinetixVirtualList<int>(
             items: List.generate(1000, (i) => i),
