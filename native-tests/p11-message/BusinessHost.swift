@@ -1,6 +1,6 @@
 import SwiftUI
 import KinetixUI
-@main struct BusinessHost:App {var body:some Scene {WindowGroup{MessageFixture()}}}
+@main struct BusinessHost:App {var body:some Scene {WindowGroup{KinetixTheme{MessageFixture()}.preferredColorScheme(ProcessInfo.processInfo.arguments.contains("--dark") ? .dark:.light)}}}
 struct MessageFixture:View {
  @State private var reversed=false
  @State private var revision=0
