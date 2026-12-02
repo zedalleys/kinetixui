@@ -1,3 +1,4 @@
+import 'dart:ui' show SemanticsFlag;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,7 +29,7 @@ void main() {
  testWidgets('keyboard emits exact ID intent; rejected parent remains authoritative', (t) async {
    Set<String>? intent;
    await t.pumpWidget(host([a,b], {}, (v)=>intent=v)); await open(t);
-   final context=t.element(find.byKey(const ValueKey('b')));
+   final context=t.element(find.descendant(of: find.byKey(const ValueKey('b')), matching: find.byType(Text)).last);
    Focus.of(context).requestFocus(); await t.pump();
    await t.sendKeyEvent(LogicalKeyboardKey.enter); await t.pumpAndSettle();
    expect(intent, {'b'});
@@ -37,7 +38,7 @@ void main() {
  testWidgets('duplicate labels preserve focused option during parent reorder', (t) async {
    Set<String>? intent;
    await t.pumpWidget(host([a,b], {}, (v)=>intent=v)); await open(t);
-   final e=t.element(find.byKey(const ValueKey('a')));
+   final e=t.element(find.descendant(of: find.byKey(const ValueKey('a')), matching: find.byType(Text)).last);
    Focus.of(e).requestFocus(); await t.pump();
    final f=FocusManager.instance.primaryFocus;
    await t.pumpWidget(host([b,a], {}, (v)=>intent=v)); await t.pumpAndSettle();
