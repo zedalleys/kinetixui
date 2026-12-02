@@ -71,21 +71,41 @@ public struct KinetixMultiSelect: View {
 
     public var body: some View {
         KinetixPopover(isPresented: $isOpen) {
-            Button(action: { isOpen = true }) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 6) { // spacing/1.5, off-scale — same call as KinetixBadge
-                        if selected.isEmpty {
-                            Text(placeholder)
-                                .font(.kinetixBodySm)
-                                .foregroundStyle(colors.mutedForeground)
-                        }
-                        ForEach(Array(selected), id: \.self) { value in
-                            KinetixTag(label(for: value), variant: .secondary, onRemove: { toggle(value) })
+            // Keep independent removal actions outside the disclosure Button. A Button
+            // containing chip Buttons hides those actions from native accessibility.
+            VStack(alignment: .leading, spacing: 8) {
+                if !selected.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(Array(selected), id: \.self) { value in
+                                HStack(spacing: 0) {
+                                    KinetixTag(label(for: value), variant: .secondary)
+                                    Button { toggle(value) } label: {
+                                        Image(systemName: "xmark")
+                                            .font(.kinetixBodySm)
+                                            .frame(minWidth: 44, minHeight: 44)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel(Text("Remove \(label(for: value))"))
+                                }
+                            }
                         }
                     }
                 }
+                Button(action: { isOpen = true }) {
+                    HStack {
+                        Text(placeholder)
+                            .font(.kinetixBodySm)
+                            .foregroundStyle(colors.mutedForeground)
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.down").accessibilityHidden(true)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
             .padding(12) // spacing/3
             .frame(minHeight: 44, alignment: .leading)
             .overlay {
@@ -121,6 +141,7 @@ public struct KinetixMultiSelect: View {
                             Button(action: { toggle(option.value) }) {
                                 HStack(spacing: 8) { // spacing/2
                                     Text(selected.contains(option.value) ? "✓" : "")
+                                        .accessibilityHidden(true)
                                         .foregroundStyle(colors.action)
                                         .frame(width: 16)
                                     Text(option.label)
@@ -131,6 +152,8 @@ public struct KinetixMultiSelect: View {
                                 .padding(.vertical, 8) // spacing/2
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(Text(option.label))
+                            .accessibilityAddTraits(selected.contains(option.value) ? .isSelected : [])
                         }
                     }
                 }
