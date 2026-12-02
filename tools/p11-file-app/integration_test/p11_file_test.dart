@@ -7,7 +7,7 @@ import 'package:kinetix_ui/kinetix_ui.dart';
 import 'p10_parity_test.dart' as p10;
 
 void main() {
- final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('P11 accepted record focus follows exact record through reorder',
       (t) async {
     const first =
@@ -112,13 +112,28 @@ void main() {
     expect(t.takeException(), isArgumentError, reason: 'P11-duplicate-file-ID');
   });
 
- testWidgets('P11 known size numeric and unit order stays isolated in RTL',(t)async{
- await t.pumpWidget(p10.host(KinetixFileUpload(files:const[KinetixFileItem(id:'a',name:'مرفق-LATIN.txt',sizeBytes:0)],onBrowse:(){}),direction:TextDirection.rtl,scale:2));
- final paragraph=t.renderObject<RenderParagraph>(find.text('0 B'));
- final number=paragraph.getBoxesForSelection(const TextSelection(baseOffset:0,extentOffset:1)).single.toRect();
- final unit=paragraph.getBoxesForSelection(const TextSelection(baseOffset:2,extentOffset:3)).single.toRect();
- expect(number.center.dx,lessThan(unit.center.dx),reason:'P11-file-RTL-number-before-unit');
- });
+  testWidgets('P11 known size numeric and unit order stays isolated in RTL',
+      (t) async {
+    await t.pumpWidget(p10.host(
+        KinetixFileUpload(files: const [
+          KinetixFileItem(id: 'a', name: 'مرفق-LATIN.txt', sizeBytes: 0)
+        ], onBrowse: () {}),
+        direction: TextDirection.rtl,
+        scale: 2));
+    final paragraph = t.renderObject<RenderParagraph>(find.text('0 B'));
+    final number = paragraph
+        .getBoxesForSelection(
+            const TextSelection(baseOffset: 0, extentOffset: 1))
+        .single
+        .toRect();
+    final unit = paragraph
+        .getBoxesForSelection(
+            const TextSelection(baseOffset: 2, extentOffset: 3))
+        .single
+        .toRect();
+    expect(number.center.dx, lessThan(unit.center.dx),
+        reason: 'P11-file-RTL-number-before-unit');
+  });
   testWidgets('P11 native screenshot and scoped rendered content', (t) async {
     await t.pumpWidget(p10.host(
         SingleChildScrollView(
