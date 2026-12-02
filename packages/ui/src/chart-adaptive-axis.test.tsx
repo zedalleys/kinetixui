@@ -264,22 +264,44 @@ describe("a vertical category axis, which is a horizontal bar chart", () => {
   // The axis is categorical, so the numeric-axis rule does not apply, and the
   // harm is the same: a number that is not the number.
   it("never paints half of a number", () => {
-    const numbered = Array.from({ length: 12 }, (_, i) => `Northern irrigation zone ${i + 1}`);
-    for (const width of [200, 260, 320, 420, 700]) {
-      const plan = planCategoryAxis({ width, labels: numbered, fontSize: 12, numeric: false, measure });
-      const painted = plannedTickIndices(numbered.length, plan.step).map((i) =>
-        plan.maxGraphemes === null ? numbered[i]! : truncateForAxis(plan.maxGraphemes, plan.keep)(numbered[i]!),
-      );
-      for (const label of painted) {
-        // Any digits the label shows must be a WHOLE run from the original.
-        for (const run of label.match(/\d+/g) ?? []) {
+    // The invariant, stated on the SOURCE rather than on the painted string: a
+    // kept suffix may not begin inside a run of digits, and a kept prefix may
+    // not end inside one. "...2 AM" for "zone 12 AM" names zone 2, which is a
+    // different, existing category, and no geometric test can see it.
+    const sets: Record<string, string[]> = {
+      latin: Array.from({ length: 12 }, (_, i) => `Northern irrigation zone ${i + 1} AM`),
+      arabic: Array.from({ length: 12 }, (_, i) => `\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0631\u064a ${i + 1} \u0635\u0628\u0627\u062d\u0627`),
+      unbreakable: Array.from({ length: 12 }, (_, i) => `Unbreakablecategoryname${i + 1}`),
+      dense: Array.from({ length: 36 }, (_, i) => `Sensor reading batch ${i + 1}`),
+    };
+    const digit = (c: string | undefined) => c !== undefined && /\p{Nd}/u.test(c);
+    for (const [name, labels] of Object.entries(sets))
+      for (const width of [160, 200, 240, 260, 300, 320, 420, 560, 700, 900]) {
+        const plan = planCategoryAxis({ width, labels, fontSize: 12, numeric: false, measure });
+        if (plan.maxGraphemes === null) continue;
+        const paint = truncateForAxis(plan.maxGraphemes, plan.keep);
+        for (const i of plannedTickIndices(labels.length, plan.step)) {
+          const full = labels[i]!;
+          const painted = paint(full);
+          if (painted === full) continue;
+          const kept = painted.replace(/^\u2026|\u2026$/g, "");
+          const at = painted.startsWith("\u2026") ? full.lastIndexOf(kept) : 0;
           expect(
-            numbered.some((full) => new RegExp(`(^|\\D)${run}(\\D|$)`).test(full)),
-            `${JSON.stringify(label)} at ${width}px shows the partial number ${run}`,
-          ).toBe(true);
+            full.slice(at, at + kept.length),
+            `${name}@${width}px: ${JSON.stringify(painted)} is not a window of ${JSON.stringify(full)}`,
+          ).toBe(kept);
+          const before = at > 0 ? full[at - 1] : undefined;
+          const after = at + kept.length < full.length ? full[at + kept.length] : undefined;
+          expect(
+            digit(before) && digit(kept[0]),
+            `${name}@${width}px: ${JSON.stringify(painted)} shows the tail of a number in ${JSON.stringify(full)}`,
+          ).toBe(false);
+          expect(
+            digit(after) && digit(kept[kept.length - 1]),
+            `${name}@${width}px: ${JSON.stringify(painted)} shows the head of a number in ${JSON.stringify(full)}`,
+          ).toBe(false);
         }
       }
-    }
   });
 
   it("keeps the start where the labels differ at the front", () => {
