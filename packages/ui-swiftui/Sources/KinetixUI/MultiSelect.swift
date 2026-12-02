@@ -32,6 +32,7 @@ public struct KinetixMultiSelect: View {
     @Environment(\.kinetixRadii) private var radii
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .caption) private var indicatorWidth: CGFloat = 16
 
     private let options: [KinetixMultiSelectOption]
     @Binding private var selected: Set<String>
@@ -145,7 +146,7 @@ public struct KinetixMultiSelect: View {
                                     Text(selected.contains(option.value) ? "✓" : "")
                                         .accessibilityHidden(true)
                                         .foregroundStyle(colors.action)
-                                        .frame(width: 16)
+                                        .frame(width: indicatorWidth)
                                     Text(option.label)
                                         .font(.kinetixBodySm)
                                         .foregroundStyle(colors.foreground)
