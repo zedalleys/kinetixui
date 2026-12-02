@@ -30,6 +30,8 @@ public struct KinetixMultiSelectOption: Identifiable {
 public struct KinetixMultiSelect: View {
     @Environment(\.kinetixColors) private var colors
     @Environment(\.kinetixRadii) private var radii
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private let options: [KinetixMultiSelectOption]
     @Binding private var selected: Set<String>
@@ -160,6 +162,10 @@ public struct KinetixMultiSelect: View {
                 .frame(maxHeight: 240)
             }
             .frame(minWidth: 240)
+            // Compact iOS popovers adapt to a native sheet. Carry the caller's
+            // direction and text-size preferences across that presentation boundary.
+            .environment(\.layoutDirection, layoutDirection)
+            .dynamicTypeSize(typeSize)
         }
     }
 }
