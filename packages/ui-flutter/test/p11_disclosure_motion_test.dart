@@ -169,13 +169,13 @@ void main() {
       }
       await t.pumpAndSettle();
     }
-    debugPrint('P11_MOTION ' +
-        jsonEncode({
-          'environment':
-              'Headless evaluated Flutter render geometry; controlled frame clock, notnativeframetime',
-          'tokenDurationMillis': KinetixDuration.fast.inMilliseconds,
-          'samples': samples
-        }));
+    final encoded = jsonEncode({
+      'environment':
+          'Headless evaluated Flutter render geometry; controlled frame clock, notnativeframetime',
+      'tokenDurationMillis': KinetixDuration.fast.inMilliseconds,
+      'samples': samples
+    });
+    debugPrint('P11_MOTION $encoded');
   });
 
   testWidgets(

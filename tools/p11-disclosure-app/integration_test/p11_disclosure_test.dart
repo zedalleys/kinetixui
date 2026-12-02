@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:ui' show FrameTiming;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -23,6 +25,20 @@ Widget host(Widget child,
                             alignment: Alignment.topLeft, child: child))))));
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final engineFrames = <FrameTiming>[];
+  void observer(List<FrameTiming> values) => engineFrames.addAll(values);
+  binding.addTimingsCallback(observer);
+  tearDownAll(() async {
+    await Future<void>.delayed(const Duration(seconds: 2));
+    binding.removeTimingsCallback(observer);
+    binding.reportData ??= <String, dynamic>{};
+    binding.reportData!['nativeMotionFrameDiagnostics'] = {
+      'available': engineFrames.isNotEmpty,
+      'count': engineFrames.length,
+      'scope': 'Whole debug Android motion suite, not per-widget/per-case attribution or universaldevice budget',
+      'raw': engineFrames.map((f) => {'buildMicros': f.buildDuration.inMicroseconds, 'rasterMicros': f.rasterDuration.inMicroseconds, 'totalMicros': f.totalSpan.inMicroseconds}).toList()
+    };
+  });
   testWidgets('P11 disclosure interrupt retarget and live reduced preference',
       (t) async {
     var expanded = false;
@@ -46,11 +62,13 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 50));
     final forward = measured();
+    debugPrint('P11_NATIVE_GEOMETRY ${jsonEncode({'phase':'forward','height':forward})}');
     expect(forward, greaterThan(0));
     expect(forward, lessThan(160));
     update(() => expanded = false);
     await t.pump();
     final interruption = measured();
+    debugPrint('P11_NATIVE_GEOMETRY ${jsonEncode({'phase':'interrupt','height':interruption})}');
     expect((interruption - forward).abs(), lessThan(1.0),
         reason: 'P11-disclosure-continuous-interruption');
     await t.pump(const Duration(milliseconds: 40));
@@ -64,6 +82,7 @@ void main() {
     update(() => reduce = true);
     await t.pump();
     await t.pump(const Duration(milliseconds: 1));
+    debugPrint('P11_NATIVE_GEOMETRY ${jsonEncode({'phase':'reduced','height':measured()})}');
     expect(measured(), 240, reason: 'P11-disclosure-live-reduce-converges');
     update(() => expanded = false);
     await t.pump();
