@@ -1,9 +1,12 @@
 from pathlib import Path
-import subprocess,json,time,uuid,sys,xml.etree.ElementTree as ET,hashlib
+import subprocess,json,time,uuid,sys,xml.etree.ElementTree as ET,hashlib,shutil
 O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility');kind=sys.argv[1];D=O/'receipts'/('application-'+kind+'-'+uuid.uuid4().hex[:12]);D.mkdir();adb='/Users/ziadfteha/Library/Android/sdk/platform-tools/adb';serial='emulator-5594';assert json.loads((O/'receipts/owned-emulator.json').read_text())['serial']==serial
 P=O.parent;targets={'native':{'apk':str(O/'receipts/native-baseline-build/p11-minimal-native.apk'),'package':'com.kinetixui.p11baseline','title':'P11 minimal native baseline','expected':['P11 synthetic native action','Synthetic selected state','SYNTHETIC-11']},'flutter':{'apk':str(P/'M6.14-P11-flutter/experiments/apks/p11-minimal-flutter-33d5437c4d0dfee3.apk'),'package':'com.example.kinetix_p11_minimal','title':'P11 minimal Flutter baseline','expected':['Activate baseline 0','Baseline selected state','Baseline progress']},'kui-file':{'apk':str(P/'M6.14-P10-native/receipts/native-artifacts/p10-file-owner-57701e19440a2781.apk'),'package':'com.example.kinetix_p10_file','title':'P10 synthetic file','expected':['Choose synthetic files','Remove synthetic-LATIN-مرفق.txt','synthetic-LATIN-مرفق.txt','Supplied error remains']},'kui-virtual':{'apk':str(P/'M6.14-P10-native/receipts/native-artifacts/p10-virtual-owner-f8a4939b13257bd2.apk'),'package':'com.example.kinetix_p10_virtual','title':'P10 synthetic virtual','expected':['إجراء LATIN-000','Long synthetic supplied content','Record 0']}}
 if kind=='compose':targets['compose']=json.loads((O/'planning/minimal-compose-target.json').read_text())
-t=targets[kind];rows=[]
+t=targets[kind];originalAPK=Path(t['apk']);payload=originalAPK.read_bytes();apkHash=hashlib.sha256(payload).hexdigest();assert not t.get('expectedSHA256')or apkHash==t['expectedSHA256'],'ASSERTION consumer artifact changed before execution';store=O/'receipts/apks';store.mkdir(exist_ok=True);copy=store/(apkHash+'.apk')
+if copy.exists():assert hashlib.sha256(copy.read_bytes()).hexdigest()==apkHash
+else:copy.write_bytes(payload)
+t['originalAPK']=str(originalAPK);t['apk']=str(copy);rows=[]
 def call(name,args,timeout=25):
  start=time.monotonic()
  try:r=subprocess.run([adb,'-s',serial,*args],capture_output=True,timeout=timeout);out=r.stdout;err=r.stderr;code=r.returncode
