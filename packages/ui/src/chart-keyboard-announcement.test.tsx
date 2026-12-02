@@ -188,6 +188,44 @@ describe("ChartContainer · keyboard point inspection is announced", () => {
     expect(announced()).toBe("");
   });
 
+  // M5.53 E5: the accessible full-value path, which is what makes truncating a
+  // tick label acceptable at all. The ladder shortens what is PAINTED; the
+  // announcement is derived from the data and the config, so it must still name
+  // the category in full. An announcement built from the tick text instead would
+  // leave a screen reader user with "Northern irrigation z…" and no way to the
+  // real name — the inaccessible-full-label failure this asserts against.
+  //
+  // SCOPE, because this environment cannot show the two happening together:
+  // jsdom performs no layout, so the ladder does not truncate here (measured —
+  // one tick renders and it is verbatim). What this asserts is the CONTRACT that
+  // makes truncation safe: the announcement is derived from the data, so no tick
+  // formatter can reach it. The co-occurrence — a truncated tick and a full
+  // announcement in the same painted chart — is measured in Chromium; see
+  // /mnt/project-files/m5.53-fullday/charts/evidence/a11y-full-labels.json.
+  it("announces the category in full, whatever the axis paints", async () => {
+    const long = [
+      { day: "Northern irrigation zone one", moisture: 12, temp: 18 },
+      { day: "Northern irrigation zone two", moisture: 7, temp: 19 },
+    ];
+    render(
+      <ChartContainer
+        config={config}
+        label="Soil moisture and air temperature by zone"
+        axisLabels="adaptive"
+      >
+        <BarChart data={long}>
+          <XAxis dataKey="day" />
+          <ChartTooltip active defaultIndex={0} content={<ChartTooltipContent />} />
+          <Bar dataKey="moisture" fill="var(--color-moisture)" />
+        </BarChart>
+      </ChartContainer>,
+    );
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Northern irrigation zone one");
+    expect(announced()).not.toContain("\u2026");
+  });
+
   it("holds no stale point once inspection ends", async () => {
     const { rerender } = render(chart(0));
     await settle();
