@@ -1,6 +1,10 @@
 package com.kinetixui.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
@@ -17,6 +21,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -117,6 +122,20 @@ class P11FileUploadSemanticsTest {
         } }
         rule.onNodeWithText("Browse files").assertIsNotEnabled().performClick()
         rule.runOnIdle { assertEquals(0, count) }
+    }
+
+    @Test fun known_byte_value_preserves_numeric_unit_order_in_rtl() {
+        rule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                KinetixTheme(darkTheme = false) { KinetixFileUploadItem(KinetixUploadFile("size", "synthetic.txt", 0L)) }
+            }
+        }
+        val layouts = mutableListOf<TextLayoutResult>()
+        rule.onNodeWithText("0 B", useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertEquals(1, layouts.size)
+        val zeroX = layouts.single().getHorizontalPosition(0, usePrimaryDirection = true)
+        val unitX = layouts.single().getHorizontalPosition(2, usePrimaryDirection = true)
+        assertTrue("known numeric value precedes its Latin unit physically; zero=$zeroX B=$unitX", zeroX < unitX)
     }
 
 }
