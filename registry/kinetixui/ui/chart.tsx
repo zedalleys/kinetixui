@@ -455,6 +455,7 @@ export function planCategoryAxis({
   measure,
   orientation = "horizontal",
   crossBudget,
+  consumerCross,
   crossLimit,
 }: {
   /**
@@ -481,6 +482,17 @@ export function planCategoryAxis({
    * can need both at once.
    */
   crossBudget?: number;
+  /**
+   * The width the CONSUMER put on the axis element, if any. Read from their
+   * element rather than inferred from the measured gutter, because after this
+   * plan grants a gutter the measurement is this plan's own output: inferring
+   * intent from it made the grant depend on its own effect, and the request was
+   * renewed or withdrawn depending on a fraction of a pixel. Measured
+   * 2026-12-02 in the dashboard compositions: three runs of ONE bundle over 16
+   * conditions put labels over the plot in 2, 0 and 4 cells, never the same
+   * ones, always the horizontal-bar cards at the two-column breakpoint.
+   */
+  consumerCross?: number | null;
   /**
    * For a vertical axis only: the widest gutter it may ask for, a share of the
    * CONTAINER's width. It cannot be derived from `width`, which on a vertical
@@ -544,19 +556,28 @@ export function planCategoryAxis({
   // is renewed rather than withdrawn. Getting that arithmetic wrong by the 13px
   // of Recharts' own margins made the axis widen and snap back on every frame,
   // and the matrix measured whichever phase it happened to catch.
+  // A width the consumer put on the axis is theirs. Nothing is granted over it,
+  // and the labels are planned into the room it leaves.
+  const consumerRoom =
+    typeof consumerCross === "number" && consumerCross > 0
+      ? Math.max(0, consumerCross - CROSS_MARGIN)
+      : null;
   const crossWidth =
-    orientation === "vertical" && requestCross > defaultCross && haveCross <= requestCross + 0.5
-      ? // A gutter the consumer has made WIDER than the request is left alone:
-        // the request is already satisfied, and asking for less would narrow
-        // their layout.
-        Math.ceil(requestCross + CROSS_MARGIN)
+    orientation === "vertical" && requestCross > defaultCross && consumerRoom === null
+      ? Math.ceil(requestCross + CROSS_MARGIN)
       : null;
   // The room the labels really have across the axis — the granted gutter where
   // one is asked for, and otherwise whatever the consumer's own layout gives
   // them. It is NOT the request: planning a cap against room the chart does not
   // have is how a label comes to overflow a gutter the consumer narrowed.
   const roomVertical =
-    orientation === "vertical" ? (crossWidth === null ? haveCross : requestCross) : (crossBudget ?? 0);
+    orientation === "vertical"
+      ? consumerRoom !== null
+        ? consumerRoom
+        : crossWidth === null
+          ? haveCross
+          : requestCross
+      : (crossBudget ?? 0);
 
   const verbatim: CategoryAxisPlan = {
     rung: 1,
@@ -1270,6 +1291,10 @@ const ChartContainer = React.forwardRef<
           measure: textMeasurer(metrics.font),
           orientation: read.orientation,
           crossBudget: metrics.cross,
+          consumerCross:
+            typeof (read.axis.props as { width?: unknown }).width === "number"
+              ? ((read.axis.props as { width: number }).width)
+              : null,
           crossLimit: metrics.container * MAX_CROSS_SHARE,
         })
       : null;

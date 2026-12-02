@@ -338,11 +338,38 @@ describe("a vertical category axis, which is a horizontal bar chart", () => {
       numeric: true,
       measure,
       orientation: "vertical",
-      crossBudget: 300, // their own layout, already far wider than the request
+      // What they put on the axis, read from their element. The MEASURED gutter
+      // cannot carry this, because after a grant the measurement is this plan's
+      // own output.
+      consumerCross: 300,
+      crossBudget: 300,
       crossLimit: 400,
     });
     expect(plan.crossWidth).toBeNull();
     expect(plan.maxGraphemes).toBeNull();
+  });
+
+  it("asks for the same gutter whether or not the last render was granted one", () => {
+    // The fixed point, stated directly: the request is a function of the labels
+    // and the limit, so measuring the gutter it produced must not change it.
+    const labels = Array.from({ length: 6 }, (_, i) => 1234567 + i * 1111111);
+    const ask = (crossBudget: number) =>
+      planCategoryAxis({
+        width: 400,
+        labels,
+        fontSize: 24,
+        numeric: true,
+        measure,
+        orientation: "vertical",
+        crossBudget,
+        crossLimit: 400,
+      }).crossWidth;
+    const ungranted = ask(52); // Recharts' own 60px, less its 8px of margins
+    expect(ungranted).not.toBeNull();
+    // The gutter the grant produces, measured back, and a pixel either side of
+    // it: all three must renew the same request.
+    for (const measured of [ungranted! - 8 - 1, ungranted! - 8, ungranted! - 8 + 1])
+      expect(ask(measured), `measured ${measured}`).toBe(ungranted);
   });
 
   it("plans the cap against the room the chart has, not the room it asked for", () => {
