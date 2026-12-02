@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show FrameTiming;
 import 'package:flutter/material.dart';
@@ -110,18 +109,21 @@ void main() {
           'processMaxRss': ProcessInfo.maxRss
         });
       }
-      debugPrint('P11_PERFORMANCE ' +
-          jsonEncode({
-            'environment':
-                'headless Flutter test VM, wall stopwatch and whole-process RSS; not emulator/device latency',
-            'count': n,
-            'warmup': 1,
-            'measuredRuns': 5,
-            'viewport': '320x480',
-            'itemExtent': 48,
-            'keyedMapping': 'O(n) parent rebuild',
-            'observations': observations
-          }));
+      binding.reportData ??= <String, dynamic>{};
+      binding.reportData!['performance-$n'] = {
+        'environment':
+            'Actual debug Android emulator, wall stopwatch and whole-process RSS; no universal device guarantee',
+        'count': n,
+        'warmup': 1,
+        'measuredRuns': 5,
+        'viewport': '320x480',
+        'itemExtent': 48,
+        'keyedMapping': 'O(n) parent rebuild',
+        'observations': observations
+      };
+      expect(observations.length, 6,
+          reason: 'P11-complete-raw-performance-series-$n');
+      expect(observations.where((x) => x['isWarmup'] == true).length, 1);
     });
   }
   testWidgets(
