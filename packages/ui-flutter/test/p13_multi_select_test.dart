@@ -11,15 +11,18 @@ Widget host(List<KinetixMultiSelectOption> options, Set<String> selected,
         {bool rtl = false, double scale = 1}) =>
     MaterialApp(
         home: KinetixTheme(
-            child: MediaQuery(
-                data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-                child: Directionality(
-                    textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-                    child: Scaffold(
-                        body: KinetixMultiSelect(
-                            options: options,
-                            selected: selected,
-                            onSelectedChange: changed))))));
+            child: Builder(
+                builder: (context) => MediaQuery(
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: TextScaler.linear(scale)),
+                    child: Directionality(
+                        textDirection:
+                            rtl ? TextDirection.rtl : TextDirection.ltr,
+                        child: Scaffold(
+                            body: KinetixMultiSelect(
+                                options: options,
+                                selected: selected,
+                                onSelectedChange: changed)))))));
 Future<void> open(WidgetTester t) async {
   await t.tap(find.byType(KinetixMultiSelect));
   await t.pumpAndSettle();
@@ -85,12 +88,21 @@ void main() {
   });
   testWidgets('long mixed-direction labels remain untruncated at large text',
       (t) async {
+    t.view.physicalSize = const Size(320, 640);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
     final label = "معرّف ABC-123 ${List.filled(12, 'long value').join(' ')}";
     await t.pumpWidget(host(
         [KinetixMultiSelectOption('long', label)], {}, (_) {},
         rtl: true, scale: 2));
     await open(t);
     expect(find.text(label), findsOneWidget);
+    final rect = t.getRect(find.text(label));
+    expect(rect.left, greaterThanOrEqualTo(0),
+        reason: 'label stays within viewport');
+    expect(rect.right, lessThanOrEqualTo(320),
+        reason: 'label stays within viewport');
     expect(t.takeException(), isNull);
   });
 }
