@@ -70,7 +70,7 @@ void main() {
           repeated.add(timer.elapsedMicroseconds);
         }
         expect(t.widget<ListView>(find.byType(ListView)).semanticChildCount, n);
-        if (run > 0)
+        if (run > 0) {
           observations.add({
             'run': run,
             'initialMicros': initial,
@@ -83,19 +83,20 @@ void main() {
             'processRssAfter': ProcessInfo.currentRss,
             'processMaxRss': ProcessInfo.maxRss
           });
+        }
       }
-      debugPrint('P11_PERFORMANCE ' +
-          jsonEncode({
-            'environment':
-                'headless Flutter test VM, wall stopwatch and whole-process RSS; not emulator/device latency',
-            'count': n,
-            'warmup': 1,
-            'measuredRuns': 5,
-            'viewport': '320x480',
-            'itemExtent': 48,
-            'keyedMapping': 'O(n) parent rebuild',
-            'observations': observations
-          }));
+      final encoded = jsonEncode({
+        'environment':
+            'headless Flutter test VM, wall stopwatch and whole-process RSS; not emulator/device latency',
+        'count': n,
+        'warmup': 1,
+        'measuredRuns': 5,
+        'viewport': '320x480',
+        'itemExtent': 48,
+        'keyedMapping': 'O(n) parent rebuild',
+        'observations': observations
+      });
+      debugPrint('P11_PERFORMANCE $encoded');
     });
   }
   testWidgets(
