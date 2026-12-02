@@ -1,0 +1,34 @@
+package com.kinetixui.p13.battery;
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Bitmap;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.json.JSONArray;
+public class NativeProbeInstrumentation extends Instrumentation {
+ private Bundle args;private int checks=0;private final ArrayList<String> passed=new ArrayList<>();
+ @Override public void onCreate(Bundle b){args=b;super.onCreate(b);start();}
+ private void check(boolean value,String name){if(!value)throw new AssertionError(name);checks++;passed.add(name);}
+ private AccessibilityNodeInfo root(){for(int i=0;i<20;i++){SystemClock.sleep(150);getUiAutomation().clearCache();AccessibilityNodeInfo n=getUiAutomation().getRootInActiveWindow();if(n!=null)return n;}throw new AssertionError("bounded native root readiness");}
+ private AccessibilityNodeInfo description(AccessibilityNodeInfo n,String label){if(n==null)return null;if(label.contentEquals(n.getContentDescription()==null?"":n.getContentDescription()))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=description(n.getChild(i),label);if(a!=null)return a;}return null;}
+ private String words(AccessibilityNodeInfo n){if(n==null)return "";String s=" "+n.getText()+" "+n.getContentDescription();for(int i=0;i<n.getChildCount();i++)s+=words(n.getChild(i));return s;}
+ private AccessibilityNodeInfo clickable(AccessibilityNodeInfo n,String label){if(n==null)return null;if(n.isClickable()&&words(n).contains(label))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=clickable(n.getChild(i),label);if(a!=null)return a;}return null;}
+ private AccessibilityNodeInfo reading(String label){AccessibilityNodeInfo n=null;for(int i=0;i<15;i++){n=description(root(),label);if(n!=null)break;}check(n!=null,"exact supplied reading: "+label);return n;}
+ private int descriptions(AccessibilityNodeInfo n,String label){if(n==null)return 0;int count=label.contentEquals(n.getContentDescription()==null?"":n.getContentDescription())?1:0;for(int i=0;i<n.getChildCount();i++)count+=descriptions(n.getChild(i),label);return count;}
+ private void screenshot(String file)throws Exception{Bitmap b=getUiAutomation().takeScreenshot();check(b!=null,"synthetic screenshot: "+file);try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/"+file)){b.compress(Bitmap.CompressFormat.PNG,100,f);}b.recycle();}
+ @Override public void onStart(){JSONObject out=new JSONObject();try{
+ boolean rtl=Boolean.parseBoolean(args.getString("rtl","false"));Intent intent=new Intent(getTargetContext(),ProbeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);intent.putExtra("rtl",rtl);intent.putExtra("dark",Boolean.parseBoolean(args.getString("dark","false")));intent.putExtra("scale",Float.parseFloat(args.getString("scale","1")));startActivitySync(intent);SystemClock.sleep(700);
+ String[] english={"Battery 23.456789 percent","Battery 0 percent","Battery level unknown","Battery reading invalid","Battery reading invalid","Battery 23.456789 percent, stale reading","Battery 100 percent, Charging unknown","No battery","Battery 100 percent"};
+ String[] arabic={"بطارية 23.456789 بالمئة","بطارية 0 بالمئة","مستوى البطارية غير معروف","قراءة البطارية غير صالحة","قراءة البطارية غير صالحة","بطارية 23.456789 بالمئة, القراءة قديمة","بطارية 100 بالمئة, حالة الشحن غير معروفة","لا توجد بطارية","بطارية 100 بالمئة"};String[] expected=rtl?arabic:english;JSONArray observations=new JSONArray();
+ for(int i=0;i<expected.length;i++){
+  AccessibilityNodeInfo n=reading(expected[i]);check(n.getLiveRegion()==0,"reading has no forced live announcement frame"+i);check((n.getActions()&AccessibilityNodeInfo.ACTION_CLICK)==0,"read-only reading emits no command frame"+i);check(n.getRangeInfo()==null,"not task progress/completion frame"+i);check(descriptions(root(),expected[i])==1,"one complete accessible sentence frame"+i);observations.put(new JSONObject().put("frame",i).put("sentence",n.getContentDescription()).put("liveRegion",n.getLiveRegion()));
+  if(i==0||i==2||i==3||i==5)screenshot("frame-"+i+".png");
+  if(i<expected.length-1){AccessibilityNodeInfo action=clickable(root(),"Next synthetic observation");check(action!=null,"native frame action exists"+i);check(action.performAction(AccessibilityNodeInfo.ACTION_CLICK),"actual native parent update"+i);}
+ }
+ screenshot("native.png");out.put("result","PASS");out.put("assertions",checks);out.put("observations",observations);out.put("actualOSAccessibilityNodeInfo",true);out.put("actualATspeech",false);out.put("physicalDevice",false);out.put("noNativeHardwareOrTransport",true);Bundle result=new Bundle();result.putString("result",out.toString());finish(0,result);
+ }catch(Throwable t){try{out.put("result","FAIL");out.put("assertionsBeforeFailure",checks);out.put("failure",t.toString());out.put("lastTreeText",words(getUiAutomation().getRootInActiveWindow()));screenshot("native.png");}catch(Throwable ignored){}Bundle result=new Bundle();result.putString("result",out.toString());finish(1,result);}}
+}

@@ -94,4 +94,28 @@ class P13DeviceBatterySemanticsTest {
         rule.setContent { KinetixTheme(darkTheme = false) { KinetixDeviceBattery(null, accessibleLabel = "   ") } }
         rule.onNodeWithContentDescription("Battery level unknown").assertExists()
     }
+    @Test fun explicit_charging_true_false_and_unknown_are_not_inferred_from_full() {
+        val state = mutableStateOf(KinetixBatteryCharging.NotReported)
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixDeviceBattery(100.0, charging = state.value) } }
+        rule.onNodeWithContentDescription("Battery 100 percent").assertExists()
+        rule.runOnIdle { state.value = KinetixBatteryCharging.Charging }
+        rule.onNodeWithContentDescription("Battery 100 percent, Charging").assertExists()
+        rule.runOnIdle { state.value = KinetixBatteryCharging.NotCharging }
+        rule.onNodeWithContentDescription("Battery 100 percent, Not charging").assertExists()
+        rule.runOnIdle { state.value = KinetixBatteryCharging.Unknown }
+        rule.onNodeWithContentDescription("Battery 100 percent, Charging unknown").assertExists()
+    }
+    @Test fun support_unknown_and_read_only_remain_supplied_presentation_facts() {
+        val support = mutableStateOf(KinetixBatterySupport.Unknown)
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixDeviceBattery(42.0, support = support.value) } }
+        rule.onNodeWithContentDescription("Battery 42 percent, Support unknown").assertExists()
+        rule.runOnIdle { support.value = KinetixBatterySupport.ReadOnly }
+        rule.onNodeWithContentDescription("Battery 42 percent").assertExists()
+    }
+    @Test fun stale_missing_observation_is_not_zero_or_offline() {
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixDeviceBattery(null, freshness = KinetixBatteryFreshness.Stale) } }
+        rule.onNodeWithContentDescription("Battery level unknown, last reading is stale").assertExists()
+        rule.onNodeWithContentDescription("offline", substring = true).assertDoesNotExist()
+    }
+
 }

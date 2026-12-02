@@ -1,0 +1,38 @@
+package com.kinetixui.p13.battery
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.*
+import com.kinetixui.ui.*
+import com.kinetixui.ui.iot.*
+class ProbeActivity: ComponentActivity() {
+ var frame by mutableIntStateOf(0)
+ override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState)
+ val scale=intent.getFloatExtra("scale",1f);val rtl=intent.getBooleanExtra("rtl",false);val dark=intent.getBooleanExtra("dark",false)
+ setContent { CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density,scale),LocalLayoutDirection provides(if(rtl)LayoutDirection.Rtl else LayoutDirection.Ltr)) {
+ KinetixTheme(darkTheme=dark) { Surface(color=KinetixColorScheme.current.background,contentColor=KinetixColorScheme.current.foreground) {
+ Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+ Text("P13 synthetic field sensor — no hardware")
+ KinetixButton(onClick={frame=(frame+1)%9}) { Text("Next synthetic observation") }
+ Text("Supplied frame: $frame")
+ val value:Double?=when(frame){0,5->23.456789;1->0.0;2->null;3->100.0000001;4->Double.NaN;else->100.0}
+ val charging=if(frame==6)KinetixBatteryCharging.Unknown else KinetixBatteryCharging.NotReported
+ val support=when(frame){7->KinetixBatterySupport.Unsupported;8->KinetixBatterySupport.ReadOnly;else->KinetixBatterySupport.NotReported}
+ val freshness=if(frame==5)KinetixBatteryFreshness.Stale else KinetixBatteryFreshness.Unknown
+ val labels=if(rtl)KinetixDeviceBatteryLabels(battery="بطارية",percent="بالمئة",unknownSentence="مستوى البطارية غير معروف",invalidSentence="قراءة البطارية غير صالحة",unsupported="لا توجد بطارية",unknown="غير معروف",invalid="غير صالح",chargingUnknown="حالة الشحن غير معروفة",stale="قديمة",staleReading="القراءة قديمة")else KinetixDeviceBatteryLabels()
+ KinetixDeviceBattery(value,modifier=Modifier.fillMaxWidth(),charging=charging,freshness=freshness,support=support,labels=labels)
+ Text("Caller owns snapshot identity/revision and all transport. Readings do not confirm commands.")
+ }
+ } }
+ } }
+ }
+}
