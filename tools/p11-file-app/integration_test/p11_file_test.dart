@@ -6,7 +6,7 @@ import 'package:kinetix_ui/kinetix_ui.dart';
 import 'p10_parity_test.dart' as p10;
 
 void main() {
- final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('P11 accepted record focus follows exact record through reorder',
       (t) async {
     const first =
@@ -111,8 +111,24 @@ void main() {
     expect(t.takeException(), isArgumentError, reason: 'P11-duplicate-file-ID');
   });
 
- testWidgets('P11 native screenshot and scoped rendered content',(t)async{
-  await t.pumpWidget(p10.host(SingleChildScrollView(child:KinetixFileUpload(files:const[KinetixFileItem(id:'record-A',name:'مرفق-LATIN.txt',sizeBytes:0,detail:'Supplied error remains',status:KinetixFileStatus.error)],onBrowse:(){},onRemove:(_){})),direction:TextDirection.rtl,scale:2,brightness:Brightness.dark));await t.pumpAndSettle();expect(t.takeException(),isNull);
-  await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p11-file-rtl');
- });
- }
+  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+    await t.pumpWidget(p10.host(
+        SingleChildScrollView(
+            child: KinetixFileUpload(files: const [
+          KinetixFileItem(
+              id: 'record-A',
+              name: 'مرفق-LATIN.txt',
+              sizeBytes: 0,
+              detail: 'Supplied error remains',
+              status: KinetixFileStatus.error)
+        ], onBrowse: () {}, onRemove: (_) {})),
+        direction: TextDirection.rtl,
+        scale: 2,
+        brightness: Brightness.dark));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p11-file-rtl');
+  });
+}
