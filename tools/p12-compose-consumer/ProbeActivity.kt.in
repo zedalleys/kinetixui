@@ -1,0 +1,32 @@
+package com.kinetixui.p12.multi
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.*
+import com.kinetixui.ui.*
+class ProbeActivity: ComponentActivity() {
+ var accepted by mutableStateOf(false)
+ var selected by mutableStateOf<Set<String>>(emptySet())
+ var reverse by mutableStateOf(false)
+ var lastIntent: Set<String> = emptySet()
+ override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState)
+ val scale=intent.getFloatExtra("scale",1f);val rtl=intent.getBooleanExtra("rtl",false);val dark=intent.getBooleanExtra("dark",false)
+ setContent { CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density,scale),LocalLayoutDirection provides(if(rtl)LayoutDirection.Rtl else LayoutDirection.Ltr)) {
+ KinetixTheme(darkTheme=dark) { Surface(color=KinetixColorScheme.current.background,contentColor=KinetixColorScheme.current.foreground) {
+ Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+ Text("P12 synthetic controlled services")
+ val options=listOf(KinetixMultiSelectOption("alpha-id","Alpha service — خدمة ABC-123"),KinetixMultiSelectOption("beta-id","Beta service — supplied secondary choice"))
+ KinetixMultiSelect(if(reverse)options.reversed()else options,selected,{lastIntent=it;if(accepted)selected=it},placeholder="Pick services — اختيار الخدمات")
+ Text("Parent accepted: $accepted; supplied selection: "+selected.joinToString())
+ }
+ } }
+ } }
+ }
+}

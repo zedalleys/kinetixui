@@ -9,6 +9,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.performSemanticsAction
@@ -98,6 +101,16 @@ class P12MultiSelectTest {
         } }
         rule.onNodeWithText("اختيار الخدمات").performClick()
         rule.onNodeWithText("خدمة ABC-123").assertIsOff().assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox))
+    }
+
+    @Test fun focused_option_supports_keyboard_activation_without_forcing_parent_state() {
+        var intent: Set<String>? = null
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixMultiSelect(options, emptySet(), { intent = it }, placeholder = "Pick services") } }
+        rule.onNodeWithText("Pick services").performClick()
+        rule.onNodeWithText("Alpha service").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+        rule.onNodeWithText("Alpha service").performKeyInput { pressKey(Key.Spacebar) }
+        rule.runOnIdle { assertEquals(setOf("alpha-id"), intent) }
+        rule.onNodeWithText("Alpha service").assertIsOff().assertIsFocused()
     }
 
 }

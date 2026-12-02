@@ -1,0 +1,34 @@
+package com.kinetixui.p12.multi;
+import android.app.Instrumentation;
+import android.app.UiAutomation;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import java.io.FileOutputStream;
+import android.graphics.Bitmap;
+import org.json.JSONObject;
+public class NativeProbeInstrumentation extends Instrumentation {
+ private Bundle args; private int checks=0; private final ArrayList<String> passed=new ArrayList<>();
+ @Override public void onCreate(Bundle b){args=b;super.onCreate(b);start();}
+ private void check(boolean x,String name){if(!x)throw new AssertionError(name);checks++;passed.add(name);}
+ private AccessibilityNodeInfo root(){SystemClock.sleep(150);getUiAutomation().clearCache();AccessibilityNodeInfo r=getUiAutomation().getRootInActiveWindow();if(r==null)throw new AssertionError("OS root exists");return r;}
+ private String words(AccessibilityNodeInfo n){if(n==null)return "";String s=" "+n.getText()+" "+n.getContentDescription();for(int i=0;i<n.getChildCount();i++)s+=words(n.getChild(i));return s;}
+ private AccessibilityNodeInfo match(AccessibilityNodeInfo n,String label,boolean checkbox){if(n==null)return null;if((checkbox?n.isCheckable():n.isClickable())&&words(n).contains(label))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=match(n.getChild(i),label,checkbox);if(a!=null)return a;}return null;}
+ private AccessibilityNodeInfo option(String label){AccessibilityNodeInfo n=match(root(),label,true);check(n!=null,"checkable option exists: "+label);return n;}
+ @Override public void onStart(){JSONObject out=new JSONObject();try{
+ Intent i=new Intent(getTargetContext(),ProbeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+ i.putExtra("rtl",Boolean.parseBoolean(args.getString("rtl","false")));i.putExtra("dark",Boolean.parseBoolean(args.getString("dark","false")));i.putExtra("scale",Float.parseFloat(args.getString("scale","1")));
+ ProbeActivity a=(ProbeActivity)startActivitySync(i);SystemClock.sleep(700);
+ AccessibilityNodeInfo anchor=match(root(),"Pick services",false);check(anchor!=null,"supplied anchor exists");check(anchor.performAction(AccessibilityNodeInfo.ACTION_CLICK),"native anchor action");
+ AccessibilityNodeInfo alpha=option("Alpha service");check(!alpha.isChecked(),"initial alpha unchecked");check(alpha.isEnabled(),"option enabled");check(alpha.performAction(AccessibilityNodeInfo.ACTION_CLICK),"native select intent action");
+ check(!option("Alpha service").isChecked(),"parent rejected intent remains unchecked");check(a.getLastIntent().contains("alpha-id"),"intent exact supplied identity");
+ runOnMainSync(()->a.setAccepted(true));check(option("Alpha service").performAction(AccessibilityNodeInfo.ACTION_CLICK),"native accepted select action");check(option("Alpha service").isChecked(),"accepted selected checked");check(!option("Beta service").isChecked(),"unselected sibling unchecked");
+ runOnMainSync(()->a.setReverse(true));check(option("Alpha service").isChecked(),"parent reorder retains alpha checked");check(!option("Beta service").isChecked(),"parent reorder retains beta unchecked");
+ runOnMainSync(()->a.setSelected(java.util.Collections.singleton("beta-id")));check(!option("Alpha service").isChecked(),"external replacement clears alpha");check(option("Beta service").isChecked(),"external replacement checks beta");
+ check(!words(root()).contains("✓"),"decorative tick absent OS text");
+ Bitmap b=getUiAutomation().takeScreenshot();check(b!=null,"own fixture screenshot");try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/native.png")){b.compress(Bitmap.CompressFormat.PNG,100,f);}b.recycle();
+ out.put("result","PASS");out.put("assertions",checks);out.put("passed",new org.json.JSONArray(passed));out.put("actualOSAccessibilityNodeInfo",true);out.put("ATspeech",false);out.put("fixtureParentUpdatesNotBackendAuthority",true);Bundle done=new Bundle();done.putString("result",out.toString());finish(0,done);
+ }catch(Throwable t){try{out.put("result","FAIL");out.put("assertionsBeforeFailure",checks);out.put("failure",t.toString());out.put("passed",new org.json.JSONArray(passed));}catch(Exception ignored){}Bundle fail=new Bundle();fail.putString("result",out.toString());finish(1,fail);}}
+}
