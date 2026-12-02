@@ -5,6 +5,6 @@ def verify(path,expected):
  if not re.fullmatch('[a-f0-9]{64}',expected):raise ValueError('Invalid expected SHA256')
  p=Path(path)
  if not p.is_file():raise ValueError('Required artifact missing')
- digest=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+ with p.open('rb')as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
  if digest!=expected:raise ValueError('Artifact integrity mismatch')
  return digest
