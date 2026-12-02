@@ -217,12 +217,35 @@ function graphemes(text: string): string[] {
  * SSR or in a test environment without canvas.
  */
 const CHAR_RATIO = 0.62;
+/**
+ * Room Recharts leaves between a left axis's labels and its line — its own
+ * `tickSize` plus `tickMargin`, in CSS pixels.
+ */
+const CROSS_MARGIN = 8;
+/**
+ * Recharts' own default left margin on the chart surface, in CSS pixels. This
+ * component does not override it, and a left axis's line therefore sits at
+ * `axis width + this`, which is how the usable gutter is recovered from the
+ * line's x. Reading the line's x as the gutter itself overstated the room by
+ * exactly these 13 pixels and let a 67px label be planned into 52px.
+ */
+const CHART_MARGIN_LEFT = 5;
 /** Breathing room between two neighbouring labels, in CSS pixels. */
 const TICK_GUTTER_PX = 6;
 /** One line of tick text, as a multiple of the font size. */
 const LINE_HEIGHT = 1.2;
 /** A truncated label shorter than this says nothing useful. */
 const MIN_TRUNCATED_GRAPHEMES = 4;
+/** Recharts' own default height for a bottom axis, in CSS pixels. */
+const RECHARTS_DEFAULT_AXIS_HEIGHT = 30;
+/** Recharts' own default width for a left axis, in CSS pixels. */
+const RECHARTS_DEFAULT_AXIS_WIDTH = 60;
+/**
+ * The largest share of the container a left axis's gutter may claim. Past it
+ * the label is truncated instead, because an axis wider than its own plot has
+ * stopped being an axis.
+ */
+const MAX_CROSS_SHARE = 0.4;
 
 export type CategoryAxisPlan = {
   /**
@@ -249,6 +272,16 @@ export type CategoryAxisPlan = {
   orientation: "horizontal" | "vertical";
   /** How many labels this plan paints, the first and the last among them. */
   shown: number;
+  /**
+   * For a vertical axis: the gutter width to ask Recharts for, in CSS pixels,
+   * or `null` to leave its 60px default alone. That gutter is the only room a
+   * left axis's labels have across it, and 60px holds barely four graphemes at
+   * 200% text, which is where the last 8 of 240 measured cells failed: a
+   * seven-digit number needs 98px and must not be shortened, so the only moves
+   * are a wider gutter or a number lying across the bars. `null` on every
+   * horizontal plan.
+   */
+  crossWidth: number | null;
 };
 
 /**
@@ -338,6 +371,7 @@ export function planCategoryAxis({
   measure,
   orientation = "horizontal",
   crossBudget,
+  crossLimit,
 }: {
   /**
    * The axis's own LENGTH in CSS pixels: the plot width for a bottom axis, the
@@ -363,13 +397,88 @@ export function planCategoryAxis({
    * can need both at once.
    */
   crossBudget?: number;
+  /**
+   * For a vertical axis only: the widest gutter it may ask for, a share of the
+   * CONTAINER's width. It cannot be derived from `width`, which on a vertical
+   * axis is the plot's HEIGHT, so it is measured and passed in. Zero is the one
+   * dangerous value — a container width read before layout settles is zero, and
+   * since no other metric moves afterwards the plan would never recompute — so
+   * the caller rejects a read with no container rather than planning from it.
+   */
+  crossLimit?: number;
 }): CategoryAxisPlan {
   const n = labels.length;
-  const verbatim: CategoryAxisPlan = { rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: n, orientation };
-  if (n === 0 || !(width > 0) || !(fontSize > 0)) return verbatim;
-
   const widthOf = measure ?? ((text: string) => graphemes(text).length * fontSize * CHAR_RATIO);
   const text = (i: number) => (labels[i] === null || labels[i] === undefined ? "" : String(labels[i]));
+
+  // HOW WIDE A GUTTER A LEFT AXIS ASKS FOR, computed before the first return so
+  // that every plan carries the request.
+  //
+  // The request covers what HONESTY needs and stops there: the whole number on
+  // a numeric axis, which must never be shortened, and the 4-grapheme floor on
+  // a text one. Granting enough for the full text was measured too — at
+  // 1024px / 200% text it gave whole labels and took 354 of 1008px for the
+  // axis, shrinking the plot by a third in cells that were already legible.
+  // Widening the gutter is the one geometry change this ladder makes, so it is
+  // spent only where the alternative is dishonest: a shortened number, or a
+  // label painted across the bars because even the floor does not fit.
+  // Everything past that is rung 4's business.
+  //
+  // THE REQUEST IS MEASURED AGAINST RECHARTS' DEFAULT, NEVER AGAINST THE GUTTER
+  // THE CHART CURRENTLY HAS. Comparing it with the current gutter made it
+  // oscillate: granting it widened the gutter, the wider gutter then satisfied
+  // the need, the request was withdrawn, the gutter snapped back — and the same
+  // cell measured both ways on alternate runs of ONE bundle. Against the fixed
+  // default the request is the same number before and after it is granted, so
+  // one pass is a fixed point.
+  const widestFull = n === 0 ? 0 : Math.max(...labels.map((_, i) => widthOf(text(i))));
+  const widestFloor =
+    n === 0
+      ? 0
+      : Math.max(...labels.map((_, i) => widthOf(truncateTickLabel(MIN_TRUNCATED_GRAPHEMES)(text(i)))));
+  const defaultCross = RECHARTS_DEFAULT_AXIS_WIDTH - CROSS_MARGIN;
+  const haveCross = (crossBudget ?? 0) > 0 ? crossBudget! : defaultCross;
+  // ONE PIXEL OF SLACK. The need is measured on a canvas and the label is
+  // painted by the SVG text layout engine, and the two agree only to within a
+  // fraction of a pixel. Asking for exactly the measured width left the label
+  // half a pixel over its own gutter in whichever cells rounded the wrong way,
+  // which read as a flaky defect: four to six cells of 240 on each run, never
+  // the same four.
+  const requestCross = Math.max(
+    defaultCross,
+    Math.min(Math.ceil(numeric ? widestFull : widestFloor) + 1, Math.max(0, (crossLimit ?? 0) - CROSS_MARGIN)),
+  );
+  // The granted gutter measures back as exactly `requestCross` of usable room,
+  // which is what makes this condition a fixed point rather than a limit cycle:
+  // `haveCross` then equals the request instead of exceeding it, and the request
+  // is renewed rather than withdrawn. Getting that arithmetic wrong by the 13px
+  // of Recharts' own margins made the axis widen and snap back on every frame,
+  // and the matrix measured whichever phase it happened to catch.
+  const crossWidth =
+    orientation === "vertical" && requestCross > defaultCross && haveCross <= requestCross + 0.5
+      ? // A gutter the consumer has made WIDER than the request is left alone:
+        // the request is already satisfied, and asking for less would narrow
+        // their layout.
+        Math.ceil(requestCross + CROSS_MARGIN)
+      : null;
+  // The room the labels really have across the axis — the granted gutter where
+  // one is asked for, and otherwise whatever the consumer's own layout gives
+  // them. It is NOT the request: planning a cap against room the chart does not
+  // have is how a label comes to overflow a gutter the consumer narrowed.
+  const roomVertical =
+    orientation === "vertical" ? (crossWidth === null ? haveCross : requestCross) : (crossBudget ?? 0);
+
+  const verbatim: CategoryAxisPlan = {
+    rung: 1,
+    step: 1,
+    maxGraphemes: null,
+    lines: 1,
+    shown: n,
+    orientation,
+    crossWidth,
+  };
+  if (n === 0 || !(width > 0) || !(fontSize > 0)) return verbatim;
+
   const pitch = width / n;
   // On a vertical axis what competes for room along the axis is the label's
   // HEIGHT, which is the same for every label, so density stops depending on
@@ -405,11 +514,11 @@ export function planCategoryAxis({
    * rung — including rung 1, where the density is already fine.
    */
   const crossCap = (shownIdx: readonly number[]): number | null => {
-    if (orientation !== "vertical" || !(crossBudget! > 0)) return null;
+    if (orientation !== "vertical" || !(roomVertical > 0)) return null;
     const shownLabels = shownIdx.map((i) => text(i));
-    if (shownLabels.every((l) => widthOf(l) <= crossBudget!)) return null;
+    if (shownLabels.every((l) => widthOf(l) <= roomVertical)) return null;
     let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
-    while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(truncateTickLabel(cap)(l)) > crossBudget!)) {
+    while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(truncateTickLabel(cap)(l)) > roomVertical)) {
       cap -= 1;
     }
     return Math.max(MIN_TRUNCATED_GRAPHEMES, cap);
@@ -419,7 +528,7 @@ export function planCategoryAxis({
   if (fitsAt(1)) {
     const cap = crossCap(plannedTickIndices(n, 1));
     if (cap === null || numeric) return verbatim;
-    return { rung: 4, step: 1, maxGraphemes: cap, lines: 1, shown: n, orientation };
+    return { rung: 4, step: 1, maxGraphemes: cap, lines: 1, shown: n, orientation, crossWidth };
   }
 
   // Rung 2. Label fewer ticks. Climb until it fits or the floor stops it; the
@@ -430,15 +539,15 @@ export function planCategoryAxis({
   const shown = shownIdx.length;
   if (fitsAt(step)) {
     const cap = crossCap(shownIdx);
-    if (cap === null || numeric) return { rung: 2, step, maxGraphemes: null, lines: 1, shown, orientation };
-    return { rung: 4, step, maxGraphemes: cap, lines: 1, shown, orientation };
+    if (cap === null || numeric) return { rung: 2, step, maxGraphemes: null, lines: 1, shown, orientation, crossWidth };
+    return { rung: 4, step, maxGraphemes: cap, lines: 1, shown, orientation, crossWidth };
   }
 
   // A number is never wrapped or cut. Thin the axis as far as the floor allows
   // and stop: fewer whole numbers beat more fictional ones.
   if (numeric) {
     const idx = plannedTickIndices(n, coarsest);
-    return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: idx.length, orientation };
+    return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: idx.length, orientation, crossWidth };
   }
 
   const budget = spaceAt(shownIdx) / adjacencyFactor(shown);
@@ -451,7 +560,7 @@ export function planCategoryAxis({
   // dimension that is short, so rung 3 is skipped there.
   if (orientation === "horizontal" && shownLabels.every((l) => wrapLabel(l).length === 2)) {
     const widestWrapped = Math.max(...shownLabels.map((l) => Math.max(...wrapLabel(l).map(widthOf))));
-    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown, orientation };
+    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown, orientation, crossWidth };
   }
 
   // Rung 4. Truncate, by grapheme, to the largest cap every painted label fits
@@ -459,9 +568,9 @@ export function planCategoryAxis({
   // for real text metrics and not only for the estimate.
   let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
   const trunc = (l: string, c: number) => truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, c))(l);
-  const roomAcross = orientation === "vertical" && crossBudget! > 0 ? Math.min(budget, crossBudget!) : budget;
+  const roomAcross = orientation === "vertical" && roomVertical > 0 ? Math.min(budget, roomVertical) : budget;
   while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, cap)) > roomAcross)) cap -= 1;
-  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown, orientation };
+  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown, orientation, crossWidth };
 }
 
 /**
@@ -590,16 +699,25 @@ function AdaptiveTick(props: {
     bounds.to - bounds.from <= half * 2 ? v : Math.min(Math.max(v, bounds.from + half), bounds.to - half);
   if (plan.orientation === "vertical") {
     const at = clamp(y, (fontSize * lines.length) / 2);
+    // A LEFT AXIS'S LABEL IS PLACED GEOMETRICALLY, NOT BY ANCHOR. `text-anchor`
+    // resolves against the TEXT's base direction, not the geometry, so `"end"`
+    // paints to the LEFT of `x` in a Latin label and to the RIGHT of it in an
+    // Arabic one: measured, that put the labels of 30 RTL horizontal-bar cells
+    // on top of the bars. Anchoring in the middle and placing the middle by
+    // hand is direction-independent, and the same trap cost a measurement pass
+    // on the horizontal axis's edge labels one milestone earlier.
+    const half = Math.max(...lines.map(measure)) / 2;
+    const atX = Math.max(x - half, half);
     return (
       <text
-        x={x}
+        x={atX}
         y={at}
         className="recharts-cartesian-axis-tick-value"
-        textAnchor={props.textAnchor ?? "end"}
+        textAnchor="middle"
         style={{ unicodeBidi: "plaintext" }}
       >
         {lines.map((line, i) => (
-          <tspan key={i} x={x} dy={i === 0 ? fontSize * 0.32 : fontSize * 1.15}>
+          <tspan key={i} x={atX} dy={i === 0 ? fontSize * 0.32 : fontSize * 1.15}>
             {line}
           </tspan>
         ))}
@@ -704,6 +822,7 @@ function withPlannedAxis(
   measure: (text: string) => number,
 ): React.ReactNode {
   const text = adaptiveTickFormatter(plan, count);
+  const needed = Math.ceil(fontSize * (plan.lines === 2 ? 2.7 : 1.6));
   const next: Record<string, unknown> = {
     // `interval={0}` keeps every tick GROUP, which is the point: Recharts' own
     // collision handling removes the group, mark and all, and removed all of
@@ -719,11 +838,20 @@ function withPlannedAxis(
         text={text}
       />
     ),
-    // A left axis's width is the consumer's layout decision — widening it would
-    // move the plot — so only a bottom axis's height is set here.
-    ...(plan.orientation === "horizontal"
-      ? { height: Math.ceil(fontSize * (plan.lines === 2 ? 2.7 : 1.6)) }
+    // HEIGHT IS SET ONLY WHEN THE DEFAULT WOULD NOT HOLD THE TEXT. Recharts'
+    // default bottom-axis height is 30px, enough for one line at 100% text.
+    // Setting it unconditionally looked harmless and moved the plot in 180 of
+    // 240 measured cells — a taller or shorter plotting area is a visual change
+    // nobody asked for, and this ladder is supposed to change labels only. Two
+    // lines, or one line at 200% text, genuinely need more.
+    ...(plan.orientation === "horizontal" && needed > RECHARTS_DEFAULT_AXIS_HEIGHT
+      ? { height: needed }
       : {}),
+    // A left axis's gutter is widened on the same terms: only when the 60px
+    // default cannot hold the label, and never past the share of the container
+    // the plan may claim. Past that share the label stays cut and the
+    // limitation is documented rather than hidden.
+    ...(plan.crossWidth !== null ? { width: plan.crossWidth } : {}),
   };
 
   const map = (node: React.ReactNode): React.ReactNode =>
@@ -918,6 +1046,7 @@ const ChartContainer = React.forwardRef<
     from: number;
     to: number;
     cross: number;
+    container: number;
   } | null>(null);
   // Which axis to measure is known only from the element tree, which the effect
   // cannot re-read without re-running every render; a ref carries it in.
@@ -951,12 +1080,22 @@ const ChartContainer = React.forwardRef<
       const to = vertical ? num("y2") : num("x2");
       const width = Number.isFinite(from) && Number.isFinite(to) ? Math.abs(to - from) : 0;
       // A left axis's labels are bounded horizontally by the gutter between the
-      // container's edge and where the plot begins.
-      const groupBox = group?.getBoundingClientRect();
-      const cross = vertical && groupBox ? groupBox.width : 0;
+      // surface's edge and where the plot begins, which is the axis line's own
+      // x. The axis GROUP's box was measured here first and is wrong for the
+      // same reason it is wrong along the axis: the group CONTAINS the labels,
+      // so its width grows with them and every plan would feed the next.
+      const cross = vertical ? num("x1") - CHART_MARGIN_LEFT - CROSS_MARGIN : 0;
+      // The CONTAINER's inner width, which is what bounds how wide a gutter may
+      // be asked for. A different measurement from `width` above: that one is
+      // the plot — its HEIGHT, on a vertical axis — and a gutter is paid for out
+      // of the whole.
+      const container = el.clientWidth;
       const style = getComputedStyle(el);
       const fontSize = parseFloat(style.fontSize);
-      if (!(width > 0) || !(fontSize > 0)) return;
+      // A ZERO CONTAINER IS REJECTED RATHER THAN PLANNED FROM: it is what a read
+      // before layout settles returns, nothing else would move afterwards, and
+      // the plan would keep a narrow gutter for the life of the chart.
+      if (!(width > 0) || !(fontSize > 0) || !(container > 0)) return;
       // The font the ticks are actually painted in, so the plan measures the
       // same text the reader sees. A single multiplier cannot do this job: over
       // 90 measured strings the width-per-grapheme ranged from 0.24 to 1.01 of
@@ -964,14 +1103,15 @@ const ChartContainer = React.forwardRef<
       // over-cautious for everything else. The constant survives only as the
       // fallback for an environment with no canvas.
       const font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
-      const next = { width, fontSize, font, from: Math.min(from, to), to: Math.max(from, to), cross };
+      const next = { width, fontSize, font, from: Math.min(from, to), to: Math.max(from, to), cross, container };
       setMetrics((prev) =>
         prev &&
         Math.abs(prev.width - width) < 0.5 &&
         prev.fontSize === fontSize &&
         prev.font === font &&
         Math.abs(prev.from - next.from) < 0.5 &&
-        Math.abs(prev.cross - next.cross) < 0.5
+        Math.abs(prev.cross - next.cross) < 0.5 &&
+        Math.abs(prev.container - next.container) < 0.5
           ? prev
           : next,
       );
@@ -992,7 +1132,19 @@ const ChartContainer = React.forwardRef<
       mo.observe(el, { childList: true, subtree: true });
       observers.push(mo);
     }
-    return () => observers.forEach((o) => o.disconnect());
+    // ONE RE-READ ON THE NEXT FRAME, and one after the fonts settle. Neither
+    // observer notices a change in TEXT SIZE: nothing is added or removed and
+    // the box need not resize, so a first read taken before the style recalc
+    // has flushed keeps a 16px measurement for the life of the chart. Measured,
+    // that left 4 of 240 cells planning against the wrong font on some runs and
+    // not others, from one bundle — the same cell legible or not by luck.
+    const raf =
+      typeof requestAnimationFrame === "undefined" ? null : requestAnimationFrame(() => read());
+    void document.fonts?.ready?.then(() => read()).catch(() => {});
+    return () => {
+      if (raf !== null) cancelAnimationFrame(raf);
+      observers.forEach((o) => o.disconnect());
+    };
   }, [placeholder, axisLabels]);
 
   // The axis is read from the element tree rather than from a prop, because the
@@ -1009,6 +1161,7 @@ const ChartContainer = React.forwardRef<
           measure: textMeasurer(metrics.font),
           orientation: read.orientation,
           crossBudget: metrics.cross,
+          crossLimit: metrics.container * MAX_CROSS_SHARE,
         })
       : null;
   const estimate = React.useCallback(
@@ -1016,7 +1169,9 @@ const ChartContainer = React.forwardRef<
     [metrics?.fontSize],
   );
   const planned =
-    read && plan && metrics && plan.rung !== 1
+    // A rung-1 plan that still carries a gutter request has to be applied too:
+    // the labels are verbatim, the room they need is not what Recharts gives.
+    read && plan && metrics && (plan.rung !== 1 || plan.crossWidth !== null)
       ? withPlannedAxis(
           children,
           read.axis,
