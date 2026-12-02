@@ -55,6 +55,7 @@ void main() {
     final semantics = t.ensureSemantics();
     const words = 'تم التسليم إلى المستلم';
     await t.pumpWidget(MaterialApp(
+        theme: KinetixMaterialTheme.dark(),
         home: KinetixTheme(
             brightness: Brightness.dark,
             child: Scaffold(
