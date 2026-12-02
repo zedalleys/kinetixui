@@ -82,7 +82,7 @@ void main() {
             })))));
     await t.pumpAndSettle();
     expect(find.text('Rejected dismissal content'), findsOneWidget);
-    await t.tapAt(const Offset(700, 500));
+    await t.tap(find.text('External action'));
     await t.pumpAndSettle();
     expect(dismisses, 1);
     expect(visible, isTrue);
