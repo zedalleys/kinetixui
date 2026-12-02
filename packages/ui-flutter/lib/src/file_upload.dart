@@ -143,6 +143,7 @@ class KinetixFileUpload extends StatelessWidget {
                       ),
                       if (file.sizeLabel != null)
                         Text(file.sizeLabel!,
+                            textDirection: TextDirection.ltr,
                             style: AppText.bodySm
                                 .copyWith(color: c.mutedForeground)),
                       if (file.detail != null)
