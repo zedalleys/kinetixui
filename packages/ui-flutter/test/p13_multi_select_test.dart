@@ -8,9 +8,12 @@ const a = KinetixMultiSelectOption('a', 'Same label');
 const b = KinetixMultiSelectOption('b', 'Same label');
 Widget host(List<KinetixMultiSelectOption> options, Set<String> selected,
         ValueChanged<Set<String>> changed,
-        {bool rtl = false, double scale = 1}) =>
+        {bool rtl = false, double scale = 1, bool dark = false}) =>
     MaterialApp(
+        theme:
+            dark ? KinetixMaterialTheme.dark() : KinetixMaterialTheme.light(),
         home: KinetixTheme(
+            brightness: dark ? Brightness.dark : Brightness.light,
             child: Builder(
                 builder: (context) => MediaQuery(
                     data: MediaQuery.of(context)
@@ -95,9 +98,13 @@ void main() {
     final label = "معرّف ABC-123 ${List.filled(12, 'long value').join(' ')}";
     await t.pumpWidget(host(
         [KinetixMultiSelectOption('long', label)], {}, (_) {},
-        rtl: true, scale: 2));
+        rtl: true, scale: 2, dark: true));
     await open(t);
     expect(find.text(label), findsOneWidget);
+    final labelContext = t.element(find.text(label));
+    expect(MediaQuery.textScalerOf(labelContext).scale(10), 20);
+    expect(Directionality.of(labelContext), TextDirection.rtl);
+    expect(Theme.of(labelContext).brightness, Brightness.dark);
     final rect = t.getRect(find.text(label));
     expect(rect.left, greaterThanOrEqualTo(0),
         reason: 'label stays within viewport');
