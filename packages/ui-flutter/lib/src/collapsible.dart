@@ -7,7 +7,8 @@ import 'kinetix_disclosure_motion.dart';
 /// animation. The caller owns its toggle control and passes state through
 /// as `expanded`.
 class KinetixCollapsible extends StatefulWidget {
-  const KinetixCollapsible({super.key, required this.expanded, required this.child});
+  const KinetixCollapsible(
+      {super.key, required this.expanded, required this.child});
 
   final bool expanded;
   final Widget child;
