@@ -23,6 +23,7 @@ public final class NativeProbeInstrumentation extends Instrumentation {
  private void require(boolean value,String name) { assertions++; if(!value) throw new AssertionError(name); }
  private AccessibilityNodeInfo root() throws Exception {
   getUiAutomation().waitForIdle(250,7000);
+  getUiAutomation().clearCache();
   AccessibilityNodeInfo n=getUiAutomation().getRootInActiveWindow();
   require(n!=null,"own app OS root exists"); return n;
  }
