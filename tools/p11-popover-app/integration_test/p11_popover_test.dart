@@ -4,14 +4,20 @@ import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
 
 Widget host(Widget child,
-        {bool reduce = false, TextDirection direction = TextDirection.ltr}) =>
+        {bool reduce = false,
+        double scale = 1,
+        Brightness brightness = Brightness.light,
+        TextDirection direction = TextDirection.ltr}) =>
     MaterialApp(
+        theme: ThemeData(brightness: brightness),
         home: Directionality(
             textDirection: direction,
             child: MediaQuery(
-                data: MediaQueryData(disableAnimations: reduce),
+                data: MediaQueryData(
+                    disableAnimations: reduce,
+                    textScaler: TextScaler.linear(scale)),
                 child: KinetixTheme(
-                    brightness: Brightness.light,
+                    brightness: brightness,
                     child: Scaffold(
                         body: Align(
                             alignment: Alignment.topLeft, child: child))))));
@@ -66,18 +72,59 @@ void main() {
         reason: 'P11-popover-no-late-disposed-callback');
   });
 
-  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+  testWidgets(
+      'P11 popover RTL dark large text and unrelated updates preserve external focus',
+      (t) async {
+    final external = FocusNode();
+    var label = 'Supplied مرفق LATIN';
+    late StateSetter update;
+    await t.pumpWidget(StatefulBuilder(builder: (c, set) {
+      update = set;
+      return host(
+          Column(children: [
+            TextButton(
+                focusNode: external,
+                onPressed: () {},
+                child: const Text('External action')),
+            KinetixPopover(
+                visible: true,
+                onDismiss: () {},
+                anchor:
+                    TextButton(onPressed: () {}, child: const Text('Anchor')),
+                child: SizedBox(width: 250, child: Text(label)))
+          ]),
+          scale: 2,
+          direction: TextDirection.rtl,
+          brightness: Brightness.dark);
+    }));
+    await t.pumpAndSettle();
+    external.requestFocus();
+    await t.pump();
+    update(() => label = 'Updated مرفق LATIN');
+    await t.pumpAndSettle();
+    expect(external.hasFocus, isTrue,
+        reason: 'P11-popover-no-unrelated-focus-theft');
+    expect(find.text(label), findsOneWidget);
+    expect(t.takeException(), isNull);
+    await t.pumpWidget(const SizedBox());
+    await t.pump();
+    external.dispose();
+  });
+
+  testWidgets('P11 native popover RTL dark200 screenshot', (t) async {
     await t.pumpWidget(host(
         KinetixPopover(
             visible: true,
             onDismiss: () {},
             anchor: TextButton(onPressed: () {}, child: const Text('Anchor')),
             child: const Text('Supplied مرفق popover')),
-        direction: TextDirection.rtl));
+        direction: TextDirection.rtl,
+        scale: 2,
+        brightness: Brightness.dark));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     await binding.convertFlutterSurfaceToImage();
     await t.pumpAndSettle();
-    await binding.takeScreenshot('p11-popover-rtl');
+    await binding.takeScreenshot('p11-popover-rtl-dark-200');
   });
 }
