@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 import subprocess,json,uuid,xml.etree.ElementTree as ET,re,time,sys
-O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility');D=O/'receipts'/('dismiss-owned-anr-'+uuid.uuid4().hex[:12]);D.mkdir();adb='/Users/ziadfteha/Library/Android/sdk/platform-tools/adb';serial='emulator-5594';assert json.loads((O/'receipts/owned-emulator.json').read_text())['serial']==serial
+O=Path(os.environ.get('KINETIX_P11_ACCESSIBILITY_EVIDENCE','/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility'));D=O/'receipts'/('dismiss-owned-anr-'+uuid.uuid4().hex[:12]);D.mkdir();adb=os.environ.get('KINETIX_P11_ADB','/Users/ziadfteha/Library/Android/sdk/platform-tools/adb');serial=os.environ.get('KINETIX_P11_ANDROID_SERIAL','emulator-5594');assert serial.startswith('emulator-'),'Physical devices not authorized by this fixture';assert json.loads((O/'receipts/owned-emulator.json').read_text())['serial']==serial
 rows=[]
 def call(args,timeout=25):
  start=time.monotonic();r=subprocess.run([adb,'-s',serial,*args],capture_output=True,timeout=timeout);rows.append({'command':[adb,'-s',serial,*args],'exit':r.returncode,'seconds':time.monotonic()-start,'stdout':r.stdout.decode(errors='replace'),'stderr':r.stderr.decode(errors='replace')});return r.stdout

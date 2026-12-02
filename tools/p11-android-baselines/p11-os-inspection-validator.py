@@ -1,7 +1,8 @@
+import os
 """Validate captured real OS hierarchy; does not simulate AT speech or new runtime."""
 from pathlib import Path
 import json,copy,xml.etree.ElementTree as ET,sys,uuid,hashlib
-O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility')
+O=Path(os.environ.get('KINETIX_P11_ACCESSIBILITY_EVIDENCE','/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility'))
 def validate(v):
  assert any(n.get('package')==v['target']['package']for n in v['nodes']),'wrong application'
  labels='\n'.join(n.get('text','')+' '+n.get('content-desc','')for n in v['nodes'])

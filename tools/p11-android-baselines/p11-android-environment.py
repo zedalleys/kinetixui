@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,time,os
-O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility');d=O/'receipts/environment-initial';d.mkdir()
+O=Path(os.environ.get('KINETIX_P11_ACCESSIBILITY_EVIDENCE','/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility'));d=O/'receipts/environment-initial';d.mkdir()
 commands={'resources':['sh','-c','sysctl hw.memsize hw.ncpu; vm_stat; memory_pressure -Q'],'adb':['/Users/ziadfteha/Library/Android/sdk/platform-tools/adb','devices','-l'],'adb-version':['/Users/ziadfteha/Library/Android/sdk/platform-tools/adb','version'],'emulator-version':['/Users/ziadfteha/Library/Android/sdk/emulator/emulator','-version'],'avds':['/Users/ziadfteha/Library/Android/sdk/emulator/emulator','-list-avds'],'processes':['ps','-axo','pid,ppid,%cpu,%mem,rss,command']}
 for name,args in commands.items():
  t=time.monotonic()

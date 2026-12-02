@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 import subprocess,json,time,uuid,sys,xml.etree.ElementTree as ET,hashlib
-O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility');mode=sys.argv[1];D=O/'receipts'/('probe-'+mode+'-'+uuid.uuid4().hex[:12]);D.mkdir();adb='/Users/ziadfteha/Library/Android/sdk/platform-tools/adb';serial='emulator-5594';assert json.loads((O/'receipts/owned-emulator.json').read_text())['serial']==serial
+O=Path(os.environ.get('KINETIX_P11_ACCESSIBILITY_EVIDENCE','/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility'));mode=sys.argv[1];D=O/'receipts'/('probe-'+mode+'-'+uuid.uuid4().hex[:12]);D.mkdir();adb=os.environ.get('KINETIX_P11_ADB','/Users/ziadfteha/Library/Android/sdk/platform-tools/adb');serial=os.environ.get('KINETIX_P11_ANDROID_SERIAL','emulator-5594');assert serial.startswith('emulator-'),'Physical devices not authorized by this fixture';assert json.loads((O/'receipts/owned-emulator.json').read_text())['serial']==serial
 rows=[]
 def call(name,args,timeout=15,binary=False):
  t=time.monotonic()
