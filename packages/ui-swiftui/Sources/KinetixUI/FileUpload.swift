@@ -10,17 +10,24 @@
 
 import SwiftUI
 
-public enum KinetixFileStatus {
+public enum KinetixFileStatus: Hashable {
     case pending, uploading, done, error
 }
 
 public struct KinetixFileItem: Identifiable {
-    public let id = UUID()
+    public let id: UUID
     public let name: String
     public let status: KinetixFileStatus
     public let detail: String?
 
     public init(name: String, status: KinetixFileStatus = .pending, detail: String? = nil) {
+        self.init(id: UUID(), name: name, status: status, detail: detail)
+    }
+
+    /// Supply the same identity when a product rebuilds or reorders accepted records.
+    /// Filename, status and list position are not record identity.
+    public init(id: UUID, name: String, status: KinetixFileStatus = .pending, detail: String? = nil) {
+        self.id = id
         self.name = name
         self.status = status
         self.detail = detail
@@ -33,6 +40,7 @@ public struct KinetixFileUpload: View {
 
     private let files: [KinetixFileItem]
     private let prompt: String
+    private let statusLabels: [KinetixFileStatus: String]
     private let onBrowse: () -> Void
     private let onRemove: (KinetixFileItem) -> Void
 
@@ -42,8 +50,20 @@ public struct KinetixFileUpload: View {
         onBrowse: @escaping () -> Void,
         onRemove: @escaping (KinetixFileItem) -> Void = { _ in }
     ) {
+        self.init(files: files, prompt: prompt, statusLabels: [:], onBrowse: onBrowse, onRemove: onRemove)
+    }
+
+    /// Localized words describe supplied status; this component never executes an upload.
+    public init(
+        files: [KinetixFileItem] = [],
+        prompt: String = "Tap to choose files",
+        statusLabels: [KinetixFileStatus: String],
+        onBrowse: @escaping () -> Void,
+        onRemove: @escaping (KinetixFileItem) -> Void = { _ in }
+    ) {
         self.files = files
         self.prompt = prompt
+        self.statusLabels = statusLabels
         self.onBrowse = onBrowse
         self.onRemove = onRemove
     }
@@ -91,11 +111,15 @@ public struct KinetixFileUpload: View {
                 HStack(spacing: 8) {
                     Image(systemName: statusSymbol(file.status))
                         .foregroundStyle(statusColor(file.status))
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(file.name)
                             .font(.kinetixBody)
                             .foregroundStyle(colors.foreground)
                             .lineLimit(1)
+                        Text(file.status.label(overrides: statusLabels))
+                            .font(.kinetixBodySm)
+                            .foregroundStyle(statusColor(file.status))
                         if let detail = file.detail {
                             Text(detail)
                                 .font(.kinetixBodySm)
@@ -107,9 +131,12 @@ public struct KinetixFileUpload: View {
                         Image(systemName: "xmark")
                             .font(.kinetixBodySm)
                             .foregroundStyle(colors.mutedForeground)
+                            .frame(minWidth: 44, minHeight: 44) // Local native action target; not a global Button sizing change.
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Remove")
+                    .accessibilityLabel(Text("Remove \(file.name)"))
+                    .accessibilityValue(Text(file.detail ?? ""))
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
@@ -119,6 +146,19 @@ public struct KinetixFileUpload: View {
                         .strokeBorder(colors.border, lineWidth: 1)
                 }
             }
+        }
+    }
+}
+
+// Presentation words remain independent from product review or availability facts.
+extension KinetixFileStatus {
+    func label(overrides: [KinetixFileStatus: String]) -> String {
+        if let supplied = overrides[self], !supplied.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return supplied }
+        switch self {
+        case .pending: return "Pending"
+        case .uploading: return "Uploading"
+        case .done: return "Uploaded"
+        case .error: return "Failed"
         }
     }
 }
