@@ -45,14 +45,14 @@ const MessageBubble = React.forwardRef<HTMLDivElement, MessageBubbleProps>(
             {children}
           </div>
           {(timestamp || (sent && status)) && (
-            <div className="flex min-w-0 flex-wrap items-center gap-1 px-1 text-label-sm text-muted-foreground">
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1 px-1 text-label-sm text-muted-foreground">
               {timestamp}
               {sent && status && (
-                <span className={cn("inline-flex min-w-0 items-center gap-1", status === "read" && "text-action")}>
+                <span className={cn("inline-flex min-w-0 max-w-full items-center gap-1", status === "read" && "text-action")}>
                   <span aria-hidden="true" className="shrink-0">
                     {status === "sent" ? <Check className="size-3.5" /> : <CheckCheck className="size-3.5" />}
                   </span>
-                  <span data-slot="message-delivery" dir="auto" className="min-w-0 break-words">{deliveryLabel}</span>
+                  <span data-slot="message-delivery" dir="auto" className="min-w-0 max-w-full [overflow-wrap:anywhere]">{deliveryLabel}</span>
                 </span>
               )}
             </div>
