@@ -10,7 +10,7 @@ void main() {
         await t.binding.setSurfaceSize(const Size(800, 600));
         addTearDown(() => t.binding.setSurfaceSize(null));
         late StateSetter update;
-        double x = 100, y = 80, height = 80;
+        double x = 350, y = 80, height = 80;
         bool reduce = false;
         final focus = FocusNode();
         final controller = TextEditingController(
