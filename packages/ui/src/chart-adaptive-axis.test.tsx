@@ -38,7 +38,7 @@
  * as an argument, which is exactly why it is testable here.
  */
 import { describe, it, expect } from "vitest";
-import { planCategoryAxis, plannedTickIndices, truncateTickLabel } from "./components/chart";
+import { planCategoryAxis, plannedTickIndices, truncateTickLabel, truncateForAxis } from "./components/chart";
 
 /** A deterministic stand-in for text metrics: every character is 10px wide. */
 const measure = (text: string) => text.length * 10;
@@ -258,6 +258,28 @@ describe("a vertical category axis, which is a horizontal bar chart", () => {
       truncateTickLabel(plan.maxGraphemes!, { keep: plan.keep })(tall[i]!),
     );
     expect(new Set(painted).size).toBe(painted.length);
+  });
+
+  // M5.53-E2 A5: "12 صباحا" was painted "…2 صباحا", which reads as category 2.
+  // The axis is categorical, so the numeric-axis rule does not apply, and the
+  // harm is the same: a number that is not the number.
+  it("never paints half of a number", () => {
+    const numbered = Array.from({ length: 12 }, (_, i) => `Northern irrigation zone ${i + 1}`);
+    for (const width of [200, 260, 320, 420, 700]) {
+      const plan = planCategoryAxis({ width, labels: numbered, fontSize: 12, numeric: false, measure });
+      const painted = plannedTickIndices(numbered.length, plan.step).map((i) =>
+        plan.maxGraphemes === null ? numbered[i]! : truncateForAxis(plan.maxGraphemes, plan.keep)(numbered[i]!),
+      );
+      for (const label of painted) {
+        // Any digits the label shows must be a WHOLE run from the original.
+        for (const run of label.match(/\d+/g) ?? []) {
+          expect(
+            numbered.some((full) => new RegExp(`(^|\\D)${run}(\\D|$)`).test(full)),
+            `${JSON.stringify(label)} at ${width}px shows the partial number ${run}`,
+          ).toBe(true);
+        }
+      }
+    }
   });
 
   it("keeps the start where the labels differ at the front", () => {

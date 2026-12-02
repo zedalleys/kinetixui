@@ -337,8 +337,37 @@ export function plannedTickIndices(count: number, step: number): number[] {
  */
 function keepSide(labels: readonly string[], cap: number): "start" | "end" {
   const distinct = (keep: "start" | "end") =>
-    new Set(labels.map((l) => truncateTickLabel(cap, { keep })(l))).size;
+    new Set(labels.map((l) => truncateForAxis(cap, keep)(l))).size;
   return distinct("end") > distinct("start") ? "end" : "start";
+}
+
+/**
+ * Truncate for an adaptive axis, never cutting a run of digits in half.
+ *
+ * MEASURED (M5.53-E2 A5, visible in the 320px / 200% Arabic screenshots): the
+ * twelfth category was painted "…2 صباحا" — the "1" of "12" fell on the far side
+ * of the cut, so the label read as category 2. The axis is categorical, so no
+ * numeric-axis rule forbids it, and it is the same harm: a number that is not
+ * the number. The cut is therefore moved to the run's own boundary, outward
+ * where the room allows and inward where it does not, and the fitting loop sees
+ * the real width either way because it measures this function's output.
+ */
+export function truncateForAxis(max: number, keep: "start" | "end"): (value: unknown) => string {
+  const digit = (g: string | undefined) => g !== undefined && /\p{Nd}/u.test(g);
+  return (value: unknown) => {
+    const text = value === null || value === undefined ? "" : String(value);
+    const units = graphemes(text);
+    if (units.length <= max) return text;
+    if (keep === "end") {
+      let start = units.length - (max - 1);
+      // Walk the cut OUTWARD to the beginning of the run it landed inside.
+      while (start > 0 && digit(units[start]) && digit(units[start - 1])) start -= 1;
+      return "\u2026" + units.slice(start).join("").trimStart();
+    }
+    let end = max - 1;
+    while (end < units.length && digit(units[end - 1]) && digit(units[end])) end += 1;
+    return units.slice(0, end).join("").trimEnd() + "\u2026";
+  };
 }
 
 /**
@@ -357,7 +386,7 @@ function distinguishingCap(labels: readonly string[]): number {
   const unique = new Set(labels).size;
   for (let c = MIN_TRUNCATED_GRAPHEMES; c < longest; c += 1) {
     const keep = keepSide(labels, c);
-    if (new Set(labels.map((l) => truncateTickLabel(c, { keep })(l))).size === unique) return c;
+    if (new Set(labels.map((l) => truncateForAxis(c, keep)(l))).size === unique) return c;
   }
   return longest;
 }
@@ -484,7 +513,7 @@ export function planCategoryAxis({
   const widestDistinguishing =
     n === 0
       ? 0
-      : Math.max(...strings.map((l) => widthOf(truncateTickLabel(distinguishing, { keep: keepForGutter })(l))));
+      : Math.max(...strings.map((l) => widthOf(truncateForAxis(distinguishing, keepForGutter)(l))));
   const defaultCross = RECHARTS_DEFAULT_AXIS_WIDTH - CROSS_MARGIN;
   const haveCross = (crossBudget ?? 0) > 0 ? crossBudget! : defaultCross;
   // ONE PIXEL OF SLACK. The need is measured on a canvas and the label is
@@ -571,7 +600,10 @@ export function planCategoryAxis({
     const shownLabels = shownIdx.map((i) => text(i));
     if (shownLabels.every((l) => widthOf(l) <= roomVertical)) return null;
     let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
-    while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(truncateTickLabel(cap)(l)) > roomVertical)) {
+    while (
+      cap > MIN_TRUNCATED_GRAPHEMES &&
+      shownLabels.some((l) => widthOf(truncateForAxis(cap, keepSide(shownLabels, cap))(l)) > roomVertical)
+    ) {
       cap -= 1;
     }
     return Math.max(MIN_TRUNCATED_GRAPHEMES, cap);
@@ -632,7 +664,7 @@ export function planCategoryAxis({
   const fit = (keep: "start" | "end") => {
     let c = cap;
     const trunc = (l: string, n: number) =>
-      truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, n), { keep })(l);
+      truncateForAxis(Math.max(MIN_TRUNCATED_GRAPHEMES, n), keep)(l);
     while (c > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, c)) > roomAcross)) c -= 1;
     return Math.max(MIN_TRUNCATED_GRAPHEMES, c);
   };
@@ -703,7 +735,7 @@ function adaptiveTickFormatter(plan: CategoryAxisPlan, count: number): (value: u
     if (!labelled.has(index)) return "";
     const text = value === null || value === undefined ? "" : String(value);
     if (plan.maxGraphemes === null) return text;
-    return truncateTickLabel(plan.maxGraphemes, { keep: plan.keep })(text);
+    return truncateForAxis(plan.maxGraphemes, plan.keep)(text);
   };
 }
 
