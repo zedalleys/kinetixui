@@ -16,7 +16,7 @@ Widget host(Widget child,
                         body: Align(
                             alignment: Alignment.topLeft, child: child))))));
 void main() {
- final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('P11 Popover initially visible opens supplied content',
       (t) async {
     await t.pumpWidget(host(KinetixPopover(
@@ -66,8 +66,18 @@ void main() {
         reason: 'P11-popover-no-late-disposed-callback');
   });
 
- testWidgets('P11 native screenshot and scoped rendered content',(t)async{
-  await t.pumpWidget(host(KinetixPopover(visible:true,onDismiss:(){},anchor:TextButton(onPressed:(){},child:const Text('Anchor')),child:const Text('Supplied مرفق popover')), direction:TextDirection.rtl));await t.pumpAndSettle();expect(t.takeException(),isNull);
-  await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p11-popover-rtl');
- });
- }
+  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+    await t.pumpWidget(host(
+        KinetixPopover(
+            visible: true,
+            onDismiss: () {},
+            anchor: TextButton(onPressed: () {}, child: const Text('Anchor')),
+            child: const Text('Supplied مرفق popover')),
+        direction: TextDirection.rtl));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p11-popover-rtl');
+  });
+}
