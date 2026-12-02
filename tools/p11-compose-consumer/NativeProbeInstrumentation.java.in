@@ -23,6 +23,7 @@ public final class NativeProbeInstrumentation extends Instrumentation {
  private void require(boolean value,String name) { assertions++; if(!value) throw new AssertionError(name); }
  private AccessibilityNodeInfo root() throws Exception {
   getUiAutomation().waitForIdle(250,7000);
+  getUiAutomation().clearCache();
   AccessibilityNodeInfo n=getUiAutomation().getRootInActiveWindow();
   require(n!=null,"own app OS root exists"); return n;
  }
@@ -33,7 +34,7 @@ public final class NativeProbeInstrumentation extends Instrumentation {
  private String text(AccessibilityNodeInfo n){return String.valueOf(n.getText());}
  private JSONObject node(AccessibilityNodeInfo n)throws Exception {
   JSONObject o=new JSONObject();Rect b=new Rect();n.getBoundsInScreen(b);
-  o.put("class",String.valueOf(n.getClassName()));o.put("text",text(n));o.put("description",String.valueOf(n.getContentDescription()));o.put("stateDescription",String.valueOf(n.getStateDescription()));o.put("enabled",n.isEnabled());o.put("clickable",n.isClickable());o.put("focused",n.isFocused());o.put("selected",n.isSelected());o.put("bounds",b.toShortString());
+  o.put("childCount",n.getChildCount());o.put("parentStateDescription",n.getParent()==null?"null":String.valueOf(n.getParent().getStateDescription()));o.put("class",String.valueOf(n.getClassName()));o.put("text",text(n));o.put("description",String.valueOf(n.getContentDescription()));o.put("stateDescription",String.valueOf(n.getStateDescription()));o.put("enabled",n.isEnabled());o.put("clickable",n.isClickable());o.put("focused",n.isFocused());o.put("selected",n.isSelected());o.put("bounds",b.toShortString());
   AccessibilityNodeInfo.RangeInfo r=n.getRangeInfo();if(r!=null){JSONObject q=new JSONObject();q.put("current",r.getCurrent());q.put("min",r.getMin());q.put("max",r.getMax());o.put("range",q);}return o;
  }
  private ArrayList<AccessibilityNodeInfo> snapshot(String stage)throws Exception {
@@ -49,14 +50,15 @@ public final class NativeProbeInstrumentation extends Instrumentation {
   }
   throw new AssertionError("missing own action "+label);
  }
- private AccessibilityNodeInfo upload(ArrayList<AccessibilityNodeInfo> ns,String state){for(AccessibilityNodeInfo n:ns)if(String.valueOf(n.getStateDescription()).equals(state)&& (text(n).contains("zero-synthetic")||String.valueOf(n.getContentDescription()).contains("zero-synthetic")))return n;return null;}
+ private AccessibilityNodeInfo upload(ArrayList<AccessibilityNodeInfo> ns,String state){for(AccessibilityNodeInfo n:ns)if(String.valueOf(n.getStateDescription()).equals(state)&& find(flatten(n),"zero-synthetic")!=null)return n;return null;}
+ private AccessibilityNodeInfo.RangeInfo rangeWithin(AccessibilityNodeInfo p){if(p==null)return null;for(AccessibilityNodeInfo n:flatten(p))if(n.getRangeInfo()!=null)return n.getRangeInfo();return null;}
  @Override public void onStart(){Bundle result=new Bundle();try{
   String pkg=getTargetContext().getPackageName();Intent intent=new Intent();intent.setClassName(pkg,pkg+".ProbeActivity");intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);intent.putExtra("rtl",Boolean.parseBoolean(args.getString("rtl","false")));intent.putExtra("dark",Boolean.parseBoolean(args.getString("dark","false")));intent.putExtra("scale",Float.parseFloat(args.getString("scale","1")));
   startActivitySync(intent);waitForIdleSync();SystemClock.sleep(400);
   if(pkg.endsWith(".file")){
-   ArrayList<AccessibilityNodeInfo> ns=snapshot("supplied25");AccessibilityNodeInfo p=upload(ns,"Uploading");require(p!=null,"OS upload state associated with exact file");AccessibilityNodeInfo.RangeInfo range=p.getRangeInfo();require(range!=null,"OS determinate range exposed");require(Math.abs(range.getCurrent()-.25f)<.001f&&range.getMin()==0f&&range.getMax()==1f,"OS25percent correct bounds");require(find(ns,"0 B")!=null,"OS known zero text");
-   click("Bytes complete; still uploading");ns=snapshot("bytes100-notacknowledged");p=upload(ns,"Uploading");require(p!=null&&p.getRangeInfo()!=null&&p.getRangeInfo().getCurrent()==1f,"OS100percent remains Uploading");
-   click("Invalid progress");ns=snapshot("invalid-notcomplete");p=upload(ns,"Uploading");require(p!=null,"OS invalid data retains supplied Uploading state");require(p.getRangeInfo()==null||p.getRangeInfo().getCurrent()!=1f,"OS invalid progress not false100");
+   ArrayList<AccessibilityNodeInfo> ns=snapshot("supplied25");AccessibilityNodeInfo p=upload(ns,"Uploading");require(p!=null,"OS upload state associated with exact file");AccessibilityNodeInfo.RangeInfo range=rangeWithin(p);require(range!=null,"OS determinate range exposed");require(Math.abs(range.getCurrent()-.25f)<.001f&&range.getMin()==0f&&range.getMax()==1f,"OS25percent correct bounds");require(find(ns,"0 B")!=null,"OS known zero text");
+   click("Bytes complete; still uploading");ns=snapshot("bytes100-notacknowledged");p=upload(ns,"Uploading");require(p!=null&&rangeWithin(p)!=null&&rangeWithin(p).getCurrent()==1f,"OS100percent remains Uploading");
+   click("Invalid progress");ns=snapshot("invalid-notcomplete");p=upload(ns,"Uploading");require(p!=null,"OS invalid data retains supplied Uploading state");require(rangeWithin(p)==null||rangeWithin(p).getCurrent()!=1f,"OS invalid progress not false100");
   }else{
    ArrayList<AccessibilityNodeInfo> ns=snapshot("suppliedDelivered");require(find(ns,"Delivered — تم التسليم")!=null,"OS supplied delivery words");require(find(ns,"✓✓")==null,"decorative ticks not OS text");
    click("Set Read");ns=snapshot("suppliedRead");require(find(ns,"Read — تمت القراءة")!=null,"OS Read words after controlled update");require(find(ns,"Delivered — تم التسليم")==null,"OS no stale Delivered");
