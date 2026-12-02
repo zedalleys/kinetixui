@@ -13,7 +13,7 @@ public class NativeProbeInstrumentation extends Instrumentation {
  private Bundle args; private int checks=0; private final ArrayList<String> passed=new ArrayList<>();
  @Override public void onCreate(Bundle b){args=b;super.onCreate(b);start();}
  private void check(boolean x,String name){if(!x)throw new AssertionError(name);checks++;passed.add(name);}
- private AccessibilityNodeInfo root(){SystemClock.sleep(150);getUiAutomation().clearCache();AccessibilityNodeInfo r=getUiAutomation().getRootInActiveWindow();if(r==null)throw new AssertionError("OS root exists");return r;}
+ private AccessibilityNodeInfo root(){for(int attempt=0;attempt<20;attempt++){SystemClock.sleep(150);getUiAutomation().clearCache();AccessibilityNodeInfo r=getUiAutomation().getRootInActiveWindow();if(r!=null)return r;}throw new AssertionError("OS root readiness timeout after bounded3s");}
  private String words(AccessibilityNodeInfo n){if(n==null)return "";String s=" "+n.getText()+" "+n.getContentDescription();for(int i=0;i<n.getChildCount();i++)s+=words(n.getChild(i));return s;}
  private AccessibilityNodeInfo match(AccessibilityNodeInfo n,String label,boolean checkbox){if(n==null)return null;if((checkbox?n.isCheckable():n.isClickable())&&words(n).contains(label))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=match(n.getChild(i),label,checkbox);if(a!=null)return a;}return null;}
  private AccessibilityNodeInfo option(String label){AccessibilityNodeInfo n=match(root(),label,true);check(n!=null,"checkable option exists: "+label);return n;}
