@@ -1,5 +1,5 @@
 """Read existing pacquet cache as data; derive standard pnpm JSONL without filtering."""
-import json,hashlib,base64
+import json,hashlib,base64,re
 from pathlib import Path
 class InvalidMetadata(ValueError): pass
 def decode(data):
@@ -40,8 +40,9 @@ def convert(source,dest):
  return {'source':str(source),'sourceSHA256':hashlib.sha256(raw).hexdigest(),'derived':str(dest),'derivedSHA256':hashlib.sha256(out).hexdigest(),'name':meta['name'],'versionsPreserved':len(meta['versions']),'sourceVersionsFiltered':False}
 if __name__=='__main__':
  import sys
- O=Path(sys.argv[1]);plan=json.loads((O/'receipts/cache-seed-plan.json').read_text());root=Path('/Users/ziadfteha/Library/Caches/pnpm');dest=O/'experiments/offline-cache/metadata';results=[];missing=[]
+ O=Path(sys.argv[1]);plan=json.loads(Path(sys.argv[2]).read_text());root=Path('/Users/ziadfteha/Library/Caches/pnpm');dest=O/'experiments/offline-cache/metadata';results=[];missing=[]
  for name in sorted(r['name']for r in plan['requirements']):
+  if not re.fullmatch(r'(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*',name):raise InvalidMetadata('invalid dependency name/path')
   for folder in ['v11/metadata','v11/metadata-full']:
    src=root/folder/'registry.npmjs.org'/(name+'.jsonl');out=dest/folder/'registry.npmjs.org'/(name+'.jsonl')
    if src.exists():results.append(convert(src,out))
