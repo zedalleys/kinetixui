@@ -37,6 +37,10 @@ final class BusinessUITests: XCTestCase {
  func testRTLDarkLargeTextNativeSemantics() {
   let app=launch(["--rtl","--dark","--large"]);let choose=app.buttons["Choose services"];XCTAssertTrue(choose.isHittable)
   XCTAssertLessThanOrEqual(choose.frame.maxX,app.frame.maxX);XCTAssertGreaterThanOrEqual(choose.frame.minX,app.frame.minX)
-  open(app);XCTAssertTrue(app.buttons["Alpha"].isSelected);XCTAssertTrue(app.buttons["خدمة ABC 12"].exists);capture(app,"rtl-dark-accessibility3")
+  open(app);XCTAssertTrue(app.buttons["Alpha"].isSelected);XCTAssertTrue(app.buttons["خدمة ABC 12"].exists)
+  let title=app.buttons["Alpha"].staticTexts["Alpha"]
+  XCTAssertGreaterThan(title.frame.height,20,"Native popover text must inherit accessibility Dynamic Type")
+  XCTAssertGreaterThan(title.frame.midX,app.frame.midX,"Native options must inherit RTL leading alignment")
+  capture(app,"rtl-dark-accessibility3")
  }
 }
