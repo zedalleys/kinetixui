@@ -96,19 +96,19 @@ void main() {
           repeated.add(timer.elapsedMicroseconds);
         }
         expect(t.widget<ListView>(find.byType(ListView)).semanticChildCount, n);
-                  observations.add({
-            'run': run,
-            'isWarmup': run == 0,
-            'initialMicros': initial,
-            'lastJumpMicros': last,
-            'replaceMicros': update,
-            'scrollMicros': repeated,
-            'renderedPopulation': population,
-            'initialBuiltRows': initialBuiltRows,
-            'processRssBefore': before,
-            'processRssAfter': ProcessInfo.currentRss,
-            'processMaxRss': ProcessInfo.maxRss
-          });
+        observations.add({
+          'run': run,
+          'isWarmup': run == 0,
+          'initialMicros': initial,
+          'lastJumpMicros': last,
+          'replaceMicros': update,
+          'scrollMicros': repeated,
+          'renderedPopulation': population,
+          'initialBuiltRows': initialBuiltRows,
+          'processRssBefore': before,
+          'processRssAfter': ProcessInfo.currentRss,
+          'processMaxRss': ProcessInfo.maxRss
+        });
       }
       debugPrint('P11_PERFORMANCE ' +
           jsonEncode({
