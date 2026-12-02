@@ -3,8 +3,9 @@ from pathlib import Path
 import json,copy,xml.etree.ElementTree as ET,sys,uuid,hashlib
 O=Path('/Volumes/ssd-mac/AI/ChatGPT/workspaces/KinetixUI/M6.14-P11-accessibility')
 def validate(v):
- assert v['checks']['expectedPackage'],'wrong application'
- assert v['checks']['noANR'],'system ANR'
+ assert any(n.get('package')==v['target']['package']for n in v['nodes']),'wrong application'
+ labels='\n'.join(n.get('text','')+' '+n.get('content-desc','')for n in v['nodes'])
+ assert not ("isn't responding"in labels or'isn’t responding'in labels),'system ANR'
  assert v['target']['title']in'\n'.join(n.get('text','')+' '+n.get('content-desc','')for n in v['nodes']),'missing title'
  assert all(v['checks'].values()),'missing supplied label'
  ns=v['nodes']
@@ -26,7 +27,7 @@ def main():
   paths=[p for p in O.glob('receipts/application-'+kind+'-*/summary.json')if json.loads(p.read_text())['result']=='PASS'];assert paths,kind+' no legitimate OS capture'
   p=paths[-1];v=json.loads(p.read_text());validate(v);accepted.append({'kind':kind,'capture':str(p.relative_to(O)),'captureSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'APK_SHA256':v['APK_SHA256'],'result':'PASS real OS hierarchy scoped labels/actions/states','ATspeech':'NOT EXECUTED'})
  p=next(O.glob('receipts/application-native-*/summary.json'));original=json.loads(p.read_text());controls=[]
- for name,mutate,reason in [('wrongapp',lambda v:v['checks'].update(expectedPackage=False),'wrong application'),('ANR',lambda v:v['checks'].update(noANR=False),'system ANR'),('name',lambda v:[n.update({'content-desc':''})for n in v['nodes']if n.get('content-desc')=='P11 synthetic native action'],'button name/role/action'),('checked',lambda v:[n.update({'checked':'false'})for n in v['nodes']if n.get('text')=='Synthetic selected state'],'checked value'),('disabled',lambda v:[n.update({'enabled':'true'})for n in v['nodes']if n.get('text')=='UNAVAILABLE SYNTHETIC ACTION'],'disabled state'),('focusorder',lambda v:v['keyboardFocusedNodes'].reverse(),'keyboard order')]:
+ for name,mutate,reason in [('wrongapp',lambda v:[n.update({'package':'wrong.synthetic.package'})for n in v['nodes']],'wrong application'),('ANR',lambda v:v['nodes'].append({'text':"System UI isn't responding"}),'system ANR'),('name',lambda v:[n.update({'content-desc':''})for n in v['nodes']if n.get('content-desc')=='P11 synthetic native action'],'button name/role/action'),('checked',lambda v:[n.update({'checked':'false'})for n in v['nodes']if n.get('text')=='Synthetic selected state'],'checked value'),('disabled',lambda v:[n.update({'enabled':'true'})for n in v['nodes']if n.get('text')=='UNAVAILABLE SYNTHETIC ACTION'],'disabled state'),('focusorder',lambda v:v['keyboardFocusedNodes'].reverse(),'keyboard order')]:
   v=copy.deepcopy(original);mutate(v)
   try:validate(v)
   except AssertionError as e:assert reason in str(e),(name,e);controls.append({'id':name,'intendedFailure':str(e),'result':'PASS input defect detected'})
