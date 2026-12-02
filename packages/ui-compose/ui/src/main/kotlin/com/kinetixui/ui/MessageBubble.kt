@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -26,6 +27,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,6 +54,25 @@ fun KinetixMessageBubble(
     grouped: Boolean = false,
     avatar: (@Composable () -> Unit)? = null,
 ) {
+    // Keep the existing callable signature, including positional/trailing avatar lambdas.
+    KinetixMessageBubble(text, emptyMap(), modifier, variant, timestamp, status, grouped, avatar)
+}
+
+/**
+ * Caller-localized delivery words. Blank/missing entries use the existing enum's English name.
+ * Delivery state remains supplied by the product; neither a tick nor a timestamp infers receipt.
+ */
+@Composable
+fun KinetixMessageBubble(
+    text: String,
+    statusLabels: Map<KinetixMessageStatus, String>,
+    modifier: Modifier = Modifier,
+    variant: KinetixMessageVariant = KinetixMessageVariant.Received,
+    timestamp: String? = null,
+    status: KinetixMessageStatus? = null,
+    grouped: Boolean = false,
+    avatar: (@Composable () -> Unit)? = null,
+) {
     val colors = KinetixColorScheme.current
     val sent = variant == KinetixMessageVariant.Sent
 
@@ -62,7 +83,7 @@ fun KinetixMessageBubble(
         if (!sent && avatar != null) {
             Box(modifier = Modifier.padding(end = dimensionResource(R.dimen.spacing_2))) { avatar() }
         }
-        Column(horizontalAlignment = if (sent) Alignment.End else Alignment.Start) {
+        Column(modifier = Modifier.widthIn(max = 280.dp), horizontalAlignment = if (sent) Alignment.End else Alignment.Start) {
             val shape = RoundedCornerShape(
                 topStart = if (!sent && grouped) 8.dp else 16.dp,
                 topEnd = if (sent && grouped) 8.dp else 16.dp,
@@ -83,10 +104,10 @@ fun KinetixMessageBubble(
                     ),
             )
             if (timestamp != null || (sent && status != null)) {
-                Row(
+                FlowRow(
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     if (timestamp != null) {
                         Text(
@@ -99,6 +120,12 @@ fun KinetixMessageBubble(
                         val tickColor = if (status == KinetixMessageStatus.Read) colors.action else colors.mutedForeground
                         Text(
                             text = if (status == KinetixMessageStatus.Sent) "✓" else "✓✓",
+                            modifier = Modifier.clearAndSetSemantics { },
+                            color = tickColor,
+                            fontSize = dimensionResource(R.dimen.font_size_label_sm).value.sp,
+                        )
+                        Text(
+                            text = statusLabels[status]?.takeIf { it.isNotBlank() } ?: status.name,
                             color = tickColor,
                             fontSize = dimensionResource(R.dimen.font_size_label_sm).value.sp,
                         )

@@ -9,7 +9,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -59,4 +58,32 @@ class P11MessageBubbleTest {
         val statusBounds = rule.onNodeWithText(if (hasRead) "Read" else "✓✓").getUnclippedBoundsInRoot()
         assertTrue("delivery status fits supplied 180dp container: $statusBounds", statusBounds.left >= 0.dp && statusBounds.right <= 180.dp)
     }
+    @Test fun caller_localized_status_words_wrap_and_preserve_exact_body() {
+        val body = "رسالة ABC-123 — synthetic\nSecond line"
+        val label = "تمت القراءة — Supplied delivery context"
+        rule.setContent {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalDensity provides Density(1f, 2f)) {
+                KinetixTheme(darkTheme = true) {
+                    Box(Modifier.width(180.dp)) {
+                        KinetixMessageBubble(text = body, statusLabels = mapOf(KinetixMessageStatus.Read to label), variant = KinetixMessageVariant.Sent, status = KinetixMessageStatus.Read, timestamp = "14:20")
+                    }
+                }
+            }
+        }
+        rule.onNodeWithText(body).assertExists()
+        val labelBounds = rule.onNodeWithText(label).getUnclippedBoundsInRoot()
+        assertTrue("localized delivery words fit: $labelBounds", labelBounds.left >= 0.dp && labelBounds.right <= 180.dp)
+    }
+
+    @Test fun legacy_trailing_avatar_lambda_and_received_state_stay_compatible() {
+        rule.setContent { KinetixTheme(darkTheme = false) {
+            KinetixMessageBubble("Received synthetic", status = KinetixMessageStatus.Read) {
+                androidx.compose.material3.Text("Synthetic avatar")
+            }
+        } }
+        rule.onNodeWithText("Synthetic avatar").assertExists()
+        rule.onNodeWithText("Received synthetic").assertExists()
+        rule.onNodeWithText("Read").assertDoesNotExist()
+    }
+
 }
