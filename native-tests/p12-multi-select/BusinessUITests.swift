@@ -12,6 +12,7 @@ final class BusinessUITests: XCTestCase {
  func testRemovalIsIndependentAndAccepted() {
   let app=launch();let remove=app.buttons["Remove Alpha"]
   XCTAssertTrue(remove.exists,"Chip removal must remain a separate native accessible action")
+  guard remove.exists else { return } // Preserve the intended failure without cascading query/setup errors.
   XCTAssertGreaterThanOrEqual(remove.frame.width,44);XCTAssertGreaterThanOrEqual(remove.frame.height,44)
   remove.tap();XCTAssertEqual(app.staticTexts["accepted"].label,"Accepted: ")
   XCTAssertTrue(app.buttons["Choose services"].isHittable,"Empty collection retains a meaningful native selection action")
