@@ -1,6 +1,9 @@
 package com.kinetixui.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.state.ToggleableState
@@ -42,4 +45,14 @@ class P12MultiSelectTest {
         rule.onNodeWithText("Alpha service").assertIsOn()
         rule.onNodeWithText("Beta service").assertIsOff()
     }
+    @Test fun option_focus_follows_identity_during_parent_reorder() {
+        val supplied = mutableStateOf(options)
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixMultiSelect(supplied.value, emptySet(), {}, placeholder = "Pick services") } }
+        rule.onNodeWithText("Pick services").performClick()
+        rule.onNodeWithText("Beta service").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+        rule.onNodeWithText("Beta service").assertIsFocused()
+        rule.runOnIdle { supplied.value = supplied.value.reversed() }
+        rule.onNodeWithText("Beta service").assertIsFocused()
+    }
+
 }
