@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.performSemanticsAction
@@ -111,6 +112,16 @@ class P12MultiSelectTest {
         rule.onNodeWithText("Alpha service").performKeyInput { pressKey(Key.Spacebar) }
         rule.runOnIdle { assertEquals(setOf("alpha-id"), intent) }
         rule.onNodeWithText("Alpha service").assertIsOff().assertIsFocused()
+    }
+
+    @Test fun popup_retains_supplied_rtl_and_font_scale_context() {
+        rule.setContent { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalDensity provides Density(1f,2f)) {
+            KinetixTheme(darkTheme = true) { KinetixMultiSelect(options, emptySet(), {}, placeholder = "Pick services") }
+        } }
+        rule.onNodeWithText("Pick services").performClick()
+        val layouts = mutableListOf<TextLayoutResult>()
+        rule.onNodeWithText("Alpha service").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        rule.runOnIdle { assertEquals(1, layouts.size); assertEquals(2f, layouts.single().layoutInput.density.fontScale); assertEquals(LayoutDirection.Rtl, layouts.single().layoutInput.layoutDirection) }
     }
 
 }
