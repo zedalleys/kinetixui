@@ -14,6 +14,7 @@ struct FileFixture: View {
    Text("Removed intent: \(removed)").accessibilityIdentifier("remove-intent")
    Toggle("Accept removal",isOn:$accepts)
    Button("Reverse records"){files.reverse()}
+   Button("Rebuild records"){files=files.map{KinetixFileItem(id:$0.id,name:$0.name,status:$0.status,detail:$0.detail)}}
    Button("Add unrelated"){files.append(KinetixFileItem(name:"other.txt",detail:"Record C"))}
    TextField("External field",text:.constant("Synthetic value"))
   }.padding() }
