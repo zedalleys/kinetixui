@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import java.io.FileOutputStream;
 import android.graphics.Bitmap;
+import android.graphics.Rect;
 import org.json.JSONObject;
 public class NativeProbeInstrumentation extends Instrumentation {
  private Bundle args; private int checks=0; private final ArrayList<String> passed=new ArrayList<>();
@@ -16,6 +17,7 @@ public class NativeProbeInstrumentation extends Instrumentation {
  private AccessibilityNodeInfo root(){for(int attempt=0;attempt<20;attempt++){SystemClock.sleep(150);getUiAutomation().clearCache();AccessibilityNodeInfo r=getUiAutomation().getRootInActiveWindow();if(r!=null)return r;}throw new AssertionError("OS root readiness timeout after bounded3s");}
  private String words(AccessibilityNodeInfo n){if(n==null)return "";String s=" "+n.getText()+" "+n.getContentDescription();for(int i=0;i<n.getChildCount();i++)s+=words(n.getChild(i));return s;}
  private AccessibilityNodeInfo match(AccessibilityNodeInfo n,String label,boolean checkbox){if(n==null)return null;if((checkbox?n.isCheckable():n.isClickable())&&words(n).contains(label))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=match(n.getChild(i),label,checkbox);if(a!=null)return a;}return null;}
+ private AccessibilityNodeInfo textNode(AccessibilityNodeInfo n,String label){if(n==null)return null;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo c=textNode(n.getChild(i),label);if(c!=null)return c;}return n.getText()!=null&&n.getText().toString().contains(label)?n:null;}
  private AccessibilityNodeInfo option(String label){AccessibilityNodeInfo n=null;for(int attempt=0;attempt<20;attempt++){n=match(root(),label,true);if(n!=null)break;}check(n!=null,"checkable option exists: "+label);return n;}
  @Override public void onStart(){JSONObject out=new JSONObject();try{
  Intent i=new Intent(getTargetContext(),ProbeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -28,6 +30,8 @@ public class NativeProbeInstrumentation extends Instrumentation {
  runOnMainSync(()->a.setReverse(true));check(option("Alpha service").isChecked(),"parent reorder retains alpha checked");check(!option("Beta service").isChecked(),"parent reorder retains beta unchecked");
  runOnMainSync(()->a.setSelected(java.util.Collections.singleton("beta-id")));check(!option("Alpha service").isChecked(),"external replacement clears alpha");check(option("Beta service").isChecked(),"external replacement checks beta");
  check(!words(root()).contains("✓"),"decorative tick absent OS text");
+ AccessibilityNodeInfo textNode=textNode(option("Alpha service"),"Alpha service");check(textNode!=null,"rendered option text geometry exists");Rect bounds=new Rect();textNode.getBoundsInScreen(bounds);float suppliedScale=Float.parseFloat(args.getString("scale","1"));float density=getTargetContext().getResources().getDisplayMetrics().density;float minimumHeight=14f*suppliedScale*density*0.75f;check(bounds.height()>=minimumHeight,"option text height honors supplied scale: "+bounds.height()+">="+minimumHeight);out.put("renderedOptionTextBounds",bounds.flattenToString());out.put("displayDensity",density);out.put("suppliedScale",suppliedScale);out.put("minimumMeasuredTextHeight",minimumHeight);
+
  Bitmap b=getUiAutomation().takeScreenshot();check(b!=null,"own fixture screenshot");try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/native.png")){b.compress(Bitmap.CompressFormat.PNG,100,f);}b.recycle();
  out.put("result","PASS");out.put("assertions",checks);out.put("passed",new org.json.JSONArray(passed));out.put("actualOSAccessibilityNodeInfo",true);out.put("ATspeech",false);out.put("fixtureParentUpdatesNotBackendAuthority",true);Bundle done=new Bundle();done.putString("result",out.toString());finish(0,done);
  }catch(Throwable t){try{AccessibilityNodeInfo failedRoot=getUiAutomation().getRootInActiveWindow();out.put("failureTreeText",words(failedRoot));Bitmap image=getUiAutomation().takeScreenshot();if(image!=null){try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/native.png")){image.compress(Bitmap.CompressFormat.PNG,100,f);}image.recycle();}}catch(Throwable ignored){}try{out.put("result","FAIL");out.put("assertionsBeforeFailure",checks);out.put("failure",t.toString());out.put("passed",new org.json.JSONArray(passed));}catch(Exception ignored){}Bundle fail=new Bundle();fail.putString("result",out.toString());finish(1,fail);}}
