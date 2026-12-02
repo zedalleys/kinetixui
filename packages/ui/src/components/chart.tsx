@@ -273,6 +273,20 @@ export type CategoryAxisPlan = {
   /** How many labels this plan paints, the first and the last among them. */
   shown: number;
   /**
+   * Which end of a too-long label survives truncation.
+   *
+   * MEASURED (M5.53-E2 A2): with `truncateTickLabel`'s default — keep the start —
+   * 114 of the 240 matrix cells painted labels that were legible and
+   * INDISTINGUISHABLE: three ticks all reading "Northern…", or "Unb…" twice.
+   * Every one of the four text label sets was affected, because a category name
+   * carries what tells it apart at the END ("… zone 1 AM", "… batch 12").
+   *
+   * So the side is chosen by measurement, not by default: keep the start, which
+   * is the more readable of the two, unless keeping the end yields more distinct
+   * painted strings. A set that differs at the front therefore keeps its front.
+   */
+  keep: "start" | "end";
+  /**
    * For a vertical axis: the gutter width to ask Recharts for, in CSS pixels,
    * or `null` to leave its 60px default alone. That gutter is the only room a
    * left axis's labels have across it, and 60px holds barely four graphemes at
@@ -316,6 +330,38 @@ export function plannedTickIndices(count: number, step: number): number[] {
 }
 
 /** The tightest spacing a set of labelled indices actually has, in ticks. */
+/**
+ * Which end of the painted labels to keep, decided by how many distinct strings
+ * each side produces at this cap. Ties and a tie at zero both go to the start,
+ * which is what reads better when neither side disambiguates.
+ */
+function keepSide(labels: readonly string[], cap: number): "start" | "end" {
+  const distinct = (keep: "start" | "end") =>
+    new Set(labels.map((l) => truncateTickLabel(cap, { keep })(l))).size;
+  return distinct("end") > distinct("start") ? "end" : "start";
+}
+
+/**
+ * The shortest cap at which the labels are still told apart, with the better
+ * side kept — or their full length when no cap manages it.
+ *
+ * MEASURED (M5.53-E2 A3): a left axis at 200% text was granted room for the
+ * four-grapheme floor and painted "…AM" four times, because the last three
+ * graphemes of "Northern irrigation zone 1 AM" are shared by every label. Four
+ * identical labels are legible and say nothing, so the gutter is sized to the
+ * shortest label that DISTINGUISHES rather than to the bare floor. The share
+ * cap still binds: this asks, it does not take.
+ */
+function distinguishingCap(labels: readonly string[]): number {
+  const longest = Math.max(0, ...labels.map((l) => graphemes(l).length));
+  const unique = new Set(labels).size;
+  for (let c = MIN_TRUNCATED_GRAPHEMES; c < longest; c += 1) {
+    const keep = keepSide(labels, c);
+    if (new Set(labels.map((l) => truncateTickLabel(c, { keep })(l))).size === unique) return c;
+  }
+  return longest;
+}
+
 function minimumGap(indices: readonly number[]): number {
   if (indices.length < 2) return Number.POSITIVE_INFINITY;
   let min = Number.POSITIVE_INFINITY;
@@ -432,10 +478,13 @@ export function planCategoryAxis({
   // default the request is the same number before and after it is granted, so
   // one pass is a fixed point.
   const widestFull = n === 0 ? 0 : Math.max(...labels.map((_, i) => widthOf(text(i))));
-  const widestFloor =
+  const strings = labels.map((_, i) => text(i));
+  const distinguishing = n === 0 ? MIN_TRUNCATED_GRAPHEMES : Math.max(MIN_TRUNCATED_GRAPHEMES, distinguishingCap(strings));
+  const keepForGutter = n === 0 ? "start" : keepSide(strings, distinguishing);
+  const widestDistinguishing =
     n === 0
       ? 0
-      : Math.max(...labels.map((_, i) => widthOf(truncateTickLabel(MIN_TRUNCATED_GRAPHEMES)(text(i)))));
+      : Math.max(...strings.map((l) => widthOf(truncateTickLabel(distinguishing, { keep: keepForGutter })(l))));
   const defaultCross = RECHARTS_DEFAULT_AXIS_WIDTH - CROSS_MARGIN;
   const haveCross = (crossBudget ?? 0) > 0 ? crossBudget! : defaultCross;
   // ONE PIXEL OF SLACK. The need is measured on a canvas and the label is
@@ -446,7 +495,10 @@ export function planCategoryAxis({
   // the same four.
   const requestCross = Math.max(
     defaultCross,
-    Math.min(Math.ceil(numeric ? widestFull : widestFloor) + 1, Math.max(0, (crossLimit ?? 0) - CROSS_MARGIN)),
+    Math.min(
+      Math.ceil(numeric ? widestFull : widestDistinguishing) + 1,
+      Math.max(0, (crossLimit ?? 0) - CROSS_MARGIN),
+    ),
   );
   // The granted gutter measures back as exactly `requestCross` of usable room,
   // which is what makes this condition a fixed point rather than a limit cycle:
@@ -476,6 +528,7 @@ export function planCategoryAxis({
     shown: n,
     orientation,
     crossWidth,
+    keep: "start",
   };
   if (n === 0 || !(width > 0) || !(fontSize > 0)) return verbatim;
 
@@ -528,7 +581,8 @@ export function planCategoryAxis({
   if (fitsAt(1)) {
     const cap = crossCap(plannedTickIndices(n, 1));
     if (cap === null || numeric) return verbatim;
-    return { rung: 4, step: 1, maxGraphemes: cap, lines: 1, shown: n, orientation, crossWidth };
+    return { rung: 4, step: 1, maxGraphemes: cap, lines: 1, shown: n, orientation, crossWidth,
+      keep: keepSide(plannedTickIndices(n, 1).map((i) => text(i)), cap) };
   }
 
   // Rung 2. Label fewer ticks. Climb until it fits or the floor stops it; the
@@ -539,15 +593,17 @@ export function planCategoryAxis({
   const shown = shownIdx.length;
   if (fitsAt(step)) {
     const cap = crossCap(shownIdx);
-    if (cap === null || numeric) return { rung: 2, step, maxGraphemes: null, lines: 1, shown, orientation, crossWidth };
-    return { rung: 4, step, maxGraphemes: cap, lines: 1, shown, orientation, crossWidth };
+    if (cap === null || numeric)
+      return { rung: 2, step, maxGraphemes: null, lines: 1, shown, orientation, crossWidth, keep: "start" };
+    return { rung: 4, step, maxGraphemes: cap, lines: 1, shown, orientation, crossWidth,
+      keep: keepSide(shownIdx.map((i) => text(i)), cap) };
   }
 
   // A number is never wrapped or cut. Thin the axis as far as the floor allows
   // and stop: fewer whole numbers beat more fictional ones.
   if (numeric) {
     const idx = plannedTickIndices(n, coarsest);
-    return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: idx.length, orientation, crossWidth };
+    return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: idx.length, orientation, crossWidth, keep: "start" };
   }
 
   const budget = spaceAt(shownIdx) / adjacencyFactor(shown);
@@ -560,17 +616,29 @@ export function planCategoryAxis({
   // dimension that is short, so rung 3 is skipped there.
   if (orientation === "horizontal" && shownLabels.every((l) => wrapLabel(l).length === 2)) {
     const widestWrapped = Math.max(...shownLabels.map((l) => Math.max(...wrapLabel(l).map(widthOf))));
-    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown, orientation, crossWidth };
+    if (widestWrapped <= budget)
+      return { rung: 3, step, maxGraphemes: null, lines: 2, shown, orientation, crossWidth, keep: "start" };
   }
 
   // Rung 4. Truncate, by grapheme, to the largest cap every painted label fits
   // inside. The cap is found by shortening rather than by dividing, so it holds
   // for real text metrics and not only for the estimate.
   let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
-  const trunc = (l: string, c: number) => truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, c))(l);
   const roomAcross = orientation === "vertical" && roomVertical > 0 ? Math.min(budget, roomVertical) : budget;
-  while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, cap)) > roomAcross)) cap -= 1;
-  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown, orientation, crossWidth };
+  // The cap is found by shortening rather than by dividing, so it holds for real
+  // text metrics and not only for the estimate — and it is fitted with the side
+  // that will actually be PAINTED, because the same number of graphemes taken
+  // from the other end is a different set of glyphs and a different width.
+  const fit = (keep: "start" | "end") => {
+    let c = cap;
+    const trunc = (l: string, n: number) =>
+      truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, n), { keep })(l);
+    while (c > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, c)) > roomAcross)) c -= 1;
+    return Math.max(MIN_TRUNCATED_GRAPHEMES, c);
+  };
+  const keep = keepSide(shownLabels, fit("start"));
+  const finalCap = fit(keep);
+  return { rung: 4, step, maxGraphemes: finalCap, lines: 1, shown, orientation, crossWidth, keep };
 }
 
 /**
@@ -635,7 +703,7 @@ function adaptiveTickFormatter(plan: CategoryAxisPlan, count: number): (value: u
     if (!labelled.has(index)) return "";
     const text = value === null || value === undefined ? "" : String(value);
     if (plan.maxGraphemes === null) return text;
-    return truncateTickLabel(plan.maxGraphemes)(text);
+    return truncateTickLabel(plan.maxGraphemes, { keep: plan.keep })(text);
   };
 }
 

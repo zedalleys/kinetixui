@@ -38,7 +38,7 @@
  * as an argument, which is exactly why it is testable here.
  */
 import { describe, it, expect } from "vitest";
-import { planCategoryAxis, plannedTickIndices } from "./components/chart";
+import { planCategoryAxis, plannedTickIndices, truncateTickLabel } from "./components/chart";
 
 /** A deterministic stand-in for text metrics: every character is 10px wide. */
 const measure = (text: string) => text.length * 10;
@@ -86,6 +86,7 @@ describe("the ladder picks the highest rung that fits", () => {
       shown: 6,
       orientation: "horizontal",
       crossWidth: null,
+      keep: "start",
     });
   });
 
@@ -238,6 +239,32 @@ describe("a vertical category axis, which is a horizontal bar chart", () => {
     });
     expect(plan.crossWidth).toBeNull();
     expect(plan.rung).toBe(1);
+  });
+
+  // M5.53-E2 A2: the side that survives truncation is chosen by MEASUREMENT.
+  // With the library default — keep the start — 114 of 240 matrix cells painted
+  // labels that were legible and indistinguishable ("Northern…" three times).
+  it("keeps the end when that is what tells the labels apart", () => {
+    const plan = planCategoryAxis({
+      width: 300,
+      labels: tall, // "Northern irrigation zone 1..12": identical for 26 graphemes
+      fontSize: 12,
+      numeric: false,
+      measure,
+    });
+    expect(plan.rung).toBe(4);
+    expect(plan.keep).toBe("end");
+    const painted = plannedTickIndices(tall.length, plan.step).map((i) =>
+      truncateTickLabel(plan.maxGraphemes!, { keep: plan.keep })(tall[i]!),
+    );
+    expect(new Set(painted).size).toBe(painted.length);
+  });
+
+  it("keeps the start where the labels differ at the front", () => {
+    const front = Array.from({ length: 12 }, (_, i) => `${i + 1} northern irrigation zone`);
+    const plan = planCategoryAxis({ width: 300, labels: front, fontSize: 12, numeric: false, measure });
+    expect(plan.rung).toBe(4);
+    expect(plan.keep).toBe("start");
   });
 
   it("never claims more than its share, and leaves the label over its gutter", () => {
