@@ -16,14 +16,19 @@ const exportable = (brief = "a commerce storefront shop", options = {}) =>
 describe("the exportable surface is derived, not declared", () => {
   it("is exactly the Studio registry's adapters", () => {
     expect(EXPORTABLE_REFS).toEqual(Object.keys(ADAPTERS).sort());
-    expect(EXPORTABLE_COMPONENTS).toEqual(["Badge", "Button", "Card", "Input", "Tabs"]);
+    // M5.53 Track B added six. The list is still written out rather than computed from ADAPTERS,
+    // because the point of this assertion is to notice a change in the surface, and an assertion
+    // that derives the expectation from the thing it checks notices nothing.
+    expect(EXPORTABLE_COMPONENTS).toEqual([
+      "Alert", "Avatar", "Badge", "Button", "Card", "DescriptionList", "Input", "Metric", "Progress", "Switch", "Tabs",
+    ]);
   });
 
   it("is a small fraction of the catalogue, which is the fact the diagnostics exist to carry", async () => {
     const { loadRegistries, catalogue } = await import("../../../../../scripts/create-engines/contracts.mjs");
     const cat = catalogue(loadRegistries());
     expect(cat.components.length).toBeGreaterThan(100);
-    expect(EXPORTABLE_COMPONENTS.length).toBe(5);
+    expect(EXPORTABLE_COMPONENTS.length).toBe(11);
     expect(cat.blocks.length).toBe(22);
   });
 });
@@ -50,7 +55,7 @@ describe("a document the exporter cannot express is refused with reasons", () =>
     expect(outcome.status).toBe("refused");
     if (outcome.status !== "refused") return;
     expect(outcome.diagnostics[0].code).toBe("unsupported-component");
-    expect(outcome.diagnostics[0].message).toContain("Badge, Button, Card, Input, Tabs");
+    expect(outcome.diagnostics[0].message).toContain("Alert, Avatar, Badge, Button, Card, DescriptionList, Input, Metric, Progress, Switch, Tabs");
   });
 
   it("refuses a node kind it does not render", () => {

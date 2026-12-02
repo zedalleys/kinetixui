@@ -5,12 +5,19 @@
  * export`) at head `2e93a02d2dc9fac8bd379d0fd6de915caba9e92e`, path
  * `apps/web/src/lib/create-studio/export.ts`, blob `54c2916296f9dfad055499227bec4f561fcb8b3b`.
  *
- * Exactly two lines differ from that blob: `./model` becomes `../../create-studio/model` and
- * `./registry` becomes `../../create-studio/registry`. The third relative import, `./presentation`,
- * is unchanged, because the recovered helper sits beside this file. Nothing else — no logic,
- * no formatting, no renaming — because the point of recovering an implementation is that it stays
- * the implementation that was reviewed, and a "small improvement" made in passing is how a
- * recovered candidate quietly becomes a competing one.
+ * FOUR lines differ from that blob, and no others:
+ *   1. `./model` becomes `../../create-studio/model`.
+ *   2. `./registry` becomes `../../create-studio/registry`.
+ *      (The third relative import, `./presentation`, is unchanged: the recovered helper sits beside
+ *      this file.)
+ *   3. One added import of `../emitters`.
+ *   4. The `default:` case consults that table before throwing.
+ *
+ * Deltas 3 and 4 are M5.53 Track B's extension point, and they are the whole of its presence here.
+ * Six further component emitters belong to this milestone, not to #575, so they are written in
+ * `emitters.ts` and reached through one lookup — rather than written into reviewed code, which is
+ * how a recovered candidate quietly becomes a competing one. The switch's own eight cases, the
+ * escaping, the page and theme assembly and the readme are untouched.
  *
  * It lives here rather than at its original path so that integrating #575 cannot conflict with it.
  * #575 owns `create-studio/export.ts`; this directory is new and #575 touches nothing in it.
@@ -20,6 +27,7 @@ import { resolveCreateTheme, exportCss } from "@kinetixui/create-theme";
 import { assertDocument, type Document, type Node } from "../../create-studio/model";
 import { adapterFor } from "../../create-studio/registry";
 import { nodeStyle } from "./presentation";
+import { EMITTERS } from "../emitters";
 export type ReactExport = { source: string; theme: string; readme: string };
 const expression = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 export function exportReact(doc: Document): ReactExport {
@@ -40,7 +48,11 @@ export function exportReact(doc: Document): ReactExport {
       case "component:Input": requireImports("Input", "Label"); return `<div ${style}><Label htmlFor={${expression(node.id)}}>{${expression(p.label)}}</Label><Input id={${expression(node.id)}} placeholder={${expression(p.placeholder)}} disabled={${expression(p.disabled)}} /></div>`;
       case "component:Card": requireImports("Card", "CardHeader", "CardTitle", "CardDescription", "CardContent"); return `<Card ${style}><CardHeader><CardTitle>{${expression(p.title)}}</CardTitle><CardDescription>{${expression(p.description)}}</CardDescription></CardHeader><CardContent>${children}</CardContent></Card>`;
       case "component:Tabs": requireImports("Tabs", "TabsList", "TabsTrigger", "TabsContent"); return `<Tabs defaultValue="first" ${style}><TabsList aria-label="Content views"><TabsTrigger value="first">{${expression(p.firstLabel)}}</TabsTrigger><TabsTrigger value="second">{${expression(p.secondLabel)}}</TabsTrigger></TabsList><TabsContent value="first">{${expression(p.firstContent)}}</TabsContent><TabsContent value="second">{${expression(p.secondContent)}}</TabsContent></Tabs>`;
-      default: throw new Error(`Cannot export ${node.id}: unsupported ${node.ref}`);
+      default: {
+        const emit = EMITTERS[node.ref!];
+        if (emit) return emit({ props: p, style, children, nodeId: node.id, expression, requireImports });
+        throw new Error(`Cannot export ${node.id}: unsupported ${node.ref}`);
+      }
     }
   };
   const render = (node: Node): string => node.kind === "slot" ? renderContent(node) : `<div style={{minWidth:0}}><div>${renderContent(node)}</div></div>`;

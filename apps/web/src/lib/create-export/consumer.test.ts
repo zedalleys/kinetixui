@@ -17,70 +17,15 @@
  * they are the consumer's toolchain and not the thing under test.
  */
 import { beforeAll, expect, it, describe } from "vitest";
-import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { createServer } from "node:http";
-import { extname } from "node:path";
 import { buildBlueprint } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { check } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
 import { exportToReact } from "./adapter";
 import { exportableProvider } from "./provider";
-
-const require = createRequire(import.meta.url);
-const ROOT = resolve(process.cwd(), "../..");
-const PACKAGES = ["tokens", "ui"] as const;
-
-/** Pack both packages once and reuse the tarballs; packing is the slow part, not the install. */
-function packArtifacts(into: string): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const name of PACKAGES) {
-    const printed = execFileSync("npm", ["pack", "--ignore-scripts", "--pack-destination", into], {
-      cwd: join(ROOT, "packages", name),
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    const file = printed.trim().split("\n").filter((l) => l.endsWith(".tgz")).pop();
-    if (!file) throw new Error(`npm pack printed no tarball for ${name}: ${printed}`);
-    out[name] = join(into, file);
-  }
-  return out;
-}
-
-function installPacked(consumer: string, tarballs: Record<string, string>) {
-  for (const name of PACKAGES) {
-    const target = join(consumer, "node_modules/@kinetixui", name);
-    mkdirSync(target, { recursive: true });
-    // `--strip-components=1` drops the tarball's own `package/` wrapper: what lands is exactly the
-    // published file set, nothing more. An unpublished file is therefore absent, which is the point.
-    execFileSync("tar", ["-xzf", tarballs[name], "-C", target, "--strip-components=1"], { stdio: "pipe" });
-    // The tarball carries the package's FILES, not its dependency tree. `npm install` would nest
-    // the declared dependencies under it; here they come from the workspace's own installed tree,
-    // which is the same set at the same versions. Without this the package's type declarations
-    // reference @radix-ui types that cannot resolve, and `skipLibCheck` turns that into silently
-    // weakened props rather than an error — the first run of this test "found" a Tabs defect that
-    // was really an unresolved `typeof TabsPrimitive.List`.
-    const deps = join(ROOT, "packages", name, "node_modules");
-    if (existsSync(deps)) {
-      try { symlinkSync(deps, join(target, "node_modules")); }
-      catch (error) { if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error; }
-    }
-  }
-}
-
-function linkToolchain(consumer: string) {
-  mkdirSync(join(consumer, "node_modules/@types"), { recursive: true });
-  for (const name of ["react", "react-dom", "@types/react", "@types/react-dom"]) {
-    try {
-      symlinkSync(dirname(require.resolve(`${name}/package.json`)), join(consumer, "node_modules", name));
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
-    }
-  }
-}
+import { bundle, installPacked, linkToolchain, packArtifacts, PACKAGES, serve, typecheck } from "./consumer-harness";
 
 type Built = { consumer: string; source: string; theme: string; doc: Record<string, unknown> };
 
@@ -122,54 +67,6 @@ export function visibleStrings(doc: Record<string, unknown>): string[] {
   };
   for (const page of (doc.pages as { root?: Record<string, unknown> }[]) ?? []) if (page.root) walk(page.root);
   return [...found];
-}
-
-const typecheck = (consumer: string) =>
-  execFileSync(process.execPath, [require.resolve("typescript/bin/tsc"), "--project", join(consumer, "tsconfig.json")], { stdio: "pipe", encoding: "utf8" });
-
-async function bundle(consumer: string, pages: number) {
-  // Every screen is mounted, not just the first. The exporter emits `Screen1…ScreenN` and leaves
-  // routing to the consumer; a harness that renders only `Screen1` silently stops verifying every
-  // node on every later page — which is exactly how the Input on page 2 went unchecked at first.
-  const names = Array.from({ length: pages }, (_, i) => `Screen${i + 1}`);
-  writeFileSync(join(consumer, "main.tsx"),
-    `import React from "react";\nimport { createRoot } from "react-dom/client";\nimport { ${names.join(", ")} } from "./design";\nimport "@kinetixui/tokens/css";\nimport "@kinetixui/tokens/css/extras";\ncreateRoot(document.getElementById("root")!).render(<>${names.map((n) => `<${n} />`).join("")}</>);\n`);
-  const viteRequire = createRequire(require.resolve("vite/package.json"));
-  const esbuild = viteRequire("esbuild") as { build: (options: object) => Promise<unknown> };
-  await esbuild.build({
-    entryPoints: [join(consumer, "main.tsx")],
-    bundle: true,
-    outfile: join(consumer, "bundle.js"),
-    platform: "browser",
-    format: "esm",
-    jsx: "automatic",
-    loader: { ".css": "css" },
-    define: { "process.env.NODE_ENV": '"production"' },
-  });
-  writeFileSync(join(consumer, "index.html"),
-    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Generated KinetixUI application</title><link rel="stylesheet" href="bundle.css"></head><body><main id="root" style="padding:24px"></main><script type="module" src="bundle.js"></script></body></html>');
-}
-
-/**
- * A one-file static server. An ES module loaded from `file://` is blocked by CORS — "only supported
- * for protocol schemes: chrome, data, http, https" — so a `file://` render proves nothing about a
- * bundle. Serving over http is what makes the render a render.
- */
-async function serve(directory: string) {
-  const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json" };
-  const server = createServer((request, response) => {
-    const file = join(directory, (request.url ?? "/") === "/" ? "index.html" : decodeURIComponent((request.url ?? "/").split("?")[0]));
-    try {
-      const body = readFileSync(file);
-      response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
-      response.end(body);
-    } catch {
-      response.writeHead(404).end("not found");
-    }
-  });
-  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
-  const port = (server.address() as { port: number }).port;
-  return { origin: `http://127.0.0.1:${port}`, close: () => new Promise<void>((resolve) => server.close(() => resolve())) };
 }
 
 let tarballs: Record<string, string>;
