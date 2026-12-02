@@ -75,9 +75,12 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
     final trimmed = _query.trim();
     final canCreate = widget.creatable &&
         trimmed.isNotEmpty &&
-        !widget.options.any((o) => o.label.toLowerCase() == trimmed.toLowerCase());
+        !widget.options
+            .any((o) => o.label.toLowerCase() == trimmed.toLowerCase());
     final visibleOptions = widget.creatable
-        ? widget.options.where((o) => o.label.toLowerCase().contains(trimmed.toLowerCase())).toList()
+        ? widget.options
+            .where((o) => o.label.toLowerCase().contains(trimmed.toLowerCase()))
+            .toList()
         : widget.options;
 
     return KinetixPopover(
@@ -98,9 +101,12 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (widget.selected.isEmpty)
-                Text(widget.placeholder, style: AppText.bodySm.copyWith(color: c.mutedForeground)),
+                Text(widget.placeholder,
+                    style: AppText.bodySm.copyWith(color: c.mutedForeground)),
               for (final value in widget.selected)
-                KinetixTag(_labelFor(value), variant: KinetixTagVariant.secondary, onRemove: () => _toggle(value)),
+                KinetixTag(_labelFor(value),
+                    variant: KinetixTagVariant.secondary,
+                    onRemove: () => _toggle(value)),
             ],
           ),
         ),
@@ -133,13 +139,18 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
                                 setState(() => _query = '');
                               },
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 8),
-                                child: Text('Create "$trimmed"', style: AppText.bodySm.copyWith(color: c.foreground)),
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 8),
+                                child: Text('Create "$trimmed"',
+                                    style: AppText.bodySm
+                                        .copyWith(color: c.foreground)),
                               ),
                             )
                           : Padding(
                               padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Text('No results.', style: AppText.bodySm.copyWith(color: c.mutedForeground)),
+                              child: Text('No results.',
+                                  style: AppText.bodySm
+                                      .copyWith(color: c.mutedForeground)),
                             ),
                     for (final option in visibleOptions)
                       TextButton(
@@ -159,13 +170,17 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
                               SizedBox(
                                 width: 16,
                                 child: Text(
-                                  widget.selected.contains(option.value) ? '✓' : '',
+                                  widget.selected.contains(option.value)
+                                      ? '✓'
+                                      : '',
                                   style: TextStyle(color: c.action),
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Flexible(child: Text(option.label,
-                                style: AppText.bodySm.copyWith(color: c.foreground))),
+                              Flexible(
+                                  child: Text(option.label,
+                                      style: AppText.bodySm
+                                          .copyWith(color: c.foreground))),
                             ],
                           ),
                         ),
