@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter/rendering.dart' show RenderAnimatedSize;
 
 import 'kinetix_disclosure_motion.dart';
 
@@ -18,14 +19,22 @@ class KinetixCollapsible extends StatefulWidget {
 }
 
 class _KinetixCollapsibleState extends State<KinetixCollapsible> {
+  final _sizeKey = GlobalKey();
   bool _reduce = false;
   bool _suppressUntilEnd = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final wasReduced = _reduce;
     _reduce = KinetixDisclosureMotion.reduceMotionOf(context);
-    if (_reduce) _suppressUntilEnd = true;
+    if (_reduce) {
+      _suppressUntilEnd = true;
+    } else if (wasReduced) {
+      final rendered = _sizeKey.currentContext?.findRenderObject();
+      _suppressUntilEnd =
+          rendered is RenderAnimatedSize && rendered.isAnimating;
+    }
   }
 
   @override
@@ -42,6 +51,7 @@ class _KinetixCollapsibleState extends State<KinetixCollapsible> {
     // Suppress its evaluated curve too, without remounting focused child state.
     // Hold suppression until settlement/new intent, so re-enabling cannot rebound.
     return AnimatedSize(
+      key: _sizeKey,
       duration: KinetixDisclosureMotion.durationOf(context),
       curve: _suppressUntilEnd
           ? const Threshold(0)
