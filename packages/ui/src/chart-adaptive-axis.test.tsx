@@ -78,7 +78,15 @@ describe("plannedTickIndices", () => {
 describe("the ladder picks the highest rung that fits", () => {
   it("rung 1: leaves every label alone when there is room", () => {
     const plan = planCategoryAxis({ width: 1200, labels: labels(6, 3), fontSize: 12, numeric: false, measure });
-    expect(plan).toEqual({ rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: 6, orientation: "horizontal" });
+    expect(plan).toEqual({
+      rung: 1,
+      step: 1,
+      maxGraphemes: null,
+      lines: 1,
+      shown: 6,
+      orientation: "horizontal",
+      crossWidth: null,
+    });
   });
 
   it("rung 2: labels fewer ticks before it touches a single character", () => {
@@ -193,6 +201,107 @@ describe("a vertical category axis, which is a horizontal bar chart", () => {
       });
       expect(plan.lines, `at ${width}px`).toBe(1);
       expect(plan.rung, `at ${width}px`).not.toBe(3);
+    }
+  });
+
+  // MEASURED (M5.53 E2): the last 12 failing cells of the 240-case matrix were
+  // all here. Recharts' default left gutter is 60px, of which 52px is usable,
+  // and at 200% text a seven-digit number needs 98px while four graphemes of an
+  // unbreakable word need 67px. A number must not be shortened and four
+  // graphemes is the floor, so the only honest moves are a wider gutter or a
+  // label lying across the bars. Granting the gutter resolved all 12, with the
+  // numbers whole.
+  it("asks for a wider gutter rather than cutting into the plot", () => {
+    const numbers = Array.from({ length: 6 }, (_, i) => 1234567 + i * 1111111);
+    const plan = planCategoryAxis({
+      width: 400,
+      labels: numbers,
+      fontSize: 24,
+      numeric: true,
+      measure, // 7 digits measure 70px here
+      orientation: "vertical",
+      crossLimit: 400 * 0.4,
+    });
+    expect(plan.crossWidth).toBe(79); // 70px of text, a pixel of slack, and the 8px Recharts margin
+    expect(plan.maxGraphemes).toBeNull(); // and the number stays whole
+  });
+
+  it("asks for nothing when the default gutter is already enough", () => {
+    const plan = planCategoryAxis({
+      width: 400,
+      labels: ["ab", "cd", "ef"],
+      fontSize: 12,
+      numeric: false,
+      measure, // 20px each
+      orientation: "vertical",
+      crossLimit: 160,
+    });
+    expect(plan.crossWidth).toBeNull();
+    expect(plan.rung).toBe(1);
+  });
+
+  it("never claims more than its share, and leaves the label over its gutter", () => {
+    // The documented limitation. The share is smaller than the whole number
+    // needs, the number must not be shortened, so it keeps its own width and
+    // overflows the gutter the plan was allowed to ask for.
+    const numbers = Array.from({ length: 6 }, (_, i) => 1234567 + i * 1111111);
+    const plan = planCategoryAxis({
+      width: 400,
+      labels: numbers,
+      fontSize: 24,
+      numeric: true,
+      measure, // 7 digits measure 70px here
+      orientation: "vertical",
+      crossLimit: 70, // a 175px container: 62px of usable gutter
+    });
+    expect(plan.crossWidth).toBe(70); // the share, not the 78px the number wants
+    expect(plan.maxGraphemes).toBeNull();
+  });
+
+  it("leaves a gutter the consumer has made wider alone", () => {
+    const numbers = Array.from({ length: 6 }, (_, i) => 1234567 + i * 1111111);
+    const plan = planCategoryAxis({
+      width: 400,
+      labels: numbers,
+      fontSize: 24,
+      numeric: true,
+      measure,
+      orientation: "vertical",
+      crossBudget: 300, // their own layout, already far wider than the request
+      crossLimit: 400,
+    });
+    expect(plan.crossWidth).toBeNull();
+    expect(plan.maxGraphemes).toBeNull();
+  });
+
+  it("plans the cap against the room the chart has, not the room it asked for", () => {
+    // A consumer-narrowed gutter is respected: nothing is granted below
+    // Recharts' own default, so the cap has to be computed against their 20px.
+    const plan = planCategoryAxis({
+      width: 4000,
+      labels: tall,
+      fontSize: 12,
+      numeric: false,
+      measure,
+      orientation: "vertical",
+      crossBudget: 20,
+      crossLimit: 400,
+    });
+    expect(plan.crossWidth).toBeNull();
+    expect(plan.maxGraphemes).toBe(4); // the floor, which is the limitation
+  });
+
+  it("leaves a horizontal axis's gutter alone in every case", () => {
+    for (const width of [120, 320, 1024]) {
+      const plan = planCategoryAxis({
+        width,
+        labels: tall,
+        fontSize: 24,
+        numeric: false,
+        measure,
+        crossLimit: width * 0.4,
+      });
+      expect(plan.crossWidth, `at ${width}px`).toBeNull();
     }
   });
 
