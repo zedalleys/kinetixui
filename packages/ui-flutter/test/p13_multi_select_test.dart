@@ -1,4 +1,4 @@
-import 'dart:ui' show SemanticsFlag;
+import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,8 +35,8 @@ void main() {
     expect(find.byKey(const ValueKey('a')), findsOneWidget);
     final n =
         t.getSemantics(find.byKey(const ValueKey('a'))).getSemanticsData();
-    expect(n.hasFlag(SemanticsFlag.isSelected), isTrue);
-    expect(n.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(n.flagsCollection.isSelected, Tristate.isTrue);
+    expect(n.flagsCollection.isButton, isTrue);
     expect(n.label, 'Same label');
     semantics.dispose();
   });
@@ -58,8 +58,10 @@ void main() {
     expect(
         t
             .getSemantics(find.byKey(const ValueKey('b')))
-            .hasFlag(SemanticsFlag.isSelected),
-        isFalse);
+            .getSemanticsData()
+            .flagsCollection
+            .isSelected,
+        Tristate.isFalse);
   });
   testWidgets('duplicate labels preserve focused option during parent reorder',
       (t) async {
@@ -68,7 +70,8 @@ void main() {
     await open(t);
     final e = t.element(find
         .descendant(
-            of: find.byKey(const ValueKey('a')), matching: find.byType(Text))
+            of: find.widgetWithText(TextButton, 'Same label').first,
+            matching: find.byType(Text))
         .last);
     Focus.of(e).requestFocus();
     await t.pump();
@@ -82,7 +85,7 @@ void main() {
   });
   testWidgets('long mixed-direction labels remain untruncated at large text',
       (t) async {
-    final label = 'معرّف ABC-123 ' + List.filled(12, 'long value').join(' ');
+    final label = "معرّف ABC-123 ${List.filled(12, 'long value').join(' ')}";
     await t.pumpWidget(host(
         [KinetixMultiSelectOption('long', label)], {}, (_) {},
         rtl: true, scale: 2));
