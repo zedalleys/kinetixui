@@ -8,10 +8,10 @@ const a = KinetixMultiSelectOption('a', 'Same label');
 const b = KinetixMultiSelectOption('b', 'Same label');
 Widget host(List<KinetixMultiSelectOption> options, Set<String> selected,
     ValueChanged<Set<String>> changed, {bool rtl = false, double scale = 1}) =>
-  MaterialApp(home: MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+  MaterialApp(home: KinetixTheme(child: MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(scale)),
     child: Directionality(textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(body: KinetixMultiSelect(options: options, selected: selected,
-        onSelectedChange: changed)))));
+        onSelectedChange: changed))))));
 Future<void> open(WidgetTester t) async {
   await t.tap(find.byType(KinetixMultiSelect)); await t.pumpAndSettle();
 }
