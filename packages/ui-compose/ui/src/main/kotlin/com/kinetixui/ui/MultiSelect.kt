@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -38,7 +41,7 @@ import androidx.compose.ui.unit.sp
  * Rows expose native checkbox semantics; visual check marks are decorative. Built directly on [KinetixDropdownMenu] (the same anchored-popover
  * reuse [KinetixNotificationCenter] and [KinetixSelect] make) with
  * [KinetixInput] as the search field inside — no new text-entry
- * mechanism. Tap-to-select only; the web version's search is driven by
+ * mechanism. Native toggleable options; the web version's search is driven by
  * `cmdk`'s own filtering, which has no Compose equivalent, so filtering
  * here is a plain `contains` check.
  */
@@ -56,6 +59,10 @@ fun KinetixMultiSelect(
     var expanded by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     val colors = KinetixColorScheme.current
+    // Material popup windows reset platform locals. Carry this field's application-supplied
+    // text scale and direction into its own option surface, without changing shared menus.
+    val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
     val shape = RoundedCornerShape(dimensionResource(R.dimen.radius_sm))
 
     fun toggle(v: String) {
@@ -95,6 +102,7 @@ fun KinetixMultiSelect(
             }
         },
     ) {
+        CompositionLocalProvider(LocalDensity provides density, LocalLayoutDirection provides layoutDirection) {
         Column(modifier = Modifier.widthIn(min = 240.dp)) {
             KinetixInput(
                 value = query,
@@ -153,6 +161,7 @@ fun KinetixMultiSelect(
                     }
                 }
             }
+        }
         }
     }
 }
