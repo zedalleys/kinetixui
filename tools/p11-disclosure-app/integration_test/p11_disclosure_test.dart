@@ -1,17 +1,24 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
 
 Widget host(Widget child,
-        {bool reduce = false, TextDirection direction = TextDirection.ltr}) =>
+        {bool reduce = false,
+        double scale = 1,
+        Brightness brightness = Brightness.light,
+        TextDirection direction = TextDirection.ltr}) =>
     MaterialApp(
+        theme: ThemeData(brightness: brightness),
         home: Directionality(
             textDirection: direction,
             child: MediaQuery(
-                data: MediaQueryData(disableAnimations: reduce),
+                data: MediaQueryData(
+                    disableAnimations: reduce,
+                    textScaler: TextScaler.linear(scale)),
                 child: KinetixTheme(
-                    brightness: Brightness.light,
+                    brightness: brightness,
                     child: Scaffold(
                         body: Align(
                             alignment: Alignment.topLeft, child: child))))));
@@ -131,19 +138,69 @@ void main() {
     text.dispose();
   });
 
-  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+  testWidgets(
+      'P11 disclosure reenable after settled reduced mount animates next resize',
+      (t) async {
+    var reduce = true;
+    var height = 120.0;
+    late StateSetter update;
+    await t.pumpWidget(StatefulBuilder(builder: (c, set) {
+      update = set;
+      return host(
+          KinetixCollapsible(
+              expanded: true, child: SizedBox(width: 200, height: height)),
+          reduce: reduce);
+    }));
+    await t.pumpAndSettle();
+    update(() => reduce = false);
+    await t.pump();
+    update(() => height = 240);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 80));
+    final mid = t.getSize(find.byType(KinetixCollapsible)).height;
+    expect(mid, greaterThan(120));
+    expect(mid, lessThan(240),
+        reason: 'P11-disclosure-settled-reenable-not-latched');
+    await t.pumpAndSettle();
+    expect(t.getSize(find.byType(KinetixCollapsible)).height, 240);
+  });
+
+  testWidgets(
+      'P11 disclosure RTL dark large text exposes complete supplied content',
+      (t) async {
+    const label =
+        'Supplied مرفق LATIN-000 long content remains available through natural measured height';
+    final semantics = t.ensureSemantics();
+    await t.pumpWidget(host(
+        const KinetixCollapsible(
+            expanded: true, child: SizedBox(width: 250, child: Text(label))),
+        reduce: true,
+        scale: 2,
+        direction: TextDirection.rtl,
+        brightness: Brightness.dark));
+    await t.pumpAndSettle();
+    expect(t.getSemantics(find.text(label)).label, label);
+    expect(t.getSize(find.byType(KinetixCollapsible)).height,
+        greaterThanOrEqualTo(t.getSize(find.text(label)).height));
+    expect(t.takeException(), isNull);
+    semantics.dispose();
+  });
+
+  testWidgets('P11 native disclosure RTL dark200 screenshot', (t) async {
     await t.pumpWidget(host(
         KinetixCollapsible(
             expanded: true,
             child: const SizedBox(
                 width: 250,
-                height: 180,
-                child: Text('Supplied مرفق disclosure'))),
-        direction: TextDirection.rtl));
+                child: Text(
+                    'Supplied مرفق long content remains available through natural measured height'))),
+        direction: TextDirection.rtl,
+        scale: 2,
+        brightness: Brightness.dark));
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
     await binding.convertFlutterSurfaceToImage();
     await t.pumpAndSettle();
-    await binding.takeScreenshot('p11-disclosure-rtl');
+    await binding.takeScreenshot('p11-disclosure-rtl-dark-200');
   });
 }
