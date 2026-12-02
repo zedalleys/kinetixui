@@ -80,6 +80,7 @@ void main() {
   });
   testWidgets('P12 native rendered evidence capture', (t) async {
     await t.pumpWidget(MaterialApp(
+        theme: KinetixMaterialTheme.dark(),
         home: KinetixTheme(
             brightness: Brightness.dark,
             child: Scaffold(
@@ -96,6 +97,11 @@ void main() {
                                     width: 220,
                                     child: Text(
                                         'Supplied مرفق LATIN native disclosure'))))))))));
+    final material = Theme.of(t.element(find.byType(Scaffold)));
+    expect(material.brightness, Brightness.dark,
+        reason: 'P12-capture-requires-real-dark-Material-context');
+    expect(material.colorScheme.surface, KinetixColors.dark.background,
+        reason: 'P12-capture-Material-surface-matches-Kinetix');
     await binding.convertFlutterSurfaceToImage();
     await t.pumpAndSettle();
     await binding.takeScreenshot('p12-disclosure');
