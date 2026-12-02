@@ -1,0 +1,3 @@
+# P11 VirtualList diagnostic contract
+
+Frozen dc1bec6 base; production unchanged. Syntheticcounts100/1000/10000/50000, fixed48px rows,320×480viewport, keyeditems.1warmup+5observations/count. Renderedpopulation<100 is a boundedness gate for this fixture, not a generalperformancebudget. RealwallStopwatch timings and whole-processRSS diagnostics in testoutput P11_PERFORMANCE JSON. ExistingO(n) key-map parent update cost measured; no universaldevice guarantees. HeadlessFluttertest observations are NOTnativeFrameTiming; nativefixture supplies those separately ifavailable. All prior200tests staydistinct historicalbaseline; finalsuiteincludes5newcases.
