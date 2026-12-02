@@ -16,7 +16,7 @@ Widget host(Widget child,
                         body: Align(
                             alignment: Alignment.topLeft, child: child))))));
 void main() {
- final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('P11 disclosure interrupt retarget and live reduced preference',
       (t) async {
     var expanded = false;
@@ -131,8 +131,19 @@ void main() {
     text.dispose();
   });
 
- testWidgets('P11 native screenshot and scoped rendered content',(t)async{
-  await t.pumpWidget(host(KinetixCollapsible(expanded:true,child:const SizedBox(width:250,height:180,child:Text('Supplied مرفق disclosure'))), direction:TextDirection.rtl));await t.pumpAndSettle();expect(t.takeException(),isNull);
-  await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p11-disclosure-rtl');
- });
- }
+  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+    await t.pumpWidget(host(
+        KinetixCollapsible(
+            expanded: true,
+            child: const SizedBox(
+                width: 250,
+                height: 180,
+                child: Text('Supplied مرفق disclosure'))),
+        direction: TextDirection.rtl));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p11-disclosure-rtl');
+  });
+}
