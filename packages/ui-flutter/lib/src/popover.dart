@@ -28,14 +28,33 @@ class KinetixPopover extends StatefulWidget {
 class _KinetixPopoverState extends State<KinetixPopover> {
   final MenuController _controller = MenuController();
 
+  int _generation = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _syncAfterFrame();
+  }
+
   @override
   void didUpdateWidget(covariant KinetixPopover oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _syncAfterFrame();
+  }
+
+  void _syncAfterFrame() {
+    final generation = ++_generation;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
+      if (!mounted || generation != _generation) return;
       if (widget.visible && !_controller.isOpen) _controller.open();
       if (!widget.visible && _controller.isOpen) _controller.close();
     });
+  }
+
+  @override
+  void dispose() {
+    _generation++;
+    super.dispose();
   }
 
   @override
