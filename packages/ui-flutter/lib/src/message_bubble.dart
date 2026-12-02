@@ -9,8 +9,8 @@ enum KinetixMessageVariant { sent, received }
 enum KinetixMessageStatus { sent, delivered, read }
 
 /// Mirrors `packages/ui/src/components/message-bubble.tsx`: a
-/// sent/received chat bubble with grouping, timestamp, and a status
-/// tick, plus a typing indicator. `grouped` reduces the outer top
+/// sent/received chat bubble with grouping, timestamp, and supplied delivery
+/// words alongside decorative status ticks, plus a typing indicator. `grouped` reduces the outer top
 /// corner's radius via [BorderRadius.only] — the same precise
 /// single-corner treatment as the web/Compose ports (unlike the SwiftUI
 /// port, which falls back to a uniform radius since this package
@@ -24,6 +24,7 @@ class KinetixMessageBubble extends StatelessWidget {
     this.variant = KinetixMessageVariant.received,
     this.timestamp,
     this.status,
+    this.statusLabel,
     this.grouped = false,
     this.avatar,
   });
@@ -32,6 +33,10 @@ class KinetixMessageBubble extends StatelessWidget {
   final KinetixMessageVariant variant;
   final String? timestamp;
   final KinetixMessageStatus? status;
+
+  /// Product-supplied localized delivery words. Used only when a sent message
+  /// has a supplied status; it does not invent or change delivery authority.
+  final String? statusLabel;
   final bool grouped;
   final Widget? avatar;
 
@@ -60,27 +65,37 @@ class KinetixMessageBubble extends StatelessWidget {
               .copyWith(color: sent ? c.actionForeground : c.foreground)),
     );
 
+    final deliveryWords = status == null
+        ? null
+        : statusLabel ??
+            switch (status!) {
+              KinetixMessageStatus.sent => 'Sent',
+              KinetixMessageStatus.delivered => 'Delivered',
+              KinetixMessageStatus.read => 'Read',
+            };
     final Widget? meta = (timestamp != null || (sent && status != null))
         ? Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
+            child: Wrap(
+              spacing: 4,
               children: [
                 if (timestamp != null)
                   Text(timestamp!,
                       style:
                           AppText.labelSm.copyWith(color: c.mutedForeground)),
-                if (sent && status != null) ...[
-                  if (timestamp != null) const SizedBox(width: 4),
-                  Text(
-                    status == KinetixMessageStatus.sent ? '✓' : '✓✓',
-                    style: AppText.labelSm.copyWith(
-                      color: status == KinetixMessageStatus.read
-                          ? c.action
-                          : c.mutedForeground,
+                if (sent && status != null)
+                  Semantics(
+                    label: deliveryWords!,
+                    excludeSemantics: true,
+                    child: Text(
+                      '${status == KinetixMessageStatus.sent ? '✓' : '✓✓'} $deliveryWords',
+                      style: AppText.labelSm.copyWith(
+                        color: status == KinetixMessageStatus.read
+                            ? c.action
+                            : c.mutedForeground,
+                      ),
                     ),
                   ),
-                ],
               ],
             ),
           )
