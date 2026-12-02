@@ -18,14 +18,32 @@ Widget host(Widget child,
                         body: SizedBox(
                             width: 320, height: 480, child: child))))));
 void main() {
- final binding=IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   for (final n in [100, 1000, 10000, 50000]) {
     testWidgets('P11 VirtualList bounded population and timings $n', (t) async {
- final measuredFrames=<FrameTiming>[];
- void observer(List<FrameTiming> values)=>measuredFrames.addAll(values);
- await Future<void>.delayed(const Duration(seconds:2));
- binding.addTimingsCallback(observer);
- addTearDown(()async{await Future<void>.delayed(const Duration(seconds:2));binding.removeTimingsCallback(observer);binding.reportData??=<String,dynamic>{};binding.reportData!['frames-$n']={'count':measuredFrames.length,'raw':measuredFrames.map((f)=>{'buildMicros':f.buildDuration.inMicroseconds,'rasterMicros':f.rasterDuration.inMicroseconds,'totalMicros':f.totalSpan.inMicroseconds}).toList(),'scope':'Debug Android emulator whole diagnostic window after2s old-frame flush; no universaldevice guarantee'};expect(measuredFrames,isNotEmpty,reason:'P11-native-frame-timings-required-$n');});
+      final measuredFrames = <FrameTiming>[];
+      void observer(List<FrameTiming> values) => measuredFrames.addAll(values);
+      await Future<void>.delayed(const Duration(seconds: 2));
+      binding.addTimingsCallback(observer);
+      addTearDown(() async {
+        await Future<void>.delayed(const Duration(seconds: 2));
+        binding.removeTimingsCallback(observer);
+        binding.reportData ??= <String, dynamic>{};
+        binding.reportData!['frames-$n'] = {
+          'count': measuredFrames.length,
+          'raw': measuredFrames
+              .map((f) => {
+                    'buildMicros': f.buildDuration.inMicroseconds,
+                    'rasterMicros': f.rasterDuration.inMicroseconds,
+                    'totalMicros': f.totalSpan.inMicroseconds
+                  })
+              .toList(),
+          'scope':
+              'Debug Android emulator whole diagnostic window after2s old-frame flush; no universaldevice guarantee'
+        };
+        expect(measuredFrames, isNotEmpty,
+            reason: 'P11-native-frame-timings-required-$n');
+      });
       final observations = <Map<String, Object>>[];
       for (var run = 0; run < 6; run++) {
         await t.pumpWidget(const SizedBox());
@@ -131,8 +149,18 @@ void main() {
     expect(find.byType(Text), findsNothing);
   });
 
- testWidgets('P11 native screenshot and scoped rendered content',(t)async{
-  await t.pumpWidget(host(KinetixVirtualList<int>(items:List.generate(1000,(i)=>i),itemKey:ValueKey.new,itemExtent:48,itemBuilder:(c,id,i)=>Text('Synthetic $id')), direction:TextDirection.rtl));await t.pumpAndSettle();expect(t.takeException(),isNull);
-  await binding.convertFlutterSurfaceToImage();await t.pumpAndSettle();await binding.takeScreenshot('p11-virtual-rtl');
- });
- }
+  testWidgets('P11 native screenshot and scoped rendered content', (t) async {
+    await t.pumpWidget(host(
+        KinetixVirtualList<int>(
+            items: List.generate(1000, (i) => i),
+            itemKey: ValueKey.new,
+            itemExtent: 48,
+            itemBuilder: (c, id, i) => Text('Synthetic $id')),
+        direction: TextDirection.rtl));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    await binding.convertFlutterSurfaceToImage();
+    await t.pumpAndSettle();
+    await binding.takeScreenshot('p11-virtual-rtl');
+  });
+}
