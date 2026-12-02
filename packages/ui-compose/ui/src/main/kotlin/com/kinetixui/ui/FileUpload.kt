@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,7 +58,7 @@ data class KinetixUploadFile(
     val error: String? = null,
 )
 
-/** "1.4 MB" / "820 B" — matches the source's `formatBytes`. */
+/** Existing rounded units; known zero is "0 B", missing/negative metadata stays unspecified. */
 fun formatBytes(bytes: Long?): String {
     if (bytes == null || bytes < 0L) return ""
     if (bytes == 0L) return "0 B"
@@ -132,7 +133,9 @@ fun KinetixFileUpload(
         }
 
         files.forEach { file ->
-            KinetixFileUploadItem(file = file, onRemove = onRemove, onRetry = onRetry)
+            key(file.id) {
+                KinetixFileUploadItem(file = file, onRemove = onRemove, onRetry = onRetry)
+            }
         }
     }
 }
