@@ -54,6 +54,11 @@ const DEPS = [
   "packages/tokens/dist/web/extras.css",
   "packages/tokens/dist/web/extras.dark.css",
   "packages/ui-angular/src/styles.css",
+  // The IoT React modules. `corpus.mjs` checks every export name the discovery index claims against a
+  // real module here and throws when one is missing, so a tree without them throws at import — which
+  // made `purpose.mjs` fail at FILE level for every arm and produced one identical failure set for
+  // sixteen different mutations. Same shape as the `create-schema` omission above, found the same way.
+  ...walk("packages/iot/src/react").filter((p) => p.endsWith(".tsx") && !p.includes(".test.") && !p.includes(".stories.")),
   // the canonical artifacts the preservation arm reads
   "components.manifest.json",
   "blocks.manifest.json",
@@ -82,6 +87,26 @@ function mutate(dir, rel, from, to) {
   writeFileSync(p, s.replace(from, to));
 }
 
+/** Both unit suites, one process each, their outputs concatenated. Exit is non-zero if either failed. */
+async function runUnit(dir) {
+  let code = 0;
+  let out = "";
+  for (const suite of UNIT_SUITES) {
+    const r = await run(dir, suite);
+    code = code || r.code;
+    out += r.out;
+  }
+  return { code, out };
+}
+
+/** Same contract as `mutate`, anchored by a pattern. Throws when the pattern matches nothing. */
+function mutateRe(dir, rel, re, to) {
+  const p = `${dir}/${rel}`;
+  const s = readFileSync(p, "utf8");
+  if (!re.test(s)) throw new Error(`mutation pattern not found in ${rel}: ${re}`);
+  writeFileSync(p, s.replace(re, to));
+}
+
 const run = (dir, script) =>
   new Promise((resolve) => {
     execFile(process.execPath, script, { cwd: dir, timeout: 300_000, maxBuffer: 64 * 1024 * 1024 }, (err, stdout, stderr) =>
@@ -89,7 +114,19 @@ const run = (dir, script) =>
     );
   });
 
-const UNIT = ["--test", "scripts/create-discovery/test/run.mjs"];
+/**
+ * The two unit suites, run as SEPARATE processes.
+ *
+ * `node --test a.mjs b.mjs` reports each file as one top-level TAP test with its assertions nested, so
+ * every failure in the second file came back as the single line "not ok 2 - .../purpose.mjs". Fifteen
+ * different mutations then produced one identical failure set, which the identical-failure-set check
+ * below reported — correctly — as a defect in this runner rather than strength in the gates. One file
+ * per process puts the assertion names back at the top level, where the parser can tell the arms apart.
+ */
+const UNIT_SUITES = [
+  ["--test", "scripts/create-discovery/test/run.mjs"],
+  ["--test", "scripts/create-discovery/test/purpose.mjs"],
+];
 const BROWSER = ["scripts/create-discovery/test/browser.mjs", "--evidence"];
 
 /** Which named assertions failed, so two arms can be compared rather than both just "red". */
@@ -178,12 +215,116 @@ const ARMS = [
     why: "The native facet input dressed in the component's own class, so it looks like a component it is not.",
     apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", 'box.className = "chip-box";', 'box.className = "kx-checkbox chip-box";'),
   },
+  /* ------------------------------------------------- M5.53: the purpose vocabulary and Arabic */
+  {
+    id: "C1-arabic-does-not-tokenise",
+    gate: "unit",
+    why: "The baseline defect restored: a tokeniser that keeps only [a-z0-9], so an Arabic query yields no tokens.",
+    // Anchored by pattern, not by substring: the source holds `\uXXXX` as six literal characters, while
+    // the same escape inside this file's string literal is the character itself, so a textual anchor
+    // could never match and the arm would report a hole it had not earned.
+    apply: (d) => mutateRe(d, "scripts/create-discovery/vocabulary/normalise.mjs", /\.split\(new RegExp\(`\[\^a-z0-9[^`]*`\)\)/, ".split(/[^a-z0-9]+/)"),
+  },
+  {
+    id: "C2-unreadable-query-matches-everything",
+    gate: "unit",
+    why: "The guard removed: a non-empty query that tokenises to nothing goes back to matching the whole corpus.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", '    diagnostics.push({ code: "query-not-understood", q: String(query.q), mode });\n    impossible = true;', '    diagnostics.push({ code: "query-not-understood", q: String(query.q), mode });'),
+  },
+  {
+    id: "C3-article-stripped-after-the-fold",
+    gate: "unit",
+    why: "The ordering inverted, which is the famous Arabic over-strip: ألوان becomes الوان, then وان.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/normalise.mjs", "    .map(stripArabicArticle) // before the fold: see stripArabicArticle\n    .map(foldArabic);", "    .map(foldArabic)\n    .map(stripArabicArticle);"),
+  },
+  {
+    id: "C4-article-floor-raised",
+    gate: "unit",
+    why: "A four-letter floor instead of three, which loses الحقل → حقل while looking harmless.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/normalise.mjs", "  return stem.length >= 3 ? stem : token;", "  return stem.length >= 4 ? stem : token;"),
+  },
+  {
+    id: "C5-vocabulary-emptied",
+    gate: "unit",
+    why: "The whole purpose layer removed: the frozen query set must stop passing its own rule.",
+    apply: (d) => writeFileSync(`${d}/scripts/create-discovery/vocabulary/business-purpose.json`, JSON.stringify({ meta: { note: "emptied by control C5" }, entries: {} }, null, 2)),
+  },
+  {
+    id: "C6-purpose-mode-requires-every-token",
+    gate: "unit",
+    why: "Purpose mode made as strict as strict mode, which is what returned 0 of 24 English queries at the baseline.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", '  const minCoverage = mode === "purpose" ? Math.max(1, Math.ceil(tokens.length / 2)) : tokens.length;', "  const minCoverage = tokens.length;"),
+  },
+  {
+    id: "C7-purpose-mode-requires-one-token",
+    gate: "unit",
+    why: "The threshold dropped to a single token: precision collapses and a result set stops being an answer.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", '  const minCoverage = mode === "purpose" ? Math.max(1, Math.ceil(tokens.length / 2)) : tokens.length;', '  const minCoverage = mode === "purpose" ? 1 : tokens.length;'),
+  },
+  {
+    id: "C8-unmatched-words-hidden",
+    gate: "unit",
+    why: "The loosening concealed: a half-matched result stops reporting the words it did not match.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "  if (matches.length < minCoverage) return { ok: false, score: 0, matches: [], unmatched };\n  return { ok: true, score, matches, unmatched };", "  if (matches.length < minCoverage) return { ok: false, score: 0, matches: [], unmatched: [] };\n  return { ok: true, score, matches, unmatched: [] };"),
+  },
+  {
+    id: "C9-iot-entities-dropped",
+    gate: "unit",
+    why: "The 36 module exports removed, restoring the M5.52 state where the iot industry reaches nothing installable.",
+    apply: (d) => mutate(d, "scripts/create-discovery/corpus.mjs", "  for (const [name, domains] of [...iotByDomain].sort(([a], [b]) => (a < b ? -1 : 1))) {", "  for (const [name, domains] of []) {"),
+  },
+  {
+    id: "C10-iot-name-with-no-module",
+    gate: "unit",
+    why: "An export named in the index with no module behind it must throw, not be silently skipped.",
+    apply: (d) => {
+      const p = `${d}/discovery-index.json`;
+      const j = JSON.parse(readFileSync(p, "utf8"));
+      j.domains.find((x) => x.id === "iot").iot.push("DeviceTeleporter");
+      writeFileSync(p, JSON.stringify(j, null, 2));
+    },
+  },
+  {
+    id: "C11-iot-export-claims-integration",
+    gate: "unit",
+    why: "A package export dressed as an integrated catalogue entry, which is the count inflation this kind exists to avoid.",
+    apply: (d) => mutate(d, "scripts/create-discovery/corpus.mjs", "      // Shipped inside a published package rather than integrated into the component catalogue.\n      integrated: false,", "      integrated: true,"),
+  },
+  {
+    id: "C12-stale-vocabulary-key-tolerated",
+    gate: "unit",
+    why: "The orphan check downgraded to a warning, so a vocabulary can describe entries the catalogue no longer has.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/normalise.mjs", "  if (orphans.length) throw new Error(", "  if (false && orphans.length) throw new Error("),
+  },
+  {
+    id: "C13-test-query-written-into-the-vocabulary",
+    gate: "unit",
+    why: "A frozen query string put back as a term — the contamination the criteria's rule 4 exists to catch.",
+    apply: (d) => {
+      const p = `${d}/scripts/create-discovery/vocabulary/business-purpose.json`;
+      const j = JSON.parse(readFileSync(p, "utf8"));
+      j.entries["iot:SpaceRollup"].en.terms.push("field zone overview");
+      writeFileSync(p, JSON.stringify(j, null, 2));
+    },
+  },
+  {
+    id: "C14-harness-hides-the-unmatched-line",
+    gate: "browser",
+    why: "The rendered disclosure removed, so the page stops showing the reader how loose the search was.",
+    apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", '      body.append(text("p", "unmatched", `Did not match: ${r.unmatchedTokens.join(", ")}`));', "      void r;"),
+  },
+  {
+    id: "C15-harness-back-to-strict-mode",
+    gate: "browser",
+    why: "The harness returned to strict mode, where an Arabic or English purpose query renders nothing.",
+    apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", '  const res = search(corpus, { q: state.q, facets: state.facets, mode: "purpose" }, index);', "  const res = search(corpus, { q: state.q, facets: state.facets }, index);"),
+  },
 ];
 
 /* ------------------------------------------------------------------------------------------ baseline first */
 console.log(`candidate commit ${COMMIT}\ncandidate tree   ${TREE}\nnode ${process.version}\n`);
 const baseDir = disposable();
-const baseUnit = await run(baseDir, UNIT);
+const baseUnit = await runUnit(baseDir);
 const baseBrowser = await run(baseDir, [...BROWSER, `${baseDir}/evidence`]);
 const baseUnitFail = unitFailures(baseUnit.out);
 const baseBrowserFail = browserFailures(baseBrowser.out);
@@ -199,7 +340,7 @@ for (const arm of ARMS) {
   let detail;
   try {
     arm.apply(dir);
-    const gate = arm.gate === "unit" ? await run(dir, UNIT) : await run(dir, [...BROWSER, `${dir}/evidence`]);
+    const gate = arm.gate === "unit" ? await runUnit(dir) : await run(dir, [...BROWSER, `${dir}/evidence`]);
     const failures = arm.gate === "unit" ? unitFailures(gate.out) : browserFailures(gate.out);
     const red = gate.code !== 0 && failures.length > 0;
     detail = { ...arm, apply: undefined, exit: gate.code, caughtBy: failures, red };

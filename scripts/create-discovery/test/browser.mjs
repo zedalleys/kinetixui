@@ -203,7 +203,10 @@ check("the skip link follows the writing direction rather than a physical edge",
 // smaller than the corpus is the measurement that matters.
 await page.locator("#q").fill("قراءات المستشعرات في الحقل");
 const arTotal = await total();
-const arTop = await page.locator("#result-list > li").first().textContent();
+// Tolerant read: in strict mode this query returns nothing and `textContent()` on an absent node
+// times out and throws, which exits the gate with no named FAIL at all. A control that puts the
+// harness back into strict mode then reports a hole rather than the failure it actually caused.
+const arTop = (await page.locator("#result-list > li").first().textContent({ timeout: 2000 }).catch(() => "")) ?? "";
 check("an Arabic purpose query returns a narrowed, relevant result set", arTotal > 0 && arTotal < CORPUS_SIZE && /Telemetry/.test(arTop), `${arTotal} results, top mentions ${/Telemetry/.test(arTop) ? "Telemetry" : "something else"}`);
 const arScroll = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 check("Arabic results do not overflow the page in the RTL view", arScroll <= 0, `${Math.max(0, arScroll)}px overflow`);
