@@ -8,10 +8,35 @@ enum KinetixFileStatus { pending, uploading, done, error }
 class KinetixFileItem {
   const KinetixFileItem(
       {required this.name,
+      this.id,
+      this.sizeBytes,
       this.status = KinetixFileStatus.pending,
       this.detail});
 
   final String name;
+
+  /// Optional product-owned identity. Never inferred from filename or position.
+  /// Omitted IDs retain identity only while the same item object is supplied.
+  final String? id;
+
+  /// Supplied byte count. Null is unknown, zero is known; policy stays external.
+  /// JSON-safe integers 0..9007199254740991 are supported.
+  final int? sizeBytes;
+
+  String? get sizeLabel {
+    final bytes = sizeBytes;
+    if (bytes == null) return null;
+    if (bytes < 0 || bytes > 9007199254740991) return 'Invalid size';
+    const units = ['B', 'KB', 'MB', 'GB'];
+    var value = bytes.toDouble();
+    var unit = 0;
+    while (value >= 1024 && unit < units.length - 1) {
+      value /= 1024;
+      unit++;
+    }
+    return '${unit == 0 ? bytes.toString() : value.toStringAsFixed(value < 10 ? 1 : 0)} ${units[unit]}';
+  }
+
   final KinetixFileStatus status;
   final String? detail;
 }
@@ -45,6 +70,13 @@ class KinetixFileUpload extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
+    final ids = <String>{};
+    for (final file in files) {
+      if (file.id != null && !ids.add(file.id!)) {
+        throw ArgumentError.value(
+            file.id, 'files', 'Duplicate supplied file ID');
+      }
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -79,6 +111,7 @@ class KinetixFileUpload extends StatelessWidget {
         for (final file in files) ...[
           const SizedBox(height: 12),
           Container(
+            key: file.id == null ? ObjectKey(file) : ValueKey(file.id),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: c.background,
@@ -108,6 +141,10 @@ class KinetixFileUpload extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppText.bodyMd.copyWith(color: c.foreground),
                       ),
+                      if (file.sizeLabel != null)
+                        Text(file.sizeLabel!,
+                            style: AppText.bodySm
+                                .copyWith(color: c.mutedForeground)),
                       if (file.detail != null)
                         Text(file.detail!,
                             style: AppText.bodySm
@@ -117,13 +154,15 @@ class KinetixFileUpload extends StatelessWidget {
                 ),
                 if (onRemove != null)
                   Semantics(
-                    label: 'Remove ${file.name}',
+                    label:
+                        'Remove ${file.name}${file.id == null ? '' : ' (${file.id})'}',
                     button: true,
                     enabled: true,
                     onTap: () => onRemove!(file),
                     excludeSemantics: true,
                     child: IconButton(
-                      tooltip: 'Remove ${file.name}',
+                      tooltip:
+                          'Remove ${file.name}${file.id == null ? '' : ' (${file.id})'}',
                       onPressed: () => onRemove!(file),
                       iconSize: 16,
                       color: c.mutedForeground,
