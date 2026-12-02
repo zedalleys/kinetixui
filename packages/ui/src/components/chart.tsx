@@ -247,6 +247,15 @@ const RECHARTS_DEFAULT_AXIS_WIDTH = 60;
  */
 const MAX_CROSS_SHARE = 0.4;
 
+/**
+ * The public default for `axisLabels`, as one value rather than a literal
+ * buried in a parameter list. Nothing asserted this default before
+ * 2026-12-02, and flipping it to `"adaptive"` left all 93 chart tests green:
+ * a public behaviour change with no failing test is exactly what a pinned
+ * default prevents.
+ */
+export const DEFAULT_AXIS_LABELS: "adaptive" | "verbatim" = "verbatim";
+
 export type CategoryAxisPlan = {
   /**
    * Which rung of the owner's priority ladder this plan sits on.
@@ -1043,7 +1052,7 @@ const ChartContainer = React.forwardRef<
   state,
   stateMessage,
   srTable,
-  axisLabels = "verbatim",
+  axisLabels = DEFAULT_AXIS_LABELS,
   role,
   "aria-label": ariaLabel,
   ...props

@@ -38,7 +38,7 @@
  * as an argument, which is exactly why it is testable here.
  */
 import { describe, it, expect } from "vitest";
-import { planCategoryAxis, plannedTickIndices, truncateTickLabel, truncateForAxis } from "./components/chart";
+import { planCategoryAxis, plannedTickIndices, truncateTickLabel, truncateForAxis, DEFAULT_AXIS_LABELS } from "./components/chart";
 
 /** A deterministic stand-in for text metrics: every character is 10px wide. */
 const measure = (text: string) => text.length * 10;
@@ -482,5 +482,14 @@ describe("the invariants that hold on every rung", () => {
     });
     expect(plan.rung).toBeGreaterThan(1);
     expect(plan.shown).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("the public default", () => {
+  it("leaves the axis verbatim unless the consumer asks for the ladder", () => {
+    // The ladder changes what a chart LOOKS like, so turning it on is the
+    // consumer's decision this milestone. `ChartContainer` takes its default
+    // from this constant, so the contract has one place to fail.
+    expect(DEFAULT_AXIS_LABELS).toBe("verbatim");
   });
 });
