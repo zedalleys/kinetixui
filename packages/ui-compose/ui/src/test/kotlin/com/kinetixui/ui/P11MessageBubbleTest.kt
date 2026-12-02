@@ -10,6 +10,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -50,7 +51,12 @@ class P11MessageBubbleTest {
                 }
             }
         }
-        val bounds = rule.onNodeWithText("14:20 — Synthetic context").getBoundsInRoot()
+        val bounds = rule.onNodeWithText("14:20 — Synthetic context").getUnclippedBoundsInRoot()
         assertTrue("timestamp fits supplied 180dp container: $bounds", bounds.left >= 0.dp && bounds.right <= 180.dp)
+        // Inspect the actual status geometry too: a first text child can fit while the second
+        // overflows. Read is the repaired word; the legacy source exposes only double ticks.
+        val hasRead = rule.onAllNodesWithText("Read").fetchSemanticsNodes().isNotEmpty()
+        val statusBounds = rule.onNodeWithText(if (hasRead) "Read" else "✓✓").getUnclippedBoundsInRoot()
+        assertTrue("delivery status fits supplied 180dp container: $statusBounds", statusBounds.left >= 0.dp && statusBounds.right <= 180.dp)
     }
 }
