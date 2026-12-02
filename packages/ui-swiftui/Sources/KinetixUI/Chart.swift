@@ -48,7 +48,31 @@ public struct KinetixChart: View {
         return points.compactMap { seen.insert($0.series).inserted ? $0.series : nil }
     }
 
-    public var body: some View {
+    /// No observations and non-finite observations are different presentation states.
+    /// A mixed dataset is deliberately not presented as a complete finite plot.
+    /// Finite domain/axis behavior remains owned by the native Charts framework.
+    @ViewBuilder public var body: some View {
+        switch KinetixChartObservationState.resolve(points) {
+        case .empty:
+            Text("No chart data")
+                .font(.kinetixBody)
+                .foregroundStyle(colors.mutedForeground)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+        case .invalid:
+            Text("Invalid chart data")
+                .font(.kinetixBody)
+                .foregroundStyle(colors.destructive)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+        case .finite:
+            plot
+        }
+    }
+
+    private var plot: some View {
         Chart(points) { point in
             switch kind {
             case .bar:
@@ -76,5 +100,17 @@ public struct KinetixChart: View {
             range: Array(colors.chart.prefix(max(1, seriesNames.count)))
         )
         .chartLegend(showLegend ? .visible : .hidden)
+    }
+}
+
+// This classifies only presence and finite numeric representation. It does not
+// validate business meaning, units, specialist suitability or every native axis range.
+enum KinetixChartObservationState: Equatable {
+    case empty, invalid, finite
+
+    static func resolve(_ points: [KinetixChartPoint]) -> Self {
+        if points.isEmpty { return .empty }
+        guard points.allSatisfy({ $0.value.isFinite }) else { return .invalid }
+        return .finite
     }
 }
