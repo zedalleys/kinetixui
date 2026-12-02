@@ -16,7 +16,8 @@
 import { readFileSync } from "node:fs";
 import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search } from "../engine.mjs";
-import { withPurpose } from "../vocabulary/purpose.mjs";
+import { withPurpose } from "../vocabulary/normalise.mjs";
+import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
 
 const SPEC = JSON.parse(readFileSync(new URL("./queries.json", import.meta.url), "utf8"));
 
@@ -45,7 +46,7 @@ export function verdictFor(intent, lang, result) {
  * how the vocabulary's contribution is attributed rather than asserted — it is the baseline, re-measured
  * on demand, and it is one of the negative controls.
  */
-export function runEvaluation({ vocabulary = true, mode = undefined, corpus = vocabulary ? withPurpose(buildCorpus()) : buildCorpus() } = {}) {
+export function runEvaluation({ vocabulary = true, mode = undefined, corpus = vocabulary ? withPurpose(buildCorpus(), loadPurposeVocabulary()) : buildCorpus() } = {}) {
   const index = indexCorpus(corpus);
   const rows = [];
   for (const intent of SPEC.intents) {

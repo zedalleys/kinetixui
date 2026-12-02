@@ -41,7 +41,7 @@
  * `evaluation/CRITERIA.md` records 18 of 24 Arabic queries doing exactly that.
  */
 
-import { contentTokens, tokenizeMultilingual } from "./vocabulary/purpose.mjs";
+import { contentTokens, tokenizeMultilingual } from "./vocabulary/normalise.mjs";
 
 /** Facets the engine supports, and how a value is read off an entity. Nothing else is filterable. */
 export const FACETS = {
@@ -89,7 +89,7 @@ export function capabilityState(entity, platform) {
 const WEIGHTS = { slug: 6, title: 5, purposeTerm: 5, roadmapRow: 4, description: 3, purpose: 3, category: 2, industry: 2, businessFunction: 2, workflow: 2 };
 
 /**
- * Tokenise. Latin and Arabic both survive; see `vocabulary/purpose.mjs` for the Arabic normalisation
+ * Tokenise. Latin and Arabic both survive; see `vocabulary/normalise.mjs` for the Arabic normalisation
  * and why the definite article is stripped before the hamza fold rather than after.
  */
 export const tokenize = (s) => tokenizeMultilingual(s);

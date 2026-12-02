@@ -11,14 +11,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search, capabilityState } from "../engine.mjs";
-import { contentTokens, foldArabic, loadPurposeVocabulary, purposeCoverage, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/purpose.mjs";
+import { contentTokens, foldArabic, purposeCoverage, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
+import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
 import { runEvaluation } from "../evaluation/evaluate.mjs";
 import { readFileSync } from "node:fs";
 
 const SPEC = JSON.parse(readFileSync(new URL("../evaluation/queries.json", import.meta.url), "utf8"));
 
 const bare = buildCorpus();
-const corpus = withPurpose(bare);
+const corpus = withPurpose(bare, loadPurposeVocabulary());
 const index = indexCorpus(corpus);
 const find = (res, key) => res.results.find((r) => r.key === key);
 

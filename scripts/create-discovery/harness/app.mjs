@@ -12,8 +12,12 @@
  *   is indistinguishable from one the reader did not look for.
  */
 import { search, indexCorpus, explain, FACETS } from "./engine.mjs";
+import { withPurpose } from "./vocabulary/normalise.mjs";
 
-const corpus = await fetch("./corpus.json").then((r) => r.json());
+const corpus = withPurpose(
+  await fetch("./corpus.json").then((r) => r.json()),
+  await fetch("./vocabulary/business-purpose.json").then((r) => r.json()),
+);
 const index = indexCorpus(corpus);
 
 /** Facet order on the page: business purpose first, because that is what a Create Studio user starts from. */
@@ -174,6 +178,11 @@ function renderResults(res) {
     // tail reads as a value that failed to load. The line appears only when it carries a reason.
     const why = explain(r, corpus);
     if (why) body.append(text("p", "why", `Matched because: ${why}`));
+    // The reader's own words this result did NOT match. Without this line, a half-matched result reads
+    // as a full match and the reader cannot tell how loose the search was being on their behalf.
+    if (r.unmatchedTokens?.length) {
+      body.append(text("p", "unmatched", `Did not match: ${r.unmatchedTokens.join(", ")}`));
+    }
     body.append(platformLine(r));
     if (r.availability === "implemented" && !r.installable) {
       body.append(text("p", "note", `Nothing to import: ${r.platformNote ?? "a documented composition with no export of its own."}`));
@@ -193,7 +202,11 @@ function renderResults(res) {
 function run({ keepFocus } = {}) {
   const active = Object.values(state.facets).reduce((n, v) => n + v.length, 0);
   el("active-count").textContent = active === 0 ? "No filters" : `${active} filter${active === 1 ? "" : "s"} active`;
-  const res = search(corpus, { q: state.q, facets: state.facets }, index);
+  // `purpose` mode, because this field is where a product team types a sentence about what they are
+  // building. Strict mode would return nothing for almost all of those: 24 of 24 English purpose
+  // queries came back empty at the M5.52 baseline. The looseness is paid for by every result naming
+  // the words it did not match, rendered below.
+  const res = search(corpus, { q: state.q, facets: state.facets, mode: "purpose" }, index);
   renderFacets(res.facetCounts);
   renderResults(res);
   if (keepFocus && keepFocus !== "results") document.getElementById(keepFocus)?.focus();

@@ -25,6 +25,13 @@ mkdirSync(EVIDENCE, { recursive: true });
 
 execFileSync(process.execPath, [`${ROOT}scripts/create-discovery/harness/build.mjs`], { stdio: "inherit" });
 
+/**
+ * The number of entities the harness must render, read from the fixture it is built from rather than
+ * typed in. A literal here was pinned at 226 and went stale the moment the 36 IoT module exports
+ * arrived; derived, the assertion still says "every entity is on the page" and cannot rot.
+ */
+const CORPUS_SIZE = JSON.parse(readFileSync(`${ROOT}scripts/create-discovery/fixtures/corpus.fixture.json`, "utf8")).entities.length;
+
 const TYPES = { ".html": "text/html", ".css": "text/css", ".mjs": "text/javascript", ".json": "application/json" };
 const server = createServer((req, res) => {
   const path = (req.url || "/").split("?")[0];
@@ -81,7 +88,7 @@ const cards = () => page.locator("#result-list > li").count();
 
 check("the harness renders with no page or console error", errors.length === 0, errors.join(" | ") || "none");
 check("the unfiltered view shows no empty explanation line", (await page.locator("#result-list .why").count()) === 0, `${await page.locator("#result-list .why").count()} explanation lines with nothing to explain`);
-check("the whole corpus is the default view", (await total()) === 226 && (await cards()) === 226, `${await total()} / ${await cards()} cards`);
+check("the whole corpus is the default view", (await total()) === CORPUS_SIZE && (await cards()) === CORPUS_SIZE, `${await total()} / ${await cards()} cards, fixture has ${CORPUS_SIZE}`);
 
 /* ---- the defect this harness exists to not repeat: a chip's number must be the grid it produces ---- */
 const chipProbe = async (facet, label) => {
@@ -107,7 +114,7 @@ await page.locator('fieldset[data-facet="kind"] .facet-option', { hasText: "Bloc
   check("a chip's number stays correct with another filter already applied", got === after, `chip ${got}, grid ${after}`);
 }
 await page.locator("#clear-all").click();
-check("clear all restores the full corpus", (await total()) === 226, await shownCount());
+check("clear all restores the full corpus", (await total()) === CORPUS_SIZE, await shownCount());
 
 /* ---- honest zero result, and recovery that works ----
    A facet-only empty view is UNREACHABLE by clicking, on purpose: a chip whose count is 0 is disabled, and
@@ -123,11 +130,16 @@ const promised = Number(recovery[0].match(/(\d+) result/)?.[1]);
 await page.locator("#recovery button").first().click();
 check("taking the first recovery delivers the number it promised", (await total()) === promised, `promised ${promised}, got ${await total()}`);
 await page.locator("#clear-all").click();
-check("clear all also clears the search field", (await total()) === 226 && (await page.inputValue("#q")) === "", `${await total()} results, q="${await page.inputValue("#q")}"`);
+check("clear all also clears the search field", (await total()) === CORPUS_SIZE && (await page.inputValue("#q")) === "", `${await total()} results, q="${await page.inputValue("#q")}"`);
 
 /* ---- a platform a result does not carry is an explicit absence ---- */
 await page.locator("#q").fill("appointment");
-const proposedCard = page.locator("#result-list > li").first();
+// Select the proposal card by what makes it one, not by its rank. Taking `.first()` worked only while
+// no implemented entry matched "appointment"; with the purpose vocabulary the top result is
+// time-slot-picker, which is the correct answer and is not a proposal. The assertion below is about how
+// a proposal renders, so it has to find a proposal.
+const proposedCard = page.locator("#result-list > li").filter({ hasText: "A roadmap proposal" }).first();
+check("the search still surfaces a proposal alongside what is built", (await page.locator("#result-list > li").filter({ hasText: "A roadmap proposal" }).count()) > 0, `${await page.locator("#result-list > li").filter({ hasText: "A roadmap proposal" }).count()} proposal cards`);
 check("a proposal says it is a proposal and names every platform as unavailable", (await proposedCard.locator(".platforms li.absent").count()) === 5, `${await proposedCard.locator(".platforms li.absent").count()} of 5 marked absent`);
 check("a proposal spells out that nothing is built or published for it", (await proposedCard.textContent()).includes("Nothing is implemented, built, published or verified"));
 await page.locator("#clear-all").click();
@@ -157,7 +169,7 @@ check("the focused control paints the product's focus ring, not a user-agent out
 await page.locator('fieldset[data-facet="industry"] .facet-option input').first().focus();
 const focusedId = await page.evaluate(() => document.activeElement.id);
 await page.keyboard.press("Space");
-check("space toggles a facet", (await total()) < 226, `${await total()} results`);
+check("space toggles a facet", (await total()) < CORPUS_SIZE, `${await total()} results`);
 check("focus survives the re-render that follows", (await page.evaluate(() => document.activeElement.id)) === focusedId, await page.evaluate(() => document.activeElement.id));
 await page.locator("#clear-all").click();
 
@@ -184,6 +196,30 @@ const rtl = await page.evaluate(() => {
 });
 check("RTL resolves to a right-to-left writing mode", rtl.dir === "rtl", rtl.dir);
 check("the skip link follows the writing direction rather than a physical edge", rtl.left > rtl.width / 2, `left ${Math.round(rtl.left)} of ${rtl.width}`);
+
+/* ---- an Arabic purpose query, in the RTL view it belongs in ---- */
+// The point of the Arabic half of the vocabulary, rendered. This query ("sensor readings in the field")
+// returned the ENTIRE corpus before Arabic tokenised at all, so a result set that is both non-empty and
+// smaller than the corpus is the measurement that matters.
+await page.locator("#q").fill("قراءات المستشعرات في الحقل");
+const arTotal = await total();
+const arTop = await page.locator("#result-list > li").first().textContent();
+check("an Arabic purpose query returns a narrowed, relevant result set", arTotal > 0 && arTotal < CORPUS_SIZE && /Telemetry/.test(arTop), `${arTotal} results, top mentions ${/Telemetry/.test(arTop) ? "Telemetry" : "something else"}`);
+const arScroll = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+check("Arabic results do not overflow the page in the RTL view", arScroll <= 0, `${Math.max(0, arScroll)}px overflow`);
+await page.screenshot({ path: `${EVIDENCE}/rtl-arabic-1280.png` });
+
+/* ---- the loosening a purpose query buys is shown, not hidden ---- */
+await page.locator("#q").fill("turn an irrigation valve on remotely");
+// The FIRST result here matched all four words, so it correctly shows no such line: the assertion is
+// that the line appears exactly where the loosening was used, not on every card. Taking `.first()`
+// measured the one card that has nothing to disclose.
+const topUnmatched = await page.locator("#result-list > li").first().locator(".unmatched").count();
+const partialLine = (await page.locator("#result-list > li .unmatched").first().textContent().catch(() => "")) ?? "";
+check("a half-matched result names the reader's words it did not match", /Did not match: \S/.test(partialLine), partialLine.trim() || "no .unmatched line anywhere");
+check("a result that matched every word discloses nothing", topUnmatched === 0, `${topUnmatched} lines on the full match`);
+await page.locator("#clear-all").click();
+
 await page.screenshot({ path: `${EVIDENCE}/rtl-1280.png` });
 await page.locator("#toggle-dir").click();
 

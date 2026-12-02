@@ -1,5 +1,9 @@
 /**
- * purpose.mjs — the business-purpose vocabulary, and the text normalisation a purpose query needs.
+ * normalise.mjs — the PURE half of the purpose vocabulary: text normalisation, and attaching a
+ * vocabulary to a corpus.
+ *
+ * Pure means no `node:fs`. The dev harness runs this exact module in a browser, which cannot import
+ * `node:fs` at all, so the file reader lives next door in `load.mjs` and nothing here reaches for it.
  *
  * ## What this file is
  *
@@ -40,8 +44,6 @@
  * without inventing words, so where singular and plural differ the vocabulary lists both terms
  * explicitly. That is more text and less cleverness, and it is auditable.
  */
-import { readFileSync } from "node:fs";
-
 /** Arabic letters, excluding the diacritics we strip first. */
 const AR_LETTER = "ء-غف-ي";
 const TASHKEEL = /[ً-ٰٟۖ-ۭ]/g;
@@ -112,24 +114,17 @@ export function contentTokens(s) {
   return tokenizeMultilingual(s).filter((t) => !STOPWORDS.has(t));
 }
 
-let cached = null;
-
-/** The vocabulary, read once. Shape: { entries: { "<entity key>": { en: {purpose, terms}, ar: {...} } } }. */
-export function loadPurposeVocabulary(url = new URL("./business-purpose.json", import.meta.url)) {
-  if (cached && cached.url === String(url)) return cached.value;
-  const value = JSON.parse(readFileSync(url, "utf8"));
-  cached = { url: String(url), value };
-  return value;
-}
-
 /**
  * Attach the vocabulary to a corpus. Returns a NEW corpus object; the input is not mutated, so a test
  * can hold a vocabulary-free corpus and a vocabulary-bearing one at the same time and compare them.
  *
  * A vocabulary key that names no entity is an error, not a warning: it means the catalogue moved and
  * the vocabulary is describing something that is not there any more.
+ *
+ * `vocabulary` is required rather than defaulted, because a default would mean reading a file, and
+ * this module has to stay runnable in the browser the dev harness uses.
  */
-export function withPurpose(corpus, vocabulary = loadPurposeVocabulary()) {
+export function withPurpose(corpus, vocabulary) {
   const known = new Set(corpus.entities.map((e) => e.key));
   const orphans = Object.keys(vocabulary.entries).filter((k) => !known.has(k));
   if (orphans.length) throw new Error(`purpose vocabulary describes ${orphans.length} entity/entities that are not in the corpus: ${orphans.slice(0, 5).join(", ")}`);

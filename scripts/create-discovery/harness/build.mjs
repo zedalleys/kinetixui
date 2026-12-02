@@ -40,6 +40,12 @@ const SHEETS = [
 for (const [from, to] of SHEETS) copyFileSync(`${ROOT}${from}`, `${OUT}/${to}`);
 copyFileSync(`${ROOT}scripts/create-discovery/engine.mjs`, `${OUT}/engine.mjs`);
 copyFileSync(`${ROOT}scripts/create-discovery/fixtures/corpus.fixture.json`, `${OUT}/corpus.json`);
+// The purpose vocabulary and the pure module that attaches it. `normalise.mjs` is the SAME file the test
+// suite imports; it holds no `node:fs` import precisely so it can be served to a browser unchanged, and
+// the loader that does read files (`load.mjs`) is deliberately not copied.
+mkdirSync(`${OUT}/vocabulary`, { recursive: true });
+copyFileSync(`${ROOT}scripts/create-discovery/vocabulary/normalise.mjs`, `${OUT}/vocabulary/normalise.mjs`);
+copyFileSync(`${ROOT}scripts/create-discovery/vocabulary/business-purpose.json`, `${OUT}/vocabulary/business-purpose.json`);
 copyFileSync(`${HERE}harness.css`, `${OUT}/harness.css`);
 copyFileSync(`${HERE}app.mjs`, `${OUT}/app.mjs`);
 copyFileSync(`${HERE}index.html`, `${OUT}/index.html`);

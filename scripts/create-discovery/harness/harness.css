@@ -111,3 +111,8 @@ fieldset.facet > legend { padding: 0; font-weight: 600; font-size: var(--text-bo
 .platforms .absent { color: hsl(var(--muted-foreground)); text-decoration: line-through; }
 #recovery .kx-card-content { display: grid; gap: var(--space-2, 0.5rem); }
 .recovery-list { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); margin: 0; padding: 0; list-style: none; }
+
+/* The words a purpose query matched nothing for. Quieter than `.why` because it qualifies a result
+   rather than justifying it, but not hidden: it is the only place the reader sees how loose the search
+   was on their behalf. Same tokens as `.why`, which is immediately above it in the DOM. */
+.unmatched { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); font-style: italic; }
