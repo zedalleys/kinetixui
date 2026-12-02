@@ -211,6 +211,11 @@ check("an Arabic purpose query returns a narrowed, relevant result set", arTotal
 const arScroll = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 check("Arabic results do not overflow the page in the RTL view", arScroll <= 0, `${Math.max(0, arScroll)}px overflow`);
 await page.screenshot({ path: `${EVIDENCE}/rtl-arabic-1280.png` });
+// A module export is implemented and shipped and is NOT a catalogue entry. The badge said "in the
+// catalogue" over an @kinetixui/iot export until the rendered screenshot was read — no assertion
+// caught it, because none of them read that badge.
+const iotBadges = await page.locator("#result-list > li").first().locator(".kx-badge").allTextContents();
+check("a module export says where it actually ships, not that it is in the catalogue", iotBadges.includes("in @kinetixui/iot") && !iotBadges.includes("in the catalogue"), iotBadges.join(" | "));
 
 /* ---- the loosening a purpose query buys is shown, not hidden ---- */
 await page.locator("#q").fill("turn an irrigation valve on remotely");

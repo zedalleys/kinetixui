@@ -166,7 +166,14 @@ function renderResults(res) {
       text(
         "span",
         r.availability === "implemented" ? "kx-badge kx-badge--success" : "kx-badge kx-badge--warning",
-        r.availability === "implemented" ? "in the catalogue" : `proposed · ${r.roadmap?.status ?? "planned"}`,
+        // A module export is implemented and shipped, and is NOT a catalogue entry — saying "in the
+        // catalogue" over an @kinetixui/iot export would be the count inflation the separate kind
+        // exists to avoid, printed on the one surface a reader actually looks at.
+        r.availability !== "implemented"
+          ? `proposed · ${r.roadmap?.status ?? "planned"}`
+          : r.kind === "module-export"
+            ? "in @kinetixui/iot"
+            : "in the catalogue",
       ),
     );
     if (r.lifecycle === "beta") row.append(text("span", "kx-badge kx-badge--outline", "beta"));

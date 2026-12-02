@@ -314,6 +314,12 @@ const ARMS = [
     apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", '      body.append(text("p", "unmatched", `Did not match: ${r.unmatchedTokens.join(", ")}`));', "      void r;"),
   },
   {
+    id: "C16-module-export-claims-the-catalogue",
+    gate: "browser",
+    why: "An @kinetixui/iot export badged 'in the catalogue' — the inflation the separate kind exists to avoid, on the one surface a reader looks at.",
+    apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", '            ? "in @kinetixui/iot"', '            ? "in the catalogue"'),
+  },
+  {
     id: "C15-harness-back-to-strict-mode",
     gate: "browser",
     why: "The harness returned to strict mode, where an Arabic or English purpose query renders nothing.",
