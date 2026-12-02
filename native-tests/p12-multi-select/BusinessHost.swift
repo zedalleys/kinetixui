@@ -25,6 +25,5 @@ struct MultiFixture: View {
   }.padding() }
   .environment(\.layoutDirection,ProcessInfo.processInfo.arguments.contains("--rtl") ? .rightToLeft:.leftToRight)
   .dynamicTypeSize(ProcessInfo.processInfo.arguments.contains("--large") ? .accessibility3:.large)
-  .environment(\.accessibilityReduceMotion,ProcessInfo.processInfo.arguments.contains("--reduce-motion"))
  }
 }
