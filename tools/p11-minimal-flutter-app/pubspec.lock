@@ -82,13 +82,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  kinetix_ui:
-    dependency: "direct main"
-    description:
-      path: "../../packages/ui-flutter"
-      relative: true
-    source: path
-    version: "0.0.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -256,4 +249,4 @@ packages:
     version: "3.2.0"
 sdks:
   dart: ">=3.13.0 <4.0.0"
-  flutter: ">=3.27.0"
+  flutter: ">=3.18.0-18.0.pre.54"
