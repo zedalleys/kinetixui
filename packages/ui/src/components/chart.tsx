@@ -219,6 +219,8 @@ function graphemes(text: string): string[] {
 const CHAR_RATIO = 0.62;
 /** Breathing room between two neighbouring labels, in CSS pixels. */
 const TICK_GUTTER_PX = 6;
+/** One line of tick text, as a multiple of the font size. */
+const LINE_HEIGHT = 1.2;
 /** A truncated label shorter than this says nothing useful. */
 const MIN_TRUNCATED_GRAPHEMES = 4;
 
@@ -236,6 +238,15 @@ export type CategoryAxisPlan = {
   maxGraphemes: number | null;
   /** 1, or 2 when the label is wrapped. */
   lines: 1 | 2;
+  /**
+   * Which way the category axis runs. `"horizontal"` is a bottom axis, whose
+   * labels sit side by side and compete for WIDTH. `"vertical"` is a left axis —
+   * a horizontal bar chart — whose labels stack and compete for HEIGHT, while
+   * their width is bounded by the axis's own gutter instead. The two are
+   * different constraints and conflating them is why the vertical case went
+   * unhandled: adaptive was inert in all 60 measured horizontal-bar cells.
+   */
+  orientation: "horizontal" | "vertical";
   /** How many labels this plan paints, the first and the last among them. */
   shown: number;
 };
@@ -325,8 +336,13 @@ export function planCategoryAxis({
   fontSize,
   numeric,
   measure,
+  orientation = "horizontal",
+  crossBudget,
 }: {
-  /** Usable PLOT width for the axis, in CSS pixels — not the container's width. */
+  /**
+   * The axis's own LENGTH in CSS pixels: the plot width for a bottom axis, the
+   * plot height for a left one. Not the container's width.
+   */
   width: number;
   labels: readonly unknown[];
   /** Computed font size of the tick text, in CSS pixels. */
@@ -338,14 +354,27 @@ export function planCategoryAxis({
    * estimate, which is what runs wherever text cannot be measured.
    */
   measure?: (text: string) => number;
+  /** Which way the axis runs. See `CategoryAxisPlan.orientation`. */
+  orientation?: "horizontal" | "vertical";
+  /**
+   * For a vertical axis only: the horizontal room the labels have, which is the
+   * axis gutter's width. Density is decided by height on such an axis and
+   * truncation by this, so the two constraints are independent and a left axis
+   * can need both at once.
+   */
+  crossBudget?: number;
 }): CategoryAxisPlan {
   const n = labels.length;
-  const verbatim: CategoryAxisPlan = { rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: n };
+  const verbatim: CategoryAxisPlan = { rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: n, orientation };
   if (n === 0 || !(width > 0) || !(fontSize > 0)) return verbatim;
 
   const widthOf = measure ?? ((text: string) => graphemes(text).length * fontSize * CHAR_RATIO);
   const text = (i: number) => (labels[i] === null || labels[i] === undefined ? "" : String(labels[i]));
   const pitch = width / n;
+  // On a vertical axis what competes for room along the axis is the label's
+  // HEIGHT, which is the same for every label, so density stops depending on
+  // the text at all.
+  const alongAxis = orientation === "vertical" ? () => fontSize * LINE_HEIGHT : widthOf;
 
   // The coarsest step worth trying. The two-label FLOOR is not enforced here:
   // `plannedTickIndices` always returns index 0 and index n-1, so no step can
@@ -366,12 +395,32 @@ export function planCategoryAxis({
     pitch * Math.min(minimumGap(shownIdx), n) - TICK_GUTTER_PX;
   const fitsAt = (step: number) => {
     const shownIdx = plannedTickIndices(n, step);
-    const widest = Math.max(...shownIdx.map((i) => widthOf(text(i))));
+    const widest = Math.max(...shownIdx.map((i) => alongAxis(text(i))));
     return widest * adjacencyFactor(shownIdx.length) <= spaceAt(shownIdx);
   };
 
+  /**
+   * A vertical axis's labels can fit the stack and still overflow the gutter, so
+   * the cross constraint is checked separately and can trigger truncation at any
+   * rung — including rung 1, where the density is already fine.
+   */
+  const crossCap = (shownIdx: readonly number[]): number | null => {
+    if (orientation !== "vertical" || !(crossBudget! > 0)) return null;
+    const shownLabels = shownIdx.map((i) => text(i));
+    if (shownLabels.every((l) => widthOf(l) <= crossBudget!)) return null;
+    let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
+    while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(truncateTickLabel(cap)(l)) > crossBudget!)) {
+      cap -= 1;
+    }
+    return Math.max(MIN_TRUNCATED_GRAPHEMES, cap);
+  };
+
   // Rung 1. Everything fits as written.
-  if (fitsAt(1)) return verbatim;
+  if (fitsAt(1)) {
+    const cap = crossCap(plannedTickIndices(n, 1));
+    if (cap === null || numeric) return verbatim;
+    return { rung: 4, step: 1, maxGraphemes: cap, lines: 1, shown: n, orientation };
+  }
 
   // Rung 2. Label fewer ticks. Climb until it fits or the floor stops it; the
   // search is linear because `n` is a tick count, not a data volume.
@@ -379,11 +428,18 @@ export function planCategoryAxis({
   while (step < coarsest && !fitsAt(step)) step += 1;
   const shownIdx = plannedTickIndices(n, step);
   const shown = shownIdx.length;
-  if (fitsAt(step)) return { rung: 2, step, maxGraphemes: null, lines: 1, shown };
+  if (fitsAt(step)) {
+    const cap = crossCap(shownIdx);
+    if (cap === null || numeric) return { rung: 2, step, maxGraphemes: null, lines: 1, shown, orientation };
+    return { rung: 4, step, maxGraphemes: cap, lines: 1, shown, orientation };
+  }
 
   // A number is never wrapped or cut. Thin the axis as far as the floor allows
   // and stop: fewer whole numbers beat more fictional ones.
-  if (numeric) return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: plannedTickIndices(n, coarsest).length };
+  if (numeric) {
+    const idx = plannedTickIndices(n, coarsest);
+    return { rung: 2, step: coarsest, maxGraphemes: null, lines: 1, shown: idx.length, orientation };
+  }
 
   const budget = spaceAt(shownIdx) / adjacencyFactor(shown);
 
@@ -391,9 +447,11 @@ export function planCategoryAxis({
   // break opportunity cannot become two lines, and claiming otherwise would
   // skip rung 4 and leave the label overflowing.
   const shownLabels = shownIdx.map((i) => text(i));
-  if (shownLabels.every((l) => wrapLabel(l).length === 2)) {
+  // Wrapping a vertical axis's label makes its stack TALLER, which is the very
+  // dimension that is short, so rung 3 is skipped there.
+  if (orientation === "horizontal" && shownLabels.every((l) => wrapLabel(l).length === 2)) {
     const widestWrapped = Math.max(...shownLabels.map((l) => Math.max(...wrapLabel(l).map(widthOf))));
-    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown };
+    if (widestWrapped <= budget) return { rung: 3, step, maxGraphemes: null, lines: 2, shown, orientation };
   }
 
   // Rung 4. Truncate, by grapheme, to the largest cap every painted label fits
@@ -401,8 +459,9 @@ export function planCategoryAxis({
   // for real text metrics and not only for the estimate.
   let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
   const trunc = (l: string, c: number) => truncateTickLabel(Math.max(MIN_TRUNCATED_GRAPHEMES, c))(l);
-  while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, cap)) > budget)) cap -= 1;
-  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown };
+  const roomAcross = orientation === "vertical" && crossBudget! > 0 ? Math.min(budget, crossBudget!) : budget;
+  while (cap > MIN_TRUNCATED_GRAPHEMES && shownLabels.some((l) => widthOf(trunc(l, cap)) > roomAcross)) cap -= 1;
+  return { rung: 4, step, maxGraphemes: Math.max(MIN_TRUNCATED_GRAPHEMES, cap), lines: 1, shown, orientation };
 }
 
 /**
@@ -476,18 +535,25 @@ function adaptiveTickFormatter(plan: CategoryAxisPlan, count: number): (value: u
  *
  * It exists for two reasons a `tickFormatter` cannot serve.
  *
- * EDGE CLAMPING. Recharts centres every label on its tick, so the label on the
- * first tick reaches half its own width to the LEFT of where the axis starts.
- * Measured at 1008px with 30-character labels, that put the first label's left
- * edge 50px outside the container.
+ * EDGE CLAMPING. Recharts centres every label on its tick, so a label on an end
+ * tick reaches half its own width past where the axis stops. Measured at 1008px
+ * with 30-character labels, that put the first label's left edge 50px outside
+ * the container.
  *
- * The first and last labels are therefore nudged inward by exactly the amount
- * they would otherwise overhang, and stay centred on the nudged point. The
- * obvious fix — `text-anchor: start` on the first label and `end` on the last —
- * was implemented first and is WRONG: SVG resolves start and end against the
- * text's own base direction, so under `dir="rtl"` it anchored both labels to
- * the opposite side and every RTL cell in the matrix spilled. A measured shift
- * is geometry and does not care which way the script runs.
+ * Every label is therefore CLAMPED into the plot's own bounds, which arrive as
+ * `from` and `to` in the same user units as the tick's own `x`/`y`. Two earlier
+ * versions were wrong in instructive ways:
+ *
+ *   `text-anchor: start` on the first label and `end` on the last resolves
+ *   against the TEXT's base direction, not the screen, so under `dir="rtl"` it
+ *   anchored both to the opposite side and every RTL cell spilled.
+ *
+ *   Nudging inward by `half - plotWidth / count / 2` assumes the end tick sits
+ *   at the centre of a band with half a band to spare. That holds for a bar
+ *   chart and is FALSE for a line or area chart, whose first and last points sit
+ *   ON the plot edge with no room at all: measured, the last label overhung the
+ *   container by 34px at 1024px, in 115 of 240 cells. Clamping to the measured
+ *   bounds makes no assumption about the scale's shape.
  *
  * TWO LINES. Recharts has no multi-line tick, so rung 3 renders the text here.
  *
@@ -500,22 +566,47 @@ function AdaptiveTick(props: {
   y?: number;
   payload?: { value?: unknown; index?: number };
   index?: number;
+  textAnchor?: "start" | "middle" | "end" | "inherit";
   plan: CategoryAxisPlan;
-  count: number;
   fontSize: number;
-  /** Half the width of one category band, which is an edge tick's room. */
-  edgeRoom: number;
+  /** The plot's own bounds along the axis, in the tick's user units. */
+  bounds: { from: number; to: number };
   measure: (text: string) => number;
   text: (value: unknown, index: number) => string;
 }) {
-  const { x = 0, y = 0, payload, plan, count, fontSize, edgeRoom, measure, text } = props;
+  // `count` is deliberately absent: an end label used to be identified by its
+  // index so it could be nudged, and the clamp now applies to every label
+  // uniformly, which is both simpler and correct for a scale whose end ticks
+  // sit on the plot edge.
+  const { x = 0, y = 0, payload, plan, fontSize, bounds, measure, text } = props;
   const index = payload?.index ?? props.index ?? 0;
   const label = text(payload?.value, index);
   if (!label) return null;
   const lines = plan.lines === 2 ? wrapLabel(label) : [label];
-  const half = Math.max(...lines.map(measure)) / 2;
-  const overhang = Math.max(0, half - edgeRoom);
-  const at = index === 0 ? x + overhang : index === count - 1 ? x - overhang : x;
+  const clamp = (v: number, half: number) =>
+    // A plot narrower than the label leaves nothing to clamp into; centring it
+    // is then the least-bad placement and the plan's truncation rung is what
+    // keeps it inside.
+    bounds.to - bounds.from <= half * 2 ? v : Math.min(Math.max(v, bounds.from + half), bounds.to - half);
+  if (plan.orientation === "vertical") {
+    const at = clamp(y, (fontSize * lines.length) / 2);
+    return (
+      <text
+        x={x}
+        y={at}
+        className="recharts-cartesian-axis-tick-value"
+        textAnchor={props.textAnchor ?? "end"}
+        style={{ unicodeBidi: "plaintext" }}
+      >
+        {lines.map((line, i) => (
+          <tspan key={i} x={x} dy={i === 0 ? fontSize * 0.32 : fontSize * 1.15}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    );
+  }
+  const at = clamp(x, Math.max(...lines.map(measure)) / 2);
   return (
     <text
       x={at}
@@ -547,17 +638,34 @@ function readCategoryAxis(children: React.ReactNode): {
   axis: React.ReactElement;
   labels: unknown[];
   numeric: boolean;
+  orientation: "horizontal" | "vertical";
 } | null {
   const chart = React.Children.toArray(children).find((c) => React.isValidElement(c));
   if (!React.isValidElement(chart)) return null;
   const data = (chart.props as { data?: unknown }).data;
   if (!Array.isArray(data) || data.length === 0) return null;
 
+  // EITHER axis can be the category axis. A horizontal bar chart
+  // (`layout="vertical"`) puts the categories on the Y axis, and looking only
+  // for an XAxis left adaptive inert in all 60 measured horizontal-bar cells.
   let axis: React.ReactElement | null = null;
+  let orientation: "horizontal" | "vertical" = "horizontal";
   const walk = (node: React.ReactNode): void => {
     React.Children.forEach(node, (child) => {
       if (!React.isValidElement(child)) return;
-      if (child.type === RechartsPrimitive.XAxis) axis = axis ?? child;
+      const isX = child.type === RechartsPrimitive.XAxis;
+      const isY = child.type === RechartsPrimitive.YAxis;
+      if ((isX || isY) && !axis) {
+        const key = (child.props as { dataKey?: unknown }).dataKey;
+        const kind = (child.props as { type?: string }).type;
+        // The category axis is the one bound to the data and not a number
+        // scale. Both tests matter: a vertical bar chart's YAxis has no
+        // dataKey, and a horizontal one's XAxis carries `type="number"`.
+        if (key !== undefined && kind !== "number") {
+          axis = child;
+          orientation = isY ? "vertical" : "horizontal";
+        }
+      }
       walk((child.props as { children?: React.ReactNode }).children);
     });
   };
@@ -576,14 +684,13 @@ function readCategoryAxis(children: React.ReactNode): {
   // interval, a tick renderer or a fixed tick list they wrote would be this
   // package silently discarding their code.
   if (props.tickFormatter || props.interval !== undefined || props.tick !== undefined || props.ticks) return null;
-  if (props.type === "number") return null; // a numeric SCALE, whose ticks are not the data
   const key = props.dataKey;
   if (typeof key !== "string" && typeof key !== "number") return null;
 
   const labels = (data as Record<string, unknown>[]).map((row) => row?.[key as string]);
   const kinds = labels.map((v) => classifyObservation(v));
   const numeric = kinds.every((k) => k === "zero" || k === "negative" || k === "positive");
-  return { axis: axis as React.ReactElement, labels, numeric };
+  return { axis: axis as React.ReactElement, labels, numeric, orientation };
 }
 
 /** Put the planned props on the one `<XAxis>`, leaving the rest of the tree alone. */
@@ -593,7 +700,7 @@ function withPlannedAxis(
   plan: CategoryAxisPlan,
   count: number,
   fontSize: number,
-  plotWidth: number,
+  bounds: { from: number; to: number },
   measure: (text: string) => number,
 ): React.ReactNode {
   const text = adaptiveTickFormatter(plan, count);
@@ -606,14 +713,17 @@ function withPlannedAxis(
     tick: (
       <AdaptiveTick
         plan={plan}
-        count={count}
         fontSize={fontSize}
-        edgeRoom={plotWidth / count / 2}
+        bounds={bounds}
         measure={measure}
         text={text}
       />
     ),
-    height: Math.ceil(fontSize * (plan.lines === 2 ? 2.7 : 1.6)),
+    // A left axis's width is the consumer's layout decision — widening it would
+    // move the plot — so only a bottom axis's height is set here.
+    ...(plan.orientation === "horizontal"
+      ? { height: Math.ceil(fontSize * (plan.lines === 2 ? 2.7 : 1.6)) }
+      : {}),
   };
 
   const map = (node: React.ReactNode): React.ReactNode =>
@@ -678,17 +788,21 @@ const ChartContainer = React.forwardRef<
     /**
      * How a category axis presents labels that do not fit.
      *
-     * `"adaptive"` (the default) applies the ladder in `planCategoryAxis`:
+     * The DEFAULT IS `"verbatim"`: Recharts' own behaviour, unchanged. The
+     * owner's standing decision for this milestone is that the adaptive ladder
+     * stays opt-in, so no existing chart changes appearance unless its consumer
+     * asks. The evidence for and against defaulting to `"adaptive"` is in
+     * /mnt/project-files/m5.53-fullday/M5.53-CHARTS-AXIS-DECISION.md; the
+     * default-adaptive variant is candidate `ab907f06`.
+     *
+     * `"adaptive"` applies the ladder in `planCategoryAxis`:
      * complete labels while they fit, then fewer of them, then two lines, then
      * truncation — and never fewer than two labels, because Recharts' own
      * collision handling removes the x axis outright at narrow widths and large
      * text (measured: 0 labels and 0 tick groups at 320px / 200%).
      *
-     * `"verbatim"` is the compatibility option: it restores the behaviour
-     * exactly as it was before the ladder existed, for a consumer whose layout
-     * is built around the current label set. An explicit `tickFormatter`,
-     * `interval`, `tick` or `ticks` on the axis also wins on its own, with no
-     * prop needed here.
+     * An explicit `tickFormatter`, `interval`, `tick` or `ticks` on the axis
+     * wins on its own, with no prop needed here.
      */
     axisLabels?: "adaptive" | "verbatim";
   }
@@ -701,7 +815,7 @@ const ChartContainer = React.forwardRef<
   state,
   stateMessage,
   srTable,
-  axisLabels = "adaptive",
+  axisLabels = "verbatim",
   role,
   "aria-label": ariaLabel,
   ...props
@@ -797,7 +911,18 @@ const ChartContainer = React.forwardRef<
   // `null` means not measured yet — first paint, SSR, or an environment with no
   // ResizeObserver. A null measurement produces no plan and changes nothing, so
   // the unmeasured case renders exactly what `"verbatim"` renders.
-  const [metrics, setMetrics] = React.useState<{ width: number; fontSize: number; font: string } | null>(null);
+  const [metrics, setMetrics] = React.useState<{
+    width: number;
+    fontSize: number;
+    font: string;
+    from: number;
+    to: number;
+    cross: number;
+  } | null>(null);
+  // Which axis to measure is known only from the element tree, which the effect
+  // cannot re-read without re-running every render; a ref carries it in.
+  const orientationRef = React.useRef<"horizontal" | "vertical">("horizontal");
+  orientationRef.current = readCategoryAxis(children)?.orientation ?? "horizontal";
   React.useEffect(() => {
     const el = innerRef.current;
     if (!el || placeholder || axisLabels !== "adaptive") {
@@ -814,8 +939,21 @@ const ChartContainer = React.forwardRef<
       // grows with its own labels, so measuring that would feed each plan back
       // into the next one; the line spans the plot whatever the labels do, so
       // this settles after one extra pass.
-      const line = el.querySelector(".recharts-xAxis .recharts-cartesian-axis-line");
-      const width = line ? line.getBoundingClientRect().width : 0;
+      //
+      // Its x1/x2/y1/y2 ATTRIBUTES are read rather than its bounding box,
+      // because a tick renderer is handed `x`/`y` in these same user units and a
+      // clamp has to be expressed in the coordinate space it is applied in.
+      const vertical = orientationRef.current === "vertical";
+      const group = el.querySelector(vertical ? ".recharts-yAxis" : ".recharts-xAxis");
+      const line = group?.querySelector(".recharts-cartesian-axis-line");
+      const num = (name: string) => Number(line?.getAttribute(name) ?? Number.NaN);
+      const from = vertical ? num("y1") : num("x1");
+      const to = vertical ? num("y2") : num("x2");
+      const width = Number.isFinite(from) && Number.isFinite(to) ? Math.abs(to - from) : 0;
+      // A left axis's labels are bounded horizontally by the gutter between the
+      // container's edge and where the plot begins.
+      const groupBox = group?.getBoundingClientRect();
+      const cross = vertical && groupBox ? groupBox.width : 0;
       const style = getComputedStyle(el);
       const fontSize = parseFloat(style.fontSize);
       if (!(width > 0) || !(fontSize > 0)) return;
@@ -826,10 +964,16 @@ const ChartContainer = React.forwardRef<
       // over-cautious for everything else. The constant survives only as the
       // fallback for an environment with no canvas.
       const font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+      const next = { width, fontSize, font, from: Math.min(from, to), to: Math.max(from, to), cross };
       setMetrics((prev) =>
-        prev && Math.abs(prev.width - width) < 0.5 && prev.fontSize === fontSize && prev.font === font
+        prev &&
+        Math.abs(prev.width - width) < 0.5 &&
+        prev.fontSize === fontSize &&
+        prev.font === font &&
+        Math.abs(prev.from - next.from) < 0.5 &&
+        Math.abs(prev.cross - next.cross) < 0.5
           ? prev
-          : { width, fontSize, font },
+          : next,
       );
     };
     read();
@@ -863,6 +1007,8 @@ const ChartContainer = React.forwardRef<
           fontSize: metrics.fontSize,
           numeric: read.numeric,
           measure: textMeasurer(metrics.font),
+          orientation: read.orientation,
+          crossBudget: metrics.cross,
         })
       : null;
   const estimate = React.useCallback(
@@ -877,7 +1023,7 @@ const ChartContainer = React.forwardRef<
           plan,
           read.labels.length,
           metrics.fontSize,
-          metrics.width,
+          { from: metrics.from, to: metrics.to },
           textMeasurer(metrics.font) ?? estimate,
         )
       : children;

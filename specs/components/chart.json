@@ -47,7 +47,7 @@
           "name": "axisLabels",
           "type": "\"adaptive\" | \"verbatim\"",
           "required": false,
-          "description": "How a category axis presents labels that do not fit. `\"adaptive\"` (the default) applies the ladder in `planCategoryAxis`: complete labels while they fit, then fewer of them, then two lines, then trun…"
+          "description": "How a category axis presents labels that do not fit. The DEFAULT IS `\"verbatim\"`: Recharts' own behaviour, unchanged. The owner's standing decision for this milestone is that the adaptive ladder stay…"
         }
       ]
     },

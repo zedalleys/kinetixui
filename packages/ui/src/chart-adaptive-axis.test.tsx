@@ -78,7 +78,7 @@ describe("plannedTickIndices", () => {
 describe("the ladder picks the highest rung that fits", () => {
   it("rung 1: leaves every label alone when there is room", () => {
     const plan = planCategoryAxis({ width: 1200, labels: labels(6, 3), fontSize: 12, numeric: false, measure });
-    expect(plan).toEqual({ rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: 6 });
+    expect(plan).toEqual({ rung: 1, step: 1, maxGraphemes: null, lines: 1, shown: 6, orientation: "horizontal" });
   });
 
   it("rung 2: labels fewer ticks before it touches a single character", () => {
@@ -133,6 +133,82 @@ describe("the ladder picks the highest rung that fits", () => {
         measure,
       });
       expect(plan.maxGraphemes, `at ${width}px`).toBeGreaterThanOrEqual(4);
+    }
+  });
+});
+
+describe("a vertical category axis, which is a horizontal bar chart", () => {
+  // MEASURED GAP (M5.53 E2): adaptive was inert in all 60 horizontal-bar cells
+  // of the 240-case matrix, because only an XAxis was recognised as a category
+  // axis. The labels overlapped by 29px of a 51px box at 1024px / 100% text.
+  //
+  // The constraint is also a different one. A left axis's labels stack, so what
+  // competes along the axis is the label's HEIGHT — identical for every label —
+  // while their WIDTH is bounded by the axis gutter. Density and truncation are
+  // therefore independent there, and an axis can need both at once.
+  const tall = Array.from({ length: 12 }, (_, i) => `Northern irrigation zone ${i + 1}`);
+
+  it("thins by height, not by text width", () => {
+    // 12 labels in 100px of height cannot each have a 28.8px line box.
+    const plan = planCategoryAxis({
+      width: 100,
+      labels: tall,
+      fontSize: 24,
+      numeric: false,
+      measure,
+      orientation: "vertical",
+      crossBudget: 10_000,
+    });
+    expect(plan.orientation).toBe("vertical");
+    expect(plan.step).toBeGreaterThan(1);
+    // Nothing was cut: the gutter was wide enough, only the stack was not.
+    expect(plan.maxGraphemes).toBeNull();
+  });
+
+  it("truncates for the gutter even when the stack fits", () => {
+    const plan = planCategoryAxis({
+      width: 4000,
+      labels: tall,
+      fontSize: 12,
+      numeric: false,
+      measure,
+      orientation: "vertical",
+      crossBudget: 80,
+    });
+    expect(plan.step).toBe(1); // every label still painted
+    expect(plan.maxGraphemes).not.toBeNull();
+    expect(plan.maxGraphemes!).toBeLessThanOrEqual(8);
+  });
+
+  it("never wraps, because a second line makes the short dimension shorter", () => {
+    for (const width of [80, 200, 600, 2000]) {
+      const plan = planCategoryAxis({
+        width,
+        labels: tall,
+        fontSize: 24,
+        numeric: false,
+        measure,
+        orientation: "vertical",
+        crossBudget: 60,
+      });
+      expect(plan.lines, `at ${width}px`).toBe(1);
+      expect(plan.rung, `at ${width}px`).not.toBe(3);
+    }
+  });
+
+  it("still never shortens a number", () => {
+    const numbers = Array.from({ length: 12 }, (_, i) => 1234567 + i * 1111111);
+    for (const crossBudget of [20, 40, 80]) {
+      const plan = planCategoryAxis({
+        width: 100,
+        labels: numbers,
+        fontSize: 24,
+        numeric: true,
+        measure,
+        orientation: "vertical",
+        crossBudget,
+      });
+      expect(plan.maxGraphemes, `gutter ${crossBudget}px`).toBeNull();
     }
   });
 });
