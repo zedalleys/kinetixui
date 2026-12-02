@@ -3,10 +3,14 @@ package com.kinetixui.ui
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -67,4 +71,15 @@ class P11FileUploadSemanticsTest {
         rule.onNodeWithText("Supplied rejection").assertExists()
         assertEquals(null, removed)
     }
+    @Test fun supplied_file_identity_preserves_focus_through_reorder() {
+        val files = mutableStateOf(listOf(KinetixUploadFile("a", "alpha.txt"), KinetixUploadFile("b", "beta.txt")))
+        rule.setContent { KinetixTheme(darkTheme = false) {
+            KinetixFileUpload(onBrowse = {}, files = files.value, onRemove = {})
+        } }
+        rule.onNodeWithContentDescription("Remove alpha.txt").performSemanticsAction(SemanticsActions.RequestFocus)
+        rule.onNodeWithContentDescription("Remove alpha.txt").assertIsFocused()
+        rule.runOnIdle { files.value = files.value.reversed() }
+        rule.onNodeWithContentDescription("Remove alpha.txt").assertIsFocused()
+    }
+
 }
