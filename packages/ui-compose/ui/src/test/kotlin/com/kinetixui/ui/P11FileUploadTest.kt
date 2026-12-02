@@ -56,7 +56,7 @@ class P11FileUploadSemanticsTest {
         }
     }
 
-    @Test fun supplied_review_independent_error_and_retry_identity_remain() {
+    @Test fun supplied_error_is_not_hidden_without_recovery() {
         var removed: String? = null
         rule.setContent {
             KinetixTheme(darkTheme = true) {

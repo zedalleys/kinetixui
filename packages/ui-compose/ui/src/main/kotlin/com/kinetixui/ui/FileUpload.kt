@@ -22,10 +22,15 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.min
 
 /**
  * KinetixFileUpload family — mirrors
@@ -54,7 +59,8 @@ data class KinetixUploadFile(
 
 /** "1.4 MB" / "820 B" — matches the source's `formatBytes`. */
 fun formatBytes(bytes: Long?): String {
-    if (bytes == null || bytes <= 0L) return ""
+    if (bytes == null || bytes < 0L) return ""
+    if (bytes == 0L) return "0 B"
     val units = listOf("B", "KB", "MB", "GB")
     var value = bytes.toDouble()
     var i = 0
@@ -140,12 +146,22 @@ fun KinetixFileUploadItem(
 ) {
     val colors = KinetixColorScheme.current
     val isError = file.status == KinetixUploadStatus.Error
+    // Progress is supplied percentage, not business acknowledgement. Invalid/missing values are
+    // indeterminate, never silently completed. Uploaded remains a separate caller-supplied state.
+    val fraction = file.progress?.takeIf { it.isFinite() && it in 0f..100f }?.div(100f)
     val shape = RoundedCornerShape(dimensionResource(R.dimen.radius_md))
     val borderColor = if (isError) colors.destructive else colors.border
 
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .semantics(mergeDescendants = true) {
+                stateDescription = when (file.status) {
+                    KinetixUploadStatus.Loading -> "Uploading"
+                    KinetixUploadStatus.Uploaded -> "Uploaded"
+                    KinetixUploadStatus.Error -> "Upload error"
+                }
+            }
             .clip(shape)
             .border(dimensionResource(R.dimen.border_width_default), borderColor, shape)
             .padding(10.dp), // p-2.5, off the shared spacing scale
@@ -159,6 +175,7 @@ fun KinetixFileUploadItem(
         }
         Text(
             text = glyph,
+            modifier = Modifier.clearAndSetSemantics { },
             color = if (isError) colors.destructive else colors.mutedForeground,
             fontSize = dimensionResource(R.dimen.font_size_body_md).value.sp,
         )
@@ -175,18 +192,23 @@ fun KinetixFileUploadItem(
                 fontSize = dimensionResource(R.dimen.font_size_body_sm).value.sp,
                 maxLines = 1,
             )
-            if (file.status == KinetixUploadStatus.Loading && file.progress != null) {
+            if (file.status == KinetixUploadStatus.Loading) {
                 Box(
                     modifier = Modifier
                         .padding(top = dimensionResource(R.dimen.spacing_1))
                         .fillMaxWidth()
                         .height(4.dp)
                         .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_full)))
-                        .background(colors.muted),
+                        .background(colors.muted)
+                        .semantics {
+                            contentDescription = "Upload progress for ${file.name}"
+                            progressBarRangeInfo = fraction?.let { ProgressBarRangeInfo(it, 0f..1f) }
+                                ?: ProgressBarRangeInfo.Indeterminate
+                        },
                 ) {
-                    Box(
+                    if (fraction != null) Box(
                         modifier = Modifier
-                            .fillMaxWidth(min(1f, file.progress / 100f).coerceAtLeast(0f))
+                            .fillMaxWidth(fraction)
                             .height(4.dp)
                             .background(colors.action),
                     )
