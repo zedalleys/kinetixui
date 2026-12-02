@@ -113,7 +113,7 @@ fun KinetixDeviceBattery(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_1)),
     ) {
         if (unsupported) {
-            Text(labels.unsupported, color = colors.mutedForeground, fontSize = textSize)
+            Text(labels.unsupported, modifier = Modifier.clearAndSetSemantics {}, color = colors.mutedForeground, fontSize = textSize)
         } else {
             // Decorative battery geometry; not an operation-progress/completion promise. Logical
             // start follows RTL, while the supplied numeric text retains its own LTR value order.
@@ -125,11 +125,11 @@ fun KinetixDeviceBattery(
             ) {
                 if (known) Box(Modifier.fillMaxHeight().fillMaxWidth((value!! / 100.0).toFloat()).background(textColor, shape))
             }
-            Text(percent?.let { "$it%" } ?: "—", color = textColor, fontSize = textSize, style = TextStyle(textDirection = TextDirection.Ltr))
-            if (!known) Text(if (validity == KinetixBatteryValidity.Invalid) labels.invalid else labels.unknown, color = textColor, fontSize = textSize)
-            chargingWord?.let { Text(it, color = textColor, fontSize = textSize) }
-            if (freshness == KinetixBatteryFreshness.Stale) Text(labels.stale, color = colors.mutedForeground, fontSize = textSize)
-            if (support == KinetixBatterySupport.Unknown) Text(labels.supportUnknown, color = colors.mutedForeground, fontSize = textSize)
+            Text(percent?.let { "$it%" } ?: "—", modifier = Modifier.clearAndSetSemantics {}, color = textColor, fontSize = textSize, style = TextStyle(textDirection = TextDirection.Ltr))
+            if (!known) Text(if (validity == KinetixBatteryValidity.Invalid) labels.invalid else labels.unknown, modifier = Modifier.clearAndSetSemantics {}, color = textColor, fontSize = textSize)
+            chargingWord?.let { Text(it, modifier = Modifier.clearAndSetSemantics {}, color = textColor, fontSize = textSize) }
+            if (freshness == KinetixBatteryFreshness.Stale) Text(labels.stale, modifier = Modifier.clearAndSetSemantics {}, color = colors.mutedForeground, fontSize = textSize)
+            if (support == KinetixBatterySupport.Unknown) Text(labels.supportUnknown, modifier = Modifier.clearAndSetSemantics {}, color = colors.mutedForeground, fontSize = textSize)
         }
     }
 }
