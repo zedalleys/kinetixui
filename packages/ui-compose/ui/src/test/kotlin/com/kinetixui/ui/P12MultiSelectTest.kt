@@ -6,7 +6,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.test.onAllNodes
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.hasSetTextAction
