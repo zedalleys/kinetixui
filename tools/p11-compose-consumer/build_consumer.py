@@ -21,6 +21,8 @@ dependencies {
  implementation("androidx.compose.animation:animation")
  implementation("androidx.compose.material3:material3")
  implementation("androidx.activity:activity-compose:1.11.0")
+ implementation("androidx.core:core:1.13.1")
+ implementation("androidx.core:core-ktx:1.13.1")
 }
 '''%(a.kind,a.kind,h))
 S=D/'app/src/main';(S/'java/com/kinetixui/p11'/a.kind).mkdir(parents=True)
@@ -80,5 +82,5 @@ KinetixButton(onClick={text="Replacement synthetic — بديل"}) { Text("Repla
 gradle=Path('/Users/ziadfteha/.gradle/wrapper/dists/gradle-9.8.1-bin/a2l6ltp3k1vth6lwipzm5p2jp/gradle-9.8.1/bin/gradle')
 cmd=[str(gradle),':app:assembleDebug','--offline','--no-daemon','-Pandroid.builder.sdkDownload=false']
 r=subprocess.run(cmd,cwd=D);assert r.returncode==0,'consumer build failed'
-apk=D/'app/build/outputs/apk/debug/app-debug.apk';result={'kind':a.kind,'AARSHA256':h,'APK':str(apk),'APKSHA256':hashlib.sha256(apk.read_bytes()).hexdigest(),'consumerSource':str(S),'installedLibraryMatchesBuiltAAR':hashlib.sha256((D/'app/libs'/('kinetix-'+h+'.aar')).read_bytes()).hexdigest()==h,'consumerUsesActualAARNotWorkspaceSources':True,'applicationId':'com.kinetixui.p11.'+a.kind,'noNativeChooserClaim':True}
+apk=D/'app/build/outputs/apk/debug/app-debug.apk';result={'kind':a.kind,'AARSHA256':h,'APK':str(apk),'APKSHA256':hashlib.sha256(apk.read_bytes()).hexdigest(),'consumerSource':str(S),'installedLibraryMatchesBuiltAAR':hashlib.sha256((D/'app/libs'/('kinetix-'+h+'.aar')).read_bytes()).hexdigest()==h,'consumerUsesActualAARNotWorkspaceSources':True,'applicationId':'com.kinetixui.p11.'+a.kind,'noNativeChooserClaim':True,'consumerOnlyDependencyPin':'core/core-ktx1.13.1 cachedpatch; ActivityCompose1.11.0 requested uncached1.13.0; productiondependenciesunchanged'}
 (D/'consumer-receipt.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
