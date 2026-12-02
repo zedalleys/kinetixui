@@ -73,6 +73,9 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
     final trimmed = _query.trim();
+    // The native menu adds 16 logical pixels of padding on each side.
+    final popupWidth =
+        (MediaQuery.sizeOf(context).width - 32).clamp(0.0, double.infinity);
     final canCreate = widget.creatable &&
         trimmed.isNotEmpty &&
         !widget.options
@@ -112,7 +115,11 @@ class _KinetixMultiSelectState extends State<KinetixMultiSelect> {
         ),
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 240, maxHeight: 320),
+        constraints: BoxConstraints(
+          minWidth: popupWidth < 240 ? popupWidth : 240,
+          maxWidth: popupWidth,
+          maxHeight: 320,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
