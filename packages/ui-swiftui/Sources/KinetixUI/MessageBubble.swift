@@ -19,17 +19,19 @@ public enum KinetixMessageVariant {
     case sent, received
 }
 
-public enum KinetixMessageStatus {
+public enum KinetixMessageStatus: Hashable {
     case sent, delivered, read
 }
 
 public struct KinetixMessageBubble<Avatar: View>: View {
     @Environment(\.kinetixColors) private var colors
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     private let text: String
     private let variant: KinetixMessageVariant
     private let timestamp: String?
     private let status: KinetixMessageStatus?
+    private let statusLabels: [KinetixMessageStatus: String]
     private let grouped: Bool
     private let avatar: Avatar
 
@@ -41,7 +43,21 @@ public struct KinetixMessageBubble<Avatar: View>: View {
         grouped: Bool = false,
         @ViewBuilder avatar: () -> Avatar = { EmptyView() }
     ) {
+        self.init(text, variant: variant, timestamp: timestamp, status: status, grouped: grouped, statusLabels: [:], avatar: avatar)
+    }
+
+    /// Caller-supplied words localize delivery facts without conflating them with color.
+    public init(
+        _ text: String,
+        variant: KinetixMessageVariant = .received,
+        timestamp: String? = nil,
+        status: KinetixMessageStatus? = nil,
+        grouped: Bool = false,
+        statusLabels: [KinetixMessageStatus: String],
+        @ViewBuilder avatar: () -> Avatar = { EmptyView() }
+    ) {
         self.text = text
+        self.statusLabels = statusLabels
         self.variant = variant
         self.timestamp = timestamp
         self.status = status
@@ -50,6 +66,23 @@ public struct KinetixMessageBubble<Avatar: View>: View {
     }
 
     private var sent: Bool { variant == .sent }
+
+    @ViewBuilder private var metadata: some View {
+        if let timestamp {
+            Text(timestamp)
+                .font(.kinetixLabelSm)
+                .foregroundStyle(colors.mutedForeground)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if sent, let status {
+            HStack(spacing: 4) {
+                Text(status == .sent ? "✓" : "✓✓").accessibilityHidden(true)
+                Text(status.label(overrides: statusLabels))
+            }
+            .font(.kinetixLabelSm)
+            .foregroundStyle(status == .read ? colors.action : colors.mutedForeground)
+        }
+    }
 
     public var body: some View {
         HStack(alignment: .bottom, spacing: 8) { // spacing/2
@@ -72,16 +105,17 @@ public struct KinetixMessageBubble<Avatar: View>: View {
                     .frame(maxWidth: 280, alignment: sent ? .trailing : .leading)
 
                 if timestamp != nil || (sent && status != nil) {
-                    HStack(spacing: 4) {
-                        if let timestamp {
-                            Text(timestamp).font(.kinetixLabelSm).foregroundStyle(colors.mutedForeground)
-                        }
-                        if sent, let status {
-                            Text(status == .sent ? "✓" : "✓✓")
-                                .font(.kinetixLabelSm)
-                                .foregroundStyle(status == .read ? colors.action : colors.mutedForeground)
+                    Group {
+                        if typeSize.isAccessibilitySize {
+                            VStack(alignment: sent ? .trailing : .leading, spacing: 4) { metadata }
+                        } else {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 4) { metadata }
+                                VStack(alignment: sent ? .trailing : .leading, spacing: 4) { metadata }
+                            }
                         }
                     }
+                    .frame(maxWidth: 280, alignment: sent ? .trailing : .leading)
                     .padding(.horizontal, 4)
                 }
             }
@@ -90,6 +124,13 @@ public struct KinetixMessageBubble<Avatar: View>: View {
                 Spacer(minLength: 40)
             }
         }
+    }
+}
+
+extension KinetixMessageStatus {
+    func label(overrides: [KinetixMessageStatus: String]) -> String {
+        if let supplied = overrides[self], !supplied.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return supplied }
+        switch self { case .sent: return "Sent"; case .delivered: return "Delivered"; case .read: return "Read" }
     }
 }
 
