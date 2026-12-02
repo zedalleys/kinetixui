@@ -128,28 +128,28 @@ fun KinetixMultiSelect(
                 }
                 visibleOptions.forEach { option ->
                     key(option.value) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .toggleable(
-                                value = option.value in selected,
-                                role = Role.Checkbox,
-                                onValueChange = { toggle(option.value) },
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .toggleable(
+                                    value = option.value in selected,
+                                    role = Role.Checkbox,
+                                    onValueChange = { toggle(option.value) },
+                                )
+                                .padding(
+                                    horizontal = dimensionResource(R.dimen.spacing_3),
+                                    vertical = dimensionResource(R.dimen.spacing_2),
+                                ),
+                            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_2)),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = if (option.value in selected) "✓" else "",
+                                color = colors.action,
+                                modifier = Modifier.width(16.dp).clearAndSetSemantics {},
                             )
-                            .padding(
-                                horizontal = dimensionResource(R.dimen.spacing_3),
-                                vertical = dimensionResource(R.dimen.spacing_2),
-                            ),
-                        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_2)),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = if (option.value in selected) "✓" else "",
-                            color = colors.action,
-                            modifier = Modifier.width(16.dp).clearAndSetSemantics {},
-                        )
-                        Text(text = option.label, color = colors.foreground)
-                    }
+                            Text(text = option.label, color = colors.foreground)
+                        }
                     }
                 }
             }

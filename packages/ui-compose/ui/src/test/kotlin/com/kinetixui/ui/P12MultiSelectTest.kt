@@ -1,6 +1,15 @@
 package com.kinetixui.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.performSemanticsAction
@@ -12,7 +21,6 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNode
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -55,6 +63,42 @@ class P12MultiSelectTest {
         rule.onNodeWithText("Beta service").assertIsFocused()
         rule.runOnIdle { supplied.value = supplied.value.reversed() }
         rule.onNodeWithText("Beta service").assertIsFocused()
+    }
+
+    @Test fun duplicate_labels_emit_distinct_supplied_values() {
+        var intent: Set<String>? = null
+        val repeated = listOf(KinetixMultiSelectOption("one", "Same service"), KinetixMultiSelectOption("two", "Same service"))
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixMultiSelect(repeated, emptySet(), { intent = it }, placeholder = "Pick services") } }
+        rule.onNodeWithText("Pick services").performClick()
+        rule.onAllNodes(hasText("Same service"))[1].performClick()
+        rule.runOnIdle { assertEquals(setOf("two"), intent) }
+        rule.onAllNodes(hasText("Same service"))[0].performClick()
+        rule.runOnIdle { assertEquals(setOf("one"), intent) }
+    }
+
+    @Test fun selected_indicator_is_not_extra_spoken_tick() {
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixMultiSelect(options, setOf("alpha-id"), {}, placeholder = "Pick services") } }
+        rule.onNodeWithText("Alpha service").performClick()
+        rule.onNode(hasText("Alpha service") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox)).assertIsOn()
+        rule.onAllNodes(hasText("✓"), useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test fun creatable_intent_remains_parent_owned() {
+        var intent: Set<String>? = null
+        rule.setContent { KinetixTheme(darkTheme = false) { KinetixMultiSelect(options, emptySet(), { intent = it }, placeholder = "Pick services", creatable = true) } }
+        rule.onNodeWithText("Pick services").performClick()
+        rule.onNode(hasSetTextAction()).performTextInput("New supplied")
+        rule.onNodeWithText("Create “New supplied”").performClick()
+        rule.runOnIdle { assertEquals(setOf("New supplied"), intent) }
+        rule.onNodeWithText("Alpha service").assertIsOff()
+    }
+
+    @Test fun rtl_dark_large_text_preserves_native_selection_contract() {
+        rule.setContent { CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl, LocalDensity provides Density(1f,2f)) {
+            KinetixTheme(darkTheme = true) { KinetixMultiSelect(listOf(KinetixMultiSelectOption("ar-id", "خدمة ABC-123")), emptySet(), {}, placeholder = "اختيار الخدمات") }
+        } }
+        rule.onNodeWithText("اختيار الخدمات").performClick()
+        rule.onNodeWithText("خدمة ABC-123").assertIsOff().assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox))
     }
 
 }
