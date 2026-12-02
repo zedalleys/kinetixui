@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "purpose": "Discovery contract fixtures only; canonical IDs are expected relevant candidates, not ranked results or complete workflows.",
+  "queryExecution": "NOT IMPLEMENTED; Claude owns ranking, filters and explanations.",
+  "fixtures": [
+    {
+      "id": "medical-appointment",
+      "query": "Book a medical appointment",
+      "expectedRelevantRefs": [
+        "ui:calendar",
+        "ui:time-slot-picker",
+        "ui:reference-code"
+      ],
+      "unsupportedRequirements": [
+        "Actual reservation authority",
+        "Clinical eligibility",
+        "Five-platform scheduling certification"
+      ]
+    },
+    {
+      "id": "supporting-documents",
+      "query": "Upload supporting documents",
+      "expectedRelevantRefs": [
+        "ui:file-upload",
+        "ui:description-list"
+      ],
+      "unsupportedRequirements": [
+        "Network upload transport",
+        "Secure document storage",
+        "Review or version authority"
+      ]
+    },
+    {
+      "id": "agricultural-sensors",
+      "query": "Monitor agricultural sensors",
+      "expectedRelevantRefs": [
+        "iot:TelemetryMetric",
+        "iot:TelemetryGrid",
+        "iot:TelemetryTrend"
+      ],
+      "unsupportedRequirements": [
+        "Physical sensing",
+        "Sensor network transport",
+        "Agronomic advice"
+      ]
+    },
+    {
+      "id": "device-connectivity",
+      "query": "Track device connectivity",
+      "expectedRelevantRefs": [
+        "iot:DeviceConnection",
+        "iot:ConnectionHealth",
+        "iot:LastSync"
+      ],
+      "unsupportedRequirements": [
+        "Automatic device polling",
+        "Transport or backend connectivity"
+      ]
+    },
+    {
+      "id": "enterprise-record",
+      "query": "Review an enterprise record",
+      "expectedRelevantRefs": [
+        "ui:description-list",
+        "ui:data-table",
+        "ui:timeline"
+      ],
+      "unsupportedRequirements": [
+        "Backend authorization",
+        "Workflow approval authority"
+      ]
+    },
+    {
+      "id": "service-confirmation",
+      "query": "Display a service confirmation",
+      "expectedRelevantRefs": [
+        "ui:pass-card",
+        "ui:reference-code",
+        "ui:result-state"
+      ],
+      "unsupportedRequirements": [
+        "Issuing a real ticket",
+        "Verifying a reservation"
+      ]
+    },
+    {
+      "id": "product-information",
+      "query": "Browse product information",
+      "expectedRelevantRefs": [
+        "ui:card",
+        "ui:image",
+        "ui:carousel"
+      ],
+      "unsupportedRequirements": [
+        "Product data integration",
+        "Stock availability authority"
+      ]
+    },
+    {
+      "id": "learning-progress",
+      "query": "Show learning progress",
+      "expectedRelevantRefs": [
+        "ui:progress",
+        "ui:timeline",
+        "ui:stepper"
+      ],
+      "unsupportedRequirements": [
+        "Grading authority",
+        "Educational eligibility"
+      ]
+    },
+    {
+      "id": "battery-status",
+      "query": "Inspect device battery status",
+      "expectedRelevantRefs": [
+        "iot:DeviceBattery"
+      ],
+      "unsupportedRequirements": [
+        "Battery sensing",
+        "Safety certification",
+        "A new invalid-battery policy"
+      ]
+    },
+    {
+      "id": "critical-alerts",
+      "query": "Review critical alerts",
+      "expectedRelevantRefs": [
+        "iot:AlertCard",
+        "iot:AlertList",
+        "ui:alert"
+      ],
+      "unsupportedRequirements": [
+        "Emergency notification delivery",
+        "Industrial safety or clinical alarm certification"
+      ]
+    }
+  ]
+}

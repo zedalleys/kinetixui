@@ -36,6 +36,8 @@
  */
 
 /** Layer and target of a catalogue entry no roadmap row classifies. Distinct from L1: absence is not a claim. */
+import { buildBusinessPurpose } from "./business-purpose.mjs";
+
 export const UNCLASSIFIED = "unclassified";
 const LAYER_LABEL = { L1: "Core primitive", L2: "Enterprise", L3: "Domain", L4: "Block" };
 const TARGET_LABEL = {
@@ -311,5 +313,8 @@ export function buildDiscovery(data, manifest, blocks) {
     components: catalogue,
     blocks: blockIndex,
   };
+  const purpose = buildBusinessPurpose(data, manifest, blocks);
+  errors.push(...purpose.errors);
+  if (purpose.projection !== undefined) index.businessPurpose = purpose.projection;
   return { index, errors };
 }
