@@ -102,4 +102,128 @@ void main() {
     await t.pumpWidget(const SizedBox());
     expect(t.takeException(), isNull);
   });
+  testWidgets(
+      'P15 user Stop Start respects parent rejection and preference changes',
+      (t) async {
+    var automatic = true, accept = false, reduce = false;
+    var intents = 0;
+    late StateSetter update;
+    final control = FocusNode();
+    await t.pumpWidget(
+        MaterialApp(home: Scaffold(body: StatefulBuilder(builder: (c, set) {
+      update = set;
+      return MediaQuery(
+          data: MediaQueryData(disableAnimations: reduce),
+          child: Column(children: [
+            TextButton(
+                focusNode: control,
+                onPressed: () {
+                  intents++;
+                  if (accept) set(() => automatic = !automatic);
+                },
+                child: Text(automatic
+                    ? 'Stop automatic scrolling'
+                    : 'Start automatic scrolling')),
+            SizedBox(
+                width: 300,
+                height: 80,
+                child: KinetixMarquee(
+                    autoScroll: automatic,
+                    duration: const Duration(seconds: 4),
+                    child: const SizedBox(
+                        width: 100,
+                        height: 40,
+                        child: Text('Synthetic content'))))
+          ]));
+    }))));
+    await t.pump();
+    control.requestFocus();
+    await t.pump();
+    double dx() => t
+        .widget<Transform>(find
+            .descendant(
+                of: find.byType(KinetixMarquee),
+                matching: find.byType(Transform))
+            .first)
+        .transform
+        .getTranslation()
+        .x;
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump();
+    expect(intents, 1);
+    expect(find.text('Stop automatic scrolling'), findsOneWidget);
+    final prior = dx();
+    await t.pump(const Duration(milliseconds: 100));
+    expect(dx(), isNot(prior),
+        reason:
+            'P15 rejected Stop cannot falsely stop accepted automatic state');
+    update(() => accept = true);
+    await t.pump();
+    await t.sendKeyEvent(LogicalKeyboardKey.space);
+    await t.pumpAndSettle();
+    expect(intents, 2);
+    expect(find.text('Start automatic scrolling'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(find.text('Synthetic content'), findsOneWidget);
+    expect(control.hasFocus, isTrue);
+    final origin = t.getTopLeft(find.text('Synthetic content'));
+    update(() => reduce = true);
+    await t.pump();
+    update(() => reduce = false);
+    await t.pump();
+    await t.pump(const Duration(seconds: 2));
+    expect(t.getTopLeft(find.text('Synthetic content')), origin,
+        reason: 'P15 explicit Stop survives live reduced preference roundtrip');
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(t.binding.hasScheduledFrame, isFalse);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pump();
+    expect(find.text('Stop automatic scrolling'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsNothing);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(dx().abs(), greaterThan(0));
+    expect(control.hasFocus, isTrue);
+    await t.pumpWidget(const SizedBox());
+    control.dispose();
+    await t.pump(const Duration(seconds: 1));
+    expect(t.takeException(), isNull);
+  });
+  testWidgets('P15 stopped RTL full content manually reachable at 2x text',
+      (t) async {
+    var calls = 0;
+    final items = Row(mainAxisSize: MainAxisSize.min, children: [
+      for (final name in ['First', 'Middle', 'Last'])
+        SizedBox(
+            width: 150,
+            child: TextButton(onPressed: () => calls++, child: Text(name)))
+    ]);
+    final ticker = KinetixMarquee(autoScroll: false, child: items);
+    final body = Directionality(
+        textDirection: TextDirection.rtl,
+        child: MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: Center(
+                child: SizedBox(width: 240, height: 100, child: ticker))));
+    await t.pumpWidget(
+        MaterialApp(theme: ThemeData.dark(), home: Scaffold(body: body)));
+    await t.pumpAndSettle();
+    final scroll = find.byType(SingleChildScrollView);
+    expect(scroll, findsOneWidget);
+    expect(find.text('Last'), findsOneWidget);
+    final position = t.state<ScrollableState>(find.byType(Scrollable)).position;
+    expect(position.maxScrollExtent, greaterThan(0));
+    await t.drag(scroll, const Offset(350, 0));
+    await t.pumpAndSettle();
+    final viewport = t.getRect(scroll), last = t.getRect(find.text('Last'));
+    expect(last.left, greaterThanOrEqualTo(viewport.left - 1));
+    expect(last.right, lessThanOrEqualTo(viewport.right + 1));
+    await t.tap(find.text('Last'));
+    await t.pumpAndSettle();
+    expect(calls, 1);
+    final stable = t.getTopLeft(find.text('Last'));
+    await t.pump(const Duration(seconds: 2));
+    expect(t.getTopLeft(find.text('Last')), stable);
+    await t.pumpWidget(const SizedBox());
+    expect(t.takeException(), isNull);
+  });
 }
