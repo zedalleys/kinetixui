@@ -21,7 +21,11 @@
  */
 export const EVIDENCE_LEVELS = ["not-implemented", "source", "build", "headless", "runtime"];
 /** Environments that observe the running part the way a person would. Nothing else earns Runtime verified. */
-export const RUNTIME_ENVIRONMENTS = ["chromium"];
+// `xcuitest-host` is a real launched-app XCUI client, not `swift test`.
+// Its producer must launch the host, query the platform hierarchy, operate the
+// control and observe the resulting state. No identifier alone establishes an
+// executed receipt or CI build, and old `xctest` evidence remains headless.
+export const RUNTIME_ENVIRONMENTS = ["chromium", "xcuitest-host"];
 /** Environments that execute the assertions without rendering for a person. They earn Headless verified at most. */
 export const HEADLESS_ENVIRONMENTS = ["jsdom", "xctest", "robolectric", "flutter_test"];
 /** The two kinds a part must hold, both, to rise above Build verified. */
