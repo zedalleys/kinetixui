@@ -82,9 +82,32 @@ Future<Map<String, double>> sample(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    final data = File(
-      '/Users/ziadfteha/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-    ).readAsBytesSync();
+    File? font;
+    final explicit = Platform.environment['P15_MATERIAL_ICONS_FONT'];
+    if (explicit != null) {
+      font = File(explicit);
+    } else {
+      var directory = File(Platform.resolvedExecutable).parent;
+      while (true) {
+        final candidate = File.fromUri(directory.uri.resolve(
+            'bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'));
+        if (candidate.existsSync()) {
+          font = candidate;
+          break;
+        }
+        final parent = directory.parent;
+        if (parent.path == directory.path) {
+          break;
+        }
+        directory = parent;
+      }
+    }
+    if (font == null || !font.existsSync()) {
+      throw StateError(
+          'Installed SDK MaterialIcons missing; supply P15_MATERIAL_ICONS_FONT, no acquisition performed');
+    }
+    debugPrint('P15_FONT ${font.path}');
+    final data = font.readAsBytesSync();
     final loader = FontLoader('MaterialIcons')
       ..addFont(Future.value(ByteData.sublistView(data)));
     await loader.load();
