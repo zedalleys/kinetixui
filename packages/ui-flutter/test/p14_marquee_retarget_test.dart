@@ -109,7 +109,8 @@ void main() {
       (t) async {
     double width = 100;
     var reduce = false;
-    late StateSetter inner, outer;
+    StateSetter? inner;
+    late StateSetter outer;
     await t.pumpWidget(Directionality(
         textDirection: TextDirection.rtl,
         child: StatefulBuilder(builder: (c, set) {
@@ -125,7 +126,7 @@ void main() {
                       child: KinetixMarquee(
                           duration: const Duration(milliseconds: 400),
                           child: StatefulBuilder(builder: (c, s) {
-                            inner = s;
+                            inner ??= s;
                             return SizedBox(
                                 width: width,
                                 height: 60,
@@ -140,7 +141,7 @@ void main() {
         .getTranslation()
         .x;
     expect(dx(), closeTo(-25, .1));
-    inner(() => width = 160);
+    inner!(() => width = 160);
     await t.pump();
     await t.pump();
     expect(dx(), closeTo(-40, .1));
