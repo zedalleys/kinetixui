@@ -28,7 +28,8 @@
     "runtime"
   ],
   "runtimeEnvironments": [
-    "chromium"
+    "chromium",
+    "xcuitest-host"
   ],
   "headlessEnvironments": [
     "jsdom",
