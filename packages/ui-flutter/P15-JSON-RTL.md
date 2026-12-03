@@ -1,0 +1,7 @@
+# JsonViewer RTL glyph correction
+
+This independent descendant preserves P14 expansion ownership, button/expanded semantics,100ms normal motion, live Reduce Motion and focus/lifecycle behavior. Only expanded angle changes under RTL: the direction-aware Material chevron already mirrors its glyph, so a positive quarter-turn made the expanded arrow point up. RTL now uses a negative quarter-turn, yielding down in both directions. Collapsed arrows remain right in LTR and left in RTL. No public constructor, token, helper or dependency changes.
+
+Actual optical verification loads the existing SDK MaterialIcons font, rasterizes component glyphs and measures ink moments. Baseline LTR down measured+39.4pixel² top-minus-bottom variance; RTL up measured-39.4. The same unchanged direction predicates pass after the repair. Pixel counts, closed-direction controls and glyph bounds make empty/Ahem observations fail. Collapsed supplied data remains absent from framework semantics; expanded supplied content is exposed. P14 numeric RTL angle expectations now assert the corrected negative direction while retaining current-position reversal checks; this follows the reproduced optical defect rather than weakening the direction gate.
+
+Raster results are local headless Flutter paint evidence with a bound font/engine, not native-device typography, AT speech or five-platform parity. Full component captures include test-font fallback text; only the real Material glyph is optically accepted. No native speech/device/publication/certification claim.
