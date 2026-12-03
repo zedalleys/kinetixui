@@ -108,7 +108,7 @@ void main() {
     var automatic = true, accept = false, reduce = false;
     var intents = 0;
     late StateSetter update;
-    final control = FocusNode();
+    final control = FocusNode(), other = FocusNode();
     await t.pumpWidget(
         MaterialApp(home: Scaffold(body: StatefulBuilder(builder: (c, set) {
       update = set;
@@ -133,7 +133,11 @@ void main() {
                     child: const SizedBox(
                         width: 100,
                         height: 40,
-                        child: Text('Synthetic content'))))
+                        child: Text('Synthetic content')))),
+            TextButton(
+                focusNode: other,
+                onPressed: () {},
+                child: const Text('Other content'))
           ]));
     }))));
     await t.pump();
@@ -171,6 +175,10 @@ void main() {
     expect(find.text('Synthetic content'), findsOneWidget);
     expect(control.hasFocus, isTrue);
     final origin = t.getTopLeft(find.text('Synthetic content'));
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    expect(other.hasFocus, isTrue,
+        reason: 'P15 accepted Stop lets the user leave its control');
     update(() => reduce = true);
     await t.pump();
     update(() => reduce = false);
@@ -182,6 +190,12 @@ void main() {
         reason: 'P15 explicit Stop survives live reduced preference roundtrip');
     expect(find.byType(SingleChildScrollView), findsOneWidget);
     expect(t.binding.hasScheduledFrame, isFalse);
+    expect(other.hasFocus, isTrue);
+    await t.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await t.pump();
+    expect(control.hasFocus, isTrue);
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
     await t.pump();
     expect(find.text('Stop automatic scrolling'), findsOneWidget);
@@ -191,6 +205,7 @@ void main() {
     expect(control.hasFocus, isTrue);
     await t.pumpWidget(const SizedBox());
     control.dispose();
+    other.dispose();
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);
   });
