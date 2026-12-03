@@ -66,6 +66,7 @@ final class BusinessUITests: XCTestCase {
     func testSwitchBothDirections() {
         let app = launch("switch"), control = element(app, "switch")
         XCTAssertTrue(control.exists)
+        XCTAssertEqual(control.elementType, .switch)
         XCTAssertEqual(control.label, "Notifications")
         XCTAssertEqual(value(control), "Off")
         control.tap()
@@ -102,15 +103,43 @@ final class BusinessUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["selectedPanel"].label, "Panel Overview")
         capture(app, "tabs-roundtrip")
     }
-    func testDatePickerDiagnostic() {
-        for scene in ["date", "date-compact"] {
-            let app = launch(scene)
-            XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-01-15")
-            capture(app, scene + "-initial")
-            element(app, "replaceDate").tap()
-            XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-02-03")
-            capture(app, scene + "-parent-replacement")
-            app.terminate()
-        }
+    func testGraphicalDatePickerNativeSelectionAndParentReplacement() {
+        let app = launch("date"), picker = element(app, "datePicker")
+        XCTAssertTrue(picker.exists); XCTAssertEqual(picker.elementType, .datePicker)
+        XCTAssertEqual(picker.label, "Appointment date")
+        let initial = app.buttons["Thursday, 15 January"], next = app.buttons["Friday, 16 January"]
+        XCTAssertTrue(initial.exists); XCTAssertTrue(initial.isSelected)
+        XCTAssertTrue(next.exists); XCTAssertFalse(next.isSelected)
+        XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-01-15")
+        next.tap()
+        XCTAssertTrue(next.isSelected); XCTAssertFalse(initial.isSelected)
+        XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-01-16", "Native day selection must update the caller binding without shifting the civil date")
+        element(app, "replaceDate").tap()
+        let replaced = app.buttons["Tuesday, 3 February"]
+        XCTAssertTrue(replaced.waitForExistence(timeout: 3)); XCTAssertTrue(replaced.isSelected)
+        XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-02-03")
+        capture(app, "date-native-selection-parent-replacement")
+    }
+    func testCompactDatePickerValueAndNativePresentation() {
+        let app = launch("date-compact"), picker = element(app, "datePicker")
+        XCTAssertTrue(picker.exists); XCTAssertEqual(picker.elementType, .datePicker)
+        XCTAssertTrue(app.staticTexts["Appointment date"].exists)
+        let date = picker.buttons["Date Picker"]
+        XCTAssertTrue(date.exists); XCTAssertEqual(value(date), "Jan 15, 2026")
+        date.tap()
+        XCTAssertTrue(app.buttons["Friday, 16 January"].waitForExistence(timeout: 3))
+        app.buttons["Friday, 16 January"].tap()
+        XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-01-16")
+        capture(app, "compact-native-selection")
+    }
+    func testGraphicalDatePickerRTLDarkLargeContext() {
+        let app = launch("date", extra: ["--rtl", "--dark", "--large"])
+        let picker = element(app, "datePicker")
+        XCTAssertTrue(picker.exists); XCTAssertEqual(picker.label, "Appointment date")
+        XCTAssertTrue(app.buttons["Thursday, 15 January"].isSelected)
+        XCTAssertGreaterThan(picker.frame.width, 0)
+        XCTAssertGreaterThanOrEqual(picker.frame.minX, app.frame.minX)
+        XCTAssertLessThanOrEqual(picker.frame.maxX, app.frame.maxX)
+        capture(app, "date-rtl-dark-accessibility2")
     }
 }
