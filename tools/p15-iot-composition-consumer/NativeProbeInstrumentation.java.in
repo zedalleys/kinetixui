@@ -1,0 +1,47 @@
+package com.kinetixui.p15.composition;
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.KeyEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import java.io.FileOutputStream;
+import org.json.JSONObject;
+import org.json.JSONArray;
+public class NativeProbeInstrumentation extends Instrumentation {
+ private Bundle args;private int checks=0;private JSONArray passed=new JSONArray();private int captures=0;
+ @Override public void onCreate(Bundle b){args=b;super.onCreate(b);start();}
+ private void check(boolean value,String name){if(!value)throw new AssertionError(name);checks++;passed.put(name);}
+ private String words(AccessibilityNodeInfo n){if(n==null)return "";String s=" "+n.getText()+" "+n.getContentDescription();for(int i=0;i<n.getChildCount();i++)s+=words(n.getChild(i));return s;}
+ private AccessibilityNodeInfo root(){for(int i=0;i<30;i++){SystemClock.sleep(100);getUiAutomation().clearCache();AccessibilityNodeInfo n=getUiAutomation().getRootInActiveWindow();if(n!=null&&words(n).contains("P15 synthetic IoT composition"))return n;}throw new AssertionError("own launched app bounded readiness");}
+ private AccessibilityNodeInfo description(AccessibilityNodeInfo n,String label){if(n==null)return null;if(label.contentEquals(n.getContentDescription()==null?"":n.getContentDescription()))return n;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=description(n.getChild(i),label);if(a!=null)return a;}return null;}
+ private AccessibilityNodeInfo button(AccessibilityNodeInfo n,String label){if(n==null)return null;for(int i=0;i<n.getChildCount();i++){AccessibilityNodeInfo a=button(n.getChild(i),label);if(a!=null)return a;}return n.isClickable()&&words(n).contains(label)?n:null;}
+ private AccessibilityNodeInfo reading(String label){AccessibilityNodeInfo n=null;for(int i=0;i<12;i++){n=description(root(),label);if(n!=null)break;}check(n!=null,"actual updated sentence: "+label);return n;}
+ private void absent(String label){boolean gone=false;for(int i=0;i<12;i++){if(description(root(),label)==null){gone=true;break;}}check(gone,"removed old sentence: "+label);}
+ private void focusAnchor(){AccessibilityNodeInfo b=button(root(),"Focus anchor");check(b!=null,"external focus target exists");check(b.performAction(AccessibilityNodeInfo.ACTION_FOCUS),"native input-focus action accepted");focus("Focus anchor");}
+ private void focus(String label){boolean found=false;for(int i=0;i<12;i++){AccessibilityNodeInfo b=button(root(),label);if(b!=null&&b.isFocused()){found=true;break;}}check(found,"actual native input focus: "+label);}
+ private void tab(boolean shift){long t=SystemClock.uptimeMillis();int meta=shift?KeyEvent.META_SHIFT_ON:0;check(getUiAutomation().injectInputEvent(new KeyEvent(t,t,KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_TAB,0,meta),true),"native Tab keydown injected shift="+shift);check(getUiAutomation().injectInputEvent(new KeyEvent(t,t+1,KeyEvent.ACTION_UP,KeyEvent.KEYCODE_TAB,0,meta),true),"native Tab keyup injected shift="+shift);waitForIdleSync();}
+ private JSONObject node(AccessibilityNodeInfo n)throws Exception{JSONObject x=new JSONObject();if(n==null)return x;Rect r=new Rect();n.getBoundsInScreen(r);x.put("text",n.getText()).put("description",n.getContentDescription()).put("class",n.getClassName()).put("actions",n.getActions()).put("inputFocused",n.isFocused()).put("inputFocusable",n.isFocusable()).put("accessibilityFocused",n.isAccessibilityFocused()).put("bounds",r.toShortString());JSONArray children=new JSONArray();for(int i=0;i<n.getChildCount();i++)children.put(node(n.getChild(i)));return x.put("children",children);}
+ private void capture(String name)throws Exception{try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/"+name+".json")){f.write(node(root()).toString(2).getBytes(java.nio.charset.StandardCharsets.UTF_8));}Bitmap b=getUiAutomation().takeScreenshot();if(b==null)throw new AssertionError("capture bitmap unavailable");try(FileOutputStream f=new FileOutputStream(getTargetContext().getFilesDir()+"/"+name+".png")){b.compress(Bitmap.CompressFormat.PNG,100,f);}b.recycle();captures++;}
+ private ProbeActivity active(ProbeActivity old){for(int i=0;i<40;i++){ProbeActivity a=ProbeActivity.current();if(a!=null&&a!=old&&a.resumed&&a.compositionActive)return a;SystemClock.sleep(100);}throw new AssertionError("new active composition after recreation");}
+ @Override public void onStart(){JSONObject out=new JSONObject();try{
+  String scenario=args.getString("scenario","focus");Intent intent=new Intent(getTargetContext(),ProbeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);ProbeActivity app=(ProbeActivity)startActivitySync(intent);active(null);reading("Online");reading("Battery 23.456789 percent");
+  if(scenario.equals("focus")){
+   focusAnchor();tab(false);focus("Second action");tab(true);focus("Focus anchor");
+   runOnMainSync(()->app.applyLink("offline"));reading("Offline");reading("Battery 23.456789 percent");focus("Focus anchor");
+   runOnMainSync(()->app.applyBattery(0.0));reading("Battery 0 percent");reading("Offline");focus("Focus anchor");
+   runOnMainSync(()->app.applyBattery(Double.NaN));reading("Battery reading invalid");reading("Offline");focus("Focus anchor");
+   Rect beforeLink=new Rect();Rect beforeBattery=new Rect();reading("Offline").getBoundsInScreen(beforeLink);reading("Battery reading invalid").getBoundsInScreen(beforeBattery);check(beforeLink.top<beforeBattery.top,"initial independent reading layout order");
+   runOnMainSync(()->app.reverseReadings());Rect afterLink=new Rect();Rect afterBattery=new Rect();reading("Offline").getBoundsInScreen(afterLink);reading("Battery reading invalid").getBoundsInScreen(afterBattery);check(afterBattery.top<afterLink.top,"actual keyed parent reorder geometry");focus("Focus anchor");capture("focus-reordered");
+   runOnMainSync(()->app.showLink(false));absent("Offline");reading("Battery reading invalid");focus("Focus anchor");runOnMainSync(()->app.applyLink("connecting"));absent("Connecting");runOnMainSync(()->app.showLink(true));reading("Connecting");reading("Battery reading invalid");focus("Focus anchor");capture("focus-remounted");
+  }else if(scenario.equals("lifecycle")){
+   runOnMainSync(()->{app.applyLink("stale");app.applyBattery(12.5);});reading("Data is out of date");reading("Battery 12.5 percent");runOnMainSync(()->app.showBattery(false));absent("Battery 12.5 percent");reading("Data is out of date");runOnMainSync(()->app.applyBattery(77.0));absent("Battery 77 percent");runOnMainSync(()->app.showBattery(true));reading("Battery 77 percent");reading("Data is out of date");
+   runOnMainSync(()->app.recreate());ProbeActivity fresh=active(app);waitForIdleSync();check(app.isDestroyed(),"previous Android activity destroyed");check(!app.compositionActive,"previous Compose composition disposed");reading("Battery 77 percent");reading("Data is out of date");
+   runOnMainSync(()->{app.applyLink("online");app.applyBattery(99.0);});reading("Battery 77 percent");reading("Data is out of date");absent("Battery 99 percent");absent("Online");capture("lifecycle-recreated");
+   runOnMainSync(()->fresh.showLink(false));absent("Data is out of date");runOnMainSync(()->fresh.recreate());ProbeActivity next=active(fresh);waitForIdleSync();check(fresh.isDestroyed(),"second prior activity destroyed");check(!fresh.compositionActive,"second prior composition disposed");absent("Data is out of date");reading("Battery 77 percent");runOnMainSync(()->next.applyLink("unreadable"));absent("Connection unknown");runOnMainSync(()->next.showLink(true));reading("Connection unknown");reading("Battery 77 percent");capture("lifecycle-remounted");
+  }else throw new AssertionError("unsupported scenario");
+  out.put("result","PASS").put("scenario",scenario).put("assertions",checks).put("passed",passed).put("captures",captures).put("actualOSAccessibilityNodeInfo",true).put("ATspeech",false).put("physicalDevice",false).put("historicalStandaloneBaselineReexecuted",false);Bundle result=new Bundle();result.putString("result",out.toString());finish(0,result);
+ }catch(Throwable t){try{out.put("result","FAIL").put("assertionsBeforeFailure",checks).put("passed",passed).put("failure",t.toString()).put("lastTree",node(getUiAutomation().getRootInActiveWindow()));capture("failure");}catch(Throwable ignored){}Bundle result=new Bundle();result.putString("result",out.toString());finish(1,result);}}
+}

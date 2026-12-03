@@ -1,0 +1,58 @@
+package com.kinetixui.p15.composition
+import android.os.Bundle
+import java.lang.ref.WeakReference
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.kinetixui.ui.*
+import com.kinetixui.ui.iot.*
+/** Product-owned synthetic state only; no service, command or wall-clock authority. */
+class ProbeActivity: ComponentActivity() {
+ var link by mutableStateOf<String?>("online")
+ var battery by mutableStateOf<Double?>(23.456789)
+ var showLink by mutableStateOf(true)
+ var showBattery by mutableStateOf(true)
+ var reverse by mutableStateOf(false)
+ var revision by mutableIntStateOf(0)
+ @Volatile @JvmField var compositionActive=false
+ @Volatile @JvmField var resumed=false
+ companion object {
+  @Volatile private var latest:WeakReference<ProbeActivity>?=null
+  @JvmStatic fun current():ProbeActivity?=latest?.get()
+ }
+ fun applyLink(v:String?){link=v;revision++}
+ fun applyBattery(v:Double?){battery=v;revision++}
+ fun showLink(v:Boolean){showLink=v;revision++}
+ fun showBattery(v:Boolean){showBattery=v;revision++}
+ fun reverseReadings(){reverse=!reverse;revision++}
+ override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState)
+  if(savedInstanceState!=null){
+   link=if(savedInstanceState.getBoolean("link-null"))null else savedInstanceState.getString("link","online")
+   battery=if(savedInstanceState.getBoolean("battery-null"))null else savedInstanceState.getDouble("battery")
+   showLink=savedInstanceState.getBoolean("show-link",true);showBattery=savedInstanceState.getBoolean("show-battery",true);reverse=savedInstanceState.getBoolean("reverse",false);revision=savedInstanceState.getInt("revision")
+  }
+  latest=WeakReference(this)
+  setContent{KinetixTheme(darkTheme=false){Surface(color=KinetixColorScheme.current.background,contentColor=KinetixColorScheme.current.foreground){
+   DisposableEffect(Unit){compositionActive=true;onDispose{compositionActive=false}}
+   Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+    Text("P15 synthetic IoT composition")
+    KinetixButton(onClick={revision++}){Text("Focus anchor")}
+    KinetixButton(onClick={revision++}){Text("Second action")}
+    for(id in if(reverse)listOf("battery","connection")else listOf("connection","battery")){key(id){
+     if(id=="battery"&&showBattery)KinetixDeviceBattery(battery,modifier=Modifier.fillMaxWidth())
+     if(id=="connection"&&showLink)KinetixDeviceConnection(link,modifier=Modifier.fillMaxWidth())
+    }}
+    Text("Supplied parent revision: $revision")
+    Text("Read-only observations; no device or request authority")
+   }
+  }}}
+ }
+ override fun onSaveInstanceState(outState:Bundle){outState.putBoolean("link-null",link==null);outState.putString("link",link);outState.putBoolean("battery-null",battery==null);battery?.let{outState.putDouble("battery",it)};outState.putBoolean("show-link",showLink);outState.putBoolean("show-battery",showBattery);outState.putBoolean("reverse",reverse);outState.putInt("revision",revision);super.onSaveInstanceState(outState)}
+ override fun onResume(){super.onResume();resumed=true}
+ override fun onPause(){resumed=false;super.onPause()}
+}
