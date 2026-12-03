@@ -173,4 +173,55 @@ final class BusinessUITests: XCTestCase {
         }
     }
 
+    func dateRowTitle(_ app: XCUIApplication, _ picker: XCUIElement) -> String {
+        let rowTexts = app.staticTexts.allElementsBoundByIndex.filter {
+            $0.frame.maxY > picker.frame.minY && $0.frame.minY < picker.frame.maxY
+        }
+        XCTAssertEqual(rowTexts.count, 1, "The deterministic closed native field must expose exactly one generated title in its row")
+        return rowTexts.first?.label ?? "<no generated date title>"
+    }
+    func testP15CompactNativeReferenceAndWrapperContract() {
+        var referenceActionLabel: String?
+        var referenceContainerLabel: String?
+        for renderer in ["native-string", "native-localized", "kinetix"] {
+            let app = launch("date-compact", extra: ["--renderer=" + renderer])
+            let picker = app.datePickers["datePicker"]
+            XCTAssertTrue(picker.exists); XCTAssertEqual(picker.elementType, .datePicker)
+            let action = picker.buttons.firstMatch
+            XCTAssertTrue(action.exists); XCTAssertEqual(action.elementType, .button)
+            XCTAssertEqual(dateRowTitle(app, picker), "Appointment date", "The native-generated visible title must preserve the caller string; a wrong title is not an element-absence proof")
+            XCTAssertEqual(value(action), "Jan 15, 2026")
+            XCTAssertFalse(action.label.isEmpty)
+            if renderer == "native-string" {
+                referenceActionLabel = action.label
+                referenceContainerLabel = picker.label
+            } else {
+                XCTAssertEqual(action.label, referenceActionLabel)
+                XCTAssertEqual(picker.label, referenceContainerLabel)
+            }
+            element(app, "replaceDate").tap()
+            XCTAssertEqual(value(action), "Feb 3, 2026", "Parent replacement must update the real native value")
+            XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-02-03")
+            action.tap()
+            let next = app.buttons["Wednesday, 4 February"]
+            XCTAssertTrue(next.waitForExistence(timeout: 3))
+            next.tap()
+            XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-02-04", "Native selection must reach the caller binding")
+            capture(app, "p15-native-contract-" + renderer)
+            app.terminate()
+        }
+    }
+    func testP15NativeContainerLabelReference() {
+        let native = launch("date-compact", extra: ["--renderer=native-string"])
+        let baseline = native.datePickers["datePicker"].buttons.firstMatch.label
+        native.terminate()
+        let app = launch("date-compact", extra: ["--renderer=native-labelled"])
+        let picker = app.datePickers["datePicker"], action = picker.buttons.firstMatch
+        XCTAssertTrue(picker.exists); XCTAssertTrue(action.exists)
+        XCTAssertEqual(picker.label, "Appointment date")
+        XCTAssertEqual(action.label, baseline, "Container context and native leaf naming are distinct on the executed SDK")
+        XCTAssertEqual(value(action), "Jan 15, 2026")
+        capture(app, "p15-native-container-label-reference")
+    }
+
 }
