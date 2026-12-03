@@ -12,7 +12,8 @@
  * resolved writing direction, and the reduced-motion transition. A class being present is never the proof.
  */
 import { createServer } from "node:http";
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { extname } from "node:path";
@@ -79,6 +80,20 @@ const page = await (await browser.newContext({ viewport: { width: 1280, height: 
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+// CLOSES NEGATIVE-CONTROL HOLE C24, before the page is ever opened.
+//
+// The suite and the harness are documented as using the same `engine.mjs`. That is a claim about the
+// build step, and when the build stopped copying it, this gate failed with a Playwright
+// `TimeoutError` waiting for readiness: exit 1, no named failure, so the runner reported a hole. A
+// crash cannot say WHICH defect occurred, which is the whole reason the runner wants named failures.
+//
+// So the claim is a precondition with a name of its own. Comparing the bytes also catches a stale
+// copy, which a mere existence check would not.
+const engineHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
+const servedEngine = `${DIR}/engine.mjs`;
+const sameEngine = existsSync(servedEngine) && engineHash(servedEngine) === engineHash(`${ROOT}scripts/create-discovery/engine.mjs`);
+check("the harness serves the exact engine these assertions import", sameEngine, sameEngine ? `sha256 ${engineHash(servedEngine).slice(0, 12)}, identical` : existsSync(servedEngine) ? "served copy DIFFERS from the source" : "no engine.mjs was copied into the harness at all");
+
 await page.goto(base);
 await page.waitForSelector("body[data-ready='true']");
 

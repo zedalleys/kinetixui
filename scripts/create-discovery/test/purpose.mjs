@@ -349,3 +349,21 @@ test("the compatibility checker reads the vocabulary's own shape, so a P12-shape
   assert.ok(sample.en.purpose && sample.en.terms.length, "an English sentence and term list survive");
   assert.ok(sample.ar.purpose && sample.ar.terms.length, "and the Arabic half too");
 });
+
+test("a term list is read from a terms field — it is never derived from prose", () => {
+  // CLOSES NEGATIVE-CONTROL HOLE C23. That arm made the reader split a composition description into
+  // words and call the result a term list. Every assertion still passed, because splitting composition
+  // prose yields composition words, which answer no purpose query — so RECALL was unchanged at 3 of 48
+  // while section 2 of the tool's own output went from "0 of 22 term lists" to "22 of 22". The recall
+  // measurement was robust; the field inventory was simply not asserted. A tool that reports what a
+  // file carries has to be checked on that report, not only on the number it derives from it.
+  const blocks = adaptCanonical();
+  for (const [key, v] of Object.entries(blocks.entries)) {
+    for (const lang of ["en", "ar"]) {
+      assert.deepEqual(v[lang].terms, [], `${key}/${lang}: blocks.manifest.json has no terms field, so none may be reported`);
+    }
+  }
+  // And the positive half: a file that really does carry terms is read as carrying them.
+  const vocab = adaptCanonical(new URL("../vocabulary/business-purpose.json", import.meta.url).pathname);
+  assert.ok(vocab.entries["component:alert"].en.terms.length > 0, "a real terms field is still read");
+});
