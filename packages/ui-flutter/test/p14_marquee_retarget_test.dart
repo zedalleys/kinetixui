@@ -104,4 +104,58 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
+  testWidgets(
+      'P14 Marquee internal child resize and RTL reduced fallback remain reachable',
+      (t) async {
+    double width = 100;
+    var reduce = false;
+    late StateSetter inner, outer;
+    await t.pumpWidget(Directionality(
+        textDirection: TextDirection.rtl,
+        child: StatefulBuilder(builder: (c, set) {
+          outer = set;
+          return MediaQuery(
+              data: MediaQueryData(
+                  disableAnimations: reduce,
+                  textScaler: const TextScaler.linear(2)),
+              child: Center(
+                  child: SizedBox(
+                      width: 400,
+                      height: 80,
+                      child: KinetixMarquee(
+                          duration: const Duration(milliseconds: 400),
+                          child: StatefulBuilder(builder: (c, s) {
+                            inner = s;
+                            return SizedBox(
+                                width: width,
+                                height: 60,
+                                child: const Text('Synthetic content'));
+                          })))));
+        })));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    double dx() => t
+        .widget<Transform>(find.byType(Transform).first)
+        .transform
+        .getTranslation()
+        .x;
+    expect(dx(), closeTo(-25, .1));
+    inner(() => width = 160);
+    await t.pump();
+    await t.pump();
+    expect(dx(), closeTo(-40, .1));
+    outer(() => reduce = true);
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    expect(find.byType(Transform), findsNothing);
+    expect(find.text('Synthetic content'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    outer(() => reduce = false);
+    await t.pump();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 40));
+    expect(dx().abs(), greaterThan(0));
+    await t.pumpWidget(const SizedBox());
+    expect(t.takeException(), isNull);
+  });
 }
