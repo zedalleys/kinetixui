@@ -64,6 +64,18 @@ export class ExportSession {
     options: { signal?: AbortSignal; timeoutMs?: number } = {},
   ): Promise<Settled> {
     const sequence = this.#next++;
+
+    // An `abort` listener does NOT fire for a signal that is already aborted — the event was
+    // dispatched before this call existed. So a request cancelled between the user's keystroke and
+    // this line used to run to completion and be recorded as `latest`: the work was done, paid for
+    // and shown for a request the user had withdrawn. The already-aborted case is settled here,
+    // before any work starts, and `run` is never called.
+    if (options.signal?.aborted) {
+      const settled: Settled = { sequence, disposition: "cancelled" };
+      this.history.push(settled);
+      return settled;
+    }
+
     const controller = new AbortController();
     const abort = () => controller.abort();
     options.signal?.addEventListener("abort", abort, { once: true });
