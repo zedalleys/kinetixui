@@ -7,6 +7,7 @@
  * the slow run resolves after the fast one and the assertion is on `latest()`, not on a flag.
  */
 import { describe, expect, it, vi } from "vitest";
+import { childAt, childrenOf, provenanceOf } from "./test-support";
 import { buildBlueprint } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { check, loadRegistries } from "../../../../../scripts/create-engines/contracts.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
@@ -131,16 +132,15 @@ describe("the request lifecycle", () => {
 
 describe("duplicate identifiers", () => {
   it("are rejected as invalid output before export, not emitted twice", () => {
-    const doc = buildBlueprint({ brief: BRIEF, provider: exportableProvider() }).doc as {
-      pages: { root: { children: { id: string }[] } }[];
-    };
+    const doc = buildBlueprint({ brief: BRIEF, provider: exportableProvider() }).doc;
     const duplicated = structuredClone(doc);
-    const children = duplicated.pages[0].root.children;
-    children.push(structuredClone(children[0]));
+    const children = childrenOf(duplicated);
+    children.push(structuredClone(childAt(duplicated, 0, 0)));
     const result = generateExportable({
       request: prepareRequest({ brief: BRIEF, classifyRequirements }),
       provider: { id: "fixed", model: "f/1", propose: () => { throw new Error("unused"); } },
-      buildBlueprint: () => ({ doc: duplicated }), check, validateProps, registries: registries as never,
+      buildBlueprint: () => ({ doc: duplicated, provenanceCount: Object.keys(provenanceOf(duplicated)).length }),
+      check, validateProps, registries,
     });
     expect(result.status).toBe("invalid-output");
     if (result.status === "invalid-output") expect(result.errors.join(" ").toLowerCase()).toContain("duplicate");

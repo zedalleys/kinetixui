@@ -161,11 +161,11 @@ describe("blocks as deterministic compositions", () => {
     expect(first.expansions.map((e) => e.blockId).sort()).toEqual(["alert-stack", "empty-state", "stat-cards"]);
     expect(first.unexpanded).toEqual([]);
 
-    const document = first.document as { provenance: Record<string, unknown> };
+    const expandedFirst = first.document as { provenance: Record<string, unknown> };
     for (const expansion of first.expansions) {
-      for (const produced of expansion.producedNodeIds) expect(Object.keys(document.provenance)).toContain(produced);
+      for (const produced of expansion.producedNodeIds) expect(Object.keys(expandedFirst.provenance)).toContain(produced);
       // The block node itself is gone, so its provenance entry goes with it.
-      expect(Object.keys(document.provenance)).not.toContain(expansion.nodeId);
+      expect(Object.keys(expandedFirst.provenance)).not.toContain(expansion.nodeId);
     }
     const verdict = check(first.document);
     expect(verdict.ok, JSON.stringify(verdict.errors ?? [])).toBe(true);
@@ -209,9 +209,12 @@ describe("the layout refs are reachable only from the Studio, not from generatio
 
 describe("generated-consumer acceptance of the whole surface", () => {
   it("exports, typechecks, bundles and paints every added component and every expanded block", async () => {
-    const { document, expansions } = expandBlocks(everythingDocument());
-    expect(check(document).ok).toBe(true);
-    const outcome = exportToReact(document);
+    // Named `expanded`, not `document`: a binding called `document` in this scope shadows the DOM
+    // global inside `page.evaluate` below, where the callback runs in the browser and `document`
+    // must be the page's. The shadowing was invisible while the value was `unknown`.
+    const { document: expanded, expansions } = expandBlocks(everythingDocument());
+    expect(check(expanded).ok).toBe(true);
+    const outcome = exportToReact(expanded);
     if (outcome.status !== "exported") throw new Error(`export refused: ${JSON.stringify(outcome.diagnostics)}`);
 
     const consumer = mkdtempSync(join(tmpdir(), "kinetix-m553-consumer-"));
@@ -220,7 +223,7 @@ describe("generated-consumer acceptance of the whole surface", () => {
       linkToolchain(consumer);
       writeFileSync(join(consumer, "design.tsx"), outcome.output.source);
       writeFileSync(join(consumer, "theme.css"), outcome.output.theme);
-      writeFileSync(join(consumer, "document.json"), JSON.stringify(document, null, 2));
+      writeFileSync(join(consumer, "document.json"), JSON.stringify(expanded, null, 2));
       writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: "kinetix-m553-consumer", private: true, version: "0.0.0", type: "module" }));
       writeFileSync(join(consumer, "tsconfig.json"), JSON.stringify({
         compilerOptions: { strict: true, target: "ES2022", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", skipLibCheck: true, esModuleInterop: true, noEmit: true },
@@ -292,8 +295,8 @@ describe("generated-consumer acceptance of the whole surface", () => {
   }, 300_000);
 
   it("negative control: an emitter naming a prop the shipped component lacks fails the typecheck", () => {
-    const { document } = expandBlocks(everythingDocument());
-    const outcome = exportToReact(document);
+    const { document: expanded } = expandBlocks(everythingDocument());
+    const outcome = exportToReact(expanded);
     if (outcome.status !== "exported") throw new Error("export refused");
     const consumer = mkdtempSync(join(tmpdir(), "kinetix-m553-control-"));
     try {

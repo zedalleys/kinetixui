@@ -42,6 +42,10 @@
  * supposed to end.
  */
 import type { Props } from "../create-studio/registry";
+import type { Document, Node as StudioNode } from "../create-studio/model";
+
+/** The per-node provenance entry, as the canonical document declares it. */
+type ProvenanceRecord = NonNullable<Document["provenance"]>[string];
 
 /** A component node, and only a component node: see the header for why there is no wrapper. */
 type Spec = { ref: string; props: Props };
@@ -130,7 +134,10 @@ const BY_ID = new Map(BLOCK_COMPOSITIONS.map((b) => [b.id, b]));
 
 export type Expansion = { blockId: string; nodeId: string; producedNodeIds: string[] };
 
-type Node = { id: string; kind: string; ref?: string; props?: Props; children?: Node[] };
+// The canonical v2 node type, from the module that composes the schema and its v2 extension.
+// A local structural copy was a third derivation of the same shape, with nothing checking it
+// against the other two.
+type Node = StudioNode;
 
 /**
  * Replace every composable block node with its composition. The document's own `nextNodeId` is the
@@ -138,18 +145,18 @@ type Node = { id: string; kind: string; ref?: string; props?: Props; children?: 
  * node inherits the block node's provenance entry — a node without one is a `provenance-gap`
  * rejection, which is the right rejection for output nobody can account for.
  */
-export function expandBlocks(doc: unknown): { document: unknown; expansions: Expansion[]; unexpanded: string[] } {
-  const clone = structuredClone(doc) as {
-    pages: { root: Node }[];
-    nextNodeId?: number;
-    provenance?: Record<string, unknown>;
-  };
+export function expandBlocks(doc: unknown): { document: Document; expansions: Expansion[]; unexpanded: string[] } {
+  // The input is a document; cloning it does not make it a narrower thing. The cast used to name
+  // only the three members this function touches, which made the return `unknown` for every caller.
+  const clone = structuredClone(doc) as Document;
   let next = clone.nextNodeId ?? 1;
   const expansions: Expansion[] = [];
   const unexpanded: string[] = [];
   const provenance = clone.provenance ?? {};
 
-  const build = (spec: Spec, inherit: unknown, produced: string[]): Node => {
+  // `inherit` is the block node's own provenance entry, which the produced nodes inherit: a node
+  // without one is a `provenance-gap` rejection. Typed as the record it is, not as unknown.
+  const build = (spec: Spec, inherit: ProvenanceRecord | undefined, produced: string[]): Node => {
     const id = `node_${next++}`;
     produced.push(id);
     if (inherit !== undefined) provenance[id] = structuredClone(inherit);

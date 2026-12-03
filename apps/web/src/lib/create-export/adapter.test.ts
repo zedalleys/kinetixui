@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { childAt, childrenOf, componentAt } from "./test-support";
 import { buildBlueprint, mockProvider } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { check, serialize } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
@@ -51,7 +52,7 @@ describe("a document the exporter cannot express is refused with reasons", () =>
 
   it("refuses a component with no Studio adapter and says what is exportable", () => {
     const doc = exportable();
-    doc.pages[0].root.children[0] = { id: doc.pages[0].root.children[0].id, kind: "component", ref: "component:DataGrid" };
+    childrenOf(doc)[0] = { id: childAt(doc, 0, 0).id, kind: "component", ref: "component:DataGrid" };
     const outcome = exportToReact(doc);
     expect(outcome.status).toBe("refused");
     if (outcome.status !== "refused") return;
@@ -61,7 +62,10 @@ describe("a document the exporter cannot express is refused with reasons", () =>
 
   it("refuses a node kind it does not render", () => {
     const doc = exportable();
-    doc.pages[0].root.children[0].kind = "widget";
+    // A kind the model does not have, which is what this test is about. The cast is the
+    // deliberate invalidity, not a way around a type that is inconvenient: `exportBlockers` must
+    // report `unsupported-node-kind` for a document carrying one.
+    (childAt(doc, 0, 0) as { kind: string }).kind = "widget";
     expect(exportBlockers(doc).map((d) => d.code)).toContain("unsupported-node-kind");
   });
 
@@ -119,8 +123,8 @@ describe("generated source only names symbols the library publishes", () => {
     // The payload goes in a Card's `title`, a text control that exists — an earlier version of this
     // test put it on whatever node came first and the registry rejected the unknown prop, so the
     // test failed for a reason that had nothing to do with escaping.
-    const first = doc.pages[0].root.children[0];
-    doc.pages[0].root.children[0] = {
+    const first = childAt(doc, 0, 0);
+    childrenOf(doc)[0] = {
       id: first.id,
       kind: "component",
       ref: "component:Card",
@@ -155,14 +159,14 @@ describe("the chain before export still holds", () => {
 
   it("refuses a duplicate node identifier", () => {
     const doc = exportable();
-    doc.pages[0].root.children[1].id = doc.pages[0].root.children[0].id;
+    childAt(doc, 0, 1).id = childAt(doc, 0, 0).id;
     const outcome = exportToReact(doc);
     expect(outcome.status).toBe("refused");
   });
 
   it("keeps a blocking quality finding ahead of export", () => {
     const doc = exportable();
-    doc.pages[0].root.children[0].props = { ...doc.pages[0].root.children[0].props, gap: "12px" };
+    componentAt(doc, 0, 0).props = { ...componentAt(doc, 0, 0).props, gap: "12px" };
     const audit = inspect(doc);
     expect(audit.findings.some((f: { code: string; severity: string }) => f.code === "raw-dimension" && f.severity === "blocking")).toBe(true);
   });

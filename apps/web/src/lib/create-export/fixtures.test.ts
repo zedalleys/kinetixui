@@ -13,6 +13,7 @@
  * mission asks each fixture to report, and it is only credible if something actually tried.
  */
 import { describe, expect, it } from "vitest";
+import { provenanceOf, topLevelRefs } from "./test-support";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -91,7 +92,7 @@ describe("the five industry fixtures, end to end", () => {
       outcome.catalogueRun = {
         domain: standard.domain,
         pages: standard.pages.length,
-        nodes: Object.keys(standard.provenance).length,
+        nodes: Object.keys(provenanceOf(standard)).length,
         supportedRequirements: requirements.supported,
         unsupportedRequirements: requirements.unknown,
         unverifiedProRequirements: requirements.unverifiedPro,
@@ -151,8 +152,8 @@ describe("the five industry fixtures, end to end", () => {
       outcome.exportableRun = {
         domain: doc.domain,
         pages: doc.pages.length,
-        nodes: Object.keys(doc.provenance).length,
-        components: [...new Set(doc.pages.flatMap((p: { root: { children?: { ref: string }[] } }) => (p.root.children ?? []).map((c) => c.ref)))].sort(),
+        nodes: Object.keys(provenanceOf(doc)).length,
+        components: [...new Set(topLevelRefs(doc))].sort(),
         qualityFindings: audit.findings.map((f: { code: string }) => f.code),
         qualityWorst: audit.worst,
         figmaOps: figma.count,

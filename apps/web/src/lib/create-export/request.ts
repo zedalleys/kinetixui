@@ -16,6 +16,19 @@
  * labels the result `partially-supported` — the one thing it must never do is return pruned output
  * wearing the word "exported", so `status` and `removed` travel together.
  */
+import type { Props } from "../create-studio/registry";
+import type { Document, Node as StudioNode } from "../create-studio/model";
+import type { CreateProjectV1, Registries } from "../../../../../scripts/create-engines/contracts.mjs";
+import type { buildBlueprint } from "../../../../../scripts/create-engines/blueprint.mjs";
+
+/**
+ * The document a generation result carries. It is the v1 blueprint when the provider planned no
+ * block, and the v2 document `expandBlocks` produced when it did. A v1 node is structurally a v2
+ * node — v2's kinds are a superset — but the `schemaVersion` const differs, so collapsing the two
+ * into one type would misstate whichever it was not.
+ */
+export type ResultDocument = CreateProjectV1 | Document;
+import type { Provider } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { EXPORTABLE_REFS, exportToReact, type ExportDiagnostic } from "./adapter";
 import { describeCapability, exportCapability, type ExportCapability } from "./capability";
 import { COMPOSABLE_BLOCKS, expandBlocks, type Expansion } from "./blocks";
@@ -58,8 +71,8 @@ export type PreparedRequest = {
 export type RemovedNode = { nodeId: string; ref?: string; reason: string };
 
 export type GenerationResult =
-  | { status: "fully-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: []; diagnostics: []; expansions: Expansion[] }
-  | { status: "partially-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: RemovedNode[]; diagnostics: ExportDiagnostic[]; expansions: Expansion[] }
+  | { status: "fully-supported"; request: PreparedRequest; document: ResultDocument; source: string; theme: string; removed: []; diagnostics: []; expansions: Expansion[] }
+  | { status: "partially-supported"; request: PreparedRequest; document: ResultDocument; source: string; theme: string; removed: RemovedNode[]; diagnostics: ExportDiagnostic[]; expansions: Expansion[] }
   | { status: "unsupported"; request: PreparedRequest; diagnostics: ExportDiagnostic[]; classes: ClassifiedRefusal[] }
   | { status: "invalid-output"; request: PreparedRequest; errors: string[] }
   | { status: "provider-refused"; request: PreparedRequest; reason: string }
@@ -81,10 +94,10 @@ const kebab = (name: string) =>
  * A registries view narrowed to the exportable surface. Everything except the two id sets is kept by
  * reference, so capability facts, sources and normalisers behave exactly as they do unscoped.
  */
-export function scopedRegistries(registries: {
-  spaces: Record<string, { ids: Set<string>; [k: string]: unknown }>;
-  [k: string]: unknown;
-}, composableBlocks: readonly string[] = COMPOSABLE_BLOCKS) {
+export function scopedRegistries(
+  registries: Registries,
+  composableBlocks: readonly string[] = COMPOSABLE_BLOCKS,
+): Registries {
   const components = new Set(
     EXPORTABLE_REFS.filter((r) => r.startsWith("component:")).map((r) => kebab(r)),
   );
@@ -157,7 +170,10 @@ export function prepareRequest(input: {
   };
 }
 
-type Node = { id: string; kind: string; ref?: string; props?: Record<string, unknown>; children?: Node[] };
+// The canonical v2 node, from the module that composes the schema and its extension. The local
+// structural copy this replaces declared `props?: Record<string, unknown>`, which is why the
+// registry's own `validateProps` could not be passed to the function that calls it.
+type Node = StudioNode;
 
 /**
  * Every generated property that its own adapter rejects, named by node and ref. Nodes whose ref has
@@ -166,7 +182,7 @@ type Node = { id: string; kind: string; ref?: string; props?: Record<string, unk
  */
 export function invalidProperties(
   doc: unknown,
-  validateProps: (ref: string, props: Record<string, unknown>) => string[],
+  validateProps: (ref: string, props: Props) => string[],
   known: readonly string[] = EXPORTABLE_REFS,
 ): string[] {
   const out: string[] = [];
@@ -184,10 +200,11 @@ export function invalidProperties(
  * root loses all its children is dropped too, because an empty page is a validator rejection
  * (`empty-page`) and shipping one would trade an honest refusal for a dishonest pass.
  */
-export function pruneUnexportable(doc: unknown, diagnostics: readonly ExportDiagnostic[]): { document: unknown; removed: RemovedNode[] } {
+export function pruneUnexportable(doc: unknown, diagnostics: readonly ExportDiagnostic[]): { document: ResultDocument; removed: RemovedNode[] } {
   const blocked = new Map(diagnostics.filter((d) => d.nodeId).map((d) => [d.nodeId!, d]));
   const removed: RemovedNode[] = [];
-  const clone = structuredClone(doc) as { pages: { id: string; root: Node }[]; provenance?: Record<string, unknown> };
+  // The input is a document; the cast names it as one rather than as the members this touches.
+  const clone = structuredClone(doc) as Document;
 
   const keep = (node: Node): Node | null => {
     const hit = blocked.get(node.id);
@@ -218,7 +235,7 @@ export function pruneUnexportable(doc: unknown, diagnostics: readonly ExportDiag
   clone.pages = pages;
   if (clone.provenance) {
     const gone = new Set(removed.map((r) => r.nodeId));
-    const surviving: Record<string, unknown> = {};
+    const surviving: NonNullable<Document["provenance"]> = {};
     for (const [id, entry] of Object.entries(clone.provenance)) if (!gone.has(id)) surviving[id] = entry;
     clone.provenance = surviving;
   }
@@ -234,8 +251,12 @@ const findingsOf = (verdict: { errors?: { code: string; message?: string }[]; fi
 
 export function generateExportable(input: {
   request: PreparedRequest;
-  provider: { id: string; model: string; propose: (arg: { brief: string; catalogue: unknown }) => unknown };
-  buildBlueprint: (arg: Record<string, unknown>) => { doc: unknown };
+  // The engine's own provider contract, not a structural copy of it. `assertProvider` enforces
+  // the three keys at runtime and `PROVIDER_CONTRACT` states the shape; blueprint.d.mts types it.
+  provider: Provider;
+  // The engine's own signature, from blueprint.d.mts. The hand-written one returned
+  // `{ doc: unknown }`, which is where every `doc.pages[0].root` type error began.
+  buildBlueprint: typeof buildBlueprint;
   /**
    * The canonical validator. It reports under `errors`; the quality engine reports under `findings`,
    * and reading only the latter made every invalid-output result carry an empty error list — the
@@ -243,7 +264,7 @@ export function generateExportable(input: {
    */
   check: (doc: unknown, options?: Record<string, unknown>) => { ok: boolean; errors?: { code: string; message?: string }[]; findings?: { code: string; message?: string }[] };
   /** The Studio registry's own property validator, injected so this file adds no second copy of it. */
-  validateProps: (ref: string, props: Record<string, unknown>) => string[];
+  validateProps: (ref: string, props: Props) => string[];
   registries: Parameters<typeof scopedRegistries>[0];
   composableBlocks?: readonly string[];
   mode?: "strict" | "partial";
@@ -251,7 +272,9 @@ export function generateExportable(input: {
   const { request, provider, mode = "strict" } = input;
   const scoped = scopedRegistries(input.registries, input.composableBlocks ?? COMPOSABLE_BLOCKS);
 
-  let doc: unknown;
+  // Either version, per `ResultDocument`: the engine hands back a v1 blueprint and `expandBlocks`
+  // replaces it with the v2 document it produced when a block was expanded.
+  let doc: ResultDocument;
   try {
     doc = input.buildBlueprint({ brief: request.instruction, provider, registries: scoped, requestId: request.requestId }).doc;
   } catch (error) {

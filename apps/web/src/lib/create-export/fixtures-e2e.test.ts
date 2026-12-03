@@ -19,6 +19,7 @@
  * `assertLocalOnly` is asserted.
  */
 import { beforeAll, describe, expect, it } from "vitest";
+import type { Node as StudioNode } from "../create-studio/model";
 import { chromium } from "playwright";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -121,22 +122,27 @@ describe("the five applications, end to end on the actual local generator", () =
         writeFileSync(join(EVIDENCE, `${fixture.id}.stages.json`), `${JSON.stringify(ledgers.at(-1), null, 2)}\n`);
         throw new Error(`${fixture.id} did not generate: ${result.status} ${JSON.stringify("errors" in result ? result.errors : result)}`);
       }
-      const document = result.document as Record<string, unknown>;
+      // Named `generated`, not `document`: a `document` binding in this scope shadows the DOM
+      // global inside the `page.evaluate` callbacks below, which run in the browser and need the
+      // page's own document. The code worked because the two live in different realms, but the
+      // typechecker could only see the outer one — and `Record<string, unknown>` then forced a cast
+      // at every use of `.pages`.
+      const generated = result.document;
 
       // 4 — canonical blueprint validation (again, on exactly what will be exported)
-      const verdict = check(document);
+      const verdict = check(generated);
       add(4, "canonical blueprint validation", true, verdict.ok, verdict.ok ? "accepted" : JSON.stringify(verdict.errors));
       expect(verdict.ok, JSON.stringify(verdict.errors ?? [])).toBe(true);
 
       // 5 — quality audit
-      const audit = inspect(document);
+      const audit = inspect(generated);
       const blocking = audit.findings.filter((f: { severity: string }) => f.severity === "blocking");
       add(5, "quality audit", true, blocking.length === 0,
         `${audit.findings.length} findings, ${blocking.length} blocking${blocking.length ? `: ${blocking.map((f: { code: string }) => f.code).join(", ")}` : ""}`);
       expect(blocking).toEqual([]);
 
       // 6 — Figma specification generation, local adapter only
-      const figma = compile(document, { adapter: inMemoryAdapter(), spacing: loadSpacing() });
+      const figma = compile(generated, { adapter: inMemoryAdapter(), spacing: loadSpacing() });
       // The guard reads the operation LOG, not the adapter: "nothing left this process" is stated
       // from the record rather than from the absence of an import.
       assertLocalOnly(figma);
@@ -155,7 +161,7 @@ describe("the five applications, end to end on the actual local generator", () =
         linkToolchain(consumer);
         writeFileSync(join(consumer, "design.tsx"), result.source);
         writeFileSync(join(consumer, "theme.css"), result.theme);
-        writeFileSync(join(consumer, "document.json"), JSON.stringify(document, null, 2));
+        writeFileSync(join(consumer, "document.json"), JSON.stringify(generated, null, 2));
         writeFileSync(join(consumer, "package.json"), JSON.stringify({ name: `kinetix-m554-${fixture.id}`, private: true, version: "0.0.0", type: "module" }));
         writeFileSync(join(consumer, "tsconfig.json"), JSON.stringify({
           compilerOptions: { strict: true, target: "ES2022", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", skipLibCheck: true, esModuleInterop: true, noEmit: true },
@@ -166,7 +172,7 @@ describe("the five applications, end to end on the actual local generator", () =
         typecheck(consumer);
         add(9, "typechecking", true, true, "tsc --project, strict, exit 0");
 
-        const pages = (document.pages as unknown[]).length;
+        const pages = generated.pages.length;
         await bundle(consumer, pages);
         add(10, "production build", true, true, `esbuild, NODE_ENV=production, ${pages} screens mounted`);
 
@@ -262,8 +268,8 @@ describe("the five applications, end to end on the actual local generator", () =
       }
 
       const nodeRefs: string[] = [];
-      const walk = (n: { ref?: string; children?: unknown[] }) => { if (n.ref) nodeRefs.push(n.ref); for (const c of (n.children as typeof n[]) ?? []) walk(c); };
-      for (const p of document.pages as { root: { ref?: string; children?: unknown[] } }[]) walk(p.root);
+      const walk = (n: StudioNode) => { if (n.ref) nodeRefs.push(n.ref); for (const c of n.children ?? []) walk(c); };
+      for (const p of generated.pages) walk(p.root);
 
       ledgers.push({
         id: fixture.id, label: fixture.label, brief: fixture.description, requirements: fixture.requirements,
@@ -273,7 +279,7 @@ describe("the five applications, end to end on the actual local generator", () =
         expansions: "expansions" in result ? result.expansions : [],
         removed: "removed" in result ? result.removed : [],
         refs: [...new Set(nodeRefs)].sort(),
-        pages: (document.pages as unknown[]).length,
+        pages: generated.pages.length,
         stages,
       });
       writeFileSync(join(EVIDENCE, `${fixture.id}.stages.json`), `${JSON.stringify(ledgers.at(-1), null, 2)}\n`);

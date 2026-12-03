@@ -7,10 +7,12 @@
  * a user told to distinguish six outcomes needs all six to be reachable.
  */
 import { describe, expect, it } from "vitest";
+import { childrenOf, provenanceOf } from "./test-support";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { FIXTURES } from "../../../../../scripts/create-engines/fixtures.mjs";
+import type { Provider } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { buildBlueprint, mockProvider } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { check, loadRegistries } from "../../../../../scripts/create-engines/contracts.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
@@ -124,26 +126,26 @@ describe("the six outcome states", () => {
     const doc = buildBlueprint({ brief: FIXTURES[1].description, provider: mockProvider() }).doc;
     const result = record(generateExportable({
       request: prepare(FIXTURES[1].description), provider: { id: "fixed", model: "fixed/1", propose: () => { throw new Error("unused"); } },
-      buildBlueprint: () => ({ doc }), check, validateProps, registries: registries as never, mode: "partial",
+      buildBlueprint: () => ({ doc, provenanceCount: Object.keys(provenanceOf(doc)).length }),
+      check, validateProps, registries, mode: "partial",
     }));
     expect(result.status).toBe("unsupported");
   });
 
   it("partially-supported: a mixed document keeps what it can and names everything it dropped", () => {
-    const supported = buildBlueprint({ brief: "A clinic booking application with a button", provider: exportableProvider() }).doc as {
-      pages: { root: { children: unknown[] } }[]; provenance: Record<string, unknown>; nextNodeId: number;
-    };
+    const supported = buildBlueprint({ brief: "A clinic booking application with a button", provider: exportableProvider() }).doc;
     // One unexportable node added to page 1, with its provenance, so the document stays valid before
     // pruning. Everything else is the real generated application.
     const id = `node_${supported.nextNodeId}`;
-    supported.pages[0].root.children.push({ id, kind: "block", ref: "block:receipt", props: { caption: "Receipt" } });
-    supported.provenance[id] = { by: "ai", model: "mock/1", requestId: "req_test", at: "2026-12-02T00:00:00Z" };
+    childrenOf(supported).push({ id, kind: "block", ref: "block:receipt", props: { caption: "Receipt" } });
+    provenanceOf(supported)[id] = { by: "ai", model: "mock/1", requestId: "req_test", at: "2026-12-02T00:00:00Z" };
     supported.nextNodeId += 1;
 
     const result = record(generateExportable({
       request: prepare("A clinic booking application with a button"),
       provider: { id: "fixed", model: "fixed/1", propose: () => { throw new Error("unused"); } },
-      buildBlueprint: () => ({ doc: supported }), check, validateProps, registries: registries as never, mode: "partial",
+      buildBlueprint: () => ({ doc: supported, provenanceCount: Object.keys(provenanceOf(supported)).length }),
+      check, validateProps, registries, mode: "partial",
     }));
     expect(result.status).toBe("partially-supported");
     if (result.status === "partially-supported") {
@@ -157,14 +159,14 @@ describe("the six outcome states", () => {
   });
 
   it("invalid-output: a provider proposing an unknown ref is rejected, not exported", () => {
-    const rogue = { id: "rogue", model: "rogue/1", propose: () => ({ domain: "domain:healthcare", name: "Rogue", pages: [{ name: "Home", sections: [{ kind: "component", ref: "component:PatientTelepathyFeed", props: {} }] }] }) };
+    const rogue: Provider = { id: "rogue", model: "rogue/1", propose: () => ({ domain: "domain:healthcare", name: "Rogue", pages: [{ name: "Home", sections: [{ kind: "component", ref: "component:PatientTelepathyFeed", props: {} }] }] }) };
     const result = record(run("a clinic application", rogue));
     expect(result.status).toBe("invalid-output");
     if (result.status === "invalid-output") expect(result.errors.join(" ")).toContain("PatientTelepathyFeed");
   });
 
   it("invalid-output: a provider proposing an invalid property value is rejected", () => {
-    const rogue = { id: "rogue2", model: "rogue/2", propose: () => ({ domain: "domain:healthcare", name: "Rogue", pages: [{ name: "Home", sections: [{ kind: "component", ref: "component:Button", props: { variant: "default" } }] }] }) };
+    const rogue: Provider = { id: "rogue2", model: "rogue/2", propose: () => ({ domain: "domain:healthcare", name: "Rogue", pages: [{ name: "Home", sections: [{ kind: "component", ref: "component:Button", props: { variant: "default" } }] }] }) };
     const result = record(run("a clinic application", rogue));
     expect(result.status).toBe("invalid-output");
     // "default" is a Badge variant, not a Button one. The registry enum is the evidence.
@@ -194,8 +196,8 @@ describe("the six outcome states", () => {
 
 describe("pruning", () => {
   it("drops the provenance of every node it removes, so the result stays valid", () => {
-    const doc = buildBlueprint({ brief: FIXTURES[2].description, provider: mockProvider() }).doc as { provenance: Record<string, unknown> };
-    const before = Object.keys(doc.provenance).length;
+    const doc = buildBlueprint({ brief: FIXTURES[2].description, provider: mockProvider() }).doc;
+    const before = Object.keys(provenanceOf(doc)).length;
     const { document, removed } = pruneUnexportable(doc, [{ code: "unsupported-block", severity: "blocking", nodeId: "node_2", message: "a block" }]);
     const after = Object.keys((document as { provenance: Record<string, unknown> }).provenance).length;
     expect(removed.length).toBeGreaterThan(0);

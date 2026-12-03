@@ -10,13 +10,13 @@
  * engine is a candidate under its own identity and editing it would make this milestone's work part
  * of it. Nothing here calls a model: the same seeded arithmetic, no network.
  */
-import { ADAPTERS } from "../create-studio/registry";
+import { ADAPTERS, type Props } from "../create-studio/registry";
 import { EXPORTABLE_COMPONENTS } from "./adapter";
 
 type Proposal = {
   name: string;
   domain: string;
-  pages: { name: string; sections: { kind?: "component" | "block"; ref: string; props?: Record<string, unknown> }[] }[];
+  pages: { name: string; sections: { kind?: "component" | "block"; ref: string; props?: Props }[] }[];
 };
 
 /**
@@ -28,9 +28,12 @@ type Proposal = {
  * became brief-sensitive and started choosing one — a reminder that a hand-copied default is a
  * second source of truth with a delay fuse. Enumerated values are now never invented here.
  */
-function propsFor(ref: string, flavour: string): Record<string, unknown> {
+function propsFor(ref: string, flavour: string): Props {
   const adapter = ADAPTERS[ref];
-  const props: Record<string, unknown> = { ...adapter.defaults };
+  // `Props` is the registry's own type, whose values are exactly the schema's `propValue`:
+  // scalars and shallow arrays of scalars. A looser `unknown` here let a provider build a document
+  // the validator would reject, and hid that from the typechecker.
+  const props: Props = { ...adapter.defaults };
   for (const [key, control] of Object.entries(adapter.controls)) {
     if (control.type !== "text") continue;
     const current = props[key];

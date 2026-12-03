@@ -11,6 +11,9 @@
  * through an in-memory adapter; neither belongs in a browser bundle, and keeping them out is also
  * what keeps the "no live Figma write, no paid request" promise structural rather than stated.
  */
+import type { Props } from "../create-studio/registry";
+import type { buildBlueprint } from "../../../../../scripts/create-engines/blueprint.mjs";
+import type { Registries } from "../../../../../scripts/create-engines/contracts.mjs";
 import { COMPOSABLE_BLOCKS } from "./blocks";
 import { exportCapability, type ExportCapability } from "./capability";
 import { contractProvider } from "./provider";
@@ -50,11 +53,15 @@ export type RunOutcome = {
 };
 
 export type RunDependencies = {
-  buildBlueprint: (arg: Record<string, unknown>) => { doc: unknown };
+  // The engine's own signature, from blueprint.d.mts. The hand-written one returned
+  // `{ doc: unknown }`, which is where every `doc.pages[0].root` type error began.
+  buildBlueprint: typeof buildBlueprint;
   check: (doc: unknown, options?: Record<string, unknown>) => { ok: boolean; errors?: { code: string; message?: string }[]; findings?: { code: string; message?: string }[] };
   inspect: (doc: unknown) => { findings: { code: string; severity: string; message: string }[] };
-  validateProps: (ref: string, props: Record<string, unknown>) => string[];
-  registries: unknown;
+  validateProps: (ref: string, props: Props) => string[];
+  // `loadRegistries()`'s own return type. `unknown` here is what pushed `as never` onto every
+  // caller that had the real thing in hand.
+  registries: Registries;
   classifyRequirements: Parameters<typeof prepareRequest>[0]["classifyRequirements"];
   /** The Figma compiler and its local adapter, injected so this module imports no engine itself. */
   figma?: {
