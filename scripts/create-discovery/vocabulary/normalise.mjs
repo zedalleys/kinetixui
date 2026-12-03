@@ -109,6 +109,29 @@ export function tokenizeMultilingual(s) {
     .map(foldArabic);
 }
 
+/**
+ * The singular forms a query token could be the regular plural of, most specific first.
+ *
+ * This exists because prefix matching is one-directional — the query token must be a prefix of a field
+ * token — so a reader typing the plural of a thing cannot reach the entity named after its singular:
+ * `alerts` does not match the component titled `Alert`, and `تنبيهات` does not match `تنبيه`.
+ *
+ * It is applied to the QUERY token only, never to a field token. 96 tokens in this corpus end in `s`
+ * with a stem that is not itself a token (`access`, `success`, `pass`, `across`), so folding the corpus
+ * would corrupt them. Folding the query is safe because a fold that hits nothing simply does not match.
+ *
+ * Regular plurals only. Arabic broken plurals (`موعد` / `مواعيد`) cannot be related by rule without
+ * inventing words, so a vocabulary still lists both forms — see `arabic-search-normalisation-rules`.
+ */
+export function singularCandidates(token) {
+  const out = [];
+  const push = (stem) => { if (stem.length >= 3 && !out.includes(stem)) out.push(stem); };
+  if (token.endsWith("\u0627\u062a")) push(token.slice(0, -2)); // Arabic sound plural -āt
+  if (token.endsWith("es")) push(token.slice(0, -2));
+  if (token.endsWith("s")) push(token.slice(0, -1));
+  return out;
+}
+
 /** Query tokens: tokenised, then stopwords dropped. Content tokens are what coverage is measured over. */
 export function contentTokens(s) {
   return tokenizeMultilingual(s).filter((t) => !STOPWORDS.has(t));

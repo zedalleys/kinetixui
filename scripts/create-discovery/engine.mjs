@@ -41,7 +41,7 @@
  * `evaluation/CRITERIA.md` records 18 of 24 Arabic queries doing exactly that.
  */
 
-import { contentTokens, tokenizeMultilingual } from "./vocabulary/normalise.mjs";
+import { contentTokens, singularCandidates, tokenizeMultilingual } from "./vocabulary/normalise.mjs";
 
 /** Facets the engine supports, and how a value is read off an entity. Nothing else is filterable. */
 export const FACETS = {
@@ -149,12 +149,24 @@ function keywordMatch(entry, tokens, minCoverage = tokens.length) {
   let score = 0;
   for (const token of tokens) {
     let best = null;
-    for (const f of entry.fields) {
-      const exact = f.tokens.includes(token);
-      const prefix = !exact && f.tokens.some((t) => t.startsWith(token));
-      if (!exact && !prefix) continue;
-      const w = (WEIGHTS[f.field] ?? 1) * (exact ? 2 : 1);
-      if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, lang: f.lang, value: f.value, kind: exact ? "exact" : "prefix", weight: w };
+    // Three attempts, each looser than the last, and the first that lands wins.
+    //
+    // `singular` is deliberately an EXACT match on the folded token, not a prefix one. A fold is
+    // already a loosening, and compounding it with prefix matching loosens twice: `acces` folds to
+    // `acce`, which is a prefix of `accordion`. Measured, and that is why this is not one flat loop.
+    const attempts = [
+      { kind: "exact", test: (f, t) => f.tokens.includes(t), token },
+      { kind: "prefix", test: (f, t) => f.tokens.some((x) => x.startsWith(t)), token },
+      ...singularCandidates(token).map((t) => ({ kind: "singular", test: (f, x) => f.tokens.includes(x), token: t })),
+    ];
+    for (const attempt of attempts) {
+      for (const f of entry.fields) {
+        if (!attempt.test(f, attempt.token)) continue;
+        // A folded match is scored like a prefix, so a reader who typed the name exactly always wins.
+        const w = (WEIGHTS[f.field] ?? 1) * (attempt.kind === "exact" ? 2 : 1);
+        if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, lang: f.lang, value: f.value, kind: attempt.kind, weight: w };
+      }
+      if (best) break;
     }
     if (!best) {
       unmatched.push(token);

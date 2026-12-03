@@ -11,7 +11,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search, capabilityState } from "../engine.mjs";
-import { contentTokens, foldArabic, purposeCoverage, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
+import { contentTokens, foldArabic, purposeCoverage, singularCandidates, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
 import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
 import { runEvaluation } from "../evaluation/evaluate.mjs";
 import { readFileSync } from "node:fs";
@@ -239,4 +239,45 @@ test("the term lists are load-bearing, and the sentences alone are not enough �
   assert.ok(!run.passes, "sentences alone must not meet the pass rule");
   const full = runEvaluation({ mode: "purpose" });
   assert.ok(full.overall.answered > run.overall.answered * 2, "the terms more than double the answered count");
+});
+
+test("a regular plural reaches the entity named after its singular, in both languages", () => {
+  // The defect: prefix matching is one-directional, so `alerts` could not reach `Alert` and
+  // `تنبيهات` could not reach `تنبيه`. Both halves of M5.54's rule 1, asserted on the real corpus.
+  for (const [q, lang] of [["alerts", "en"], ["تنبيهات", "ar"]]) {
+    const res = search(corpus, { q, limit: 20, mode: "purpose" });
+    const hit = res.results.find((r) => r.key === "component:alert");
+    assert.ok(hit, `${lang}: "${q}" must reach component:alert`);
+    const m = hit.matches.find((x) => x.kind === "singular");
+    assert.ok(m, `${lang}: the match must be recorded as a singular fold, not as an exact match`);
+  }
+});
+
+test("the singular fold never beats the reader who typed the name exactly", () => {
+  // A fold scored as `exact` would let a plural outrank a precise query. It is scored as a prefix.
+  const plural = search(corpus, { q: "alerts", limit: 20, mode: "purpose" });
+  const exact = search(corpus, { q: "alert", limit: 20, mode: "purpose" });
+  const pScore = plural.results.find((r) => r.key === "component:alert")?.score;
+  const eScore = exact.results.find((r) => r.key === "component:alert")?.score;
+  assert.ok(eScore > pScore, `exact (${eScore}) must outscore the folded plural (${pScore})`);
+});
+
+test("the fold is applied to the query only — a corpus token ending in s is not stemmed", () => {
+  // 96 corpus tokens end in `s` with a stem that is not itself a token. Folding the corpus would
+  // corrupt them, so a query for the stem of such a word must NOT match it.
+  assert.deepEqual(singularCandidates("as"), [], "a two-letter token has no candidate stem");
+  assert.deepEqual(singularCandidates("access"), ["acces"], "the stem is offered, and simply hits nothing");
+  // `acces` legitimately prefix-matches `access`, which is pre-existing behaviour and not the fold's
+  // business. What the fold must NOT do is add a match of its own: `acces` folds to `acce`, which is a
+  // prefix of `accordion`, and an earlier draft of this change scored that as a hit. A folded attempt
+  // is therefore an exact match only, and this asserts the compounding is gone.
+  const res = search(corpus, { q: "acces", limit: 30, mode: "strict" });
+  const folded = res.results.flatMap((r) => r.matches.filter((m) => m.kind === "singular"));
+  assert.deepEqual(folded, [], `the fold must contribute nothing here, got ${JSON.stringify(folded.map((m) => m.value))}`);
+});
+
+test("a broken Arabic plural is still not folded — it is listed, or it does not match", () => {
+  // The rule from M5.53 is unchanged: `مواعيد` is not reachable from `موعد` by any suffix rule, and
+  // inventing one would invent words. It matches only because a vocabulary lists both forms.
+  assert.deepEqual(singularCandidates("مواعيد"), [], "no stem is proposed for a broken plural");
 });
