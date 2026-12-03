@@ -13,6 +13,7 @@ import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search, capabilityState } from "../engine.mjs";
 import { contentTokens, foldArabic, purposeCoverage, singularCandidates, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
 import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
+import { adaptCanonical } from "../vocabulary/check-canonical-compat.mjs";
 import { runEvaluation } from "../evaluation/evaluate.mjs";
 import { readFileSync } from "node:fs";
 
@@ -308,4 +309,43 @@ test("the full-term bonus is not applied to a single-word term", () => {
     const words = tokenizeMultilingual(m.value);
     if (words.length < 2) assert.equal(m.fullTerm, false, `"${m.value}" is one word and must take no bonus`);
   }
+});
+
+/* ------------------------------------------------- compatibility with the canonical metadata */
+
+test("the canonical block descriptions describe composition, not purpose — and add no recall", () => {
+  // THE CORRECTION TO M5.53's HANDOFF. That report said a `description` field would buy about a third
+  // of the result. The figure behind it (13 of 48) was measured on the vocabulary's own PURPOSE
+  // sentences with their term lists stripped — not on a description field as this repository actually
+  // writes one.
+  //
+  // `blocks.manifest.json` already has `description` on all 22 blocks, written by its owner, and every
+  // one of them says what the block is MADE OF: "Card + inputs + a primary and a provider button".
+  // A team describing what they are building says "let a returning user sign in". Measured here: those
+  // 22 real descriptions answer exactly as many queries as no metadata at all.
+  const bare = buildCorpus();
+  const known = new Set(bare.entities.map((e) => e.key));
+  const canonical = adaptCanonical();
+  const entries = Object.fromEntries(Object.keys(canonical.entries).filter((k) => known.has(k)).map((k) => [k, canonical.entries[k]]));
+  assert.equal(Object.keys(entries).length, 22, "all 22 blocks name a corpus entity");
+  for (const v of Object.values(entries)) assert.ok(v.en.purpose, "each carries an English sentence");
+
+  const withCanonical = runEvaluation({ mode: "purpose", corpus: withPurpose(bare, { meta: canonical.meta, entries }) });
+  const withNothing = runEvaluation({ mode: "purpose", corpus: bare });
+  assert.equal(withCanonical.overall.answered, withNothing.overall.answered,
+    `the canonical descriptions must be measured, not assumed: ${withCanonical.overall.answered} vs ${withNothing.overall.answered} answered`);
+
+  // If this ever fails, the manifest's descriptions have changed KIND, and the handoff's argument has
+  // to be re-measured rather than restated.
+});
+
+test("the compatibility checker reads the vocabulary's own shape, so a P12-shaped file needs no adapter", () => {
+  // The P12 candidate is not reachable from a cloud session. What can be asserted is that the reader
+  // handles the shape the handoff asks for, so the check runs unchanged when the file arrives.
+  const path = new URL("../vocabulary/business-purpose.json", import.meta.url).pathname;
+  const round = adaptCanonical(path);
+  assert.equal(Object.keys(round.entries).length, 167, "every record is read back");
+  const sample = round.entries["component:alert"];
+  assert.ok(sample.en.purpose && sample.en.terms.length, "an English sentence and term list survive");
+  assert.ok(sample.ar.purpose && sample.ar.terms.length, "and the Arabic half too");
 });
