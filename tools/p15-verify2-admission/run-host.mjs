@@ -7,7 +7,7 @@ import { assessFiles } from './gate.mjs';
 const fail = message => { throw new Error(message); };
 const call = (command,args,options={}) => { const r=spawnSync(command,args,{encoding:'utf8',...options});if(r.error||r.status!==0)fail(command+' failed: '+(r.error?.message??r.stderr??r.stdout));return r.stdout; };
 const root=process.cwd();
-const output=path.join(root,'.verify2-output');
+const output=path.resolve(process.env.VERIFY2_OUTPUT ?? path.join(root,'.verify2-output')); 
 const project='native-tests/p14-accessibility/BusinessHost.xcodeproj';
 const scheme='BusinessHost';
 const requirements=path.join(root,'tools/p15-verify2-admission/required-native-tests.json');
@@ -15,6 +15,7 @@ const plan={classification:'proposal, not executed',project,scheme,requirements,
 if(!process.argv.includes('--execute')){console.log(JSON.stringify(plan,null,2));process.exit(0);}
 let ownedBoot=false,device;
 try {
+ if(output===root||output.startsWith(root+path.sep))fail('SETUP REFUSED: VERIFY2_OUTPUT must be a fresh directory outside the source checkout');
  if(fs.existsSync(output))fail('output exists; choose fresh checkout/run; never overwrite receipts');fs.mkdirSync(output);
  fs.writeFileSync(path.join(output,'plan.json'),JSON.stringify(plan,null,2));
  const version=call('xcodebuild',['-version']);fs.writeFileSync(path.join(output,'xcode-version.txt'),version);
@@ -25,7 +26,7 @@ try {
  if(choices.length!==1)fail('SETUP REFUSED: exact existing simulator not uniquely available');device=choices[0].udid;
  if(choices[0].state!=='Booted'){call('xcrun',['simctl','boot',device]);ownedBoot=true;}call('xcrun',['simctl','bootstatus',device,'-b']);
  const candidate=call('git',['rev-parse','HEAD']).trim(),tree=call('git',['rev-parse','HEAD^{tree}']).trim();
- if(call('git',['status','--porcelain','--untracked-files=no']).trim())fail('SETUP REFUSED: tracked source dirty');
+ if(call('git',['status','--porcelain']).trim())fail('SETUP REFUSED: source dirty');
  const recorder=path.join(root,'tools/p15-verify2-admission/p10-evidence-recorder.py');
  const recorderHash=crypto.createHash('sha256').update(fs.readFileSync(recorder)).digest('hex');
  if(recorderHash!=='7d51db74c674283a772e4f6a71e89a7e8b9fe950713295b5e1fcd00a769ded18')fail('unchanged P10 recorder prerequisite missing');

@@ -30,6 +30,8 @@ jobs:
     name: VERIFY-2 / launched native AX
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
+    env:
+      VERIFY2_OUTPUT: ${{ runner.temp }}/verify2-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - name: Execute one required native run, no automatic retry
@@ -43,5 +45,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: verify2-native-ax-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .verify2-output/
+          path: ${{ env.VERIFY2_OUTPUT }}/
           if-no-files-found: error
