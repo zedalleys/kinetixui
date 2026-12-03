@@ -52,6 +52,7 @@ const DIMENSION_PROPS = new Set(["gap", "padding", "margin", "spacing", "inset"]
  */
 const NAME_RULES = {
   Alert: [["title", "an Alert node needs title so a screen reader can announce it"]],
+  AmountDisplay: [["value", "an AmountDisplay node needs value so a screen reader can announce it"]],
   Avatar: [["fallback", "an Avatar node needs fallback so a screen reader can announce it"]],
   DescriptionList: [
     ["firstTerm", "a DescriptionList node needs firstTerm so a screen reader can announce it"],
@@ -62,7 +63,18 @@ const NAME_RULES = {
     ["label", "a Metric node needs label so a screen reader can announce it"],
     ["value", "a Metric node needs value so a screen reader can announce it"],
   ],
+  PriceBreakdown: [
+    ["firstLabel", "a PriceBreakdown node needs firstLabel so a screen reader can announce it"],
+    ["firstValue", "a PriceBreakdown node needs firstValue so a screen reader can announce it"],
+    ["totalLabel", "a PriceBreakdown node needs totalLabel so a screen reader can announce it"],
+    ["totalValue", "a PriceBreakdown node needs totalValue so a screen reader can announce it"],
+  ],
   Progress: [["label", "a Progress node needs label so a screen reader can announce it"]],
+  ReferenceCode: [
+    ["label", "a ReferenceCode node needs label so a screen reader can announce it"],
+    ["value", "a ReferenceCode node needs value so a screen reader can announce it"],
+  ],
+  ResultState: [["title", "a ResultState node needs title so a screen reader can announce it"]],
   Switch: [["label", "a Switch node needs label so a screen reader can announce it"]],
   Tabs: [
     ["firstLabel", "a Tabs node needs firstLabel so a screen reader can announce it"],

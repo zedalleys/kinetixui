@@ -116,6 +116,11 @@ export const BLOCK_COMPOSITIONS: readonly BlockComposition[] = Object.freeze([
 
 export const NOT_COMPOSABLE: readonly NotComposable[] = Object.freeze([
   { id: "order-summary", reason: "holds React state and derives a subtotal from it; NumberInput is driven by onChange, and a static expansion would paint a total that never changes" },
+  // M5.54 A6 examined the two remaining blocks the business-purpose workflows cite, to see whether
+  // either could be the two additional block mappings A6 allows. Neither can, and adding something
+  // else instead would be increasing coverage to reach a number.
+  { id: "boarding-pass", reason: "composes nine PassCard subcomponents plus Tag and ReferenceCode; PassCard has no adapter, and a boarding pass without its pass anatomy is a different thing wearing the name" },
+  { id: "receipt", reason: "its three actions (download, print, share) are buttons with handlers, and the export model emits no handler, so the expansion would paint three controls that do nothing" },
   { id: "settings-list", reason: "composes List, ListItem and Separator, none of which has an adapter" },
   { id: "team-members", reason: "composes List, ListItem and Separator, and gives each row an action Button whose handler cannot be expressed" },
 ]);

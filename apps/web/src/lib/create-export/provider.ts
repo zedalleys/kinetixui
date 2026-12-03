@@ -16,7 +16,7 @@ import { EXPORTABLE_COMPONENTS } from "./adapter";
 type Proposal = {
   name: string;
   domain: string;
-  pages: { name: string; sections: { ref: string; props?: Record<string, unknown> }[] }[];
+  pages: { name: string; sections: { kind?: "component" | "block"; ref: string; props?: Record<string, unknown> }[] }[];
 };
 
 /**
@@ -81,6 +81,83 @@ export function exportableProvider({ seed = 1, pageCount = 2, perPage = 3 } = {}
             // brief gives the same app.
             const pick = pool[(hash(`${seed}|${brief}|${name}|${i}`) + page * 2 + i) % pool.length];
             return { ref: `component:${pick}`, props: propsFor(`component:${pick}`, flavour) };
+          }),
+        })),
+      };
+    },
+  };
+}
+
+/**
+ * contractProvider — the capability contract's own generator: plans components AND composable blocks.
+ *
+ * `exportableProvider` above draws from components only, and the engine's `mockProvider` draws from
+ * blocks only. Neither is wrong for what it was built for, and together they are the shape of the
+ * M5.53 diagnosis: a generator that knows half the surface. This one plans from the whole contract,
+ * which is what A4 means by capability-aware — the request carries the surface, and the plan uses it.
+ *
+ * The business-purpose discovery for the brief's domain decides WHICH parts, within the contract:
+ * `preferred` is the component and block identities the domain's shipping workflows actually
+ * cite. So an agriculture application reaches for what the agriculture workflows name, and a generator
+ * given a domain whose workflows cite nothing exportable falls back to the whole contract rather than
+ * planning nothing. Nothing outside the contract is ever planned, and the exporter still checks.
+ *
+ * Still local, still seeded, still no network and no paid request.
+ */
+export function contractProvider({
+  seed = 1,
+  pageCount = 2,
+  perPage = 3,
+  components = EXPORTABLE_COMPONENTS as readonly string[],
+  blocks = [] as readonly string[],
+  preferred = [] as readonly string[],
+} = {}) {
+  return {
+    id: "contract-aware-local",
+    model: "contract-aware-local@1",
+    propose({ brief, catalogue }: { brief: string; catalogue: { domains: string[] } }): Proposal {
+      const terms = [...new Set(String(brief).toLowerCase().match(/[a-z]{3,}/g) ?? [])];
+      const score = (domain: string) => {
+        const parts = domain.split("-");
+        let n = 0;
+        for (const term of terms) {
+          if (parts.includes(term)) n += 2;
+          else if (parts.some((p) => p.length >= 4 && (p.startsWith(term) || term.startsWith(p)))) n += 1;
+        }
+        return n;
+      };
+      const domain = [...catalogue.domains].sort((a, b) => score(b) - score(a) || a.localeCompare(b))[0];
+      const flavour = (terms.find((t) => t.length > 5) ?? domain).replace(/[^a-z]/g, "");
+
+      // Candidates are (kind, id) pairs over the whole contract. A preferred entry is listed twice,
+      // so discovery raises its odds without ever excluding the rest of the contract — a hard filter
+      // would make a domain with thin workflow citations generate a thinner application than the
+      // repository can actually build.
+      const pool: { kind: "component" | "block"; id: string }[] = [
+        ...components.map((id) => ({ kind: "component" as const, id })),
+        ...blocks.map((id) => ({ kind: "block" as const, id })),
+      ];
+      // `preferred` may arrive as refs (`component:AmountDisplay`, `block:receipt`) from the
+      // capability contract or as the bare ids this pool uses, because the contract, the catalogue
+      // and this pool are three namespaces for the same components. Normalising here is what makes
+      // the weighting apply at all: passing refs against bare ids matched nothing, so the A5
+      // commerce fixture — the one domain whose discovery cites all four new components — planned
+      // none of them and the preference looked like weak steering rather than absent steering.
+      const wanted = new Set(preferred.map((entry) => entry.slice(entry.indexOf(":") + 1)));
+      const weighted = [...pool, ...pool.filter((entry) => wanted.has(entry.id))]
+        .sort((a, b) => `${a.kind}:${a.id}`.localeCompare(`${b.kind}:${b.id}`));
+
+      const names = ["Home", "Details", "Settings", "Reports"].slice(0, Math.max(1, pageCount));
+      return {
+        name: (brief.split(/\s+/).find((w) => w.length > 4) ?? "Application").replace(/[^A-Za-z]/g, "") || "Application",
+        domain,
+        pages: names.map((name, page) => ({
+          name,
+          sections: Array.from({ length: Math.max(0, perPage) }, (_, i) => {
+            const entry = weighted[(hash(`${seed}|${brief}|${name}|${i}`) + page * 2 + i) % weighted.length];
+            return entry.kind === "component"
+              ? { ref: `component:${entry.id}`, props: propsFor(`component:${entry.id}`, flavour) }
+              : { kind: "block" as const, ref: `block:${entry.id}`, props: { caption: entry.id.replace(/-/g, " ") } };
           }),
         })),
       };

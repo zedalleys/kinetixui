@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import { buildBlueprint } from "../../../../../scripts/create-engines/blueprint.mjs";
 import { check } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
+import { VISIBLE_PROPS } from "./capability";
 import { exportToReact } from "./adapter";
 import { exportableProvider } from "./provider";
 import { bundle, installPacked, linkToolchain, packArtifacts, PACKAGES, serve, typecheck } from "./consumer-harness";
@@ -54,12 +55,19 @@ function buildConsumer(brief: string, tarballs: Record<string, string>, mutate?:
   return { consumer, source, theme: outcome.output.theme, doc };
 }
 
-/** Every prop the exporter turns into visible text. Derived from the document, never hardcoded. */
-const VISIBLE_PROPS = ["text", "title", "description", "label", "firstLabel", "secondLabel", "firstContent"];
+/**
+ * The strings this document should paint, read from the capability contract's per-ref VISIBLE_PROPS.
+ *
+ * It used to be one flat list of property NAMES, which held "label" — visible text on an Input and an
+ * `aria-label` on Progress and Switch. The first generated application containing a Progress therefore
+ * failed with `"Completion" came from the blueprint but is not on the page`, blaming the exporter for
+ * text it had correctly put in an attribute. The ref decides, so the ref is what we ask.
+ */
 export function visibleStrings(doc: Record<string, unknown>): string[] {
   const found = new Set<string>();
   const walk = (node: Record<string, unknown>) => {
-    for (const key of VISIBLE_PROPS) {
+    const ref = node.ref as string | undefined;
+    for (const key of (ref ? VISIBLE_PROPS[ref] : undefined) ?? []) {
       const value = (node.props as Record<string, unknown> | undefined)?.[key];
       if (typeof value === "string" && value.trim()) found.add(value);
     }

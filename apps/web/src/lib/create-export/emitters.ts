@@ -96,6 +96,49 @@ export const EMITTERS: Readonly<Record<string, Emitter>> = Object.freeze({
       second ? `<DescriptionListItem term={${expression(props.secondTerm)}} ${layout}>{${expression(props.secondDetail)}}</DescriptionListItem>` : ""
     }</DescriptionList>`;
   },
+
+  // M5.54 A6. `sign: "none"` and an empty `accessibleLabel` are omitted rather than passed as a
+  // string the union does not contain or an empty name that would override the component's own.
+  "component:AmountDisplay": ({ props, style, expression, requireImports }) => {
+    requireImports("AmountDisplay");
+    const parts = [`value={${expression(props.value)}}`];
+    if (String(props.currency ?? "").trim()) parts.push(`currency={${expression(props.currency)}}`);
+    parts.push(`currencyPosition={${expression(props.currencyPosition)}}`);
+    if (String(props.sign ?? "none") !== "none") parts.push(`sign={${expression(props.sign)}}`);
+    parts.push(`tone={${expression(props.tone)}}`, `size={${expression(props.size)}}`);
+    if (String(props.accessibleLabel ?? "").trim()) parts.push(`accessibleLabel={${expression(props.accessibleLabel)}}`);
+    return `<AmountDisplay ${parts.join(" ")} ${style} />`;
+  },
+
+  // `statusLabel` localises the status mark's accessible name; left empty the component supplies its
+  // own English word, which is better than an empty name, so the prop is omitted rather than blanked.
+  "component:ResultState": ({ props, style, expression, requireImports }) => {
+    requireImports("ResultState");
+    const parts = [`status={${expression(props.status)}}`, `title={${expression(props.title)}}`];
+    if (String(props.description ?? "").trim()) parts.push(`description={${expression(props.description)}}`);
+    if (String(props.statusLabel ?? "").trim()) parts.push(`statusLabel={${expression(props.statusLabel)}}`);
+    parts.push(`align={${expression(props.align)}}`);
+    return `<ResultState ${parts.join(" ")} ${style} />`;
+  },
+
+  // Two lines and a total, the fixed-slot pattern again. The second line is emitted only when it has
+  // a label, so a one-line breakdown does not ship an empty term.
+  "component:PriceBreakdown": ({ props, style, expression, requireImports }) => {
+    requireImports("PriceBreakdown", "PriceBreakdownLine", "PriceBreakdownTotal");
+    const second = String(props.secondLabel ?? "").trim();
+    return `<PriceBreakdown ${style}><PriceBreakdownLine label={${expression(props.firstLabel)}} value={${expression(props.firstValue)}} />${
+      second ? `<PriceBreakdownLine label={${expression(props.secondLabel)}} value={${expression(props.secondValue)}} kind={${expression(props.secondKind)}} />` : ""
+    }<PriceBreakdownTotal label={${expression(props.totalLabel)}} value={${expression(props.totalValue)}} /></PriceBreakdown>`;
+  },
+
+  // `copyable` is emitted as given. It works with no handler — the component manages its own copy
+  // state and `onCopy` is optional — so this is one generated control that genuinely responds. It
+  // defaults to false because a copy button that fails silently is worse than no copy button, and in
+  // a generated application nobody has yet decided whether the clipboard is available.
+  "component:ReferenceCode": ({ props, style, expression, requireImports }) => {
+    requireImports("ReferenceCode");
+    return `<ReferenceCode label={${expression(props.label)}} value={${expression(String(props.value))}} size={${expression(props.size)}} copyable={${expression(Boolean(props.copyable))}} ${style} />`;
+  },
 });
 
 export const EMITTED_REFS = Object.freeze(Object.keys(EMITTERS).sort());

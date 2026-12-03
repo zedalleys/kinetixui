@@ -20,7 +20,8 @@ describe("the exportable surface is derived, not declared", () => {
     // because the point of this assertion is to notice a change in the surface, and an assertion
     // that derives the expectation from the thing it checks notices nothing.
     expect(EXPORTABLE_COMPONENTS).toEqual([
-      "Alert", "Avatar", "Badge", "Button", "Card", "DescriptionList", "Input", "Metric", "Progress", "Switch", "Tabs",
+      "Alert", "AmountDisplay", "Avatar", "Badge", "Button", "Card", "DescriptionList", "Input",
+      "Metric", "PriceBreakdown", "Progress", "ReferenceCode", "ResultState", "Switch", "Tabs",
     ]);
   });
 
@@ -28,7 +29,7 @@ describe("the exportable surface is derived, not declared", () => {
     const { loadRegistries, catalogue } = await import("../../../../../scripts/create-engines/contracts.mjs");
     const cat = catalogue(loadRegistries());
     expect(cat.components.length).toBeGreaterThan(100);
-    expect(EXPORTABLE_COMPONENTS.length).toBe(11);
+    expect(EXPORTABLE_COMPONENTS.length).toBe(15);
     expect(cat.blocks.length).toBe(22);
   });
 });
@@ -55,7 +56,7 @@ describe("a document the exporter cannot express is refused with reasons", () =>
     expect(outcome.status).toBe("refused");
     if (outcome.status !== "refused") return;
     expect(outcome.diagnostics[0].code).toBe("unsupported-component");
-    expect(outcome.diagnostics[0].message).toContain("Alert, Avatar, Badge, Button, Card, DescriptionList, Input, Metric, Progress, Switch, Tabs");
+    expect(outcome.diagnostics[0].message).toContain("Alert, AmountDisplay, Avatar, Badge, Button, Card, DescriptionList, Input, Metric, PriceBreakdown, Progress, ReferenceCode, ResultState, Switch, Tabs");
   });
 
   it("refuses a node kind it does not render", () => {

@@ -103,10 +103,11 @@ const packDir = mkdtempSync(join(tmpdir(), "kinetix-m553-pack-"));
 beforeAll(() => { tarballs = packArtifacts(packDir); }, 240_000);
 
 describe("the added export surface", () => {
-  it("adds six component mappings to the recovered eight, and nothing silently", () => {
+  it("adds ten component mappings to the recovered eight, and nothing silently", () => {
     expect([...EMITTED_REFS]).toEqual([
-      "component:Alert", "component:Avatar", "component:DescriptionList",
-      "component:Metric", "component:Progress", "component:Switch",
+      "component:Alert", "component:AmountDisplay", "component:Avatar", "component:DescriptionList",
+      "component:Metric", "component:PriceBreakdown", "component:Progress", "component:ReferenceCode",
+      "component:ResultState", "component:Switch",
     ]);
     expect([...EXPORTABLE_REFS].sort()).toEqual([...RECOVERED_REFS, ...EMITTED_REFS].sort());
     // Every added ref has an adapter AND an emitter. One without the other is a half-mapping: an
@@ -148,7 +149,7 @@ describe("blocks as deterministic compositions", () => {
   });
 
   it("names every block it cannot compose, with the contract that stops it", () => {
-    expect(NOT_COMPOSABLE.map((b) => b.id).sort()).toEqual(["order-summary", "settings-list", "team-members"]);
+    expect(NOT_COMPOSABLE.map((b) => b.id).sort()).toEqual(["boarding-pass", "order-summary", "receipt", "settings-list", "team-members"]);
     for (const entry of NOT_COMPOSABLE) expect(entry.reason.length).toBeGreaterThan(30);
     for (const entry of NOT_COMPOSABLE) expect(COMPOSABLE_BLOCKS).not.toContain(entry.id);
   });

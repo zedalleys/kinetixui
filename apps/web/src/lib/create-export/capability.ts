@@ -110,6 +110,10 @@ export function deriveRequired(ref: string): readonly string[] {
  */
 export const REQUIRED_PROPS: Readonly<Record<string, readonly string[]>> = Object.freeze({
   "component:Alert": ["title"],
+  "component:AmountDisplay": ["value"],
+  "component:PriceBreakdown": ["firstLabel", "firstValue", "totalLabel", "totalValue"],
+  "component:ReferenceCode": ["label", "value"],
+  "component:ResultState": ["title"],
   "component:Avatar": ["fallback"],
   "component:DescriptionList": ["firstTerm", "firstDetail"],
   "component:Input": ["label"],
@@ -179,6 +183,65 @@ export function accessibleNameRules(): Record<string, [string, string][]> {
   }
   return out;
 }
+
+/**
+ * The catalogue slug a contract ref names, and back.
+ *
+ * These are two namespaces for one component and nothing in the repository joined them: the contract
+ * and the Studio registry speak refs (`component:AmountDisplay`), while `components.manifest.json`,
+ * the roadmap rows and therefore business-purpose discovery speak kebab slugs (`amount-display`).
+ * `discovery-overlap.test.ts` first measured the overlap between the cited components and the
+ * exportable ones by comparing one against the other directly, which can only ever return the empty
+ * set — it reported `[]` and the answer happened to be right, for sets that did not intersect anyway.
+ * A measurement that cannot return a non-empty answer is not a measurement, so the comparison runs
+ * through here now, and `catalogue-slugs` asserts every slug it derives is a real manifest key.
+ */
+export function catalogueSlug(ref: string): string {
+  return ref
+    .slice(ref.indexOf(":") + 1)
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .toLowerCase();
+}
+
+/** Every exportable component ref, by the catalogue slug discovery would cite it under. */
+export const REF_OF_SLUG: Readonly<Record<string, string>> = Object.freeze(
+  Object.fromEntries(EXPORTABLE_REFS.filter((r) => r.startsWith("component:")).map((r) => [catalogueSlug(r), r])),
+);
+export const refOfSlug = (slug: string): string | undefined => REF_OF_SLUG[slug];
+
+/**
+ * Which properties become VISIBLE TEXT in the exported source, as opposed to an attribute.
+ *
+ * Only the emitter knows this, and getting it wrong is not cosmetic: the consumer suite asserts that
+ * every visible string from the blueprint appears on the rendered page, and it was using one
+ * hardcoded list of property NAMES. That list held "label" — which is visible text on an Input, and
+ * an `aria-label` on Progress and Switch. The moment a generated application happened to contain a
+ * Progress, the suite failed with `"Completion" came from the blueprint but is not on the page`,
+ * accusing the exporter of losing text it had correctly put in an attribute.
+ *
+ * So the fact lives here, per ref, beside the emitters that decide it. A ref with an empty list
+ * paints no text of its own — which is a real answer, not a gap.
+ */
+export const VISIBLE_PROPS: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  "component:Alert": ["title", "description"],
+  "component:AmountDisplay": ["value", "currency"],
+  "component:Avatar": ["fallback"],
+  "component:Badge": ["text"],
+  "component:Button": ["text"],
+  "component:Card": ["title", "description"],
+  "component:DescriptionList": ["firstTerm", "firstDetail", "secondTerm", "secondDetail"],
+  "component:Input": ["label"],
+  "component:Metric": ["label", "value", "change"],
+  "component:PriceBreakdown": ["firstLabel", "firstValue", "secondLabel", "secondValue", "totalLabel", "totalValue"],
+  "component:Progress": [],
+  "component:ReferenceCode": ["label", "value"],
+  "component:ResultState": ["title", "description"],
+  "component:Switch": [],
+  "component:Tabs": ["firstLabel", "secondLabel", "firstContent", "secondContent"],
+  "layout:grid": [],
+  "layout:section": [],
+  "layout:stack": [],
+});
 
 /**
  * Who consumes this contract, and for what. Listed so that "one contract" is a checkable claim
