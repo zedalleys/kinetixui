@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
-SemanticsHandle? _fixtureSemantics;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
+
+SemanticsHandle? _fixtureSemantics;
 
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -84,10 +85,7 @@ void main() {
         await t.pumpAndSettle();
         expect(find.text('Invalid chart data'), findsOneWidget);
         expect(
-          find
-              .byType(CustomPaint)
-              .evaluate()
-              .where(
+          find.byType(CustomPaint).evaluate().where(
                 (e) =>
                     e.widget is CustomPaint &&
                     (e.widget as CustomPaint).painter.runtimeType.toString() ==
@@ -101,9 +99,14 @@ void main() {
         expect(t.getSize(find.byType(KinetixChart)).height, 200);
         expect(t.takeException(), isNull);
         sem.dispose();
-      update(() => points = [const KinetixChartPoint(label:'Synthetic zero',value:0),const KinetixChartPoint(label:'Synthetic positive',value:10),const KinetixChartPoint(label:'Synthetic negative',value:-3)]);
-      await t.pumpAndSettle();
-      expect(find.bySemanticsLabel(RegExp('Synthetic negative: -3.0')),findsOneWidget);
+        update(() => points = [
+              const KinetixChartPoint(label: 'Synthetic zero', value: 0),
+              const KinetixChartPoint(label: 'Synthetic positive', value: 10),
+              const KinetixChartPoint(label: 'Synthetic negative', value: -3)
+            ]);
+        await t.pumpAndSettle();
+        expect(find.bySemanticsLabel(RegExp('Synthetic negative: -3.0')),
+            findsOneWidget);
       },
     );
   }
