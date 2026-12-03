@@ -221,6 +221,12 @@ export const refOfSlug = (slug: string): string | undefined => REF_OF_SLUG[slug]
  *
  * So the fact lives here, per ref, beside the emitters that decide it. A ref with an empty list
  * paints no text of its own — which is a real answer, not a gap.
+ *
+ * The list is what the emitter paints for ANY valid props, which makes it safe to assert and makes
+ * it a lower bound rather than an enumeration. `Metric.change` is the reason the distinction is
+ * written down: `emitters.ts` passes it only when `trend !== "none"`, so a document carrying the
+ * adapter's default trend paints the value and never the change. Listing it anyway made the
+ * whole-surface render fail against text the exporter was right not to emit.
  */
 export const VISIBLE_PROPS: Readonly<Record<string, readonly string[]>> = Object.freeze({
   "component:Alert": ["title", "description"],
@@ -231,13 +237,16 @@ export const VISIBLE_PROPS: Readonly<Record<string, readonly string[]>> = Object
   "component:Card": ["title", "description"],
   "component:DescriptionList": ["firstTerm", "firstDetail", "secondTerm", "secondDetail"],
   "component:Input": ["label"],
-  "component:Metric": ["label", "value", "change"],
+  // `change` is deliberately absent: painted only when `trend` is not "none" (emitters.ts).
+  "component:Metric": ["label", "value"],
   "component:PriceBreakdown": ["firstLabel", "firstValue", "secondLabel", "secondValue", "totalLabel", "totalValue"],
   "component:Progress": [],
   "component:ReferenceCode": ["label", "value"],
   "component:ResultState": ["title", "description"],
   "component:Switch": [],
-  "component:Tabs": ["firstLabel", "secondLabel", "firstContent", "secondContent"],
+  // `secondContent` is deliberately absent: Radix renders only the selected panel, so the second
+  // tab's body is not on the page until a reader clicks its trigger.
+  "component:Tabs": ["firstLabel", "secondLabel", "firstContent"],
   "layout:grid": [],
   "layout:section": [],
   "layout:stack": [],
