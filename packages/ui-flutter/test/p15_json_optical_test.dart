@@ -18,7 +18,8 @@ Future<Map<String, double>> sample(
       boundary.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   final rect = t
       .getRect(find.byIcon(Icons.chevron_right))
-      .shift(-box.localToGlobal(Offset.zero));
+      .shift(-box.localToGlobal(Offset.zero))
+      .deflate(1 / 3);
   final image = await t.runAsync(() => box.toImage(pixelRatio: 3));
   final bytes = await t.runAsync(
     () => image!.toByteData(format: ui.ImageByteFormat.rawRgba),
@@ -108,10 +109,12 @@ void main() {
                   width: 260,
                   child: RepaintBoundary(
                     key: key,
-                    child: const KinetixJsonViewer(
-                      data: {'Value': 1},
-                      expandDepth: 0,
-                    ),
+                    child: const DefaultTextStyle(
+                        style: TextStyle(decoration: TextDecoration.none),
+                        child: KinetixJsonViewer(
+                          data: {'Value': 1},
+                          expandDepth: 0,
+                        )),
                   ),
                 ),
               ),
