@@ -160,6 +160,10 @@ void main() {
     update(() => accept = true);
     await t.pump();
     await t.sendKeyEvent(LogicalKeyboardKey.space);
+    await t.pump();
+    expect(find.byType(SingleChildScrollView), findsOneWidget,
+        reason:
+            'P15 accepted Stop must present static inspection before settling');
     await t.pumpAndSettle();
     expect(intents, 2);
     expect(find.text('Start automatic scrolling'), findsOneWidget);
@@ -171,6 +175,8 @@ void main() {
     await t.pump();
     update(() => reduce = false);
     await t.pump();
+    expect(find.byType(SingleChildScrollView), findsOneWidget,
+        reason: 'P15 caller Stop must survive preference restoration');
     await t.pump(const Duration(seconds: 2));
     expect(t.getTopLeft(find.text('Synthetic content')), origin,
         reason: 'P15 explicit Stop survives live reduced preference roundtrip');
