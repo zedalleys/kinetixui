@@ -11,7 +11,8 @@ import 'theme.dart';
 /// layout primitive Flutter lacks, so this ships with the same feature set
 /// as web.
 class KinetixJsonViewer extends StatelessWidget {
-  const KinetixJsonViewer({super.key, required this.data, this.expandDepth = 1});
+  const KinetixJsonViewer(
+      {super.key, required this.data, this.expandDepth = 1});
 
   final dynamic data;
   final int expandDepth;
@@ -22,7 +23,12 @@ class KinetixJsonViewer extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: _JsonNode(name: null, value: data, depth: 0, expandDepth: expandDepth, isLast: true),
+        child: _JsonNode(
+            name: null,
+            value: data,
+            depth: 0,
+            expandDepth: expandDepth,
+            isLast: true),
       ),
     );
   }
@@ -71,7 +77,8 @@ class _JsonNodeState extends State<_JsonNode> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (widget.name != null) Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
+            if (widget.name != null)
+              Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
             _primitive(c, value),
             if (!widget.isLast) Text(',', style: _mono(c.mutedForeground)),
           ],
@@ -82,7 +89,10 @@ class _JsonNodeState extends State<_JsonNode> {
     final isArray = value is List;
     final entries = isArray
         ? List.generate(value.length, (i) => MapEntry(i.toString(), value[i]))
-        : (value as Map).entries.map((e) => MapEntry(e.key.toString(), e.value)).toList();
+        : (value as Map)
+            .entries
+            .map((e) => MapEntry(e.key.toString(), e.value))
+            .toList();
     final openBracket = isArray ? '[' : '{';
     final closeBracket = isArray ? ']' : '}';
 
@@ -92,7 +102,8 @@ class _JsonNodeState extends State<_JsonNode> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (widget.name != null) Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
+            if (widget.name != null)
+              Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
             Text('$openBracket$closeBracket', style: _mono(c.foreground)),
             if (!widget.isLast) Text(',', style: _mono(c.mutedForeground)),
           ],
@@ -113,11 +124,18 @@ class _JsonNodeState extends State<_JsonNode> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 AnimatedRotation(
+                  // Reset only the decorative rotation when the preference changes:
+                  // changing duration alone leaves an active simulation running.
+                  key: ValueKey(MediaQuery.disableAnimationsOf(context)),
                   turns: _expanded ? 0.25 : 0,
-                  duration: const Duration(milliseconds: 100),
-                  child: Icon(Icons.chevron_right, size: 14, color: c.mutedForeground),
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 100),
+                  child: Icon(Icons.chevron_right,
+                      size: 14, color: c.mutedForeground),
                 ),
-                if (widget.name != null) Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
+                if (widget.name != null)
+                  Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
                 Text(openBracket, style: _mono(c.foreground)),
                 if (!_expanded) ...[
                   Text(
@@ -125,7 +143,8 @@ class _JsonNodeState extends State<_JsonNode> {
                     style: _mono(c.mutedForeground),
                   ),
                   Text(closeBracket, style: _mono(c.foreground)),
-                  if (!widget.isLast) Text(',', style: _mono(c.mutedForeground)),
+                  if (!widget.isLast)
+                    Text(',', style: _mono(c.mutedForeground)),
                 ],
               ],
             ),
@@ -156,7 +175,8 @@ class _JsonNodeState extends State<_JsonNode> {
   }
 
   Widget _primitive(KinetixColors c, dynamic value) {
-    if (value == null) return Text('null', style: _mono(c.mutedForeground, italic: true));
+    if (value == null)
+      return Text('null', style: _mono(c.mutedForeground, italic: true));
     if (value is String) return Text('"$value"', style: _mono(c.success));
     if (value is num) return Text(value.toString(), style: _mono(c.info));
     if (value is bool) return Text(value.toString(), style: _mono(c.warning));
