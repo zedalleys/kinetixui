@@ -153,9 +153,29 @@ export function runGeneration(
 
   // 4 — the quality audit. A blocking finding stops the export; an advisory one is shown.
   const audit = deps.inspect(document);
+  const advisories = audit.findings.map((f) => ({ code: f.code, severity: f.severity, message: f.message }));
   const blocking = audit.findings.filter((f) => f.severity === "blocking");
   add(4, "quality audit", true, blocking.length === 0,
     `${audit.findings.length} findings, ${blocking.length} blocking`);
+  if (blocking.length > 0) {
+    // The sentence above was the whole of the enforcement until M5.57: the stage recorded
+    // `passed: false` and the run carried on to produce `source`, so blocked output reached export
+    // with a failed stage sitting beside it. The export now stops here.
+    //
+    // The remaining stages are REPORTED and marked not executed rather than left out. A stage that
+    // vanishes from the list is indistinguishable from a stage that passed, and this run's whole
+    // purpose is to let a reader see where it stopped. The document is returned too, because the
+    // blocking finding is about that document and withholding it would make the finding unreadable.
+    for (const [n, name] of [[5, "generated inventory"], [6, "Figma specification (local adapter)"], [7, "React source generation"]] as const) {
+      add(n, name, false, false, `not run: the quality audit reported ${blocking.length} blocking finding(s)`);
+    }
+    return {
+      ...base,
+      document,
+      diagnostics: advisories,
+      errors: blocking.map((f) => ({ code: f.code, message: f.message })),
+    };
+  }
 
   // 5 — the inventory, counted from the document rather than from the plan.
   const pages = (document.pages ?? []).map((p) => ({ id: p.id, name: p.name, route: p.route, nodes: nodesOf(p.root).length }));
@@ -198,7 +218,7 @@ export function runGeneration(
     blocks: "expansions" in result ? result.expansions.map((e) => ({ ref: `block:${e.blockId}`, expandedTo: [...e.producedNodeIds] })) : [],
     removed: "removed" in result ? [...result.removed] : [],
     diagnostics: [
-      ...audit.findings.map((f) => ({ code: f.code, severity: f.severity, message: f.message })),
+      ...advisories,
       ...diagnostics,
     ],
     source: outcome.status === "exported" ? outcome.output.source : undefined,
