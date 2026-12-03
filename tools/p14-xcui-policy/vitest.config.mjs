@@ -1,0 +1,1 @@
+export default {cacheDir:process.env.P14_VITEST_CACHE,test:{environment:"node",include:["src/lib/verification-guardrails.test.ts","src/lib/workflow-readiness.test.ts"],maxWorkers:1,fileParallelism:false}};
