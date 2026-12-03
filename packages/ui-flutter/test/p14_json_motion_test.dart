@@ -35,6 +35,7 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 30));
       final midway = turn();
+      debugPrint('P14_JSON normal30ms=$midway');
       expect(midway, greaterThan(0));
       expect(midway, lessThan(.25));
       update(() => reduce = true);
@@ -84,6 +85,7 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 40));
       final first = turn();
+      debugPrint('P14_JSON reverseStart40ms=$first');
       expect(first, greaterThan(0));
       expect(first, lessThan(.25));
       await t.tap(find.byIcon(Icons.chevron_right));
