@@ -133,7 +133,13 @@ describe("C2-D3 — an older result must not be promoted over a newer failure", 
       const newer = kind === "cancelled"
         ? await (async () => {
             const c = new AbortController();
-            const p = session.submit(async ({ signal }) => { await delay(200); if (signal.aborted) throw new Error("aborted"); return generate(); }, { signal: c.signal });
+            // The cancelled run has to SETTLE before the slow one, or the slow one is legitimately
+            // the newest thing that finished and `latest` is the right answer. So this run rejects
+            // ON the abort event rather than sleeping first and checking the flag afterwards — an
+            // earlier draft of this arm slept 200ms and failed for that reason, not for the defect.
+            const p = session.submit(({ signal }) => new Promise<never>((_, reject) => {
+              signal.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
+            }), { signal: c.signal });
             c.abort();
             return p;
           })()

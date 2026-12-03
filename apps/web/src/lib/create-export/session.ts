@@ -50,13 +50,31 @@ export function eligibility(result: GenerationResult | undefined): Eligibility {
 
 export class ExportSession {
   #next = 1;
-  #highest = 0;
+  /**
+   * The highest sequence that has SETTLED, in any disposition. It used to advance only on success,
+   * which made a newer failure invisible to the ordering rule: an older run landing after it was
+   * promoted to `latest`, and the user was shown an application for a brief they had replaced. The
+   * question the rule has to answer is "has anything newer finished", and a failure finishing is
+   * still something newer finishing.
+   */
+  #highestSettled = 0;
   #latest: Settled | undefined;
   readonly history: Settled[] = [];
 
   /** The newest settled result, which a late one never replaces. */
   latest(): Settled | undefined {
     return this.#latest;
+  }
+
+  /**
+   * Records that `sequence` has settled, and says whether anything NEWER settled first. Called for
+   * every disposition from the one place each of them leaves, so no path can settle without taking
+   * part in the ordering.
+   */
+  #settleOrder(sequence: number): { superseded: boolean } {
+    const superseded = sequence < this.#highestSettled;
+    if (sequence > this.#highestSettled) this.#highestSettled = sequence;
+    return { superseded };
   }
 
   async submit(
@@ -72,6 +90,7 @@ export class ExportSession {
     // before any work starts, and `run` is never called.
     if (options.signal?.aborted) {
       const settled: Settled = { sequence, disposition: "cancelled" };
+      this.#settleOrder(sequence);
       this.history.push(settled);
       return settled;
     }
@@ -109,12 +128,14 @@ export class ExportSession {
       options.signal?.removeEventListener("abort", abort);
     }
 
-    // A run that finished behind a newer one is recorded and discarded, never promoted.
-    if (settled.disposition === "latest" && sequence < this.#highest) settled = { ...settled, disposition: "superseded" };
-    if (settled.disposition === "latest") {
-      this.#highest = sequence;
-      this.#latest = settled;
-    }
+    // A run that finished behind a newer one is recorded and discarded, never promoted — whatever
+    // the newer one's own disposition was.
+    const { superseded } = this.#settleOrder(sequence);
+    if (settled.disposition === "latest" && superseded) settled = { ...settled, disposition: "superseded" };
+    // An already-promoted result is NOT cleared by a later failure. If this run was the newest when
+    // it succeeded, it is still the application the user has in front of them; a subsequent failed
+    // request is a failed request, not a reason to take their work away.
+    if (settled.disposition === "latest") this.#latest = settled;
     this.history.push(settled);
     return settled;
   }
