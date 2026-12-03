@@ -1,0 +1,9 @@
+# P14 Flutter Chart correctness candidate
+
+Existing bar-only `KinetixChart` identity and required point model remain. Existing calls work unchanged. Added optional caller-localizable `semanticLabel`, `emptyLabel`, `invalidLabel`; provide meaningful words. Accessibility exposes the supplied point labels and raw Double strings, not currency/measurement/business precision. Duplicate labels remain separate supplied points; no identity or persistence engine was added.
+
+Empty input shows No chart data. Any nonfinite reading invalidates the entire plot and shows Invalid chart data, including mixed input. No partial dataset, zero manufacture, rounding or missing-value inference. This matches the conservative P13 SwiftUI policy and is an observable behavior change requiring target integration review. Missing readings are outside the required Double model. Height retains caller ownership in all states; positive finite height is required as before.
+
+Finite signed geometry uses a zero baseline; negative bar extents remain positive and inside the plot. Normalize before subtraction to avoid overflow across opposite finite Double extremes. Zero is known zero and exposed even if it paints a zero-height bar. Default positive geometry and palette remain unchanged. Labels respect ambient text direction and scaling; inherited single-line visual ellipsis remains, with complete labels/data in accessibility. No all-label visual legibility, exact-money, specialist validity, line/area support or palette expansion is claimed. Input order remains supplied order; language does not reorder business data.
+
+Verification and recovery are in M6.14-P14-flutter evidence. Native debug cases execute exact earlier fixture/source partition; final guard-brace-only cleanup is disclosed separately. No final-head native certification, hosted acceptance, AT speech, physical-device, publication or integration claim.
