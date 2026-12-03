@@ -166,13 +166,6 @@ void main() {
     ]);
 
     testWidgets('translates by itself with normal motion', (t) async {
-      // The ticker's own row is wider than its viewport by design, so debug mode reports a RenderFlex
-      // overflow every frame. That is pre-existing and not what is under test; everything else still fails.
-      final original = FlutterError.onError;
-      FlutterError.onError = (d) {
-        if (!d.exceptionAsString().contains('overflowed')) original?.call(d);
-      };
-      addTearDown(() => FlutterError.onError = original);
       await t.pumpWidget(_host(
           const SizedBox(width: 200, child: KinetixMarquee(child: items))));
       await t.pump();
