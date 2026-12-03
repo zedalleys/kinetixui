@@ -400,6 +400,18 @@ test("a baseline with no records for the file under test FAILS instead of passin
   assert.equal(rows.A1, undefined, "and no per-record check may report at all, in either direction");
 });
 
+test("`--as` decides which baselined file a candidate replaces — the filename never does", () => {
+  // DISTINGUISHES ARM C25 FROM C26. Both are caught by the assertion above, so the control runner
+  // reported them as one identical failure set: two different defects, one signature. This asserts
+  // C25's own consequence — that identity is NOT taken from the candidate's name. Pointing the blocks
+  // file at the components baseline must compare it against 109 records and find all 22 missing,
+  // which can only happen if `--as` is honoured over the filename.
+  const rows = byId(acceptance({ canonicalPath: ROOT_URL("blocks.manifest.json"), baselinePath: BASELINE, asFile: "components.manifest.json" }));
+  assert.equal(rows.A0?.ok, true, "the components baseline does carry records, so A0 passes");
+  assert.match(rows.A0.detail, /109 baselined records of components\.manifest\.json/, `compared against the file --as named, not the one on disk — ${rows.A0?.detail}`);
+  assert.equal(rows.A1?.ok, false, "and every component record is absent from the blocks file, so A1 is RED");
+});
+
 test("the reader understands the field-major shape the metadata request asks for", () => {
   // The request specifies `purpose: {en, ar}` and `terms: {en: [], ar: []}`. The reader understood
   // only the language-major `{en: {purpose}}`, so the request asked for a shape its own checker could
