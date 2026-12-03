@@ -79,6 +79,9 @@ public struct KinetixAccordionTrigger: View {
             KinetixDisclosureMotion.animation(isExpanded ? .expanding : .collapsing, reduceMotion: reduceMotion),
             value: isExpanded
         )
+        // Keep the native action's value aligned with its caller-owned expansion state.
+        // Static Text keys permit application localization; English is the fallback.
+        .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
     }
 }
 
