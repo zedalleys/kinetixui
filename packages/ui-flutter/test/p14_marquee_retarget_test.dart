@@ -86,6 +86,7 @@ void main() {
           .getTranslation()
           .x;
       final old = dx();
+      debugPrint('P14_MARQUEE prior50ms=$old');
       expect(old, closeTo(-25, .1));
       update(() => duration = const Duration(milliseconds: 400));
       await t.pump();
