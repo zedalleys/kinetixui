@@ -23,6 +23,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/SignInBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/SignInBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/sign_in_block_test.dart"
+      },
+      "purpose": {
+        "en": "Card + inputs + a primary and a provider button."
+      },
+      "terms": {
+        "en": []
       }
     },
     "stat-cards": {
@@ -37,6 +43,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/StatCardsBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/StatCardsBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/stat_cards_block_test.dart"
+      },
+      "purpose": {
+        "en": "A row of Metric cards for a dashboard header."
+      },
+      "terms": {
+        "en": []
       }
     },
     "pricing-tier": {
@@ -50,6 +62,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/PricingTierBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/PricingTierBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/pricing_tier_block_test.dart"
+      },
+      "purpose": {
+        "en": "Card with a feature list and a CTA."
+      },
+      "terms": {
+        "en": []
       }
     },
     "cta-banner": {
@@ -64,6 +82,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CtaBannerBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CtaBannerBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/cta_banner_block_test.dart"
+      },
+      "purpose": {
+        "en": "Heading, sub-copy, and a primary / secondary action."
+      },
+      "terms": {
+        "en": []
       }
     },
     "table-toolbar": {
@@ -78,6 +102,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TableToolbarBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TableToolbarBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/table_toolbar_block_test.dart"
+      },
+      "purpose": {
+        "en": "Search, a filter Select, an action, and a Table."
+      },
+      "terms": {
+        "en": []
       }
     },
     "settings-list": {
@@ -91,6 +121,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/SettingsListBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/SettingsListBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/settings_list_block_test.dart"
+      },
+      "purpose": {
+        "en": "List rows with a Switch per item."
+      },
+      "terms": {
+        "en": []
       }
     },
     "team-members": {
@@ -104,6 +140,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TeamMembersBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TeamMembersBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/team_members_block_test.dart"
+      },
+      "purpose": {
+        "en": "Avatar, name/role, and a per-row action."
+      },
+      "terms": {
+        "en": []
       }
     },
     "comment-box": {
@@ -117,6 +159,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CommentBoxBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CommentBoxBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/comment_box_block_test.dart"
+      },
+      "purpose": {
+        "en": "Avatar, Textarea, and a submit action."
+      },
+      "terms": {
+        "en": []
       }
     },
     "empty-state": {
@@ -131,6 +179,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/EmptyStateBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/EmptyStateBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/empty_state_block_test.dart"
+      },
+      "purpose": {
+        "en": "Centered icon, heading, description, and a CTA."
+      },
+      "terms": {
+        "en": []
       }
     },
     "alert-stack": {
@@ -145,6 +199,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/AlertStackBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/AlertStackBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/alert_stack_block_test.dart"
+      },
+      "purpose": {
+        "en": "Default, destructive, and success variants."
+      },
+      "terms": {
+        "en": []
       }
     },
     "testimonial": {
@@ -158,6 +218,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TestimonialBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TestimonialBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/testimonial_block_test.dart"
+      },
+      "purpose": {
+        "en": "Quote with an attributed author."
+      },
+      "terms": {
+        "en": []
       }
     },
     "create-account": {
@@ -171,6 +237,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CreateAccountBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CreateAccountBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/create_account_block_test.dart"
+      },
+      "purpose": {
+        "en": "Sign-up card with a password strength meter that names what is missing."
+      },
+      "terms": {
+        "en": []
       }
     },
     "profile-form": {
@@ -184,6 +256,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/ProfileFormBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/ProfileFormBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/profile_form_block_test.dart"
+      },
+      "purpose": {
+        "en": "Avatar, name, bio and a radio group for who can see it."
+      },
+      "terms": {
+        "en": []
       }
     },
     "account-security": {
@@ -197,6 +275,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/AccountSecurityBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/AccountSecurityBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/account_security_block_test.dart"
+      },
+      "purpose": {
+        "en": "Two-factor, recovery codes and the sessions you can end."
+      },
+      "terms": {
+        "en": []
       }
     },
     "onboarding-checklist": {
@@ -210,6 +294,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/OnboardingChecklistBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/OnboardingChecklistBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/onboarding_checklist_block_test.dart"
+      },
+      "purpose": {
+        "en": "Setup steps with progress counted in steps, not percent."
+      },
+      "terms": {
+        "en": []
       }
     },
     "editor-toolbar": {
@@ -223,6 +313,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/EditorToolbarBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/EditorToolbarBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/editor_toolbar_block_test.dart"
+      },
+      "purpose": {
+        "en": "Mode, formatting marks and their keyboard shortcuts."
+      },
+      "terms": {
+        "en": []
       }
     },
     "filter-panel": {
@@ -236,6 +332,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/FilterPanelBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/FilterPanelBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/filter_panel_block_test.dart"
+      },
+      "purpose": {
+        "en": "Removable tags, a price slider and the filters behind them."
+      },
+      "terms": {
+        "en": []
       }
     },
     "dashboard-tabs": {
@@ -249,6 +351,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/DashboardTabsBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/DashboardTabsBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/dashboard_tabs_block_test.dart"
+      },
+      "purpose": {
+        "en": "Tabbed metrics with the chart box reserved before it loads."
+      },
+      "terms": {
+        "en": []
       }
     },
     "loading-state": {
@@ -262,6 +370,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/LoadingStateBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/LoadingStateBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/loading_state_block_test.dart"
+      },
+      "purpose": {
+        "en": "Skeletons shaped like the content, and a region that says so."
+      },
+      "terms": {
+        "en": []
       }
     },
     "order-summary": {
@@ -275,6 +389,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/OrderSummaryBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/OrderSummaryBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/order_summary_block_test.dart"
+      },
+      "purpose": {
+        "en": "Line items with steppers, a promo code and the totals."
+      },
+      "terms": {
+        "en": []
       }
     },
     "boarding-pass": {
@@ -288,6 +408,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/BoardingPassBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/BoardingPassBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/boarding_pass_block_test.dart"
+      },
+      "purpose": {
+        "en": "PassCard fields, a tear line and a supplied code with its confirmation reference."
+      },
+      "terms": {
+        "en": []
       }
     },
     "receipt": {
@@ -301,6 +427,12 @@
         "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/ReceiptBlockTests.swift",
         "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/ReceiptBlockTest.kt",
         "Flutter": "packages/ui-flutter/test/blocks/receipt_block_test.dart"
+      },
+      "purpose": {
+        "en": "Issuer, amount paid, reference, payment details and the breakdown, with download, print and share actions."
+      },
+      "terms": {
+        "en": []
       }
     }
   }

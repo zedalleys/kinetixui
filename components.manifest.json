@@ -7,11 +7,15 @@
     },
     "Forms & Inputs": {
       "rule": "Collects a value from the user, or labels and structures the field that does.",
-      "formerly": ["Form Inputs"]
+      "formerly": [
+        "Form Inputs"
+      ]
     },
     "Actions & Controls": {
       "rule": "Performs or toggles an action.",
-      "formerly": ["Controls & Actions"]
+      "formerly": [
+        "Controls & Actions"
+      ]
     },
     "Navigation": {
       "rule": "Moves the user between places or levels."
@@ -21,7 +25,9 @@
     },
     "Feedback & Status": {
       "rule": "Reports state, progress, outcome or guidance.",
-      "formerly": ["Feedback"]
+      "formerly": [
+        "Feedback"
+      ]
     },
     "Data Display": {
       "rule": "Presents data the user reads rather than operates."
@@ -119,7 +125,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Reveal and collapse labelled sections of related content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "address-fields": {
       "category": "Forms & Inputs",
@@ -151,6 +163,12 @@
           "type": "composition",
           "reason": "No native AddressFields yet. An AutofillGroup of TextField widgets in the product's own order, each with the matching AutofillHints (streetAddressLine1, addressCity, postalCode, …); KinetixInput has no autofill-hints parameter yet, so it cannot carry them."
         }
+      },
+      "purpose": {
+        "en": "Collect supplied postal address fields without verifying deliverability."
+      },
+      "terms": {
+        "en": []
       }
     },
     "alert": {
@@ -164,7 +182,16 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present an inline message with supplied severity and explanatory content."
+      },
+      "terms": {
+        "en": [
+          "critical alerts",
+          "warning message"
+        ]
+      }
     },
     "alert-dialog": {
       "category": "Overlays",
@@ -177,7 +204,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Ask for an explicit response to an important supplied action."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "amount-display": {
       "category": "Data Display",
@@ -206,6 +239,12 @@
           "type": "composition",
           "reason": "No native AmountDisplay yet. Format with the product's NumberFormat (intl), render Text with FontFeature.tabularFigures(), write the sign into the string, and wrap it in Semantics(label:) with the full spoken amount."
         }
+      },
+      "purpose": {
+        "en": "Present a supplied amount with its supplied currency and formatting."
+      },
+      "terms": {
+        "en": []
       }
     },
     "app-bar": {
@@ -219,7 +258,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present application title and primary navigation or action content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "aspect-ratio": {
       "category": "Layout & Structure",
@@ -232,7 +277,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Keep media or arbitrary content within a supplied aspect ratio."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "audio-player": {
       "category": "Media & Content",
@@ -250,6 +301,12 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Present audio playback controls for a supplied media source."
+      },
+      "terms": {
+        "en": []
       }
     },
     "avatar": {
@@ -263,7 +320,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Identify a person or item using supplied image or fallback content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "avatar-group": {
       "category": "Data Display",
@@ -289,6 +352,12 @@
           "type": "composition",
           "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
         }
+      },
+      "purpose": {
+        "en": "Present a group of supplied avatars and overflow context."
+      },
+      "terms": {
+        "en": []
       }
     },
     "badge": {
@@ -302,7 +371,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a compact supplied label or state marker."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "banner": {
       "category": "Feedback & Status",
@@ -315,7 +390,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a prominent supplied message and optional action."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "breadcrumb": {
       "category": "Navigation",
@@ -328,7 +409,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Show the supplied navigation path to the current location."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "button": {
       "category": "Actions & Controls",
@@ -341,7 +428,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Let a user activate a supplied action."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "button-group": {
       "category": "Actions & Controls",
@@ -354,7 +447,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Group related supplied action controls."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "calendar": {
       "category": "Forms & Inputs",
@@ -372,6 +471,16 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Select dates using a calendar with supplied state and restrictions."
+      },
+      "terms": {
+        "en": [
+          "appointment date",
+          "medical appointment",
+          "schedule date"
+        ]
       }
     },
     "card": {
@@ -385,7 +494,15 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Group related content and actions in a visual container."
+      },
+      "terms": {
+        "en": [
+          "product information"
+        ]
+      }
     },
     "carousel": {
       "category": "Media & Content",
@@ -398,7 +515,15 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Browse supplied slides while retaining navigation controls."
+      },
+      "terms": {
+        "en": [
+          "product information"
+        ]
+      }
     },
     "chart": {
       "category": "Data Display",
@@ -416,6 +541,12 @@
           "type": "planned",
           "wave": "data"
         }
+      },
+      "purpose": {
+        "en": "Visualize supplied data using the supported chart presentation contract."
+      },
+      "terms": {
+        "en": []
       }
     },
     "checkbox": {
@@ -429,7 +560,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Express a checked, unchecked or supported mixed selection state."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "circular-progress": {
       "category": "Feedback & Status",
@@ -442,7 +579,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present determinate or indeterminate progress in a circular indicator."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "code-block": {
       "category": "Data Display",
@@ -455,7 +598,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Display supplied source text with code-oriented formatting."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "collapsible": {
       "category": "Layout & Structure",
@@ -468,7 +617,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Reveal or hide supplied content from a disclosure trigger."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "color-picker": {
       "category": "Forms & Inputs",
@@ -486,6 +641,12 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Choose a supplied color value using supported color controls."
+      },
+      "terms": {
+        "en": []
       }
     },
     "combobox": {
@@ -513,6 +674,12 @@
           "type": "composition",
           "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
         }
+      },
+      "purpose": {
+        "en": "Compose Command and Popover into a searchable selection recipe."
+      },
+      "terms": {
+        "en": []
       }
     },
     "command": {
@@ -526,7 +693,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Search and activate a supplied collection of command items."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "comparison-slider": {
       "category": "Media & Content",
@@ -539,7 +712,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Compare two supplied visual surfaces with an adjustable divider."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "context-menu": {
       "category": "Overlays",
@@ -552,7 +731,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present contextual actions for supplied content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "country-select": {
       "category": "Forms & Inputs",
@@ -581,6 +766,12 @@
           "type": "composition",
           "reason": "No native CountrySelect yet. KinetixSelect over the product's country list for a short set, or a filtered ListView in a bottom sheet for the full list; names supplied in the reader's language."
         }
+      },
+      "purpose": {
+        "en": "Choose a country from the supported supplied selection presentation."
+      },
+      "terms": {
+        "en": []
       }
     },
     "data-grid": {
@@ -599,6 +790,12 @@
           "type": "planned",
           "wave": "data"
         }
+      },
+      "purpose": {
+        "en": "Present and interact with tabular data using supported grid features."
+      },
+      "terms": {
+        "en": []
       }
     },
     "data-table": {
@@ -617,6 +814,15 @@
           "type": "planned",
           "wave": "data"
         }
+      },
+      "purpose": {
+        "en": "Browse supplied records with the supported table interactions."
+      },
+      "terms": {
+        "en": [
+          "enterprise records",
+          "inventory records"
+        ]
       }
     },
     "date-picker": {
@@ -635,6 +841,12 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Choose a date using the supported field and calendar composition."
+      },
+      "terms": {
+        "en": []
       }
     },
     "date-range-input": {
@@ -664,6 +876,12 @@
           "type": "composition",
           "reason": "No native DateRangeInput yet. Flutter's showDateRangePicker opened from a KinetixButton that shows the range; store DateUtils.dateOnly values (calendar dates), not instants."
         }
+      },
+      "purpose": {
+        "en": "Collect a supplied start and end date range."
+      },
+      "terms": {
+        "en": []
       }
     },
     "description-list": {
@@ -677,7 +895,16 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present labelled metadata values without inferring missing facts."
+      },
+      "terms": {
+        "en": [
+          "enterprise record",
+          "record details"
+        ]
+      }
     },
     "dialog": {
       "category": "Overlays",
@@ -690,7 +917,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present focused content and actions in a modal dialog."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "diff-viewer": {
       "category": "Data Display",
@@ -708,6 +941,12 @@
           "type": "planned",
           "wave": "data"
         }
+      },
+      "purpose": {
+        "en": "Compare supplied text versions with visible differences."
+      },
+      "terms": {
+        "en": []
       }
     },
     "direction-provider": {
@@ -739,6 +978,12 @@
           "type": "native-equivalent",
           "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
         }
+      },
+      "purpose": {
+        "en": "Apply a supplied logical text and layout direction to content."
+      },
+      "terms": {
+        "en": []
       }
     },
     "drawer": {
@@ -752,7 +997,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied content in an edge-attached overlay."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "dropdown-menu": {
       "category": "Overlays",
@@ -765,7 +1016,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Choose from supplied menu actions."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "empty": {
       "category": "Feedback & Status",
@@ -778,7 +1035,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Explain an empty result or collection with supplied recovery content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "fab": {
       "category": "Actions & Controls",
@@ -791,7 +1054,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Expose a prominent supplied floating action."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "field": {
       "category": "Forms & Inputs",
@@ -804,7 +1073,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Associate a form control with its label, description and error content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "file-upload": {
       "category": "Forms & Inputs",
@@ -822,6 +1097,16 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Select files and present supplied file records and action callbacks."
+      },
+      "terms": {
+        "en": [
+          "supporting documents",
+          "attachments",
+          "assignment submission"
+        ]
       }
     },
     "footer": {
@@ -835,7 +1120,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied footer content and secondary navigation."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "form": {
       "category": "Forms & Inputs",
@@ -866,6 +1157,12 @@
           "type": "composition",
           "reason": "Form is react-hook-form glue with no native analogue. KinetixField and the platform's own state hold the same job."
         }
+      },
+      "purpose": {
+        "en": "Compose labelled fields and supplied form handling behavior."
+      },
+      "terms": {
+        "en": []
       }
     },
     "guest-picker": {
@@ -895,6 +1192,12 @@
           "type": "composition",
           "reason": "No native GuestPicker yet. One KinetixNumberInput per category, each wrapped in Semantics(label:) naming the category, in a KinetixPopover or bottom sheet opened from a button that shows the summary."
         }
+      },
+      "purpose": {
+        "en": "Choose supplied guest counts within the supported selection contract."
+      },
+      "terms": {
+        "en": []
       }
     },
     "hover-card": {
@@ -908,7 +1211,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Reveal supplemental supplied context associated with a trigger."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "image": {
       "category": "Media & Content",
@@ -921,7 +1230,15 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a supplied image with alternative-text and loading presentation."
+      },
+      "terms": {
+        "en": [
+          "product image"
+        ]
+      }
     },
     "inform": {
       "category": "Feedback & Status",
@@ -934,7 +1251,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied informational feedback."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "input": {
       "category": "Forms & Inputs",
@@ -947,7 +1270,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Collect an editable single-line text value."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "input-group": {
       "category": "Forms & Inputs",
@@ -960,7 +1289,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Group an input with related adornments or controls."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "input-otp": {
       "category": "Forms & Inputs",
@@ -976,6 +1311,12 @@
       ],
       "sourceNames": {
         "React": "InputOTP"
+      },
+      "purpose": {
+        "en": "Collect a supplied one-time-code entry without authenticating it."
+      },
+      "terms": {
+        "en": []
       }
     },
     "json-viewer": {
@@ -994,6 +1335,12 @@
           "type": "planned",
           "wave": "data"
         }
+      },
+      "purpose": {
+        "en": "Inspect supplied structured JSON data."
+      },
+      "terms": {
+        "en": []
       }
     },
     "kanban-board": {
@@ -1022,6 +1369,12 @@
           "type": "composition",
           "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
         }
+      },
+      "purpose": {
+        "en": "Present supplied items in workflow columns using supported move interactions."
+      },
+      "terms": {
+        "en": []
       }
     },
     "kbd": {
@@ -1035,7 +1388,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Display the name of a supplied keyboard key or shortcut."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "label": {
       "category": "Forms & Inputs",
@@ -1048,7 +1407,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Name an associated form control."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "list": {
       "category": "Data Display",
@@ -1061,7 +1426,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied items in an ordered or unordered list."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "markdown-editor": {
       "category": "Forms & Inputs",
@@ -1079,6 +1450,12 @@
           "type": "planned",
           "wave": "advanced"
         }
+      },
+      "purpose": {
+        "en": "Edit supplied Markdown text using supported editing controls."
+      },
+      "terms": {
+        "en": []
       }
     },
     "marquee": {
@@ -1092,7 +1469,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present repeating supplied content in a moving strip with its motion limitations."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "menubar": {
       "category": "Navigation",
@@ -1105,7 +1488,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Organize supplied application actions into menus."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "message-bubble": {
       "category": "Data Display",
@@ -1126,6 +1515,15 @@
       },
       "sourceNames": {
         "React": "TypingIndicator"
+      },
+      "purpose": {
+        "en": "Present a supplied incoming or outgoing message, timestamp and supported delivery state."
+      },
+      "terms": {
+        "en": [
+          "conversation",
+          "message delivery"
+        ]
       }
     },
     "metric": {
@@ -1139,7 +1537,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a supplied headline value with optional comparison context."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "modal": {
       "category": "Overlays",
@@ -1152,7 +1556,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied content in the supported modal surface."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "multi-select": {
       "category": "Forms & Inputs",
@@ -1165,7 +1575,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Choose multiple supplied options while retaining their values."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "native-select": {
       "category": "Forms & Inputs",
@@ -1190,6 +1606,12 @@
           "type": "composition",
           "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
         }
+      },
+      "purpose": {
+        "en": "Choose an option through a native browser or platform selection control."
+      },
+      "terms": {
+        "en": []
       }
     },
     "navigation-bar": {
@@ -1203,7 +1625,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied primary navigation destinations."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "navigation-menu": {
       "category": "Navigation",
@@ -1228,6 +1656,12 @@
           "type": "composition",
           "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
         }
+      },
+      "purpose": {
+        "en": "Organize supplied navigation links and related content."
+      },
+      "terms": {
+        "en": []
       }
     },
     "notification-center": {
@@ -1245,6 +1679,12 @@
       "lifecycleReason": "Product boundary unresolved. `unread` is a per-item flag with nothing owning the transition: `onMarkAllRead` has no item-level counterpart, so marking one notification read has no API. There is also no empty-state contract, and whether this belongs as a component or as a Block over Popover + List is an open question — see the PR C handoff.",
       "sourceNames": {
         "React": "NotificationItem"
+      },
+      "purpose": {
+        "en": "Present supplied notifications and related actions."
+      },
+      "terms": {
+        "en": []
       }
     },
     "number-input": {
@@ -1258,7 +1698,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Edit a supplied numeric value with supported increment controls."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "page-header": {
       "category": "Navigation",
@@ -1271,7 +1717,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a page title, description and supplied actions."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "pagination": {
       "category": "Navigation",
@@ -1284,7 +1736,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Navigate the supplied pages of a result collection."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "pass-card": {
       "category": "Data Display",
@@ -1313,6 +1771,15 @@
           "type": "composition",
           "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with a semanticLabel) composes the same pass."
         }
+      },
+      "purpose": {
+        "en": "Present supplied pass or ticket information without issuing credentials."
+      },
+      "terms": {
+        "en": [
+          "service confirmation",
+          "travel confirmation"
+        ]
       }
     },
     "password-input": {
@@ -1326,7 +1793,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Collect password text with supported visibility controls without authenticating it."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "phone-input": {
       "category": "Forms & Inputs",
@@ -1355,6 +1828,12 @@
           "type": "composition",
           "reason": "No native PhoneInput yet. Row of a KinetixSelect for the calling code and a TextField with keyboardType: TextInputType.phone and autofillHints: [AutofillHints.telephoneNumberNational] (KinetixInput has no keyboard-type parameter yet), inside Directionality(textDirection: TextDirection.ltr) so the number reads left to right in an RTL layout."
         }
+      },
+      "purpose": {
+        "en": "Collect supplied telephone-number input without proving ownership."
+      },
+      "terms": {
+        "en": []
       }
     },
     "popover": {
@@ -1368,7 +1847,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present anchored supplemental content with supported dismissal behavior."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "price-breakdown": {
       "category": "Data Display",
@@ -1397,6 +1882,12 @@
           "type": "composition",
           "reason": "No native PriceBreakdown yet. KinetixDescriptionList is already a term/value list; one KinetixDescriptionListItem per line with tabular-figure amounts, and a KinetixSeparator before the total, is the same structure."
         }
+      },
+      "purpose": {
+        "en": "Present supplied line items and total values without settlement authority."
+      },
+      "terms": {
+        "en": []
       }
     },
     "progress": {
@@ -1410,7 +1901,16 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present determinate or indeterminate operation progress."
+      },
+      "terms": {
+        "en": [
+          "learning progress",
+          "task progress"
+        ]
+      }
     },
     "quote": {
       "category": "Media & Content",
@@ -1423,7 +1923,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied quoted text and attribution."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "radio-group": {
       "category": "Forms & Inputs",
@@ -1436,7 +1942,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Choose one value from supplied mutually exclusive options."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "rating": {
       "category": "Forms & Inputs",
@@ -1449,7 +1961,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present or select a supplied rating value."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "reference-code": {
       "category": "Data Display",
@@ -1478,6 +1996,15 @@
           "type": "composition",
           "reason": "No native ReferenceCode yet. A SelectableText plus a KinetixButton that calls Clipboard.setData and SemanticsService.announce gives the same selectable, copyable, announced result."
         }
+      },
+      "purpose": {
+        "en": "Display and copy an exact supplied reference identifier."
+      },
+      "terms": {
+        "en": [
+          "application reference",
+          "order identifier"
+        ]
       }
     },
     "resizable": {
@@ -1494,6 +2021,12 @@
       ],
       "sourceNames": {
         "Angular": "ResizablePanelGroup"
+      },
+      "purpose": {
+        "en": "Allow supported resizing of supplied adjacent panels."
+      },
+      "terms": {
+        "en": []
       }
     },
     "result-state": {
@@ -1523,6 +2056,12 @@
           "type": "composition",
           "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status icon with a semanticLabel in KinetixEmptyMedia and state the outcome in the title."
         }
+      },
+      "purpose": {
+        "en": "Present a supplied outcome with explanatory and recovery content."
+      },
+      "terms": {
+        "en": []
       }
     },
     "scroll-area": {
@@ -1539,6 +2078,12 @@
       ],
       "sourceNames": {
         "React": "ScrollBar"
+      },
+      "purpose": {
+        "en": "Provide a scrollable viewport for supplied content."
+      },
+      "terms": {
+        "en": []
       }
     },
     "segmented-control": {
@@ -1552,7 +2097,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Choose a supplied value from a compact segmented set."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "select": {
       "category": "Forms & Inputs",
@@ -1565,7 +2116,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Choose a supplied option through the supported selection surface."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "separator": {
       "category": "Layout & Structure",
@@ -1578,7 +2135,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Mark a visual or semantic boundary between content groups."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "sheet": {
       "category": "Overlays",
@@ -1591,7 +2154,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied content in the supported sheet overlay."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "sidebar": {
       "category": "Navigation",
@@ -1604,7 +2173,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Organize supplied application navigation and auxiliary content."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "skeleton": {
       "category": "Feedback & Status",
@@ -1617,7 +2192,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Indicate pending content with a structural loading placeholder."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "slider": {
       "category": "Forms & Inputs",
@@ -1630,7 +2211,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Adjust a supplied value within the supported range."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "sonner": {
       "category": "Feedback & Status",
@@ -1648,6 +2235,12 @@
         "SwiftUI": "Toaster",
         "Angular": "Toaster",
         "Flutter": "toaster"
+      },
+      "purpose": {
+        "en": "Present transient supplied toast notifications and actions."
+      },
+      "terms": {
+        "en": []
       }
     },
     "spinner": {
@@ -1661,7 +2254,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Indicate ongoing activity without claiming determinate completion."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "stepper": {
       "category": "Navigation",
@@ -1674,7 +2273,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present or navigate supplied sequential stages."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "switch": {
       "category": "Forms & Inputs",
@@ -1687,7 +2292,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Toggle a supplied binary setting."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "tab-bar": {
       "category": "Navigation",
@@ -1700,7 +2311,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Switch among supplied application destinations."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "table": {
       "category": "Data Display",
@@ -1718,6 +2335,12 @@
           "type": "planned",
           "wave": "layout"
         }
+      },
+      "purpose": {
+        "en": "Present tabular data with native header and cell relationships."
+      },
+      "terms": {
+        "en": []
       }
     },
     "table-of-contents": {
@@ -1731,7 +2354,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Navigate the supplied headings within a document or page."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "tabs": {
       "category": "Navigation",
@@ -1744,7 +2373,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Switch among related supplied content panels."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "tag": {
       "category": "Data Display",
@@ -1757,7 +2392,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present a compact supplied category or removable selection label."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "textarea": {
       "category": "Forms & Inputs",
@@ -1770,7 +2411,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Collect editable multiline text."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "time-slot-picker": {
       "category": "Forms & Inputs",
@@ -1799,6 +2446,15 @@
           "type": "composition",
           "reason": "No native TimeSlotPicker yet. A Wrap of ChoiceChip slots under one Semantics(container: true) group, each with Semantics(inMutuallyExclusiveGroup: true, checked:); unavailable chips have onSelected null and a semantic hint."
         }
+      },
+      "purpose": {
+        "en": "Choose a supplied time slot without creating a reservation."
+      },
+      "terms": {
+        "en": [
+          "appointment time",
+          "reservation time"
+        ]
       }
     },
     "timeline": {
@@ -1812,7 +2468,16 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Present supplied events or lifecycle stages in order."
+      },
+      "terms": {
+        "en": [
+          "application status",
+          "learning progress"
+        ]
+      }
     },
     "toggle": {
       "category": "Actions & Controls",
@@ -1825,7 +2490,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Toggle a supplied pressed state."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "toggle-group": {
       "category": "Actions & Controls",
@@ -1838,7 +2509,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Group supplied toggle controls with the supported selection mode."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "tooltip": {
       "category": "Overlays",
@@ -1851,7 +2528,13 @@
         "SwiftUI",
         "Compose",
         "Flutter"
-      ]
+      ],
+      "purpose": {
+        "en": "Provide concise supplemental text for a supplied trigger."
+      },
+      "terms": {
+        "en": []
+      }
     },
     "tour": {
       "category": "Feedback & Status",
@@ -1876,6 +2559,12 @@
           "type": "composition",
           "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
         }
+      },
+      "purpose": {
+        "en": "Guide users through supplied interface targets and steps."
+      },
+      "terms": {
+        "en": []
       }
     },
     "tree-view": {
@@ -1897,6 +2586,12 @@
       },
       "sourceNames": {
         "React": "TreeItem"
+      },
+      "purpose": {
+        "en": "Navigate supplied hierarchical items."
+      },
+      "terms": {
+        "en": []
       }
     },
     "virtual-list": {
@@ -1915,6 +2610,12 @@
           "type": "planned",
           "wave": "layout"
         }
+      },
+      "purpose": {
+        "en": "Present a window of a supplied large collection using the supported item-height contract."
+      },
+      "terms": {
+        "en": []
       }
     }
   }

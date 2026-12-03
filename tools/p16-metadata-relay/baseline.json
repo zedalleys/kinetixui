@@ -1,0 +1,2236 @@
+{
+  "components.manifest.json": {
+    "$schema": "https://kinetixui.com/schema/components-manifest.json",
+    "$description": "Every KinetixUI component and where it is really implemented. platformDefinitions is the ONE place a platform is declared — its family (web/native), label, abbreviation, whether its catalogue is complete, its declared PACKAGE maturity and how it is distributed. Package maturity is a product decision about the offering; how well each implementation is VERIFIED is a separate, derived value in verification.json, and the two must never be collapsed into one word. Everything downstream (platform-parity.json, component-status.json, the website, CI guardrails) derives from this file; nothing re-declares the platform list. categoryDefinitions is the ONE place the functional taxonomy is declared — its order is the order every surface lists categories in, and each entry carries the rule an assignment is judged against. Every component declares a category from that enum, a kind ('component' for a published API, 'recipe' for a documented composition with no export of its own) and optional facets; the website category map and the Storybook grouping are both generated from it, so neither can drift and no component can fall into a default category. A component lists only platforms whose source actually exists (that is what parity counts), and platformGuidance says what to show for every platform it is NOT on — a native equivalent, a composition, or a planned Angular wave — so no platform tab is ever blank or invented — scripts/check-platform-source.mjs verifies that against the packages.",
+    "categoryDefinitions": {
+      "Layout & Structure": {
+        "rule": "Arranges or contains other components and has no content of its own."
+      },
+      "Forms & Inputs": {
+        "rule": "Collects a value from the user, or labels and structures the field that does.",
+        "formerly": [
+          "Form Inputs"
+        ]
+      },
+      "Actions & Controls": {
+        "rule": "Performs or toggles an action.",
+        "formerly": [
+          "Controls & Actions"
+        ]
+      },
+      "Navigation": {
+        "rule": "Moves the user between places or levels."
+      },
+      "Overlays": {
+        "rule": "Exists to present arbitrary content above the page."
+      },
+      "Feedback & Status": {
+        "rule": "Reports state, progress, outcome or guidance.",
+        "formerly": [
+          "Feedback"
+        ]
+      },
+      "Data Display": {
+        "rule": "Presents data the user reads rather than operates."
+      },
+      "Media & Content": {
+        "rule": "Presents authored media or editorial content."
+      }
+    },
+    "platformDefinitions": {
+      "React": {
+        "family": "web",
+        "label": "React",
+        "abbr": "RE",
+        "maturity": "stable",
+        "catalogComplete": true,
+        "package": "@kinetixui/ui",
+        "dir": "packages/ui",
+        "distribution": {
+          "channel": "npm",
+          "coordinate": "@kinetixui/ui",
+          "published": true,
+          "note": "Also installable as source with `npx @kinetixui/cli add`."
+        }
+      },
+      "Angular": {
+        "family": "web",
+        "label": "Angular",
+        "abbr": "NG",
+        "maturity": "preview",
+        "catalogComplete": false,
+        "package": "@kinetixui/angular",
+        "dir": "packages/ui-angular",
+        "distribution": {
+          "channel": "npm",
+          "coordinate": "@kinetixui/angular",
+          "published": true,
+          "note": "Published from 0.24.0. Versions independently of @kinetixui/{tokens,ui,cli} — publication is distribution, not maturity, and Angular stays Preview."
+        }
+      },
+      "SwiftUI": {
+        "family": "native",
+        "label": "SwiftUI",
+        "abbr": "SW",
+        "maturity": "stable",
+        "catalogComplete": true,
+        "package": "KinetixUI",
+        "dir": "packages/ui-swiftui",
+        "distribution": {
+          "channel": "Swift Package Manager",
+          "coordinate": "kinetix-ui-swift mirror",
+          "published": false,
+          "note": "publish-swiftui.yml splits packages/ui-swiftui to a mirror repo; it needs SWIFTUI_MIRROR_REPO and has never been run for real."
+        }
+      },
+      "Compose": {
+        "family": "native",
+        "label": "Jetpack Compose",
+        "abbr": "JC",
+        "maturity": "stable",
+        "catalogComplete": true,
+        "package": "com.kinetixui:ui-compose",
+        "dir": "packages/ui-compose",
+        "distribution": {
+          "channel": "Maven Central",
+          "coordinate": "com.kinetixui:ui-compose",
+          "published": false,
+          "note": "publish-compose.yml stages to the Central Portal; it needs four signing/credential secrets and defaults to a dry run."
+        }
+      },
+      "Flutter": {
+        "family": "native",
+        "label": "Flutter",
+        "abbr": "FL",
+        "maturity": "stable",
+        "catalogComplete": true,
+        "package": "kinetix_ui",
+        "dir": "packages/ui-flutter",
+        "distribution": {
+          "channel": "pub.dev",
+          "coordinate": "kinetix_ui",
+          "published": false,
+          "note": "publish-flutter.yml publishes to pub.dev; it needs PUB_DEV_CREDENTIALS and defaults to a dry run."
+        }
+      }
+    },
+    "components": {
+      "accordion": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "address-fields": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "facets": [
+          "composed"
+        ],
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native AddressFields yet. A Form Section of KinetixField + KinetixInput pairs in the product's own order, each with the matching .textContentType (.streetAddressLine1, .addressCity, .postalCode, …) for AutoFill."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native AddressFields yet. A Column of KinetixField + KinetixInput pairs in the product's own order, one per address part, with keyboardType = KeyboardType.Number on numeric parts. Autofill content types need a field that exposes semantics, which KinetixInput does not yet."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native AddressFields yet. An AutofillGroup of TextField widgets in the product's own order, each with the matching AutofillHints (streetAddressLine1, addressCity, postalCode, …); KinetixInput has no autofill-hints parameter yet, so it cannot carry them."
+          }
+        }
+      },
+      "alert": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "alert-dialog": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "amount-display": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native AmountDisplay yet. Format with the product's FormatStyle (.currency(code:)), render Text with .monospacedDigit(), write the sign into the string, and give the Text an .accessibilityLabel with the full spoken amount."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native AmountDisplay yet. Format with the product's NumberFormat, render Text with fontFeatureSettings = \"tnum\", write the sign into the string, and give it a semantics contentDescription with the full spoken amount."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native AmountDisplay yet. Format with the product's NumberFormat (intl), render Text with FontFeature.tabularFigures(), write the sign into the string, and wrap it in Semantics(label:) with the full spoken amount."
+          }
+        }
+      },
+      "app-bar": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.6.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "aspect-ratio": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "audio-player": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "avatar": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "avatar-group": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.10.0",
+        "platforms": [
+          "React",
+          "Angular"
+        ],
+        "registry": false,
+        "platformNote": "standing non-port — the React component re-wraps its children, which no native layout system does; compose an Avatar row directly. Its cap and +N marker would port to a data-driven native API, so this is a scope decision rather than an impossibility",
+        "platformGuidance": {
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "AvatarGroup's React implementation re-wraps each child to draw the ring, which is not how any native layout system composes — compose KinetixAvatar directly in an HStack / Row / Row of widgets with a negative offset. Note that the component's actual value, the `max` cap and the \"+N\" overflow marker, would port cleanly to a native API that takes a list instead of children; this stays a composition because that API has not been designed, not because the platform cannot express it."
+          }
+        }
+      },
+      "badge": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "banner": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.10.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "breadcrumb": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "button": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "button-group": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.9.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "calendar": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "card": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "carousel": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "chart": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        }
+      },
+      "checkbox": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "circular-progress": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "code-block": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "collapsible": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "color-picker": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "combobox": {
+        "category": "Forms & Inputs",
+        "kind": "recipe",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular"
+        ],
+        "registry": false,
+        "composition": "command",
+        "platformNote": "not a component — a documented composition of Command (CommandInput/CommandList/CommandItem) in a Popover. There is no Combobox export on any platform; the recipe exists on React and Angular, the two platforms with Command.",
+        "platformGuidance": {
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "Combobox is a recipe over Command on the web, not a component anywhere — compose a popover with a filtered list, or use KinetixSelect for a fixed set."
+          }
+        }
+      },
+      "command": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "comparison-slider": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.11.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "context-menu": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "country-select": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native CountrySelect yet. KinetixSelect over the product's country list for a short set, or a searchable List in a sheet (.searchable) for the full list; names from Locale.current.localizedString(forRegionCode:)."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native CountrySelect yet. KinetixSelectTrigger with KinetixSelectItem rows over the product's country list for a short set, or a filtered LazyColumn in a bottom sheet for the full list; names from Locale(\"\", code).displayCountry."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native CountrySelect yet. KinetixSelect over the product's country list for a short set, or a filtered ListView in a bottom sheet for the full list; names supplied in the reader's language."
+          }
+        }
+      },
+      "data-grid": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        }
+      },
+      "data-table": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        }
+      },
+      "date-picker": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "date-range-input": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native DateRangeInput yet. Two DatePicker(displayedComponents: .date) fields (start, end) with the end's range starting at the chosen start, storing calendar dates as DateComponents, not Date instants."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native DateRangeInput yet. Material3's DateRangePicker in a dialog, opened from a KinetixButton that shows the range; convert its UTC-midnight millis to LocalDate before storing."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native DateRangeInput yet. Flutter's showDateRangePicker opened from a KinetixButton that shows the range; store DateUtils.dateOnly values (calendar dates), not instants."
+          }
+        }
+      },
+      "description-list": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.10.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "dialog": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "diff-viewer": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        }
+      },
+      "direction-provider": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "facets": [
+          "utility"
+        ],
+        "status": "stable",
+        "since": "0.13.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-only by design: the web needs a provider to thread direction through Radix, while SwiftUI (environment .layoutDirection), Compose (LocalLayoutDirection) and Flutter (Directionality) already carry layout direction in the framework itself. Nothing to port.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "native-equivalent",
+            "reason": "The web platform already threads direction: set dir on an element and every descendant inherits it, and Angular CDK's Directionality reads that same attribute. @kinetixui/angular has no Radix-style provider to thread it through, so there is nothing for a component to add."
+          },
+          "SwiftUI": {
+            "type": "native-equivalent",
+            "reason": "SwiftUI carries layout direction in the environment. Set .environment(\\.layoutDirection, .rightToLeft) and every view below reads it — there is no provider to port."
+          },
+          "Compose": {
+            "type": "native-equivalent",
+            "reason": "Compose carries layout direction in a CompositionLocal. Provide LocalLayoutDirection and every composable below reads it — there is no provider to port."
+          },
+          "Flutter": {
+            "type": "native-equivalent",
+            "reason": "Flutter carries layout direction in the widget tree. Wrap a subtree in Directionality and every widget below reads it — there is no provider to port."
+          }
+        }
+      },
+      "drawer": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "dropdown-menu": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "empty": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.8.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "fab": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "field": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "file-upload": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "footer": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "form": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "facets": [
+          "composed"
+        ],
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "standing non-port",
+        "platformGuidance": {
+          "Angular": {
+            "type": "native-equivalent",
+            "reason": "Angular ships its own form layer. ReactiveFormsModule gives the validation, state and submission handling that Form exists to wire up on React, and every @kinetixui/angular control implements ControlValueAccessor, so they bind to it directly. A KinetixUI form wrapper would be a second, worse form system."
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "Form is react-hook-form glue with no native analogue. KinetixField and the platform's own state hold the same job."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "Form is react-hook-form glue with no native analogue. KinetixField and the platform's own state hold the same job."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "Form is react-hook-form glue with no native analogue. KinetixField and the platform's own state hold the same job."
+          }
+        }
+      },
+      "guest-picker": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native GuestPicker yet. One KinetixNumberInput per category, each with an accessibilityLabel naming the category, in a KinetixPopover (or a sheet on iPhone) opened from a button that shows the summary."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native GuestPicker yet. One KinetixNumberInput per category, each with a contentDescription naming the category, in a KinetixPopover or bottom sheet opened from a button that shows the summary."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native GuestPicker yet. One KinetixNumberInput per category, each wrapped in Semantics(label:) naming the category, in a KinetixPopover or bottom sheet opened from a button that shows the summary."
+          }
+        }
+      },
+      "hover-card": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "image": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "inform": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "input": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "input-group": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "input-otp": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "sourceNames": {
+          "React": "InputOTP"
+        }
+      },
+      "json-viewer": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        }
+      },
+      "kanban-board": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "standing non-port — built on @dnd-kit; each native platform would need its own from-scratch accessible multi-container drag-and-drop implementation (no equivalent dependency exists in this repo's native packages)",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "KanbanBoard is built on @dnd-kit's accessible multi-container drag and drop, which has no equivalent dependency in the native packages — compose columns of KinetixCard with the platform's own drag gesture."
+          }
+        }
+      },
+      "kbd": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.8.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "label": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "list": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "markdown-editor": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "advanced"
+          }
+        }
+      },
+      "marquee": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.11.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "menubar": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "message-bubble": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        },
+        "sourceNames": {
+          "React": "TypingIndicator"
+        }
+      },
+      "metric": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "modal": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "multi-select": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "native-select": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.9.0",
+        "platforms": [
+          "React",
+          "Angular"
+        ],
+        "platformNote": "standing non-port — KinetixSelect already wraps each platform's own native picker",
+        "platformGuidance": {
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "NativeSelect wraps the browser's own <select>, a web-only escape hatch — KinetixSelect already renders each platform's native picker."
+          }
+        }
+      },
+      "navigation-bar": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "navigation-menu": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular"
+        ],
+        "platformNote": "standing non-port",
+        "platformGuidance": {
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "NavigationMenu is a hover-triggered desktop mega-menu with no touch idiom — compose KinetixTabBar or a KinetixDropdownMenu for the same navigation."
+          }
+        }
+      },
+      "notification-center": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "beta",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "lifecycleReason": "Product boundary unresolved. `unread` is a per-item flag with nothing owning the transition: `onMarkAllRead` has no item-level counterpart, so marking one notification read has no API. There is also no empty-state contract, and whether this belongs as a component or as a Block over Popover + List is an open question — see the PR C handoff.",
+        "sourceNames": {
+          "React": "NotificationItem"
+        }
+      },
+      "number-input": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "page-header": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.11.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "pagination": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "pass-card": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 1 transactional foundations: the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with an accessibilityLabel) composes the same pass; Apple Wallet passes are a separate PassKit concern."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with a contentDescription) composes the same pass; Google Wallet passes are a separate API."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native PassCard yet. KinetixCard with a KinetixCardHeader, a KinetixDescriptionList of the pass fields and the supplied code Image (with a semanticLabel) composes the same pass."
+          }
+        }
+      },
+      "password-input": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "phone-input": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native PhoneInput yet. HStack of a KinetixSelect for the calling code and a KinetixInput with .keyboardType(.phonePad) and .textContentType(.telephoneNumber), with .environment(\\.layoutDirection, .leftToRight) so the number reads left to right in an RTL layout."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native PhoneInput yet. Row of a KinetixSelectTrigger with KinetixSelectItem rows for the calling code and a KinetixInput with keyboardType = KeyboardType.Phone, inside CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) so the number reads left to right in an RTL layout."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native PhoneInput yet. Row of a KinetixSelect for the calling code and a TextField with keyboardType: TextInputType.phone and autofillHints: [AutofillHints.telephoneNumberNational] (KinetixInput has no keyboard-type parameter yet), inside Directionality(textDirection: TextDirection.ltr) so the number reads left to right in an RTL layout."
+          }
+        }
+      },
+      "popover": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "price-breakdown": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 1 transactional foundations: the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native PriceBreakdown yet. KinetixDescriptionList is already a term/value list; one KinetixDescriptionListItem per line with a monospaced-digit amount, and a KinetixSeparator before the total, is the same structure."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native PriceBreakdown yet. KinetixDescriptionList is already a term/value list; one KinetixDescriptionListItem per line with tabular-figure amounts, and a KinetixSeparator before the total, is the same structure."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native PriceBreakdown yet. KinetixDescriptionList is already a term/value list; one KinetixDescriptionListItem per line with tabular-figure amounts, and a KinetixSeparator before the total, is the same structure."
+          }
+        }
+      },
+      "progress": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "quote": {
+        "category": "Media & Content",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "radio-group": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "rating": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "reference-code": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 1 transactional foundations: the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native ReferenceCode yet. A Text with .textSelection(.enabled) plus a KinetixButton that writes to UIPasteboard and posts an accessibility announcement gives the same selectable, copyable, announced result."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native ReferenceCode yet. A SelectionContainer around the code plus a KinetixButton that writes through LocalClipboardManager gives the same selectable, copyable result; Android 13+ shows its own copy confirmation."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native ReferenceCode yet. A SelectableText plus a KinetixButton that calls Clipboard.setData and SemanticsService.announce gives the same selectable, copyable, announced result."
+          }
+        }
+      },
+      "resizable": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "sourceNames": {
+          "Angular": "ResizablePanelGroup"
+        }
+      },
+      "result-state": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 1 transactional foundations: the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 1 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status glyph with an accessibilityLabel in KinetixEmptyMedia and state the outcome in the title."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status icon with a contentDescription in KinetixEmptyMedia and state the outcome in the title."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native ResultState yet. KinetixEmpty already carries the media / title / description / actions anatomy; put a status icon with a semanticLabel in KinetixEmptyMedia and state the outcome in the title."
+          }
+        }
+      },
+      "scroll-area": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "sourceNames": {
+          "React": "ScrollBar"
+        }
+      },
+      "segmented-control": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.10.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "select": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "separator": {
+        "category": "Layout & Structure",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "sheet": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "sidebar": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "skeleton": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "slider": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "sonner": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "sourceNames": {
+          "SwiftUI": "Toaster",
+          "Angular": "Toaster",
+          "Flutter": "toaster"
+        }
+      },
+      "spinner": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "stepper": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "switch": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "tab-bar": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "table": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "layout"
+          }
+        }
+      },
+      "table-of-contents": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "tabs": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "tag": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "textarea": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "time-slot-picker": {
+        "category": "Forms & Inputs",
+        "kind": "component",
+        "status": "beta",
+        "lifecycleReason": "New in the Phase 2 business foundations (business capability roadmap): the API has one consumer (the docs) and no product feedback yet, and its native and Angular adaptations are undecided, so the prop names may still change.",
+        "since": "0.25.0",
+        "platforms": [
+          "React"
+        ],
+        "platformNote": "React-first business foundation (business capability roadmap, Phase 2 — docs/BUSINESS-CAPABILITY-ROADMAP.md). Roadmap target: Cross-platform Core. Native ports are an open roadmap decision, not a standing non-port: until one is made, each native tab shows the composition of existing Kinetix primitives that delivers the same outcome.",
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          },
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "No native TimeSlotPicker yet. A LazyVGrid(columns: [GridItem(.adaptive(minimum:))]) of slot buttons with .accessibilityAddTraits(.isSelected) on the chosen one and .disabled plus an accessibilityValue for unavailable slots."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "No native TimeSlotPicker yet. A FlowRow of slot chips in a Modifier.selectableGroup(), each Modifier.selectable(role = Role.RadioButton); unavailable chips enabled = false with a stateDescription."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "No native TimeSlotPicker yet. A Wrap of ChoiceChip slots under one Semantics(container: true) group, each with Semantics(inMutuallyExclusiveGroup: true, checked:); unavailable chips have onSelected null and a semantic hint."
+          }
+        }
+      },
+      "timeline": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.10.0",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "toggle": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "toggle-group": {
+        "category": "Actions & Controls",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "tooltip": {
+        "category": "Overlays",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.4.1",
+        "platforms": [
+          "React",
+          "Angular",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ]
+      },
+      "tour": {
+        "category": "Feedback & Status",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "Angular"
+        ],
+        "platformNote": "standing non-port — targeting an arbitrary already-rendered element needs a CSS-selector-equivalent live-tree query, which no native platform has",
+        "platformGuidance": {
+          "SwiftUI": {
+            "type": "composition",
+            "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
+          },
+          "Compose": {
+            "type": "composition",
+            "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
+          },
+          "Flutter": {
+            "type": "composition",
+            "reason": "Tour targets an arbitrary rendered element by CSS selector; no native platform has a live-tree query like it — compose KinetixPopover anchored to the view you already hold."
+          }
+        }
+      },
+      "tree-view": {
+        "category": "Navigation",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "data"
+          }
+        },
+        "sourceNames": {
+          "React": "TreeItem"
+        }
+      },
+      "virtual-list": {
+        "category": "Data Display",
+        "kind": "component",
+        "status": "stable",
+        "since": "0.12.0",
+        "platforms": [
+          "React",
+          "SwiftUI",
+          "Compose",
+          "Flutter"
+        ],
+        "platformGuidance": {
+          "Angular": {
+            "type": "planned",
+            "wave": "layout"
+          }
+        }
+      }
+    }
+  },
+  "blocks.manifest.json": {
+    "$schema": "https://kinetixui.com/schema/blocks.manifest.json",
+    "$description": "Every published Block and the REAL source file behind each platform it claims. Platform names are validated against components.manifest.json -> platformDefinitions; this file deliberately does not redeclare them, so there is still exactly one authoritative platform-definition site. Coverage is explicit: a platform absent from a block's `sources` is not supported, and nothing is ever inferred. Source paths are written out rather than guessed from the slug, because a block's file naming differs per platform and a wrong guess would silently drop a real implementation. scripts/check-block-source.mjs verifies every path exists and carries the extraction markers; scripts/gen-block-examples.mjs turns them into the snippets the website shows.",
+    "$blockCatalogue": "A PUBLISHED Block carries every platform in components.manifest.json -> platformDefinitions. A Block is a worked example of KinetixUI composition, so one that exists on two platforms is not a smaller version of the idea — it is a different claim, and a reader who copies the React tab has no way to know the Compose tab was never written. scripts/check-block-source.mjs enforces this: status beta / stable / deprecated all require the full set. The escape hatch is status \"draft\", which may be missing platforms and which the website never publishes — gen-block-examples.mjs leaves drafts out of the generated snippets entirely. That way work in progress can live in the manifest without the catalogue quietly advertising a hole.",
+    "$categories": "The block categories, in the order the /blocks filter offers them. Every block's `category` must be one of these and every category must have a published block; scripts/check-block-source.mjs enforces both, so a typo cannot create a new filter option.",
+    "categories": [
+      "Forms",
+      "Data",
+      "Application",
+      "Commerce",
+      "Feedback",
+      "Marketing"
+    ],
+    "blocks": {
+      "sign-in": {
+        "title": "Sign in",
+        "description": "Card + inputs + a primary and a provider button.",
+        "category": "Forms",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/sign-in.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/sign-in.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/SignInBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/SignInBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/sign_in_block_test.dart"
+        }
+      },
+      "stat-cards": {
+        "title": "Stat cards",
+        "description": "A row of Metric cards for a dashboard header.",
+        "category": "Data",
+        "status": "stable",
+        "contentClassName": "items-stretch",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/stat-cards.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/stat-cards.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/StatCardsBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/StatCardsBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/stat_cards_block_test.dart"
+        }
+      },
+      "pricing-tier": {
+        "title": "Pricing tier",
+        "description": "Card with a feature list and a CTA.",
+        "category": "Marketing",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/pricing-tier.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/pricing-tier.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/PricingTierBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/PricingTierBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/pricing_tier_block_test.dart"
+        }
+      },
+      "cta-banner": {
+        "title": "CTA banner",
+        "description": "Heading, sub-copy, and a primary / secondary action.",
+        "category": "Marketing",
+        "status": "stable",
+        "contentClassName": "items-stretch",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/cta-banner.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/cta-banner.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CtaBannerBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CtaBannerBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/cta_banner_block_test.dart"
+        }
+      },
+      "table-toolbar": {
+        "title": "Table + toolbar",
+        "description": "Search, a filter Select, an action, and a Table.",
+        "category": "Data",
+        "status": "stable",
+        "contentClassName": "items-stretch",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/table-toolbar.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/table-toolbar.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TableToolbarBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TableToolbarBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/table_toolbar_block_test.dart"
+        }
+      },
+      "settings-list": {
+        "title": "Settings list",
+        "description": "List rows with a Switch per item.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/settings-list.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/settings-list.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/SettingsListBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/SettingsListBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/settings_list_block_test.dart"
+        }
+      },
+      "team-members": {
+        "title": "Team members",
+        "description": "Avatar, name/role, and a per-row action.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/team-members.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/team-members.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TeamMembersBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TeamMembersBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/team_members_block_test.dart"
+        }
+      },
+      "comment-box": {
+        "title": "Comment box",
+        "description": "Avatar, Textarea, and a submit action.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/comment-box.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/comment-box.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CommentBoxBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CommentBoxBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/comment_box_block_test.dart"
+        }
+      },
+      "empty-state": {
+        "title": "Empty state",
+        "description": "Centered icon, heading, description, and a CTA.",
+        "category": "Application",
+        "status": "stable",
+        "contentClassName": "items-stretch",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/empty-state.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/empty-state.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/EmptyStateBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/EmptyStateBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/empty_state_block_test.dart"
+        }
+      },
+      "alert-stack": {
+        "title": "Alert stack",
+        "description": "Default, destructive, and success variants.",
+        "category": "Feedback",
+        "status": "stable",
+        "contentClassName": "items-stretch",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/alert-stack.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/alert-stack.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/AlertStackBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/AlertStackBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/alert_stack_block_test.dart"
+        }
+      },
+      "testimonial": {
+        "title": "Testimonial",
+        "description": "Quote with an attributed author.",
+        "category": "Marketing",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/testimonial.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/testimonial.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/TestimonialBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/TestimonialBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/testimonial_block_test.dart"
+        }
+      },
+      "create-account": {
+        "title": "Create account",
+        "description": "Sign-up card with a password strength meter that names what is missing.",
+        "category": "Forms",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/create-account.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/create-account.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/CreateAccountBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/CreateAccountBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/create_account_block_test.dart"
+        }
+      },
+      "profile-form": {
+        "title": "Profile form",
+        "description": "Avatar, name, bio and a radio group for who can see it.",
+        "category": "Forms",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/profile-form.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/profile-form.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/ProfileFormBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/ProfileFormBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/profile_form_block_test.dart"
+        }
+      },
+      "account-security": {
+        "title": "Account security",
+        "description": "Two-factor, recovery codes and the sessions you can end.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/account-security.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/account-security.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/AccountSecurityBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/AccountSecurityBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/account_security_block_test.dart"
+        }
+      },
+      "onboarding-checklist": {
+        "title": "Onboarding checklist",
+        "description": "Setup steps with progress counted in steps, not percent.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/onboarding-checklist.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/onboarding-checklist.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/OnboardingChecklistBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/OnboardingChecklistBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/onboarding_checklist_block_test.dart"
+        }
+      },
+      "editor-toolbar": {
+        "title": "Editor toolbar",
+        "description": "Mode, formatting marks and their keyboard shortcuts.",
+        "category": "Application",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/editor-toolbar.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/editor-toolbar.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/EditorToolbarBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/EditorToolbarBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/editor_toolbar_block_test.dart"
+        }
+      },
+      "filter-panel": {
+        "title": "Filter panel",
+        "description": "Removable tags, a price slider and the filters behind them.",
+        "category": "Data",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/filter-panel.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/filter-panel.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/FilterPanelBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/FilterPanelBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/filter_panel_block_test.dart"
+        }
+      },
+      "dashboard-tabs": {
+        "title": "Dashboard tabs",
+        "description": "Tabbed metrics with the chart box reserved before it loads.",
+        "category": "Data",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/dashboard-tabs.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/dashboard-tabs.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/DashboardTabsBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/DashboardTabsBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/dashboard_tabs_block_test.dart"
+        }
+      },
+      "loading-state": {
+        "title": "Loading state",
+        "description": "Skeletons shaped like the content, and a region that says so.",
+        "category": "Feedback",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/loading-state.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/loading-state.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/LoadingStateBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/LoadingStateBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/loading_state_block_test.dart"
+        }
+      },
+      "order-summary": {
+        "title": "Order summary",
+        "description": "Line items with steppers, a promo code and the totals.",
+        "category": "Commerce",
+        "status": "stable",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/order-summary.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/order-summary.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/OrderSummaryBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/OrderSummaryBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/order_summary_block_test.dart"
+        }
+      },
+      "boarding-pass": {
+        "title": "Boarding pass",
+        "description": "PassCard fields, a tear line and a supplied code with its confirmation reference.",
+        "category": "Application",
+        "status": "beta",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/boarding-pass.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/boarding-pass.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/BoardingPassBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/BoardingPassBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/boarding_pass_block_test.dart"
+        }
+      },
+      "receipt": {
+        "title": "Receipt",
+        "description": "Issuer, amount paid, reference, payment details and the breakdown, with download, print and share actions.",
+        "category": "Commerce",
+        "status": "beta",
+        "sources": {
+          "React": "apps/web/src/examples/blocks/receipt.tsx",
+          "Angular": "packages/ui-angular/src/examples/blocks/receipt.ts",
+          "SwiftUI": "packages/ui-swiftui/Tests/KinetixUITests/Blocks/ReceiptBlockTests.swift",
+          "Compose": "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/blocks/ReceiptBlockTest.kt",
+          "Flutter": "packages/ui-flutter/test/blocks/receipt_block_test.dart"
+        }
+      }
+    }
+  }
+}

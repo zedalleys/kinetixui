@@ -1,0 +1,21 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {resolve,dirname} from 'node:path';import {fileURLToPath} from 'node:url';import {scopes,structural,leakage,assess} from './check.mjs';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
+const baseline=JSON.parse(readFileSync(new URL('./baseline.json',import.meta.url),'utf8'));
+const delivered=Object.fromEntries(scopes.map(([f])=>[f,JSON.parse(readFileSync(resolve(root,f),'utf8'))]));
+const source=readFileSync(resolve(root,'docs/business-capabilities.json'),'utf8');const entries=JSON.parse(source).discovery.businessPurpose.entries;
+const clone=x=>structuredClone(x);const allPass=x=>Object.values(x).every(c=>c.status==='PASS');
+test('all131 canonical records retain exact prior content under A0–A4',()=>assert.ok(allPass(structural(baseline,delivered))));
+test('all167 P12 entries remain; projected131 sentences and arrays exactly match',()=>{
+ assert.equal(entries.length,167);const map=new Map(entries.map(e=>[e.ref,e]));let count=0,filled=0,terms=0;
+ for(const[f,bag]of scopes)for(const[id,r]of Object.entries(delivered[f][bag])){const e=map.get((bag==='components'?'ui:':'block:')+id);assert.deepEqual(r.purpose,{en:e.purpose});assert.deepEqual(r.terms,{en:e.synonyms});count++;if(e.synonyms.length)filled++;terms+=e.synonyms.length;}
+ assert.deepEqual([count,filled,terms],[131,14,27]);
+});
+test('stable record ordering and each dependency/status/platform value are preserved',()=>{for(const[f,bag]of scopes){assert.deepEqual(Object.keys(delivered[f][bag]),Object.keys(baseline[f][bag]));for(const[id,r]of Object.entries(baseline[f][bag])){const n=delivered[f][bag][id];for(const k of Object.keys(r))assert.deepEqual(n[k],r[k]);}}});
+test('A0 refuses a zero-record matching baseline rather than vacuously passing',()=>{let b=clone(baseline);b['components.manifest.json'].components={};assert.equal(structural(b,delivered).A0.status,'FAIL');});
+test('A0 refuses swapped file bags independently of filenames',()=>{let d=clone(delivered);d['components.manifest.json']=d['blocks.manifest.json'];assert.equal(structural(baseline,d).A0.status,'FAIL');});
+test('A1 detects an actually deleted canonical record',()=>{let d=clone(delivered);delete d['components.manifest.json'].components.accordion;assert.equal(structural(baseline,d).A1.status,'FAIL');});
+test('A2 detects changed original source facts',()=>{let d=clone(delivered);d['components.manifest.json'].components.accordion.title='Wrong original title';assert.equal(structural(baseline,d).A2.status,'FAIL');});
+test('A3 rejects unrequested businessPurpose even while purpose is present',()=>{let d=clone(delivered);d['components.manifest.json'].components.accordion.businessPurpose='unrequested';assert.equal(structural(baseline,d).A3.status,'FAIL');});
+test('A4 rejects an extra top-level metadataVersion',()=>{let d=clone(delivered);d['components.manifest.json'].metadataVersion=1;assert.equal(structural(baseline,d).A4.status,'FAIL');});
+test('synthetic-only leakage detector catches exact synthetic query; absence is BLOCKED',()=>{let d=clone(delivered);d['components.manifest.json'].components.accordion.terms.en=['synthetic verification phrase'];assert.equal(leakage(d,['synthetic verification phrase']).status,'FAIL');assert.equal(leakage(d,undefined).status,'BLOCKED');});
+test('full admission stays blocked without A5/A6 inputs; no recall figure fabricated',()=>{let r=assess(root);assert.equal(r.conditions.A5.status,'BLOCKED');assert.equal(r.conditions.A6.status,'BLOCKED');assert.equal(r.conditions.A6.newRecallMeasurement,null);});
