@@ -11,7 +11,14 @@ const clone=()=>structuredClone(data);
 function rejects(label,mutate,expected){test(label,()=>{const d=clone();mutate(d.discovery.businessPurpose);const r=buildBusinessPurpose(d,manifest,blocks);assert.ok(r.errors.some(e=>e.includes(expected)),label+': intended validation error missing: '+r.errors.join(';'));});}
 test('all historical canonical fields,109 catalogue IDs,22 blocks and169 capability rows preserved',()=>{
  const d=clone();delete d.discovery.businessPurpose;assert.deepEqual(d,baseline('docs/business-capabilities.json'));
- assert.deepEqual(manifest,baseline('components.manifest.json').components);assert.deepEqual(blocks,baseline('blocks.manifest.json').blocks);
+ // P16 explicitly permits only purpose/terms additions; all old keys and values remain exact.
+ for(const [current,prior]of [[manifest,baseline('components.manifest.json').components],[blocks,baseline('blocks.manifest.json').blocks]]){
+  assert.deepEqual(Object.keys(current),Object.keys(prior));
+  for(const [id,record]of Object.entries(current)){
+   for(const key of Object.keys(record))assert.ok(Object.hasOwn(prior[id],key)||['purpose','terms'].includes(key),'unrequested canonical field '+key);
+   assert.deepEqual(Object.fromEntries(Object.keys(prior[id]).map(key=>[key,record[key]])),prior[id]);
+  }
+ }
  assert.equal(Object.keys(manifest).length,109);assert.equal(Object.keys(blocks).length,22);assert.equal(data.families.flatMap(f=>f.capabilities).length,169);
 });
 test('legacy data projects exactly the original discovery index',()=>{const d=clone();delete d.discovery.businessPurpose;const {index,errors}=buildDiscovery(d,manifest,blocks);assert.deepEqual(errors,[]);assert.deepEqual(index,baseline('discovery-index.json'));});

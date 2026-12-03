@@ -22,6 +22,7 @@
  * This script does not compile anything. File existence is not compilation, and it never claims otherwise —
  * the native workflows are what prove those sources build.
  */
+import { validateCanonicalPurpose } from "./canonical-purpose-metadata.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -70,6 +71,7 @@ for (const category of CATEGORIES)
 
 for (const slug of slugs) {
   const b = manifest.blocks[slug];
+  errors.push(...validateCanonicalPurpose(b, slug));
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`${slug}: slug must be kebab-case (it is a public URL fragment)`);
   for (const field of ["title", "description", "category"]) if (!b[field]) errors.push(`${slug}: missing "${field}"`);
   if (b.category && !CATEGORIES.includes(b.category))

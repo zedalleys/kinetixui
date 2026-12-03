@@ -28,6 +28,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { validateCanonicalPurpose } from "./canonical-purpose-metadata.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => JSON.parse(readFileSync(`${root}/${p}`, "utf8"));
@@ -68,6 +69,7 @@ const FACETS = new Set(["composed", "utility"]);
 const COMPONENT_KEYS = new Set([
   "category", "kind", "facets", "status", "lifecycleReason", "since", "platforms",
   "platformNote", "platformNotes", "platformGuidance", "registry", "composition", "sourceNames",
+  "purpose", "terms",
 ]);
 const MANIFEST_KEYS = new Set(["$schema", "$description", "categoryDefinitions", "platformDefinitions", "components"]);
 const FAMILIES = new Set(["web", "native"]);
@@ -205,6 +207,7 @@ for (const [p, d] of Object.entries(defs)) {
 const slugs = registry.items.filter((i) => i.type === "registry:ui").map((i) => i.name);
 for (const s of slugs) if (!(s in manifest.components)) errors.push(`${s}: missing from components.manifest.json`);
 for (const [s, c] of Object.entries(manifest.components)) {
+  errors.push(...validateCanonicalPurpose(c, s));
   if (c.registry === false) {
     if (slugs.includes(s)) errors.push(`${s}: marked registry:false but is a registry item`);
   } else if (!slugs.includes(s)) errors.push(`${s}: in manifest but not a registry component (set registry:false for a docs-only companion)`);

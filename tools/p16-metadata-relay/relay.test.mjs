@@ -19,3 +19,11 @@ test('A3 rejects unrequested businessPurpose even while purpose is present',()=>
 test('A4 rejects an extra top-level metadataVersion',()=>{let d=clone(delivered);d['components.manifest.json'].metadataVersion=1;assert.equal(structural(baseline,d).A4.status,'FAIL');});
 test('synthetic-only leakage detector catches exact synthetic query; absence is BLOCKED',()=>{let d=clone(delivered);d['components.manifest.json'].components.accordion.terms.en=['synthetic verification phrase'];assert.equal(leakage(d,['synthetic verification phrase']).status,'FAIL');assert.equal(leakage(d,undefined).status,'BLOCKED');});
 test('full admission stays blocked without A5/A6 inputs; no recall figure fabricated',()=>{let r=assess(root);assert.equal(r.conditions.A5.status,'BLOCKED');assert.equal(r.conditions.A6.status,'BLOCKED');assert.equal(r.conditions.A6.newRecallMeasurement,null);});
+
+// Bounded shape checks complement the original A0–A4 preservation invariants.
+import {validateCanonicalPurpose} from '../../scripts/canonical-purpose-metadata.mjs';
+test('optional metadata keeps legacy records valid and accepts the actual English projection',()=>{assert.deepEqual(validateCanonicalPurpose({},'legacy'),[]);for(const[f,bag]of scopes)for(const[id,r]of Object.entries(delivered[f][bag]))assert.deepEqual(validateCanonicalPurpose(r,id),[]);});
+test('canonical shape rejects malformed purpose, terms, locales and missing paired fields',()=>{
+ const good={purpose:{en:'Present supplied data'},terms:{en:['data']}};
+ for(const mutate of [r=>r.purpose.en=0,r=>r.terms.en='data',r=>r.terms.en=['data','data'],r=>r.terms.en=[''],r=>r.purpose.published='yes',r=>delete r.terms,r=>r.terms.ar=[]]){const r=clone(good);mutate(r);assert.ok(validateCanonicalPurpose(r,'synthetic').length);}
+});
