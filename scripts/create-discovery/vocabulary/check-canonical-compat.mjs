@@ -36,9 +36,9 @@ const read = (p) => JSON.parse(readFileSync(p, "utf8"));
  */
 export function adaptCanonical(path = `${ROOT}blocks.manifest.json`) {
   const j = read(path);
-  const bag = j.components ?? j.blocks ?? j.entries ?? j.records ?? j;
+  const bag = j.components ?? j.blocks ?? j.families ?? j.entries ?? j.records ?? j;
   const rows = Array.isArray(bag) ? bag : Object.entries(bag).map(([k, v]) => ({ __key: k, ...v }));
-  const prefix = j.components ? "component" : j.blocks ? "block" : "";
+  const prefix = j.components ? "component" : j.blocks ? "block" : j.families ? "capability-row" : "";
   const entries = {};
   for (const r of rows) {
     const id = r.__key ?? r.id ?? r.key;
@@ -72,6 +72,9 @@ function report(canonicalPath) {
   const orphans = theirKeys.filter((k) => !known.has(k));
   const overlap = theirKeys.filter((k) => mine.entries[k]);
   const onlyMine = Object.keys(mine.entries).filter((k) => !theirs.entries[k]);
+  // `docs/business-capabilities.json` keys FAMILIES (A, B, C …) while the corpus keys capability
+  // ROWS, so every family reads as an orphan here. That is a key-shape mismatch between two files,
+  // not 30 broken references, and the report says so rather than printing the number bare.
   console.log(`## 1 keys`);
   console.log(`   canonical keys that name no corpus entity : ${orphans.length}${orphans.length ? ` (${orphans.slice(0, 5).join(", ")})` : ""}`);
   console.log(`   described by both sides                   : ${overlap.length}`);
