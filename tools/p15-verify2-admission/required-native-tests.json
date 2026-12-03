@@ -9,7 +9,10 @@
     "BusinessUITests/testMixedCheckboxIsNeitherCheckedNorSelected()",
     "BusinessUITests/testSwitchBothDirections()",
     "BusinessUITests/testTabsSelectedAndUnselectedRemainOperable()",
-    "BusinessUITests/testToggleBothDirections()"
+    "BusinessUITests/testToggleBothDirections()",
+    "BusinessUITests/testP15ProgressFiniteCallerUpdates()",
+    "BusinessUITests/testP15DisclosureExpandedStateAndControlledInteraction()",
+    "BusinessUITests/testP15ChartFiniteCallerUpdates()"
   ],
-  "scope": "P14 initial9, additionalP15fixtureids must be registered before hostedadmission"
+  "scope": "P15 existing9 plus3 source-registered fixtures; no optional requiredcase"
 }
