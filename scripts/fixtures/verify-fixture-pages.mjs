@@ -212,6 +212,7 @@ for (const route of paths) {
   // `.focus()` only matches it by a sticky heuristic inherited from the previously focused element.
   const walk = {
     stops: 0,
+    frameStops: 0,
     without: [],
     unchanged: [],
     unmeasured: [],
@@ -267,6 +268,13 @@ for (const route of paths) {
         // page and present in no build. Named exactly, not pattern-matched, so it cannot grow into
         // an allowlist for the page's own controls.
         devOverlay: el.tagName === "NEXTJS-PORTAL",
+        // Tabbing to an `iframe` moves the focus into the frame's DOCUMENT: the element matches
+        // neither `:focus` nor `:focus-visible` in this document, so no rule on it can paint and
+        // reading its style measures nothing. Measured on /fixtures/playground, tab stop 24:
+        // `{fv: false, f: false}` while `document.activeElement` is the iframe. What the reader
+        // sees is the indicator of the first control INSIDE the frame, which that frame's own
+        // route verifies. Counted, never silently dropped.
+        frame: el.tagName === "IFRAME",
         key:
           (el.id || "") +
           "|" +
@@ -312,6 +320,10 @@ for (const route of paths) {
     lastKey = stop.key;
     if (stop.devOverlay) {
       walk.devOverlayStops += 1;
+      continue;
+    }
+    if (stop.frame) {
+      walk.frameStops += 1;
       continue;
     }
     walk.stops += 1;

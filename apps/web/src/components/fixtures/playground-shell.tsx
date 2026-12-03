@@ -477,10 +477,11 @@ export function PlaygroundShell({
                 <iframe
                   title={`${entry.label} specimen`}
                   src={src}
-                  // An `iframe` is a tab stop. Without this it took keyboard focus and painted nothing:
-                  // the walk in verify-playground.mjs reported it once the probe started pressing real
-                  // Tab keys instead of calling .focus() over a selector.
-                  className="block h-[26rem] w-full border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  // No focus style here, and that is measured, not an omission: when the walk lands
+                  // on this element the frame's DOCUMENT has the focus, so the element matches
+                  // neither `:focus` nor `:focus-visible` and no rule on it can paint. The indicator
+                  // a reader sees is the one painted by the first control INSIDE the frame.
+                  className="block h-[26rem] w-full border-0"
                 />
               </div>
             </div>

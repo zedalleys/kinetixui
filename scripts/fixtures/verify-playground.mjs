@@ -432,6 +432,7 @@ await page.evaluate(() => {
 });
 const invisibleFocus = [];
 let focusStops = 0;
+let frameStops = 0;
 let lastFocusKey = null;
 for (let i = 0; i < 200; i += 1) {
   await page.keyboard.press("Tab");
@@ -447,6 +448,10 @@ for (let i = 0; i < 200; i += 1) {
       return null;
     if (el.tagName === "NEXTJS-PORTAL")
       return { devOverlay: true, key: "overlay" };
+    // Tabbing to the stage `iframe` moves the focus into the frame's document: measured here, the
+    // element matches neither `:focus` nor `:focus-visible`, so no rule on it can paint and reading
+    // its style measures nothing. The indicator a reader sees belongs to the first control inside.
+    if (el.tagName === "IFRAME") return { frame: true, key: "frame" };
     const s = getComputedStyle(el);
     const colours = (s.boxShadow ?? "").match(/rgba?\([^)]*\)/g) ?? [];
     return {
@@ -477,6 +482,10 @@ for (let i = 0; i < 200; i += 1) {
   if (stop.key === lastFocusKey) break;
   lastFocusKey = stop.key;
   if (stop.devOverlay) continue;
+  if (stop.frame) {
+    frameStops += 1;
+    continue;
+  }
   focusStops += 1;
   if (!stop.ring && !stop.shadow && !stop.border)
     invisibleFocus.push(stop.name);
@@ -487,6 +496,7 @@ record(
   focusStops > 0 && invisibleFocus.length === 0,
   {
     stops: focusStops,
+    frameStops,
     withoutIndicator: invisibleFocus,
   },
 );

@@ -216,9 +216,9 @@ export function WorkspaceShell() {
               key={src}
               src={src}
               title={`Preview of ${page.title}`}
-              // An `iframe` is a tab stop, and its static border is not a focus indicator: with focus
-              // on it, 0 of 10,000 pixels changed. The ring is what a keyboard user sees.
-              className="h-[42rem] w-full rounded-lg border border-border bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              // No focus style here, and that is measured: when the walk lands on this element the
+              // frame's DOCUMENT holds the focus, so it matches neither `:focus` nor `:focus-visible`.
+              className="h-[42rem] w-full rounded-lg border border-border bg-background"
               style={chosen.width ? { width: chosen.width } : undefined}
               data-kx-workspace-frame
             />
