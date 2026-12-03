@@ -81,10 +81,10 @@ struct Fixture: View {
         case "progress":
             KinetixProgress(value: progress)
                 .accessibilityLabel("Upload progress").accessibilityIdentifier("progress")
-            Text("Parent progress \\(Int(progress))").accessibilityIdentifier("progressParent")
-            ForEach([0, 25, 100], id: \\.self) { amount in
-                KinetixButton(action: { progress = Double(amount) }) { Text("Set progress \\(amount)") }
-                    .accessibilityIdentifier("setProgress\\(amount)")
+            Text("Parent progress \(Int(progress))").accessibilityIdentifier("progressParent")
+            ForEach([0, 25, 100], id: \.self) { amount in
+                KinetixButton(action: { progress = Double(amount) }) { Text("Set progress \(amount)") }
+                    .accessibilityIdentifier("setProgress\(amount)")
             }
         case "disclosure":
             KinetixAccordion {
@@ -99,7 +99,7 @@ struct Fixture: View {
                     }
                 }
             }
-            Text("Parent expanded \\(disclosureExpanded ? "true" : "false")").accessibilityIdentifier("disclosureParent")
+            Text("Parent expanded \(disclosureExpanded ? "true" : "false")").accessibilityIdentifier("disclosureParent")
             Toggle("Accept disclosure changes", isOn: $disclosureAccepts).accessibilityIdentifier("disclosureAccepts")
             Toggle("Disable disclosure", isOn: $disclosureDisabled).accessibilityIdentifier("disclosureDisabled")
         case "chart-finite":
