@@ -71,7 +71,8 @@ function buildConsumer(tarballs: Record<string, string>, mutate?: (source: strin
   const doc = documentOfAdded();
   const verdict = check(doc);
   expect(verdict.ok, `canonical validation must pass before export: ${JSON.stringify(verdict.errors ?? [])}`).toBe(true);
-  expect(inspect(doc).findings.filter((f: { severity: string }) => f.severity === "blocking")).toEqual([]);
+  const audit = inspect(doc).findings as { severity: string }[];
+  expect(audit.filter((f) => f.severity === "blocking")).toEqual([]);
 
   const outcome = exportToReact(doc);
   if (outcome.status !== "exported") throw new Error(`export refused: ${outcome.diagnostics.map((d) => d.code).join(", ")}`);

@@ -115,7 +115,14 @@ describe("A2: the export coverage inventory", () => {
         note: "Studio-only: the editor offers it, the provider never plans it, so a generated application contains no layout node.",
       })),
       blocks: capability.blocks,
-      blockCompositions: BLOCK_COMPOSITIONS.map((b) => ({ id: b.id, composedOf: b.composedOf ?? [], fidelity: b.fidelity })),
+      // Same correction as lifecycle.test.ts: `composedOf` lives on the capability row, derived
+      // from the composition's nodes. Read off BlockComposition it was always [], and this
+      // artifact published an empty field as though it were a measurement.
+      blockCompositions: BLOCK_COMPOSITIONS.map((b) => ({
+        id: b.id,
+        composedOf: capability.blocks.find((row) => row.id === b.id)?.composedOf ?? [],
+        fidelity: b.fidelity,
+      })),
       interactions: capability.interactions,
       platforms: capability.platforms,
       unsupported: capability.unsupported,

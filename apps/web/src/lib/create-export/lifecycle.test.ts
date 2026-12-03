@@ -29,6 +29,7 @@ import { ADAPTERS } from "../create-studio/registry";
 import { exportToReact } from "./adapter";
 import { BLOCK_COMPOSITIONS, COMPOSABLE_BLOCKS, expandBlocks } from "./blocks";
 import { EXPORTABLE_REFS } from "./adapter";
+import { exportCapability } from "./capability";
 
 const PROVENANCE = { by: "ai", model: "lifecycle/1", requestId: "req_lifecycle", at: "2026-12-03T00:00:00Z" };
 
@@ -99,12 +100,22 @@ describe("A8 lifecycle: the conditions nothing else covers", () => {
   it("keeps every block composition inside the contract, so no expansion can depend on a missing ref", () => {
     // The dependency graph that DOES exist in this model: a composable block expands to component
     // refs, and each must be exportable or the expansion emits something the exporter cannot.
+    // `composedOf` is derived from the composition's nodes by `exportCapability`, and is NOT a
+    // field of BlockComposition. Reading `block.composedOf` here gave `undefined`, so this loop ran
+    // zero times and the assertion below never executed once — a green test asserting nothing.
+    const composed = new Map(exportCapability().blocks.map((b) => [b.id, b.composedOf]));
+    let checked = 0;
     for (const block of BLOCK_COMPOSITIONS) {
       expect(COMPOSABLE_BLOCKS).toContain(block.id);
-      for (const ref of block.composedOf ?? []) {
+      const refs = composed.get(block.id) ?? [];
+      expect(refs.length, `${block.id} expands to nothing, so the graph below is vacuous`).toBeGreaterThan(0);
+      for (const ref of refs) {
         expect(EXPORTABLE_REFS, `${block.id} expands to ${ref}, which is not exportable`).toContain(ref);
+        checked += 1;
       }
     }
+    // The count is asserted so that a derivation returning empty can never pass as "all fine".
+    expect(checked).toBeGreaterThanOrEqual(BLOCK_COMPOSITIONS.length);
   });
 
   it("expands a block to a document the canonical validator still accepts", () => {

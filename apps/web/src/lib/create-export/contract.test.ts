@@ -75,7 +75,9 @@ describe("the capability contract and its consumers", () => {
 
   it("quality auditor: its NAME_RULES covers exactly the properties the contract requires", () => {
     const expected = accessibleNameRules();
-    const actual = NAME_RULES as Record<string, [string, string][]>;
+    // NAME_RULES comes from an untyped .mjs, so its inferred type is string[][]; the pair shape is
+    // what the engine actually holds, and the test below reads only the first element of each pair.
+    const actual = NAME_RULES as unknown as Record<string, [string, string][]>;
     const names = (table: Record<string, [string, string][]>) =>
       Object.fromEntries(Object.entries(table).map(([k, v]) => [k, v.map(([p]) => p).sort()]));
     // Property lists, not prose: the reason is wording and should be free to improve.
@@ -88,7 +90,8 @@ describe("the capability contract and its consumers", () => {
       for (const property of capability.components.find((c) => c.ref === ref)!.properties.filter((p) => p.required)) {
         const doc = documentOf([ref]) as { pages: { root: { children: { props: Record<string, unknown> }[] } }[] };
         doc.pages[0].root.children[0].props[property.name] = "   ";
-        const findings = inspect(doc).findings.filter((f: { code: string }) => f.code === "missing-accessible-name");
+        const audited = inspect(doc).findings as { code: string }[];
+        const findings = audited.filter((f) => f.code === "missing-accessible-name");
         expect(findings.length, `${ref}.${property.name} drew no blocking finding`).toBeGreaterThan(0);
       }
     }
@@ -114,7 +117,10 @@ describe("the capability contract and its consumers", () => {
 
   it("Figma compiler: emits operations for every contract ref", () => {
     const { document } = expandBlocks(documentOf(components, COMPOSABLE_BLOCKS));
-    const result = compile(document, { adapter: inMemoryAdapter(), spacing: loadSpacing() });
+    // The compiler is untyped (.mjs): its inferred result type omits `count`, which it does return.
+    const result = compile(document as object, { adapter: inMemoryAdapter(), spacing: loadSpacing() }) as unknown as {
+      count: number;
+    };
     expect(result.count).toBeGreaterThan(0);
     // One op per node at least: a ref the compiler silently skipped would show up as a shortfall.
     const nodes = (document as { pages: { root: { children: unknown[] } }[] }).pages[0].root.children.length;
