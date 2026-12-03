@@ -141,9 +141,24 @@ export function indexCorpus(corpus) {
  *
  * The tokens that did NOT land are returned, not discarded. A result that matched 2 of 5 of the
  * reader's words has to be able to say so.
+ *
+ * `FULL_TERM` is the weight multiplier for a multi-word field value whose every word the query
+ * carried. A term the reader only half-matched is weaker evidence: `سجل الجهاز` is **device** log, and
+ * a reader asking for an activity log never said device, while `سجل النشاط` is covered in full. The
+ * constant is a judgement, so the plateau around it is measured rather than asserted — see
+ * `evaluation/M554-RESOLUTION-RULES.md` and the sensitivity test in `test/purpose.mjs`.
  */
+const FULL_TERM = 1.5;
+
+/** Does the query cover every word of this field's value? Single-word values are excluded: they are
+ * trivially covered, and rewarding them would just rescale every score. */
+function fullyCovered(field, queryTokens) {
+  return field.tokens.length >= 2 && field.tokens.every((t) => queryTokens.has(t));
+}
+
 function keywordMatch(entry, tokens, minCoverage = tokens.length) {
   if (!tokens.length) return { ok: true, score: 0, matches: [], unmatched: [] };
+  const queryTokens = new Set(tokens);
   const matches = [];
   const unmatched = [];
   let score = 0;
@@ -163,8 +178,9 @@ function keywordMatch(entry, tokens, minCoverage = tokens.length) {
       for (const f of entry.fields) {
         if (!attempt.test(f, attempt.token)) continue;
         // A folded match is scored like a prefix, so a reader who typed the name exactly always wins.
-        const w = (WEIGHTS[f.field] ?? 1) * (attempt.kind === "exact" ? 2 : 1);
-        if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, lang: f.lang, value: f.value, kind: attempt.kind, weight: w };
+        const covered = fullyCovered(f, queryTokens);
+        const w = (WEIGHTS[f.field] ?? 1) * (attempt.kind === "exact" ? 2 : 1) * (covered ? FULL_TERM : 1);
+        if (!best || w > best.weight) best = { reason: "keyword", token, field: f.field, ns: f.ns, lang: f.lang, value: f.value, kind: attempt.kind, fullTerm: covered, weight: w };
       }
       if (best) break;
     }

@@ -281,3 +281,31 @@ test("a broken Arabic plural is still not folded — it is listed, or it does no
   // inventing one would invent words. It matches only because a vocabulary lists both forms.
   assert.deepEqual(singularCandidates("مواعيد"), [], "no stem is proposed for a broken plural");
 });
+
+test("a term the query covers in full outranks one it covers in part", () => {
+  // M5.54 rule 2. The case: "recent activity log for audit" in Arabic. `component:timeline` carries
+  // `سجل النشاط` (activity log), every word of which the reader typed. `iot:DeviceActivity` carries
+  // `سجل الجهاز` — device log — and the reader never said device, yet it led the results because it
+  // picked up one extra prefix match. The rule is about the pair, not about the entity, so it cannot
+  // be aimed at a kind, a package or a domain.
+  const res = search(corpus, { q: "سجل النشاط الأخير للتدقيق", limit: 20, mode: "purpose" });
+  assert.equal(res.results[0]?.key, "component:timeline", "the generic catalogue entry must lead a generic query");
+  const device = find(res, "iot:DeviceActivity");
+  assert.ok(device, "the device entry is still a result — this demotes, it does not hide");
+  assert.ok(res.results[0].score > device.score, "and it must be demoted on score, not on a tiebreak");
+  const full = res.results[0].matches.filter((m) => m.fullTerm);
+  assert.equal(full.length, 2, "both of Timeline's matches are on a term the query covered in full");
+  assert.equal(device.matches.filter((m) => m.fullTerm).length, 0, "none of the device entry's are");
+});
+
+test("the full-term bonus is not applied to a single-word term", () => {
+  // A one-word value is trivially covered, so rewarding it would just rescale every score and change
+  // no ordering. Asserted because it is the difference between a rule and an arbitrary multiplier.
+  const res = search(corpus, { q: "timeline", limit: 5, mode: "strict" });
+  const hit = find(res, "component:timeline");
+  assert.ok(hit, "a direct query still finds it");
+  for (const m of hit.matches) {
+    const words = tokenizeMultilingual(m.value);
+    if (words.length < 2) assert.equal(m.fullTerm, false, `"${m.value}" is one word and must take no bonus`);
+  }
+});

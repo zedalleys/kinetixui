@@ -83,3 +83,53 @@ alone. A pass rule that needed them would be a pass rule measuring its own autho
 - Weaken `minCoverage`, the pass rule, or any gate.
 - Touch a Codex-owned file: `components.manifest.json`, `blocks.manifest.json`,
   `docs/business-capabilities.json`, `discovery-index.json`.
+
+## Measured outcome
+
+| arm | answered | partial | empty | wrong | pass rule |
+|---|---|---|---|---|---|
+| M5.53 candidate `e0fe356c` | 42 | 6 | 0 | 0 | PASS |
+| + rule 1, the singular fold | 44 | 4 | 0 | 0 | PASS |
+| + rule 2, the full-term weight | **45** | 3 | 0 | 0 | PASS |
+
+Rule 1 changed the verdict of h3/en and h3/ar and of nothing else. Rule 2 changed s2/ar, and moved
+c3/ar's top result from `block:order-summary` to `component:form`, which is in its `mustInclude` — so
+c3/ar is now short only of `component:input-group` rather than led by an entry outside both lists.
+
+### The constant sits on a plateau, measured
+
+`FULL_TERM` is a judgement, so the question is whether the result depends on its exact value. Rerun:
+
+```
+for m in 1.0 1.1 1.25 1.4 1.5 1.75 2.0 2.5 3.0; do KX_FULL_TERM=$m node scripts/create-discovery/evaluation/evaluate.mjs --mode purpose; done
+```
+
+| multiplier | 1.0 | 1.1 | 1.25 | 1.4 | **1.5** | 1.75 | 2.0 | 2.5 | 3.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| answered | 44 | 44 | 45 | 45 | **45** | 45 | 45 | 45 | 45 |
+
+One step, between 1.1 and 1.25, and then flat to 3.0. 1.5 is in the middle of that plateau rather than
+on its edge, so the result is not an artifact of the number. The `KX_FULL_TERM` override was a
+measurement scaffold and is **not** in the shipped engine: the constant is plain, because a tuning knob
+in the engine is a tuning knob a later reader will turn. To reproduce the table, make it
+`Number(process.env.KX_FULL_TERM ?? 1.5)` in a disposable tree.
+
+## The three that remain, and why
+
+`h4/en`, `h4/ar` and `c3/ar` are **criteria defects**, recorded against `queries.json` and not fixed:
+
+- **h4 pins `component:field`** for "patient intake form". Field is a label, a hint and an error tied
+  together — infrastructure that a product description never names. It matches `form` through its own
+  term `form field`, one of three tokens, and needs two. The only route to a pass is writing `intake`
+  or `patient` into Field's synonyms, which is rule 4.
+- **c3/ar pins `component:input-group`** for "checkout payment form". It matches `دفع` (payment) and
+  needs two of four. `إتمام الشراء` (checkout) is a flow, not a thing Input Group is for, and adding it
+  would be writing at the query.
+
+Both pins were written from the catalogue before the vocabulary existed, which is exactly when a pin
+can be wrong in this direction. `queries.json`'s own note anticipates this: *"a wrong pin is recorded
+as a criteria defect and this file is NOT edited to match the outcome."*
+
+A pass rule of "≥40 answered" is met at 45 with these three outstanding, so nothing here depends on
+resolving them. **Recommendation for the owner:** leave them. They are the part of the instrument that
+proves it is not scoring itself.
