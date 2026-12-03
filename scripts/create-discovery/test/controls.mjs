@@ -367,7 +367,30 @@ const ARMS = [
     id: "C23-canonical-description-measurement-faked",
     gate: "unit",
     why: "The compatibility reader told to treat a composition description as a term list, which would make the canonical arm look like it carries recall it does not.",
-    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", "      const terms = v?.terms ?? r.terms ?? r.synonyms ?? [];", "      const terms = v?.terms ?? r.terms ?? r.synonyms ?? String(purpose ?? \"\").split(/\\s+/);"),
+    // Re-pointed in M5.55. The reader was refactored to understand the field-major shape the metadata
+    // request asks for, which moved the line this arm mutated. The runner reported a HOLE rather than
+    // a silent pass -- `mutate` throws when its anchor is absent -- so a no-op arm cannot read green.
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", "      const terms = Array.isArray(termsRaw) ? termsRaw.filter((t) => typeof t === \"string\") : [];", "      const terms = Array.isArray(termsRaw) ? termsRaw.filter((t) => typeof t === \"string\") : String(purposeRaw ?? \"\").split(/\\s+/).filter(Boolean);"),
+  },
+
+  /* ------------------------------------------- M5.55: the three defects in the acceptance runner */
+  {
+    id: "C25-baseline-identity-from-the-filename",
+    gate: "unit",
+    why: "Baseline identity resolved from the candidate's FILENAME again. This is the defect that made four separately broken arms produce one identical failure set, with A1 reporting 'all 0 records present' and PASSING.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", '  const baselined = Object.entries(base.records).filter(([, r]) => r.file === baselineFile);', '  const baselined = Object.entries(base.records).filter(([, r]) => r.file.endsWith(canonicalPath.split("/").pop()));'),
+  },
+  {
+    id: "C26-vacuous-match-passes",
+    gate: "unit",
+    why: "The guard that fails a run whose baseline covers no record of the file under test is removed, so every per-record check passes over an empty set.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", '    add("A0", false, `no baselined records for ${baselineFile}', '    add("A0", true, `no baselined records for ${baselineFile}'),
+  },
+  {
+    id: "C27-field-major-shape-unreadable",
+    gate: "unit",
+    why: "The reader stops understanding the field-major shape the metadata request asks for, so a conforming delivery reads as carrying no text at all.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", '        (r.purpose && typeof r.purpose === "object" ? r.purpose[lang] : lang === "en" ? r.purpose : undefined) ??', '        (undefined) ??'),
   },
 
   /* ---------------------------------------------------------- M5.54: the repairs in the browser */

@@ -1,0 +1,1553 @@
+{
+ "records": {
+  "component:accordion": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:address-fields": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "facets",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "4df2e3b4a4b95e0792e776c19a2f8316b7810b164be08335d328fc8849b24033"
+  },
+  "component:alert": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:alert-dialog": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:amount-display": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "b3793e52683b8a1e9131bb12544900613c04ec674071f0b01c36de2e9c4b8f54"
+  },
+  "component:app-bar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "55b3bfff619db86529313110a25a11b0af36880688ee578c4dcf3b93a0c80b56"
+  },
+  "component:aspect-ratio": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:audio-player": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "cfe451792ccf6ae685eab9533565dc92e846dd247fe26643d72f8f89e573da99"
+  },
+  "component:avatar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "6e9f8bb2d5711622b66b0a8c3a9bc8eaea7c4c12f42ebb52153096f01caf1762"
+  },
+  "component:avatar-group": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "registry",
+    "since",
+    "status"
+   ],
+   "sha256": "effe0cb774da4c0485876635936620b2273a28135051546f018ee3bdc8736f26"
+  },
+  "component:badge": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:banner": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "dba177a74522030826105f8cd41cf946d595915c4d0b8dd566e199dbc0661b4f"
+  },
+  "component:breadcrumb": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:button": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7d2dcb3ae093ecea6598ff117d5f4cc8136d78b970e4b040ac1c514a2373bf88"
+  },
+  "component:button-group": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "0e401523adb8c7354cbf27936c852a967bc11dbe473b366138ffd80b30ed1172"
+  },
+  "component:calendar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "27a1a1944238110453fc30b972cc82a57175af88228717b19f8674dc7501fe95"
+  },
+  "component:card": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:carousel": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "a34560256b7a65264780d3f9ab636e05c81caab54b4b808522c7b9b8cba87e0b"
+  },
+  "component:chart": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2ca11d8a93b2de6a5e0cbaef1155b5193638ad04309590de0a9f8ef57de8e0aa"
+  },
+  "component:checkbox": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:circular-progress": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:code-block": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "6e9f8bb2d5711622b66b0a8c3a9bc8eaea7c4c12f42ebb52153096f01caf1762"
+  },
+  "component:collapsible": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:color-picker": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "dbd9422aa393d02b94c06f6d9380cb5c2cf0f34f3723f45177798be98c95a967"
+  },
+  "component:combobox": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "composition",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "registry",
+    "since",
+    "status"
+   ],
+   "sha256": "4a383ba3b7102768fade00e958a43c3c3ba4cde31bd3df286cb0294d97da8ed5"
+  },
+  "component:command": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7d2dcb3ae093ecea6598ff117d5f4cc8136d78b970e4b040ac1c514a2373bf88"
+  },
+  "component:comparison-slider": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "5e8f6401402526c02d07d5f08150df2ea5850f90771172122ef04b8d3b71deec"
+  },
+  "component:context-menu": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:country-select": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba36946b583bce87e71d650e2a68cf47bbc3ce833ff3a955cfc6ee6fa25ec13b"
+  },
+  "component:data-grid": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2df3a5d9fa593722abf92ef0a920f24ea66b69c5eb9930d9d6a1a0d3554b51ea"
+  },
+  "component:data-table": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2ca11d8a93b2de6a5e0cbaef1155b5193638ad04309590de0a9f8ef57de8e0aa"
+  },
+  "component:date-picker": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "27a1a1944238110453fc30b972cc82a57175af88228717b19f8674dc7501fe95"
+  },
+  "component:date-range-input": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "d8f168e7adeb0937657efe8e9b8166149852bb6a2bd006149d9b9083814cf192"
+  },
+  "component:description-list": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7a6ae69e03a4715f2f8469c9f084b544308d437b7291e4419326cec75f817f1f"
+  },
+  "component:dialog": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:diff-viewer": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2df3a5d9fa593722abf92ef0a920f24ea66b69c5eb9930d9d6a1a0d3554b51ea"
+  },
+  "component:direction-provider": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "facets",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "0aa45dc223eb12ae685fc96e606271c521c3c3d0cbc16e49c768d323cfd4cce5"
+  },
+  "component:drawer": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:dropdown-menu": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:empty": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "c3812704f852db3fc4735116e72ff2742ac92292e9b0aab6b203b5364eb12756"
+  },
+  "component:fab": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7d2dcb3ae093ecea6598ff117d5f4cc8136d78b970e4b040ac1c514a2373bf88"
+  },
+  "component:field": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:file-upload": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "27a1a1944238110453fc30b972cc82a57175af88228717b19f8674dc7501fe95"
+  },
+  "component:footer": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:form": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "facets",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "3875c2406f4b5598477dd1f0e245454278feb3fefeb9c02dcbbb247b3122582e"
+  },
+  "component:guest-picker": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "a4501eb2b93c01d5be8318fc7872a6d02ca2bd9863c156123d3a6b32afd5320a"
+  },
+  "component:hover-card": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:image": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "a34560256b7a65264780d3f9ab636e05c81caab54b4b808522c7b9b8cba87e0b"
+  },
+  "component:inform": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:input": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:input-group": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:input-otp": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "7c030417a1da4d0a4bd05e6e3826bde482024993921556cfc9012c41bcba0766"
+  },
+  "component:json-viewer": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2df3a5d9fa593722abf92ef0a920f24ea66b69c5eb9930d9d6a1a0d3554b51ea"
+  },
+  "component:kanban-board": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7cd8cc621cb4817e1236aa3433ba02f4aebd8d7fbbdb5907221c4a72a6bb3bdb"
+  },
+  "component:kbd": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "8ffa82ac12d8fb1846fe0d8aa3c15729ee4ee50ffa65f5774213be32e702c2d7"
+  },
+  "component:label": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:list": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "6e9f8bb2d5711622b66b0a8c3a9bc8eaea7c4c12f42ebb52153096f01caf1762"
+  },
+  "component:markdown-editor": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "dbd9422aa393d02b94c06f6d9380cb5c2cf0f34f3723f45177798be98c95a967"
+  },
+  "component:marquee": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "5e8f6401402526c02d07d5f08150df2ea5850f90771172122ef04b8d3b71deec"
+  },
+  "component:menubar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:message-bubble": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "443d67ee6c02aea035fcb8e341fb2755b8d7eeaf2b675780b4d606e9d8279d86"
+  },
+  "component:metric": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "6e9f8bb2d5711622b66b0a8c3a9bc8eaea7c4c12f42ebb52153096f01caf1762"
+  },
+  "component:modal": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:multi-select": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "5b82d789347b3bd7f4d7bc70094b8ae6f4852ad6cdc77e672153be17fe1d46c5"
+  },
+  "component:native-select": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "72b7748411021955bc4acaf0b18ad7177a58424867a7c56df07e2ef19557658b"
+  },
+  "component:navigation-bar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:navigation-menu": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "d053acf011c3b6bacaf0d724f08b8242d5033de83ce8e703fcab7103c6681736"
+  },
+  "component:notification-center": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "e4cd29eac06644376d817369e1ab01b432b19bf9e16efad0b2d0caa17bec1c8c"
+  },
+  "component:number-input": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:page-header": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "faee39d37f50e279534469c0fcb3e9ebe5427e0d9d945e1d41e24e579fae3d61"
+  },
+  "component:pagination": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:pass-card": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "4a23b48700f677163aeefe62f619967d4a95968df651ab862c31413934353293"
+  },
+  "component:password-input": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:phone-input": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "3a974ec3dd12beeca4fd94eaebcf8719be7b87a4e536c11a10ed25f79d366261"
+  },
+  "component:popover": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:price-breakdown": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "c7220d54f6a0bcf4cf1012cc71145e0f28fc46dad4e866adf64365aab8cf1866"
+  },
+  "component:progress": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:quote": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "a34560256b7a65264780d3f9ab636e05c81caab54b4b808522c7b9b8cba87e0b"
+  },
+  "component:radio-group": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:rating": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:reference-code": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "a5d5bcc1bd41df565d718c91997efc69eb1d2f58991ddf8187a40bd0d387e401"
+  },
+  "component:resizable": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "349bbb95369b592d61ef66cb98772da2e65034585bc00b8fcaf7511bfce613be"
+  },
+  "component:result-state": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "0299c7a87f2c2e0d096817811c772f7f2485fb27f149647f66be39bd2c1c5d49"
+  },
+  "component:scroll-area": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "afdfaafc3b900584dfa596b15b0ad3011e62ae87b41f195dd4d1a6cb4b56a7d1"
+  },
+  "component:segmented-control": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "093d8681f8aa05fbb912181653266b8cd92d153ad73e55d253b7b7db6c390ece"
+  },
+  "component:select": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:separator": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "827889991dfdbf63d39b61c2f1921a5d3217af7432c632d372510a0daeee92dc"
+  },
+  "component:sheet": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:sidebar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:skeleton": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:slider": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:sonner": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "a0a453c09bd039c4e1f2c47142c9c9b92547d7b114b630d04e9062b4acacaefe"
+  },
+  "component:spinner": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "05f73d8751943e2280c5ba15c00e031d078c15848da0c0832f7892598a09e725"
+  },
+  "component:stepper": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:switch": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:tab-bar": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:table": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "f8d6dfb31ee60a08a02c38c08436ef451fdcefddc035692de0963db7bd142cc0"
+  },
+  "component:table-of-contents": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:tabs": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ba0d9220d558cc66a82ebbef3ac37ffbc08c94962ee68b6cb37f2d57de2dd14b"
+  },
+  "component:tag": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "6e9f8bb2d5711622b66b0a8c3a9bc8eaea7c4c12f42ebb52153096f01caf1762"
+  },
+  "component:textarea": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "676302c87f29de5de9456ba367a89982a1a1888fc14bcfdc8ab6592ad287fabd"
+  },
+  "component:time-slot-picker": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "lifecycleReason",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "65ded91a2de8ba3fbafc160e4d21305a47bf80e62de7ac047d7cf485f3672242"
+  },
+  "component:timeline": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7a6ae69e03a4715f2f8469c9f084b544308d437b7291e4419326cec75f817f1f"
+  },
+  "component:toggle": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7d2dcb3ae093ecea6598ff117d5f4cc8136d78b970e4b040ac1c514a2373bf88"
+  },
+  "component:toggle-group": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "7d2dcb3ae093ecea6598ff117d5f4cc8136d78b970e4b040ac1c514a2373bf88"
+  },
+  "component:tooltip": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "ce28db5759ba29841dea75e512dad8c48ee06528fc30facb5720e57042b2f19a"
+  },
+  "component:tour": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platformNote",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "aee5156166d5bf06da935f62d56997b90a5503744f689196d3bcf3d043a561a7"
+  },
+  "component:tree-view": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "sourceNames",
+    "status"
+   ],
+   "sha256": "c578f33b9d8ea02f031ffc36065fb1e001eb7755775423b2dff9a6c43769c36f"
+  },
+  "component:virtual-list": {
+   "file": "components.manifest.json",
+   "fields": [
+    "category",
+    "kind",
+    "platformGuidance",
+    "platforms",
+    "since",
+    "status"
+   ],
+   "sha256": "2f67d0ef84e109124a2c287bec9e847521f77a6aa0b9530ce7cd1b4480a54dc0"
+  },
+  "block:sign-in": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "361297bec964c28d3ad3467501d818abeff0fa9eb08b3d6a5f92e7786260c12e"
+  },
+  "block:stat-cards": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "contentClassName",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "842fa8587a3013e88a86f270769c971642ea1c9dcee45d8b6a703018a77a8c77"
+  },
+  "block:pricing-tier": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "54b7c5cf97839fa2607a33a5b19bfadd75b9459dc6212a0facd6a363e73fb365"
+  },
+  "block:cta-banner": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "contentClassName",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "03860b4dcb09d0436d89a6674c5d3613b72104cdaa1fffb28ed6c434f89e019c"
+  },
+  "block:table-toolbar": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "contentClassName",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "f2fe5a54619d72630a2af7255ef53a44d8e8d1f8a0a693e9b0e48aaf8ff1d029"
+  },
+  "block:settings-list": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "9c4afb8836c14135ce481efa002a080ad51ac949ea5b5dec9cf86d24ea971fc9"
+  },
+  "block:team-members": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "237b5791ac96714c28727298b0ad8b0193be8e365c35d22b31b71b27ac627e43"
+  },
+  "block:comment-box": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "a0b133420ff1d5aa7d171decb30f0aa6927757f27ae9a122ac5aeeb6f14ac593"
+  },
+  "block:empty-state": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "contentClassName",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "6c8f0e2dc957c4c2fce10e6eb0141e4ab18ca45ccfaa5d48635e8d41fed8a4ee"
+  },
+  "block:alert-stack": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "contentClassName",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "d469e8cfd719d3dc0511f333ecd64ce9b6d6d0321992cd19858bc64d02e69a25"
+  },
+  "block:testimonial": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "6180f9c4424c0ea13fed87b24c729b0e688613b1c6e79e67efc2ad276c1dc426"
+  },
+  "block:create-account": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "539d7a1a8174fcfe4c5012424edbce9d067ba39fb1d6eab9456254cdc21d163b"
+  },
+  "block:profile-form": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "ac7b3f50d7e69b047de8a28887fd9ee9d692b8d0109c12239a1a669989c7a04c"
+  },
+  "block:account-security": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "429a2d2bae03b585a8cdb471829481336341e7de3b6f033ad6ca4340d15a3682"
+  },
+  "block:onboarding-checklist": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "d55a42830dc218bc7b852e56036630c4bad641afd3f9f74931b1a9b454cc42d9"
+  },
+  "block:editor-toolbar": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "e82baf9e5f38fd992a1afa931933578771d8f3210232f164e17084a63ebdf3e0"
+  },
+  "block:filter-panel": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "089d1a4c7d58ca1f655fb3528d7ce0d3008fbdaa212e7763b0e3e94c4ed6ccea"
+  },
+  "block:dashboard-tabs": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "81b50e34582fb3e0db03c75820d407663bd1409455b872db3bceb9080f36662e"
+  },
+  "block:loading-state": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "407ca446ac00d729b1e7e25514ef5778644a29f4f36d4c89902c59f90e976005"
+  },
+  "block:order-summary": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "cf49b60a4010d037220b6f33d2830e9d59b4373aa08ff885b4ba3f4772e8aff3"
+  },
+  "block:boarding-pass": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "befd1eed8589ca9303d1a3e123d1388eccd25bed10eaccc905a57c1c32a9dc9b"
+  },
+  "block:receipt": {
+   "file": "blocks.manifest.json",
+   "fields": [
+    "category",
+    "description",
+    "sources",
+    "status",
+    "title"
+   ],
+   "sha256": "88c80bdb2756ce446a7f6d17d8a394e2a4188452c6fd326ce27cb640bf499bd8"
+  }
+ },
+ "files": {
+  "components.manifest.json": {
+   "recordCount": 109,
+   "bagSha256": "f9170b9c8d18b9ea43df670ed2bded7c39383ae547ebffbd3d72314ba4275b52",
+   "topLevelKeys": [
+    "$schema",
+    "$description",
+    "categoryDefinitions",
+    "platformDefinitions",
+    "components"
+   ]
+  },
+  "blocks.manifest.json": {
+   "recordCount": 22,
+   "bagSha256": "b91a57a42e003bc579702fa6835ec978b9df635202ad07b41c0c5136b01cb66b",
+   "topLevelKeys": [
+    "$schema",
+    "$description",
+    "$blockCatalogue",
+    "$categories",
+    "categories",
+    "blocks"
+   ]
+  }
+ }
+}

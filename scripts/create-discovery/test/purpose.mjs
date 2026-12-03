@@ -13,7 +13,7 @@ import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search, capabilityState } from "../engine.mjs";
 import { contentTokens, foldArabic, purposeCoverage, singularCandidates, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
 import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
-import { adaptCanonical } from "../vocabulary/check-canonical-compat.mjs";
+import { acceptance, acceptanceRecall, adaptCanonical } from "../vocabulary/check-canonical-compat.mjs";
 import { runEvaluation } from "../evaluation/evaluate.mjs";
 import { readFileSync } from "node:fs";
 
@@ -366,4 +366,70 @@ test("a term list is read from a terms field — it is never derived from prose"
   // And the positive half: a file that really does carry terms is read as carrying them.
   const vocab = adaptCanonical(new URL("../vocabulary/business-purpose.json", import.meta.url).pathname);
   assert.ok(vocab.entries["component:alert"].en.terms.length > 0, "a real terms field is still read");
+});
+
+/* ------------------------------------------------------------ M5.55: the additive-only acceptance */
+
+// The baseline is committed as a FIXTURE. Pointing a gate at a path under /mnt/project-files would
+// make it depend on a network mount that is last-write-wins and absent in CI — a gate that cannot run
+// is not a gate.
+const BASELINE = new URL("fixtures/canonical-baseline.json", import.meta.url).pathname;
+const ROOT_URL = (p) => new URL(`../../../${p}`, import.meta.url).pathname;
+const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]));
+
+test("the acceptance checks pass on the canonical files exactly as they stand", () => {
+  // The additive-only checks are tripwires on a DELIVERY. They must be silent on an unchanged file,
+  // or every real failure arrives next to a false one. A2 is the delicate one: the baseline hashed
+  // each record in the FILE's own key order, and an earlier draft rebuilt it in SORTED order, which
+  // produced a different string for byte-identical data and failed all 22 blocks.
+  for (const f of ["blocks.manifest.json", "components.manifest.json"]) {
+    const rows = byId(acceptance({ canonicalPath: ROOT_URL(f), baselinePath: BASELINE }));
+    for (const id of ["A0", "A1", "A2", "A3", "A4", "A5"]) {
+      assert.equal(rows[id]?.ok, true, `${f}: ${id} must pass unchanged — ${rows[id]?.detail}`);
+    }
+  }
+});
+
+test("a baseline with no records for the file under test FAILS instead of passing vacuously", () => {
+  // CLOSES THE DEFECT THAT MADE FOUR BROKEN ARMS LOOK IDENTICAL. Identity used to come from the
+  // candidate's FILENAME, so a candidate saved under any other name matched nothing: A1 reported
+  // "all 0 records present" and PASSED, and A2 and A3 passed over an empty set. A vacuously green
+  // additive-only check is worse than none, because it reads exactly like a real one.
+  const rows = byId(acceptance({ canonicalPath: ROOT_URL("blocks.manifest.json"), baselinePath: BASELINE, asFile: "no-such-file.json" }));
+  assert.equal(rows.A0?.ok, false, "A0 must fail when the baseline covers no record of this file");
+  assert.equal(rows.A1, undefined, "and no per-record check may report at all, in either direction");
+});
+
+test("the reader understands the field-major shape the metadata request asks for", () => {
+  // The request specifies `purpose: {en, ar}` and `terms: {en: [], ar: []}`. The reader understood
+  // only the language-major `{en: {purpose}}`, so the request asked for a shape its own checker could
+  // not read — and a field-major purpose reached `.trim()` as an OBJECT and crashed the run.
+  const { entries } = adaptCanonical(ROOT_URL("scripts/create-discovery/test/fixtures/field-major.json"));
+  const v = entries["block:sign-in"];
+  assert.equal(v.en.purpose, "let a returning user sign in", "English purpose read from purpose.en");
+  assert.equal(v.ar.purpose, "تمكين مستخدم عائد من تسجيل الدخول", "Arabic purpose read from purpose.ar");
+  assert.deepEqual(v.en.terms, ["login", "sign in"], "English terms read from terms.en");
+  assert.deepEqual(v.ar.terms, ["تسجيل الدخول"], "Arabic terms read from terms.ar");
+});
+
+test("a value of the wrong type is reported as unreadable — never thrown, never silently empty", () => {
+  // A crash is not a measurement, it is the absence of one. A gate that dies on malformed input
+  // reports nothing about the input it did read.
+  const { entries } = adaptCanonical(ROOT_URL("scripts/create-discovery/test/fixtures/field-major.json"));
+  const bad = entries["block:malformed"];
+  assert.equal(bad.en.purpose, "", "a non-string purpose contributes no text");
+  assert.deepEqual(bad.en.terms, [], "a non-array terms contributes none");
+  assert.ok(bad.en.unreadable.some((m) => m.includes("purpose")), `the purpose is REPORTED unreadable, not swallowed — got ${JSON.stringify(bad.en.unreadable)}`);
+  assert.ok(bad.en.unreadable.some((m) => m.includes("terms")), "and the terms too");
+});
+
+test("A6 excludes the frozen rows this delivery cannot reach, and names them", () => {
+  // A6 was per file while it measures the WHOLE delivery, and its threshold asked for >= 40 of 48,
+  // which is unreachable by construction: eight rows expect `iot:` module exports that neither
+  // canonical manifest carries. The number was assumed, not measured.
+  const r = acceptanceRecall([ROOT_URL("components.manifest.json"), ROOT_URL("blocks.manifest.json")]);
+  assert.match(r.detail, /of 40 in-scope rows/, `exactly 40 of the 48 rows are in scope — ${r.detail}`);
+  assert.match(r.detail, /8 rows out of scope \(a1,a2,a3,a4/, "and the excluded ids are named, not silently dropped");
+  assert.match(r.detail, /iot: entities/, "with the namespace that caused the exclusion");
+  assert.equal(r.ok, false, "today's canonical files carry no purpose metadata, so A6 must be RED");
 });
