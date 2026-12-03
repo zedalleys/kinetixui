@@ -34,14 +34,20 @@ if (!outDir || !paths.length) {
 }
 mkdirSync(outDir, { recursive: true });
 
-const git = (command) => execSync(command, { cwd: path.resolve(import.meta.dirname, "../..") }).toString().trim();
+const git = (command) =>
+  execSync(command, { cwd: path.resolve(import.meta.dirname, "../..") })
+    .toString()
+    .trim();
 
-const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH });
+const browser = await chromium.launch({
+  executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH,
+});
 const results = {
   meta: {
     head: git("git rev-parse HEAD"),
     tree: git("git rev-parse HEAD^{tree}"),
-    dirtyTrackedPaths: git("git status --porcelain").split("\n").filter(Boolean).length,
+    dirtyTrackedPaths: git("git status --porcelain").split("\n").filter(Boolean)
+      .length,
     // Recorded because nothing else in this repository's evidence trail records it, and a local build
     // is NOT the pinned one: hosted CI installs the pin, this container ships whatever it ships.
     browser: browser.version(),
@@ -55,11 +61,16 @@ const results = {
 };
 const record = (name, pass, detail) => {
   results.cases.push({ name, pass, detail });
-  console.log(`${pass ? "PASS" : "FAIL"}  ${name}  ${JSON.stringify(detail).slice(0, 220)}`);
+  console.log(
+    `${pass ? "PASS" : "FAIL"}  ${name}  ${JSON.stringify(detail).slice(0, 220)}`,
+  );
 };
 
 const open = async (page, route) => {
-  await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 180000 });
+  await page.goto(`${BASE}${route}`, {
+    waitUntil: "domcontentloaded",
+    timeout: 180000,
+  });
   await page.locator("h1").first().waitFor({ timeout: 180000 });
   // Hydration and the web fonts, both of which move what a probe reads.
   //
@@ -79,18 +90,37 @@ async function axeOn(page, route, theme) {
     // @ts-expect-error injected
     const run = await window.axe.run(document, {
       resultTypes: ["violations"],
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+      runOnly: {
+        type: "tag",
+        values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+      },
     });
     // @ts-expect-error injected
-    return { version: window.axe.version, violations: run.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, target: v.nodes[0]?.target?.[0] })) };
+    return {
+      version: window.axe.version,
+      violations: run.violations.map((v) => ({
+        id: v.id,
+        impact: v.impact,
+        nodes: v.nodes.length,
+        target: v.nodes[0]?.target?.[0],
+      })),
+    };
   });
   results.meta.axeVersion = report.version;
-  record(`axe ${theme} — ${route}`, report.violations.length === 0, report.violations);
+  record(
+    `axe ${theme} — ${route}`,
+    report.violations.length === 0,
+    report.violations,
+  );
 }
 
 for (const route of paths) {
-  const slug = route.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "root";
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1 });
+  const slug =
+    route.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "root";
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1100 },
+    deviceScaleFactor: 1,
+  });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message.slice(0, 200)));
@@ -99,20 +129,31 @@ for (const route of paths) {
 
   // ── one h1, headings in order ─────────────────────────────────────────
   const headings = await page.evaluate(() =>
-    [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((node) => Number(node.tagName[1])),
+    [...document.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((node) =>
+      Number(node.tagName[1]),
+    ),
   );
-  record(`${route} — exactly one h1`, headings.filter((level) => level === 1).length === 1, {
-    h1: headings.filter((level) => level === 1).length,
-    headings: headings.length,
-  });
+  record(
+    `${route} — exactly one h1`,
+    headings.filter((level) => level === 1).length === 1,
+    {
+      h1: headings.filter((level) => level === 1).length,
+      headings: headings.length,
+    },
+  );
   let skipped = null;
   for (let i = 1; i < headings.length; i += 1) {
-    if (headings[i] - headings[i - 1] > 1) skipped = `h${headings[i - 1]} → h${headings[i]} at index ${i}`;
+    if (headings[i] - headings[i - 1] > 1)
+      skipped = `h${headings[i - 1]} → h${headings[i]} at index ${i}`;
   }
-  record(`${route} — no heading level is skipped`, skipped === null && headings.length > 1, {
-    skipped,
-    count: headings.length,
-  });
+  record(
+    `${route} — no heading level is skipped`,
+    skipped === null && headings.length > 1,
+    {
+      skipped,
+      count: headings.length,
+    },
+  );
 
   // ── reflow and 200% text ──────────────────────────────────────────────
   for (const width of [320, 390, 768, 1440]) {
@@ -122,23 +163,41 @@ for (const route of paths) {
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
     }));
-    record(`${route} — no horizontal page scroll at ${width}px`, overflow.scrollWidth <= overflow.clientWidth + 1, overflow);
-    await page.screenshot({ path: `${outDir}/${slug}-${width}px.png`, fullPage: width <= 390 });
+    record(
+      `${route} — no horizontal page scroll at ${width}px`,
+      overflow.scrollWidth <= overflow.clientWidth + 1,
+      overflow,
+    );
+    await page.screenshot({
+      path: `${outDir}/${slug}-${width}px.png`,
+      fullPage: width <= 390,
+    });
   }
 
   // 200% text, via the browser's own font-size setting
   await page.setViewportSize({ width: 1280, height: 1000 });
   const cdp = await context.newCDPSession(page);
   await cdp.send("Page.enable");
-  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+  await cdp.send("Page.setFontSizes", {
+    fontSizes: { standard: 32, fixed: 26 },
+  });
   await open(page, route);
   const scaled = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
   }));
-  record(`${route} — no horizontal page scroll at 200% text`, scaled.scrollWidth <= scaled.clientWidth + 1, scaled);
-  await page.screenshot({ path: `${outDir}/${slug}-200text.png`, fullPage: false });
-  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 16, fixed: 13 } });
+  record(
+    `${route} — no horizontal page scroll at 200% text`,
+    scaled.scrollWidth <= scaled.clientWidth + 1,
+    scaled,
+  );
+  await page.screenshot({
+    path: `${outDir}/${slug}-200text.png`,
+    fullPage: false,
+  });
+  await cdp.send("Page.setFontSizes", {
+    fontSizes: { standard: 16, fixed: 13 },
+  });
 
   // ── focus indicator on every interactive control ──────────────────────
   await page.setViewportSize({ width: 1440, height: 1100 });
@@ -151,47 +210,160 @@ for (const route of paths) {
   // anything. Chromium's own sequential navigation is the only authority on what is a tab stop, and
   // it also makes `:focus-visible` resolve the way a keyboard user resolves it — a programmatic
   // `.focus()` only matches it by a sticky heuristic inherited from the previously focused element.
-  const walk = { stops: 0, without: [], wrapped: false, devOverlayStops: 0, negativeControl: NEGATIVE_CONTROL };
+  const walk = {
+    stops: 0,
+    without: [],
+    unchanged: [],
+    unmeasured: [],
+    focused: [],
+    wrapped: false,
+    devOverlayStops: 0,
+    negativeControl: NEGATIVE_CONTROL,
+  };
   if (NEGATIVE_CONTROL) {
     // Opt-in only, and never committed as the default: it strips every focus indicator so a run can
     // demonstrate that this probe detects a page that paints none. A gate nobody has seen fail is
     // not evidence. `FIXTURE_NEGATIVE_CONTROL=1 node scripts/fixtures/verify-fixture-pages.mjs ...`
     await page.addStyleTag({
-      content: "*:focus, *:focus-visible { outline: none !important; box-shadow: none !important; border-width: 0 !important; }",
+      content:
+        "*:focus, *:focus-visible { outline: none !important; box-shadow: none !important; border-width: 0 !important; }",
     });
   }
-  await page.evaluate(() => { document.body.setAttribute("tabindex", "-1"); document.body.focus(); });
+  await page.evaluate(() => {
+    document.body.setAttribute("tabindex", "-1");
+    document.body.focus();
+  });
   let lastKey = null;
   for (let i = 0; i < 400; i += 1) {
     await page.keyboard.press("Tab");
-    const stop = await page.evaluate(() => {
+    // A focus ring is a TRANSITIONED property on several of this library's controls, so the style
+    // has to settle before it is read. Reading immediately after the key press catches the ring at
+    // an early interpolation point — a transparent layer — and reports a control that paints
+    // nothing. That is how this probe first "found" a SegmentedControl with no focus indicator; a
+    // pixel diff of the same control with 400ms of settle showed 426 changed pixels, so the finding
+    // was the instrument's. 250ms is longer than any transition duration in the token set.
+    await page.waitForTimeout(250);
+    const stop = await page.evaluate((index) => {
       const el = document.activeElement;
-      if (!el || el === document.body || el === document.documentElement) return null;
+      if (!el || el === document.body || el === document.documentElement)
+        return null;
       const style = getComputedStyle(el);
+      // Marked so the same element can be read again with focus moved away. The signature is what
+      // the second pass compares: an indicator has to APPEAR on focus to be one.
+      const signature = [
+        style.outlineStyle,
+        style.outlineWidth,
+        style.outlineColor,
+        style.boxShadow,
+        style.borderTopWidth,
+        style.borderTopColor,
+      ].join(" | ");
+      if (el.tagName !== "NEXTJS-PORTAL")
+        el.setAttribute("data-kx-focus-probe", String(index));
       return {
+        index,
+        signature,
         // `nextjs-portal` is Next's development error/indicator overlay, injected into every dev
         // page and present in no build. Named exactly, not pattern-matched, so it cannot grow into
         // an allowlist for the page's own controls.
         devOverlay: el.tagName === "NEXTJS-PORTAL",
-        key: (el.id || "") + "|" + el.tagName + "|" + (el.textContent || "").trim().slice(0, 24),
-        name: (el.id || el.tagName) + ":" + (el.textContent || "").trim().slice(0, 18),
-        outline: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0,
-        shadow: style.boxShadow !== "none",
+        key:
+          (el.id || "") +
+          "|" +
+          el.tagName +
+          "|" +
+          (el.textContent || "").trim().slice(0, 24),
+        name:
+          (el.id || el.tagName) +
+          ":" +
+          (el.textContent || "").trim().slice(0, 18),
+        outline:
+          style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0,
+        // A box-shadow string is NOT evidence of a painted indicator. Tailwind's ring utilities
+        // emit a placeholder layer — `rgba(0, 0, 0, 0) 0px 0px 0px 0px` — on every element that
+        // could carry a ring, focused or not, so `boxShadow !== "none"` counts a fully transparent
+        // shadow as a visible ring. The negative control is what exposed this: with every indicator
+        // stripped, three stops still reported `shadow: true` on a transparent layer. So require at
+        // least one layer whose colour is not fully transparent.
+        shadow: (() => {
+          if (style.boxShadow === "none" || !style.boxShadow) return false;
+          const colours = style.boxShadow.match(/rgba?\([^)]*\)/g) ?? [];
+          if (!colours.length) return true; // a shadow with no colour function uses currentColor
+          return colours.some((colour) => {
+            const parts = colour
+              .replace(/rgba?\(|\)/g, "")
+              .split(/[\s,/]+/)
+              .filter(Boolean);
+            return parts.length < 4 || parseFloat(parts[3]) > 0;
+          });
+        })(),
         border: parseFloat(style.borderTopWidth) > 0,
       };
-    });
+    }, i);
     // Focus left the document (the browser chrome) — the walk has gone all the way round.
-    if (!stop) { walk.wrapped = true; break; }
-    if (stop.key === lastKey) { walk.wrapped = true; break; }
+    if (!stop) {
+      walk.wrapped = true;
+      break;
+    }
+    if (stop.key === lastKey) {
+      walk.wrapped = true;
+      break;
+    }
     lastKey = stop.key;
-    if (stop.devOverlay) { walk.devOverlayStops += 1; continue; }
+    if (stop.devOverlay) {
+      walk.devOverlayStops += 1;
+      continue;
+    }
     walk.stops += 1;
-    if (!stop.outline && !stop.shadow && !stop.border) walk.without.push(stop.name);
+    walk.focused.push({
+      index: String(stop.index),
+      name: stop.name,
+      signature: stop.signature,
+    });
+    if (!stop.outline && !stop.shadow && !stop.border)
+      walk.without.push(stop.name);
   }
+  // An indicator has to APPEAR on focus. A permanent border is not a focus indicator, and counting
+  // one as an indicator is how the workspace preview `iframe` — which paints nothing at all when a
+  // keyboard user tabs into it — satisfied the first version of this check: it carries a static
+  // `border` the whole time. So every stop's focused signature is now compared against the SAME
+  // element read with focus moved away, and a signature that did not move is a finding.
+  await page.evaluate(() => {
+    document.body.focus();
+  });
+  const unfocused = await page.evaluate(() =>
+    Object.fromEntries(
+      [...document.querySelectorAll("[data-kx-focus-probe]")].map((el) => {
+        const s = getComputedStyle(el);
+        return [
+          el.getAttribute("data-kx-focus-probe"),
+          [
+            s.outlineStyle,
+            s.outlineWidth,
+            s.outlineColor,
+            s.boxShadow,
+            s.borderTopWidth,
+            s.borderTopColor,
+          ].join(" | "),
+        ];
+      }),
+    ),
+  );
+  for (const stop of walk.focused) {
+    // An element that is no longer in the document (a portal that closed) cannot be compared. It is
+    // reported as unmeasured rather than counted as a pass or a failure.
+    if (unfocused[stop.index] === undefined) walk.unmeasured.push(stop.name);
+    else if (unfocused[stop.index] === stop.signature)
+      walk.unchanged.push(stop.name);
+  }
+  delete walk.focused;
   // Zero tab stops is a broken probe, not a pass, and so is a walk that never reached the end.
   record(
     `${route} — every keyboard tab stop paints a focus indicator`,
-    walk.stops > 0 && walk.wrapped && walk.without.length === 0,
+    walk.stops > 0 &&
+      walk.wrapped &&
+      walk.without.length === 0 &&
+      walk.unchanged.length === 0,
     walk,
   );
 
@@ -200,23 +372,34 @@ for (const route of paths) {
     await open(page, route);
     await page.evaluate((value) => {
       document.documentElement.classList.toggle("dark", value === "dark");
-      try { localStorage.setItem("theme", value); } catch {}
+      try {
+        localStorage.setItem("theme", value);
+      } catch {}
     }, theme);
     await page.waitForTimeout(500);
     await axeOn(page, route, theme);
-    await page.screenshot({ path: `${outDir}/${slug}-${theme}.png`, fullPage: false });
+    await page.screenshot({
+      path: `${outDir}/${slug}-${theme}.png`,
+      fullPage: false,
+    });
   }
 
   // ── RTL ───────────────────────────────────────────────────────────────
   await open(page, route);
-  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await page.evaluate(() =>
+    document.documentElement.setAttribute("dir", "rtl"),
+  );
   await page.waitForTimeout(400);
   const rtl = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
     dir: getComputedStyle(document.body).direction,
   }));
-  record(`${route} — RTL mirrors without horizontal overflow`, rtl.dir === "rtl" && rtl.scrollWidth <= rtl.clientWidth + 1, rtl);
+  record(
+    `${route} — RTL mirrors without horizontal overflow`,
+    rtl.dir === "rtl" && rtl.scrollWidth <= rtl.clientWidth + 1,
+    rtl,
+  );
   await page.screenshot({ path: `${outDir}/${slug}-rtl.png`, fullPage: false });
 
   record(`${route} — no uncaught page error`, errors.length === 0, { errors });

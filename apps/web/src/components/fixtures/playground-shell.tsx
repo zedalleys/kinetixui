@@ -21,7 +21,11 @@ import {
   PLAYGROUND_ENTRIES,
   type PlaygroundEntry,
 } from "@/lib/fixtures/playground-catalogue";
-import { encodeState, initialState, printExample } from "@/lib/fixtures/playground-state";
+import {
+  encodeState,
+  initialState,
+  printExample,
+} from "@/lib/fixtures/playground-state";
 import type { VariantGroupsBySlug } from "@/lib/fixtures/playground-types";
 import type { SpecimenState } from "./playground-specimen";
 
@@ -42,7 +46,12 @@ import type { SpecimenState } from "./playground-specimen";
  */
 
 const VIEWPORTS = [
-  { id: "320", label: "320", width: 320, note: "the narrowest width the site supports" },
+  {
+    id: "320",
+    label: "320",
+    width: 320,
+    note: "the narrowest width the site supports",
+  },
   { id: "390", label: "390", width: 390, note: "a common phone" },
   { id: "768", label: "768", width: 768, note: "tablet, where md: turns on" },
   { id: "1024", label: "1024", width: 1024, note: "small desktop" },
@@ -66,12 +75,18 @@ function usePrefersReducedMotion() {
   );
 }
 
-export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroupsBySlug }) {
+export function PlaygroundShell({
+  variantGroups,
+}: {
+  variantGroups: VariantGroupsBySlug;
+}) {
   const [slug, setSlug] = React.useState<string>(DEFAULT_SLUG);
   const entry = ENTRY_BY_SLUG.get(slug) as PlaygroundEntry;
   const groups = variantGroups[entry.variantSource ?? slug] ?? [];
 
-  const [state, setState] = React.useState<SpecimenState>(() => initialState(entry, groups));
+  const [state, setState] = React.useState<SpecimenState>(() =>
+    initialState(entry, groups),
+  );
   const [theme, setTheme] = React.useState<"light" | "dark">("light");
   const [direction, setDirection] = React.useState<"ltr" | "rtl">("ltr");
   const [viewport, setViewport] = React.useState<ViewportId>("fill");
@@ -93,7 +108,12 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
     const nextEntry = ENTRY_BY_SLUG.get(next);
     if (!nextEntry) return;
     setSlug(next);
-    setState(initialState(nextEntry, variantGroups[nextEntry.variantSource ?? next] ?? []));
+    setState(
+      initialState(
+        nextEntry,
+        variantGroups[nextEntry.variantSource ?? next] ?? [],
+      ),
+    );
     setShowPaintedStates(false);
   };
 
@@ -118,13 +138,18 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
    * smoothness the channel was for — paid, knowingly, for a mechanism that is correct every time.
    */
   const src = `/fixtures/playground/stage?slug=${encodeURIComponent(slug)}&theme=${theme}&dir=${direction}&state=${encodeState(state)}`;
-  const chosen = VIEWPORTS.find((option) => option.id === viewport) ?? VIEWPORTS[4];
+  const chosen =
+    VIEWPORTS.find((option) => option.id === viewport) ?? VIEWPORTS[4];
   const example = printExample(entry, state);
 
   // The painted-state props are hidden wholesale while the switch is off, so the predicate does not
   // need the prop itself.
-  const hiddenPainted = showPaintedStates ? [] : (entry.paintedStateProps ?? []);
-  const visibleGroups = groups.filter((group) => !hiddenPainted.includes(group.prop));
+  const hiddenPainted = showPaintedStates
+    ? []
+    : (entry.paintedStateProps ?? []);
+  const visibleGroups = groups.filter(
+    (group) => !hiddenPainted.includes(group.prop),
+  );
 
   return (
     /*
@@ -140,11 +165,14 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
     >
       <header className="mb-8 max-w-3xl">
         <Badge variant="outline">Development fixture</Badge>
-        <h1 className="mt-4 font-display text-display-md text-foreground">Component playground</h1>
+        <h1 className="mt-4 font-display text-display-md text-foreground">
+          Component playground
+        </h1>
         <p className="mt-3 text-body-lg text-muted-foreground">
-          Sixteen components from the registry, driven by the props their own source declares. The specimen
-          renders in a separate document, so the theme and the width below are the real ones — not a box
-          that has been made narrower on a page that is still as wide as your window.
+          Sixteen components from the registry, driven by the props their own
+          source declares. The specimen renders in a separate document, so the
+          theme and the width below are the real ones — not a box that has been
+          made narrower on a page that is still as wide as your window.
         </p>
       </header>
 
@@ -160,7 +188,9 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
             >
               {GROUP_ORDER.map((group) => (
                 <NativeSelectOptGroup key={group} label={group}>
-                  {PLAYGROUND_ENTRIES.filter((item) => item.group === group).map((item) => (
+                  {PLAYGROUND_ENTRIES.filter(
+                    (item) => item.group === group,
+                  ).map((item) => (
                     <NativeSelectOption key={item.slug} value={item.slug}>
                       {item.label}
                     </NativeSelectOption>
@@ -168,24 +198,31 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                 </NativeSelectOptGroup>
               ))}
             </NativeSelect>
-            <p className="text-body-sm text-muted-foreground">{entry.summary}</p>
+            <p className="text-body-sm text-muted-foreground">
+              {entry.summary}
+            </p>
           </section>
 
           <section className="space-y-4">
-            <h2 className="font-display text-title-sm text-foreground">Environment</h2>
+            <h2 className="font-display text-title-sm text-foreground">
+              Environment
+            </h2>
 
             <div className="space-y-2">
               <Label id="pg-theme-label">Theme</Label>
               <SegmentedControl
                 aria-labelledby="pg-theme-label"
                 value={theme}
-                onValueChange={(value) => value && setTheme(value as "light" | "dark")}
+                onValueChange={(value) =>
+                  value && setTheme(value as "light" | "dark")
+                }
               >
                 <SegmentedControlItem value="light">Light</SegmentedControlItem>
                 <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
               </SegmentedControl>
               <p className="text-body-sm text-muted-foreground">
-                Written on the stage document&rsquo;s own <code>html</code>, so both directions work.
+                Written on the stage document&rsquo;s own <code>html</code>, so
+                both directions work.
               </p>
             </div>
 
@@ -194,7 +231,9 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
               <SegmentedControl
                 aria-labelledby="pg-dir-label"
                 value={direction}
-                onValueChange={(value) => value && setDirection(value as "ltr" | "rtl")}
+                onValueChange={(value) =>
+                  value && setDirection(value as "ltr" | "rtl")
+                }
               >
                 <SegmentedControlItem value="ltr">LTR</SegmentedControlItem>
                 <SegmentedControlItem value="rtl">RTL</SegmentedControlItem>
@@ -206,17 +245,22 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
               <NativeSelect
                 id="pg-viewport"
                 value={viewport}
-                onChange={(event) => setViewport(event.currentTarget.value as ViewportId)}
+                onChange={(event) =>
+                  setViewport(event.currentTarget.value as ViewportId)
+                }
               >
                 {VIEWPORTS.map((option) => (
                   <NativeSelectOption key={option.id} value={option.id}>
-                    {option.id === "fill" ? "Fill the panel" : `${option.label}px — ${option.note}`}
+                    {option.id === "fill"
+                      ? "Fill the panel"
+                      : `${option.label}px — ${option.note}`}
                   </NativeSelectOption>
                 ))}
               </NativeSelect>
               <p className="text-body-sm text-muted-foreground">
-                This is the stage&rsquo;s viewport, so <code>sm:</code> and <code>md:</code> turn on where they
-                would on a device of that width.
+                This is the stage&rsquo;s viewport, so <code>sm:</code> and{" "}
+                <code>md:</code> turn on where they would on a device of that
+                width.
               </p>
             </div>
 
@@ -225,8 +269,8 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                 Reduced motion: <strong>{reducedMotion ? "on" : "off"}</strong>
               </p>
               <p className="mt-1 text-body-sm text-muted-foreground">
-                Your own system setting, reported — not a switch. The contract is a media query, and the
-                stage inherits yours.
+                Your own system setting, reported — not a switch. The contract
+                is a media query, and the stage inherits yours.
               </p>
             </div>
           </section>
@@ -234,14 +278,23 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
           {groups.length ? (
             <section className="space-y-4">
               <h2 className="font-display text-title-sm text-foreground">
-                Variants <span className="font-sans text-body-sm text-muted-foreground">from the source</span>
+                Variants{" "}
+                <span className="font-sans text-body-sm text-muted-foreground">
+                  from the source
+                </span>
               </h2>
               {visibleGroups.map((group) => (
                 <div key={group.prop} className="space-y-2">
-                  <Label htmlFor={`pg-variant-${group.prop}`}>{group.prop}</Label>
+                  <Label htmlFor={`pg-variant-${group.prop}`}>
+                    {group.prop}
+                  </Label>
                   <NativeSelect
                     id={`pg-variant-${group.prop}`}
-                    value={state.variants[group.prop] ?? group.initial ?? group.options[0]}
+                    value={
+                      state.variants[group.prop] ??
+                      group.initial ??
+                      group.options[0]
+                    }
                     onChange={(event) => {
                       // Read eagerly. React nulls `currentTarget` once the handler returns, and a state
                       // updater is a closure that runs later — referencing it from inside one threw
@@ -267,15 +320,18 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                   <Switch
                     id="pg-painted"
                     checked={showPaintedStates}
-                    onCheckedChange={(value) => setShowPaintedStates(Boolean(value))}
+                    onCheckedChange={(value) =>
+                      setShowPaintedStates(Boolean(value))
+                    }
                   />
                   <div className="space-y-1">
                     <Label htmlFor="pg-painted">
                       Show painted states ({entry.paintedStateProps.join(", ")})
                     </Label>
                     <p className="text-body-sm text-muted-foreground">
-                      These force the appearance of a state the browser normally owns. Useful for a
-                      screenshot, misleading as a model of how the component behaves.
+                      These force the appearance of a state the browser normally
+                      owns. Useful for a screenshot, misleading as a model of
+                      how the component behaves.
                     </p>
                   </div>
                 </div>
@@ -283,23 +339,32 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
             </section>
           ) : (
             <section className="rounded-md border border-border bg-muted/40 p-3">
-              <p className="text-body-sm text-foreground">This component declares no variants.</p>
+              <p className="text-body-sm text-foreground">
+                This component declares no variants.
+              </p>
               <p className="mt-1 text-body-sm text-muted-foreground">
-                Not an omission in the playground — {entry.label} has no <code>cva</code> variant map, and a
-                control for one would be describing a component that does not exist.
+                Not an omission in the playground — {entry.label} has no{" "}
+                <code>cva</code> variant map, and a control for one would be
+                describing a component that does not exist.
               </p>
             </section>
           )}
 
-          {entry.choices?.length || entry.flags?.length || entry.numbers?.length ? (
+          {entry.choices?.length ||
+          entry.flags?.length ||
+          entry.numbers?.length ? (
             <section className="space-y-4">
-              <h2 className="font-display text-title-sm text-foreground">Properties</h2>
+              <h2 className="font-display text-title-sm text-foreground">
+                Properties
+              </h2>
               {entry.choices?.map((choice) => (
                 <div key={choice.prop} className="space-y-2">
                   <Label htmlFor={`pg-choice-${choice.prop}`}>
                     {choice.label}
                     {choice.origin === "composition" ? (
-                      <span className="ms-2 font-sans text-body-sm text-muted-foreground">fixture</span>
+                      <span className="ms-2 font-sans text-body-sm text-muted-foreground">
+                        fixture
+                      </span>
                     ) : null}
                   </Label>
                   <NativeSelect
@@ -319,16 +384,23 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                       </NativeSelectOption>
                     ))}
                   </NativeSelect>
-                  {choice.note ? <p className="text-body-sm text-muted-foreground">{choice.note}</p> : null}
+                  {choice.note ? (
+                    <p className="text-body-sm text-muted-foreground">
+                      {choice.note}
+                    </p>
+                  ) : null}
                 </div>
               ))}
 
               {entry.numbers?.map((number) => (
                 <div key={number.prop} className="space-y-2">
                   <Label htmlFor={`pg-number-${number.prop}`}>
-                    {number.label}: {state.numbers[number.prop] ?? number.initial}
+                    {number.label}:{" "}
+                    {state.numbers[number.prop] ?? number.initial}
                     {number.origin === "composition" ? (
-                      <span className="ms-2 font-sans text-body-sm text-muted-foreground">fixture</span>
+                      <span className="ms-2 font-sans text-body-sm text-muted-foreground">
+                        fixture
+                      </span>
                     ) : null}
                   </Label>
                   <Slider
@@ -355,7 +427,10 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                     onCheckedChange={(value) =>
                       setState((current) => ({
                         ...current,
-                        flags: { ...current.flags, [flag.prop]: Boolean(value) },
+                        flags: {
+                          ...current.flags,
+                          [flag.prop]: Boolean(value),
+                        },
                       }))
                     }
                   />
@@ -363,10 +438,16 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                     <Label htmlFor={`pg-flag-${flag.prop}`}>
                       {flag.label}
                       {flag.origin === "composition" ? (
-                        <span className="ms-2 font-sans text-body-sm text-muted-foreground">fixture</span>
+                        <span className="ms-2 font-sans text-body-sm text-muted-foreground">
+                          fixture
+                        </span>
                       ) : null}
                     </Label>
-                    {flag.note ? <p className="text-body-sm text-muted-foreground">{flag.note}</p> : null}
+                    {flag.note ? (
+                      <p className="text-body-sm text-muted-foreground">
+                        {flag.note}
+                      </p>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -396,23 +477,30 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
                 <iframe
                   title={`${entry.label} specimen`}
                   src={src}
-                  className="block h-[26rem] w-full border-0"
+                  // An `iframe` is a tab stop. Without this it took keyboard focus and painted nothing:
+                  // the walk in verify-playground.mjs reported it once the probe started pressing real
+                  // Tab keys instead of calling .focus() over a selector.
+                  className="block h-[26rem] w-full border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 />
               </div>
             </div>
             <p className="mt-3 text-center text-body-sm text-muted-foreground">
-              {chosen.width ? `${chosen.width}px viewport` : "Filling the panel"} · {theme} ·{" "}
-              {direction.toUpperCase()}
+              {chosen.width
+                ? `${chosen.width}px viewport`
+                : "Filling the panel"}{" "}
+              · {theme} · {direction.toUpperCase()}
             </p>
           </div>
 
           <section className="space-y-2">
-            <h2 className="font-display text-title-sm text-foreground">What is on the stage</h2>
+            <h2 className="font-display text-title-sm text-foreground">
+              What is on the stage
+            </h2>
             <CodeBlock language="tsx" code={example} />
             <p className="text-body-sm text-muted-foreground">
-              Printed from the same state the specimen renders from, so it reproduces what you can see. A
-              line marked <em>fixture</em> above is composition this page does, not a prop the component
-              takes.
+              Printed from the same state the specimen renders from, so it
+              reproduces what you can see. A line marked <em>fixture</em> above
+              is composition this page does, not a prop the component takes.
             </p>
           </section>
         </div>
