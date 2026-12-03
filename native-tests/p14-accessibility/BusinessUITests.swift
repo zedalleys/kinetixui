@@ -189,4 +189,52 @@ final class BusinessUITests: XCTestCase {
         XCTAssertEqual(value(north), "7"); XCTAssertEqual(value(south), "-2"); XCTAssertEqual(value(zero), "0")
         capture(app, "p15-chart-finite-parent-updates")
     }
+    func testP15PriorityRTLThemeDynamicTypeContext() {
+        for scene in ["progress", "disclosure", "chart-finite"] {
+            let app = launch(scene, extra: ["--rtl", "--dark", "--large"])
+            var measured: [String: Any] = ["scene": scene, "requestedContext": "RTL dark accessibility2", "systemReduceMotionChanged": false, "fixtureTransactionSuppressesAnimations": true]
+            if scene == "progress" {
+                let control = element(app, "progress")
+                XCTAssertTrue(control.exists); XCTAssertEqual(control.label, "Upload progress")
+                XCTAssertEqual(value(control), "25 percent")
+                XCTAssertGreaterThanOrEqual(control.frame.minX, app.frame.minX)
+                XCTAssertLessThanOrEqual(control.frame.maxX, app.frame.maxX)
+                let text = app.staticTexts["progressParent"]
+                XCTAssertGreaterThan(text.frame.height, 30, "A measured host text marker confirms that the large-type environment is active")
+                measured["nativeValue"] = value(control)
+                measured["hostTextHeight"] = text.frame.height
+                measured["controlHeight"] = control.frame.height
+            } else if scene == "disclosure" {
+                let control = element(app, "disclosureTrigger")
+                XCTAssertTrue(control.exists); XCTAssertEqual(value(control), "Collapsed")
+                control.tap()
+                XCTAssertEqual(value(control), "Expanded")
+                XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded true")
+                XCTAssertGreaterThanOrEqual(control.frame.minX, app.frame.minX)
+                XCTAssertLessThanOrEqual(control.frame.maxX, app.frame.maxX)
+                let text = app.staticTexts["disclosureParent"]
+                XCTAssertGreaterThan(text.frame.height, 30)
+                measured["nativeValue"] = value(control)
+                measured["hostTextHeight"] = text.frame.height
+                measured["controlHeight"] = control.frame.height
+            } else {
+                XCTAssertEqual(value(app.otherElements["North Recorded"]), "10")
+                XCTAssertEqual(value(app.otherElements["South Recorded"]), "-3")
+                XCTAssertEqual(value(app.otherElements["Known zero Recorded"]), "0")
+                let control = element(app, "finiteChart")
+                XCTAssertGreaterThanOrEqual(control.frame.minX, app.frame.minX)
+                XCTAssertLessThanOrEqual(control.frame.maxX, app.frame.maxX)
+                XCTAssertGreaterThan(app.staticTexts["fixtureScene"].frame.height, 30)
+                measured["nativeValues"] = ["10", "-3", "0"]
+                measured["hostTextHeight"] = app.staticTexts["fixtureScene"].frame.height
+                measured["controlHeight"] = control.frame.height
+            }
+            let data = try! JSONSerialization.data(withJSONObject: measured, options: [.sortedKeys, .prettyPrinted])
+            let record = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+            record.name = "p15-priority-context-" + scene + "-measurements"; record.lifetime = .keepAlways; add(record)
+            capture(app, "p15-priority-context-" + scene)
+            app.terminate()
+        }
+    }
+
 }
