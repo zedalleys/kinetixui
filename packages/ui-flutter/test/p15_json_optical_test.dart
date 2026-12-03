@@ -27,8 +27,8 @@ Future<Map<String, double>> sample(
     () => image!.toByteData(format: ui.ImageByteFormat.png),
   );
   final file = File('${out.path}/$name.png');
-  expect(await file.exists(), isFalse);
-  await file.writeAsBytes(png!.buffer.asUint8List());
+  expect(file.existsSync(), isFalse);
+  file.writeAsBytesSync(png!.buffer.asUint8List());
   final points = <Offset>[];
   for (var y = (rect.top * 3).floor(); y < (rect.bottom * 3).ceil(); y++) {
     for (var x = (rect.left * 3).floor(); x < (rect.right * 3).ceil(); x++) {
@@ -94,7 +94,7 @@ void main() {
         Platform.environment['P15_ARTIFACTS'] ??
             Directory.systemTemp.createTempSync('p15-json-optical-').path,
       );
-      await out.create(recursive: true);
+      out.createSync(recursive: true);
       final key = GlobalKey();
       final handle = t.ensureSemantics();
       await t.pumpWidget(
