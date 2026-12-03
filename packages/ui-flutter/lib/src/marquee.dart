@@ -116,35 +116,46 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
           stops: [0, 0.08, 0.92, 1],
         ).createShader(bounds),
         blendMode: BlendMode.dstIn,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            final dx =
-                _contentWidth == 0 ? 0.0 : -_controller.value * _contentWidth;
-            return Transform.translate(
-              offset: Offset(dx, 0),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  NotificationListener<SizeChangedLayoutNotification>(
-                    onNotification: (_) {
-                      _scheduleMeasure();
-                      return false;
-                    },
-                    child: SizeChangedLayoutNotifier(
-                        child: KeyedSubtree(
-                            key: _contentKey, child: widget.child)),
-                  ),
-                  Semantics(
-                    excludeSemantics: true,
-                    child: IgnorePointer(
-                      child: ExcludeFocus(child: widget.child),
+        // The viewport stays bounded for clipping/masking. Only the track
+        // receives natural horizontal constraints, so long content is not
+        // reported as a RenderFlex overflow. Physical left anchoring and track
+        // order preserve the documented negative-width loop in either locale;
+        // descendants still inherit their ambient text reading direction.
+        child: OverflowBox(
+          alignment: Alignment.topLeft,
+          minWidth: 0,
+          maxWidth: double.infinity,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              final dx =
+                  _contentWidth == 0 ? 0.0 : -_controller.value * _contentWidth;
+              return Transform.translate(
+                offset: Offset(dx, 0),
+                child: Row(
+                  textDirection: TextDirection.ltr,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    NotificationListener<SizeChangedLayoutNotification>(
+                      onNotification: (_) {
+                        _scheduleMeasure();
+                        return false;
+                      },
+                      child: SizeChangedLayoutNotifier(
+                          child: KeyedSubtree(
+                              key: _contentKey, child: widget.child)),
                     ),
-                  ),
-                ],
-              ),
-            );
-          },
+                    Semantics(
+                      excludeSemantics: true,
+                      child: IgnorePointer(
+                        child: ExcludeFocus(child: widget.child),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
