@@ -5,7 +5,7 @@ import 'package:integration_test/integration_test_driver_extended.dart';
 Future<void> main() async {
   final out = Platform.environment['P14_RUN_DIR']!;
   await Directory(out).create(recursive: true);
-  await integrationDriver(onScreenshot: (name, bytes, args) async {
+  await integrationDriver(onScreenshot: (name, bytes, [args]) async {
     final f = File('$out/$name.png');
     if (await f.exists()) throw StateError('Refuse overwrite');
     await f.writeAsBytes(bytes);
