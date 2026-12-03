@@ -194,10 +194,21 @@ jobs:
           count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
           for control in "$@"; do
             echo "--- $control"
-            node scripts/check-release-approval-gate.mjs --negative="$control"
+            out=$(node scripts/check-release-approval-gate.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
           set +f
 
       # The preflight above asserts the shape of the dry-run guard; this runs the real step body and
@@ -287,10 +298,21 @@ jobs:
           count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
           for control in "$@"; do
             echo "--- $control"
-            node scripts/check-taxonomy-namespaces.mjs --negative="$control"
+            out=$(node scripts/check-taxonomy-namespaces.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
           set +f
 
       # docs/create/create-project.schema.json is the only structural source for a stored Create
@@ -317,10 +339,21 @@ jobs:
           count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
           for control in "$@"; do
             echo "--- $control"
-            node scripts/check-create-schema.mjs --negative="$control"
+            out=$(node scripts/check-create-schema.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
           set +f
 
       # Keyboard documentation is derived from the keyboard tests, so a behaviour that stops being tested
