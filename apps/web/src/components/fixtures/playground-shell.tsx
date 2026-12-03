@@ -121,7 +121,9 @@ export function PlaygroundShell({ variantGroups }: { variantGroups: VariantGroup
   const chosen = VIEWPORTS.find((option) => option.id === viewport) ?? VIEWPORTS[4];
   const example = printExample(entry, state);
 
-  const hiddenPainted = (entry.paintedStateProps ?? []).filter((prop) => !showPaintedStates);
+  // The painted-state props are hidden wholesale while the switch is off, so the predicate does not
+  // need the prop itself.
+  const hiddenPainted = showPaintedStates ? [] : (entry.paintedStateProps ?? []);
   const visibleGroups = groups.filter((group) => !hiddenPainted.includes(group.prop));
 
   return (

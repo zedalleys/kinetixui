@@ -61,7 +61,16 @@ const record = (name, pass, detail) => {
 const open = async (page, route) => {
   await page.goto(`${BASE}${route}`, { waitUntil: "domcontentloaded", timeout: 180000 });
   await page.locator("h1").first().waitFor({ timeout: 180000 });
-  await page.waitForTimeout(400);
+  // Hydration and the web fonts, both of which move what a probe reads.
+  //
+  // `CodeBlock` puts a scrolling `pre` in the tab order from an effect, so before hydration the same
+  // page genuinely fails axe's `scrollable-region-focusable` and passes it a moment later. That was
+  // recorded as a library defect once and it was not one: measured at DOMContentLoaded the `pre` was
+  // already overflowing (918 > 846) with no `tabindex`, and the attribute appeared on its own. The
+  // font wait matters for the same reason in reverse: a monospace line measured in the fallback face
+  // is a different width from the same line in JetBrains Mono.
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1200);
 };
 
 async function axeOn(page, route, theme) {

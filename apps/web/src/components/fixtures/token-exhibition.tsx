@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Card, CardContent, CardHeader, CardTitle } from "@kinetixui/ui";
+import { Badge, Card, CardContent, CardHeader } from "@kinetixui/ui";
 import { cubicBezier, rampOf, under, type TokenFile, type TokenLeaf } from "@/lib/fixtures/token-source";
 
 /**
