@@ -46,11 +46,19 @@ const git = (...args: string[]) => execFileSync("git", args, { cwd: ROOT, encodi
 const hashOf = (relative: string) =>
   createHash("sha256").update(readFileSync(join(ROOT, relative))).digest("hex").slice(0, 16);
 
-/** What is true of this run, independent of any arm. */
+/**
+ * What is true of this run, independent of any arm.
+ *
+ * `modifiedTrackedFiles` counts TRACKED changes only. A plain `git status --porcelain` also counts
+ * the untracked `node_modules` symlinks a worktree needs in order to run anything at all, which
+ * reported every run as dirty and would have told a reader the arms ran against modified sources.
+ * The untracked paths are counted separately rather than hidden.
+ */
 const RUN = {
   head: git("rev-parse", "HEAD"),
   tree: git("rev-parse", "HEAD^{tree}"),
-  dirty: git("status", "--porcelain").length > 0,
+  modifiedTrackedFiles: git("status", "--porcelain", "--untracked-files=no").split("\n").filter(Boolean).length,
+  untrackedPaths: git("status", "--porcelain").split("\n").filter((l) => l.startsWith("??")).length,
 };
 
 type Arm = {
