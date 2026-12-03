@@ -47,7 +47,7 @@
           "name": "axisLabels",
           "type": "\"adaptive\" | \"verbatim\"",
           "required": false,
-          "description": "How a category axis presents labels that do not fit. The DEFAULT IS `\"verbatim\"`: Recharts' own behaviour, unchanged. The owner's standing decision for this milestone is that the adaptive ladder stay…"
+          "description": "How a category axis presents labels that do not fit. The DEFAULT HERE IS `\"verbatim\"`: Recharts' own behaviour, unchanged, so no existing chart changes appearance unless its consumer asks. The owner …"
         }
       ]
     },
