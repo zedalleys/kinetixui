@@ -142,24 +142,51 @@ final class BusinessUITests: XCTestCase {
         XCTAssertLessThanOrEqual(picker.frame.maxX, app.frame.maxX)
         capture(app, "date-rtl-dark-accessibility2")
     }
-    func testP15ProgressDiagnostic() {
-        let app = launch("progress")
-        XCTAssertTrue(element(app, "progress").exists)
-        capture(app, "p15-progress-diagnostic")
+    func testP15ProgressFiniteCallerUpdates() {
+        let app = launch("progress"), progress = element(app, "progress")
+        XCTAssertTrue(progress.exists); XCTAssertEqual(progress.label, "Upload progress")
+        XCTAssertEqual(value(progress), "25 percent")
+        for amount in [0, 100, 25] {
+            element(app, "setProgress" + String(amount)).tap()
+            XCTAssertEqual(value(progress), String(amount) + " percent", "Known finite supplied progress must remain an exact native value")
+            XCTAssertEqual(app.staticTexts["progressParent"].label, "Parent progress " + String(amount))
+        }
+        capture(app, "p15-progress-controlled-values")
     }
-    func testP15DisclosureDiagnostic() {
-        let app = launch("disclosure")
-        let control = element(app, "disclosureTrigger")
+    func testP15DisclosureExpandedStateAndControlledInteraction() {
+        let app = launch("disclosure"), control = element(app, "disclosureTrigger")
         XCTAssertTrue(control.exists); XCTAssertEqual(control.elementType, .button)
-        capture(app, "p15-disclosure-collapsed")
+        XCTAssertEqual(control.label, "Supporting details")
+        XCTAssertEqual(value(control), "Collapsed", "Existing native trigger must expose collapsed state, not an absent value")
         control.tap()
+        XCTAssertEqual(value(control), "Expanded", "Working native expansion must expose its actual expanded state")
         XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded true")
-        capture(app, "p15-disclosure-expanded")
+        XCTAssertTrue(app.staticTexts["disclosedContent"].exists)
+        element(app, "disclosureAccepts").tap()
+        control.tap()
+        XCTAssertEqual(value(control), "Expanded", "Rejected parent update must preserve supplied state")
+        XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded true")
+        element(app, "disclosureDisabled").tap()
+        XCTAssertEqual(control.isEnabled, false)
+        control.tap()
+        XCTAssertEqual(value(control), "Expanded")
+        XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded true")
+        element(app, "disclosureDisabled").tap()
+        element(app, "disclosureAccepts").tap()
+        control.tap()
+        XCTAssertEqual(value(control), "Collapsed")
+        XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded false")
+        capture(app, "p15-disclosure-controlled-roundtrip")
     }
-    func testP15ChartFiniteDiagnostic() {
+    func testP15ChartFiniteCallerUpdates() {
         let app = launch("chart-finite")
-        XCTAssertTrue(element(app, "finiteChart").exists)
-        capture(app, "p15-chart-finite-diagnostic")
+        let north = app.otherElements["North Recorded"]
+        let south = app.otherElements["South Recorded"]
+        let zero = app.otherElements["Known zero Recorded"]
+        XCTAssertTrue(north.exists); XCTAssertTrue(south.exists); XCTAssertTrue(zero.exists)
+        XCTAssertEqual(value(north), "10"); XCTAssertEqual(value(south), "-3"); XCTAssertEqual(value(zero), "0")
+        element(app, "replaceChart").tap()
+        XCTAssertEqual(value(north), "7"); XCTAssertEqual(value(south), "-2"); XCTAssertEqual(value(zero), "0")
+        capture(app, "p15-chart-finite-parent-updates")
     }
-
 }
