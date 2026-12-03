@@ -13,6 +13,8 @@ struct Fixture: View {
     @State private var count = 0
     @State private var selection = Date(timeIntervalSince1970: 1768478400) // 2026-01-15 12:00 UTC
     private var scene: String { args.first(where: {$0.hasPrefix("--scene=")})?.dropFirst(8).description ?? "button" }
+    private var renderer: String { args.first(where: {$0.hasPrefix("--renderer=")})?.dropFirst(11).description ?? "kinetix" }
+    private var dateTitle: String { "Appointment date" }
     private var isRTL: Bool { args.contains("--rtl") }
     private var dark: Bool { args.contains("--dark") }
     private var large: Bool { args.contains("--large") }
@@ -74,8 +76,12 @@ struct Fixture: View {
             }
             KinetixTabsContent { Text("Panel \(selectedTab)").accessibilityIdentifier("selectedPanel") }
         case "date", "date-compact":
-            KinetixDatePicker("Appointment date", selection: $selection, style: scene == "date" ? .graphical : .compact)
-                .accessibilityIdentifier("datePicker")
+            if scene == "date" {
+                KinetixDatePicker(dateTitle, selection: $selection, style: .graphical)
+                    .accessibilityIdentifier("datePicker")
+            } else {
+                compactReference.accessibilityIdentifier("datePicker")
+            }
             Text("Parent date \(dateText)").accessibilityIdentifier("parentDate")
             KinetixButton(action: { selection = calendar.date(from: DateComponents(year: 2026, month: 2, day: 3, hour: 12))! }) {
                 Text("Parent replaces date")
@@ -83,4 +89,20 @@ struct Fixture: View {
         default: Text("Unknown fixture")
         }
     }
+    @ViewBuilder private var compactReference: some View {
+        switch renderer {
+        case "native-string":
+            DatePicker(dateTitle, selection: $selection, displayedComponents: [.date])
+                .datePickerStyle(.compact)
+        case "native-localized":
+            DatePicker("Appointment date", selection: $selection, displayedComponents: [.date])
+                .datePickerStyle(.compact)
+        case "native-labelled":
+            DatePicker(dateTitle, selection: $selection, displayedComponents: [.date])
+                .datePickerStyle(.compact).accessibilityLabel(Text(dateTitle))
+        default:
+            KinetixDatePicker(dateTitle, selection: $selection, style: .compact)
+        }
+    }
+
 }

@@ -142,4 +142,35 @@ final class BusinessUITests: XCTestCase {
         XCTAssertLessThanOrEqual(picker.frame.maxX, app.frame.maxX)
         capture(app, "date-rtl-dark-accessibility2")
     }
+    func testP15NativeDatePickerReferenceDiagnosis() {
+        for renderer in ["native-string", "native-localized", "native-labelled", "kinetix"] {
+            let app = launch("date-compact", extra: ["--renderer=" + renderer])
+            let picker = app.datePickers["datePicker"]
+            XCTAssertTrue(picker.exists); XCTAssertEqual(picker.elementType, .datePicker)
+            let action = picker.buttons.firstMatch
+            XCTAssertTrue(action.exists)
+            XCTAssertEqual(value(action), "Jan 15, 2026")
+            let record: [String: Any] = [
+                "renderer": renderer,
+                "containerRole": picker.elementType.rawValue,
+                "containerLabel": picker.label,
+                "actionRole": action.elementType.rawValue,
+                "actionLabel": action.label,
+                "actionValue": value(action),
+                "visibleStaticTexts": app.staticTexts.allElementsBoundByIndex.map { $0.label },
+                "executedAtBoundary": "real launched iOS XCUI, not AT speech"
+            ]
+            let json = try! JSONSerialization.data(withJSONObject: record, options: [.sortedKeys, .prettyPrinted])
+            let a = XCTAttachment(data: json, uniformTypeIdentifier: "public.json")
+            a.name = "p15-native-date-" + renderer + "-observations"; a.lifetime = .keepAlways; add(a)
+            capture(app, "p15-native-date-" + renderer)
+            action.tap()
+            XCTAssertTrue(app.buttons["Friday, 16 January"].waitForExistence(timeout: 3))
+            app.buttons["Friday, 16 January"].tap()
+            XCTAssertEqual(app.staticTexts["parentDate"].label, "Parent date 2026-01-16")
+            capture(app, "p15-native-date-" + renderer + "-selected")
+            app.terminate()
+        }
+    }
+
 }
