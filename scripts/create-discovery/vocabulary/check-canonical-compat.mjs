@@ -44,13 +44,33 @@ export function adaptCanonical(path = `${ROOT}blocks.manifest.json`) {
   for (const r of rows) {
     const id = r.__key ?? r.id ?? r.key;
     const key = String(id).includes(":") ? String(id) : `${prefix}:${id}`;
-    // Two recognised shapes: the vocabulary's own (purpose + terms, per language), and a plain
-    // description string. Anything else contributes no text and is reported as carrying none.
+    // THREE recognised shapes, in this order:
+    //
+    //   language-major  { en: { purpose, terms }, ar: {…} }   the vocabulary's own
+    //   field-major     { purpose: { en, ar }, terms: { en: [], ar: [] } }
+    //   plain           { description: "…" }                   English only
+    //
+    // Field-major is the shape `M5.55-CODEX-METADATA-REQUEST.json` asks for, and an earlier draft of
+    // this reader did not recognise it: the request asked for a shape its own checker could not read,
+    // and a field-major `purpose` reached `.trim()` as an OBJECT and crashed the run. So the values
+    // are coerced here and anything of the wrong type is reported as text that could not be read
+    // rather than being allowed to throw — a crash is not a measurement.
     const perLang = (lang) => {
-      const v = r[lang] ?? (lang === "en" ? r : undefined);
-      const purpose = v?.purpose ?? (lang === "en" ? r.description ?? r.$description : undefined);
-      const terms = v?.terms ?? r.terms ?? r.synonyms ?? [];
-      return { purpose: purpose ?? "", terms: Array.isArray(terms) ? terms : [] };
+      const langMajor = r[lang];
+      const purposeRaw =
+        langMajor?.purpose ??
+        (r.purpose && typeof r.purpose === "object" ? r.purpose[lang] : lang === "en" ? r.purpose : undefined) ??
+        (lang === "en" ? r.description ?? r.$description : undefined);
+      const termsRaw =
+        langMajor?.terms ??
+        (r.terms && !Array.isArray(r.terms) && typeof r.terms === "object" ? r.terms[lang] : lang === "en" ? r.terms : undefined) ??
+        (lang === "en" ? r.synonyms : undefined);
+      const purpose = typeof purposeRaw === "string" ? purposeRaw : "";
+      const terms = Array.isArray(termsRaw) ? termsRaw.filter((t) => typeof t === "string") : [];
+      const unreadable = [];
+      if (purposeRaw !== undefined && typeof purposeRaw !== "string") unreadable.push(`purpose is ${Array.isArray(purposeRaw) ? "an array" : typeof purposeRaw}, not a string`);
+      if (termsRaw !== undefined && !Array.isArray(termsRaw)) unreadable.push(`terms is ${typeof termsRaw}, not an array`);
+      return { purpose, terms, unreadable };
     };
     entries[key] = { en: perLang("en"), ar: perLang("ar") };
   }
@@ -145,7 +165,7 @@ function report(canonicalPath) {
  * Returns one row per check with a boolean and the detail behind it. The caller exits non-zero if any
  * check fails; nothing here writes to a canonical file.
  */
-export function acceptance({ canonicalPath, baselinePath, allowedNewFields = ["purpose", "terms"] }) {
+export function acceptance({ canonicalPath, baselinePath, asFile = null, allowedNewFields = ["purpose", "terms"] }) {
   const base = read(baselinePath);
   const rows = [];
   const add = (id, ok, detail) => rows.push({ id, ok, detail });
@@ -158,7 +178,21 @@ export function acceptance({ canonicalPath, baselinePath, allowedNewFields = ["p
     return rows;
   }
   const now = Object.fromEntries(Object.entries(j[bagKey]).map(([id, v]) => [`${prefix}:${id}`, v]));
-  const baselined = Object.entries(base.records).filter(([, r]) => r.file.endsWith(canonicalPath.split("/").pop()));
+
+  // Which baselined file is this candidate a replacement FOR?
+  //
+  // An earlier draft answered that from the candidate's FILENAME, and a candidate saved under any
+  // other name matched nothing — so A1 reported "all 0 records present" and PASSED, A2 and A3 passed
+  // over an empty set, and four deliberately broken arms produced one identical failure set. That is
+  // the signature of a defective runner, not of four sound checks. Identity now comes from the bag
+  // key, which is a property of the FILE's contents, and `--as` overrides it.
+  const baselineFile = asFile ?? (bagKey === "components" ? "components.manifest.json" : "blocks.manifest.json");
+  const baselined = Object.entries(base.records).filter(([, r]) => r.file === baselineFile);
+  if (baselined.length === 0) {
+    add("A0", false, `no baselined records for ${baselineFile} — every per-record check below would be vacuous`);
+    return rows;
+  }
+  add("A0", true, `compared against the ${baselined.length} baselined records of ${baselineFile}`);
 
   // A1 — every baselined record still present
   const missing = baselined.filter(([k]) => !(k in now)).map(([k]) => k);
@@ -197,7 +231,7 @@ export function acceptance({ canonicalPath, baselinePath, allowedNewFields = ["p
   add("A3", unexpected.size === 0, unexpected.size ? `unrequested field(s): ${[...unexpected].join(", ")}` : `only ${allowedNewFields.join(" and ")} may be added`);
 
   // A4 — the file's top-level shape is unchanged
-  const expectedTop = base.files[Object.keys(base.files).find((f) => canonicalPath.endsWith(f))]?.topLevelKeys;
+  const expectedTop = base.files[baselineFile]?.topLevelKeys;
   const sameTop = expectedTop ? JSON.stringify(Object.keys(j)) === JSON.stringify(expectedTop) : null;
   add("A4", sameTop === true, expectedTop ? (sameTop ? "top-level keys unchanged" : `now ${Object.keys(j).join(",")}, was ${expectedTop.join(",")}`) : "no baseline for this file");
 
@@ -213,29 +247,88 @@ export function acceptance({ canonicalPath, baselinePath, allowedNewFields = ["p
   }
   add("A5", contaminated.length === 0, contaminated.length ? contaminated.slice(0, 5).join("; ") : "no term equals a frozen query");
 
-  // A6 — recall
+  return rows;
+}
+
+/**
+ * A6 — recall over the frozen 48.
+ *
+ * Deliberately NOT part of `acceptance()`, which is per file. A6 is a property of the WHOLE delivery:
+ * the frozen queries expect components and blocks alike, so a delivery that describes the 22 blocks
+ * perfectly and leaves the 109 components bare cannot reach the target no matter how good it is. The
+ * first draft of the request document asked for A6 per file, which made it unreachable by
+ * construction; measured that way the best possible blocks-only delivery scores 14 of 48, with 7
+ * queries led by a block where a component was expected — an artefact of partial metadata, not a
+ * defect in the metadata that is there.
+ */
+export function acceptanceRecall(canonicalPaths) {
   const bare = buildCorpus();
   const known = new Set(bare.entities.map((e) => e.key));
-  const adapted = adaptCanonical(canonicalPath);
-  const entries = Object.fromEntries(Object.keys(adapted.entries).filter((k) => known.has(k)).map((k) => [k, adapted.entries[k]]));
-  const r = runEvaluation({ mode: "purpose", corpus: withPurpose(bare, { meta: adapted.meta, entries }) });
-  const ok = r.overall.answered >= 40 && r.overall.empty === 0 && r.overall.wrong === 0 && Math.abs(r.en.answered - r.ar.answered) <= 2;
-  add("A6", ok, `answered ${r.overall.answered}/48, empty ${r.overall.empty}, wrong ${r.overall.wrong}, en ${r.en.answered} / ar ${r.ar.answered}`);
+  const entries = {};
+  const sources = [];
+  const prefixes = new Set();
+  for (const path of canonicalPaths) {
+    const adapted = adaptCanonical(path);
+    sources.push(`${path.split("/").pop()} (${adapted.meta.records})`);
+    for (const [k, v] of Object.entries(adapted.entries)) {
+      if (!known.has(k)) continue;
+      entries[k] = v;
+      prefixes.add(k.split(":")[0]);
+    }
+  }
+  const r = runEvaluation({ mode: "purpose", corpus: withPurpose(bare, { meta: { source: sources.join(" + "), records: Object.keys(entries).length }, entries }) });
 
-  return rows;
+  // SCOPE. A frozen query is in scope for THIS delivery only if every entity it expects lives in a
+  // file the delivery covers. Eight of the 48 rows (a1-a4, both languages) expect `iot:` module
+  // exports, which neither canonical manifest carries: no metadata delivered into those two files
+  // can ever answer them, so counting them against the delivery measures the request's scope, not
+  // the metadata's quality. They are named in the detail rather than silently dropped.
+  const delivered = new Set(prefixes);
+  const scoped = r.rows.filter((row) => [...(row.found ?? []), ...(row.missing ?? [])].every((e) => delivered.has(String(e).split(":")[0])));
+  const out = r.rows.filter((row) => !scoped.includes(row));
+  const tally = (list) => list.reduce((a, x) => ((a[x.verdict] = (a[x.verdict] || 0) + 1), a), {});
+  const t = tally(scoped);
+  const answered = t.answered ?? 0;
+  const byLang = (l) => scoped.filter((x) => x.lang === l && x.verdict === "answered").length;
+  const ok = answered >= 36 && (t.empty ?? 0) === 0 && (t.wrong ?? 0) === 0 && Math.abs(byLang("en") - byLang("ar")) <= 2;
+  const outIds = [...new Set(out.map((x) => x.id))].join(",");
+  // Name the namespaces that actually caused the exclusion. A hardcoded reason was wrong the moment
+  // the delivery was a single file: a blocks-only run excluded 34 rows and blamed `iot:` for rows
+  // that in fact expect `component:` entities the run never covered.
+  const outNs = [...new Set(out.flatMap((x) => [...(x.found ?? []), ...(x.missing ?? [])].map((e) => String(e).split(":")[0])).filter((n) => !delivered.has(n)))].sort();
+  return {
+    id: "A6",
+    ok,
+    detail: `of ${scoped.length} in-scope rows: answered ${answered}, partial ${t.partial ?? 0}, empty ${t.empty ?? 0}, wrong ${t.wrong ?? 0}, en ${byLang("en")} / ar ${byLang("ar")}` +
+      (out.length ? ` — ${out.length} rows out of scope (${outIds}: expect ${outNs.map((n) => `${n}:`).join(" / ")} entities, which this delivery does not cover)` : "") +
+      ` — over ${sources.join(" + ")}`,
+  };
 }
 
 const sha256 = (v) => createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex");
 
 if (process.argv[1] && process.argv[1].endsWith("check-canonical-compat.mjs")) {
-  const i = process.argv.indexOf("--canonical");
-  const b = process.argv.indexOf("--baseline");
-  const canonicalPath = i > -1 ? process.argv[i + 1] : `${ROOT}blocks.manifest.json`;
-  report(canonicalPath);
+  const argv = process.argv;
+  const all = (flag) => argv.map((v, n) => (v === flag ? argv[n + 1] : null)).filter(Boolean);
+  const canonicalPaths = all("--canonical");
+  if (canonicalPaths.length === 0) canonicalPaths.push(`${ROOT}blocks.manifest.json`);
+  const b = argv.indexOf("--baseline");
+  for (const canonicalPath of canonicalPaths) report(canonicalPath);
   if (b > -1) {
-    console.log(`\n## acceptance, against ${process.argv[b + 1]}\n`);
-    const rows = acceptance({ canonicalPath, baselinePath: process.argv[b + 1] });
-    for (const r of rows) console.log(`   ${r.ok ? "PASS" : "FAIL"}  ${r.id}  ${r.detail}`);
+    const baselinePath = argv[b + 1];
+    console.log(`\n## acceptance, against ${baselinePath}\n`);
+    const asFiles = all("--as");
+    const rows = [];
+    canonicalPaths.forEach((canonicalPath, n) => {
+      if (canonicalPaths.length > 1) console.log(`   -- ${canonicalPath.split("/").pop()}`);
+      for (const r of acceptance({ canonicalPath, baselinePath, asFile: asFiles[n] ?? null })) {
+        console.log(`   ${r.ok ? "PASS" : "FAIL"}  ${r.id}  ${r.detail}`);
+        rows.push(r);
+      }
+    });
+    const recall = acceptanceRecall(canonicalPaths);
+    console.log(`   ${recall.ok ? "PASS" : "FAIL"}  ${recall.id}  ${recall.detail}`);
+    rows.push(recall);
     const failed = rows.filter((r) => !r.ok);
     console.log(`\n   ${rows.length - failed.length}/${rows.length} checks passed`);
     if (failed.length) process.exitCode = 1;
