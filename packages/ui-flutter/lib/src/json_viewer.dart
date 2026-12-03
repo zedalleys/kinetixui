@@ -179,8 +179,9 @@ class _JsonNodeState extends State<_JsonNode> {
   }
 
   Widget _primitive(KinetixColors c, dynamic value) {
-    if (value == null)
+    if (value == null) {
       return Text('null', style: _mono(c.mutedForeground, italic: true));
+    }
     if (value is String) return Text('"$value"', style: _mono(c.success));
     if (value is num) return Text(value.toString(), style: _mono(c.info));
     if (value is bool) return Text(value.toString(), style: _mono(c.warning));

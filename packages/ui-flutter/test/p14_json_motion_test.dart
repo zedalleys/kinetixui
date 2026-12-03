@@ -132,21 +132,21 @@ void main() {
               (w) => w is Semantics && w.properties.expanded != null));
       expect(
           t.getSemantics(f),
-          containsSemantics(
+          isSemantics(
               isButton: true, hasExpandedState: true, isExpanded: false));
       await t.tap(find.byIcon(Icons.chevron_right));
       await t.pump();
       await t.pump(const Duration(milliseconds: 30));
       expect(t.getSemantics(f),
-          containsSemantics(hasExpandedState: true, isExpanded: true));
+          isSemantics(hasExpandedState: true, isExpanded: true));
       update(() => reduce = true);
       await t.pump();
       expect(focus.hasFocus, isTrue);
-      expect(t.getSemantics(f), containsSemantics(isExpanded: true));
+      expect(t.getSemantics(f), isSemantics(isExpanded: true));
       expect(find.text('1'), findsOneWidget);
       await t.tap(find.byIcon(Icons.chevron_right));
       await t.pump();
-      expect(t.getSemantics(f), containsSemantics(isExpanded: false));
+      expect(t.getSemantics(f), isSemantics(isExpanded: false));
       expect(focus.hasFocus, isTrue);
       await t.pumpWidget(const SizedBox());
       focus.dispose();
