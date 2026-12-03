@@ -142,4 +142,24 @@ final class BusinessUITests: XCTestCase {
         XCTAssertLessThanOrEqual(picker.frame.maxX, app.frame.maxX)
         capture(app, "date-rtl-dark-accessibility2")
     }
+    func testP15ProgressDiagnostic() {
+        let app = launch("progress")
+        XCTAssertTrue(element(app, "progress").exists)
+        capture(app, "p15-progress-diagnostic")
+    }
+    func testP15DisclosureDiagnostic() {
+        let app = launch("disclosure")
+        let control = element(app, "disclosureTrigger")
+        XCTAssertTrue(control.exists); XCTAssertEqual(control.elementType, .button)
+        capture(app, "p15-disclosure-collapsed")
+        control.tap()
+        XCTAssertEqual(app.staticTexts["disclosureParent"].label, "Parent expanded true")
+        capture(app, "p15-disclosure-expanded")
+    }
+    func testP15ChartFiniteDiagnostic() {
+        let app = launch("chart-finite")
+        XCTAssertTrue(element(app, "finiteChart").exists)
+        capture(app, "p15-chart-finite-diagnostic")
+    }
+
 }

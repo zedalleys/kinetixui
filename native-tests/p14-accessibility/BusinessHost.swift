@@ -11,6 +11,11 @@ struct Fixture: View {
     @State private var pressed = false
     @State private var selectedTab = "Overview"
     @State private var count = 0
+    @State private var progress = 25.0
+    @State private var disclosureExpanded = false
+    @State private var disclosureAccepts = true
+    @State private var disclosureDisabled = false
+    @State private var chartReplaced = false
     @State private var selection = Date(timeIntervalSince1970: 1768478400) // 2026-01-15 12:00 UTC
     private var scene: String { args.first(where: {$0.hasPrefix("--scene=")})?.dropFirst(8).description ?? "button" }
     private var isRTL: Bool { args.contains("--rtl") }
@@ -73,6 +78,39 @@ struct Fixture: View {
                     .accessibilityIdentifier("historyTab")
             }
             KinetixTabsContent { Text("Panel \(selectedTab)").accessibilityIdentifier("selectedPanel") }
+        case "progress":
+            KinetixProgress(value: progress)
+                .accessibilityLabel("Upload progress").accessibilityIdentifier("progress")
+            Text("Parent progress \\(Int(progress))").accessibilityIdentifier("progressParent")
+            ForEach([0, 25, 100], id: \\.self) { amount in
+                KinetixButton(action: { progress = Double(amount) }) { Text("Set progress \\(amount)") }
+                    .accessibilityIdentifier("setProgress\\(amount)")
+            }
+        case "disclosure":
+            KinetixAccordion {
+                KinetixAccordionItem {
+                    KinetixAccordionTrigger("Supporting details", isExpanded: disclosureExpanded, action: {
+                        if disclosureAccepts { disclosureExpanded.toggle() }
+                    })
+                    .disabled(disclosureDisabled)
+                    .accessibilityIdentifier("disclosureTrigger")
+                    KinetixAccordionContent(isExpanded: disclosureExpanded) {
+                        Text("Synthetic supporting details").accessibilityIdentifier("disclosedContent")
+                    }
+                }
+            }
+            Text("Parent expanded \\(disclosureExpanded ? "true" : "false")").accessibilityIdentifier("disclosureParent")
+            Toggle("Accept disclosure changes", isOn: $disclosureAccepts).accessibilityIdentifier("disclosureAccepts")
+            Toggle("Disable disclosure", isOn: $disclosureDisabled).accessibilityIdentifier("disclosureDisabled")
+        case "chart-finite":
+            KinetixChart([
+                KinetixChartPoint(label: "North", value: chartReplaced ? 7 : 10, series: "Recorded"),
+                KinetixChartPoint(label: "South", value: chartReplaced ? -2 : -3, series: "Recorded"),
+                KinetixChartPoint(label: "Known zero", value: 0, series: "Recorded")
+            ])
+            .frame(height: 240).accessibilityIdentifier("finiteChart")
+            KinetixButton(action: { chartReplaced = true }) { Text("Replace finite observations") }
+                .accessibilityIdentifier("replaceChart")
         case "date", "date-compact":
             KinetixDatePicker("Appointment date", selection: $selection, style: scene == "date" ? .graphical : .compact)
                 .accessibilityIdentifier("datePicker")
