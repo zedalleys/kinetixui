@@ -101,4 +101,55 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
+  for (final direction in [TextDirection.ltr, TextDirection.rtl]) {
+    testWidgets(
+        'P14 JsonViewer semantics and surviving focus ${direction.name}',
+        (t) async {
+      final handle = t.ensureSemantics();
+      final focus = FocusNode();
+      var reduce = false;
+      late StateSetter update;
+      await t.pumpWidget(MaterialApp(home: StatefulBuilder(builder: (c, set) {
+        update = set;
+        return Directionality(
+            textDirection: direction,
+            child: MediaQuery(
+                data: MediaQueryData(disableAnimations: reduce),
+                child: KinetixTheme(
+                    brightness: Brightness.light,
+                    child: Focus(
+                        focusNode: focus,
+                        child: const KinetixJsonViewer(
+                            data: {'Value': 1}, expandDepth: 0)))));
+      })));
+      focus.requestFocus();
+      await t.pump();
+      final f = find.descendant(
+          of: find.byType(KinetixJsonViewer),
+          matching: find.byWidgetPredicate(
+              (w) => w is Semantics && w.properties.expanded != null));
+      expect(
+          t.getSemantics(f),
+          containsSemantics(
+              isButton: true, hasExpandedState: true, isExpanded: false));
+      await t.tap(find.byIcon(Icons.chevron_right));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 30));
+      expect(t.getSemantics(f),
+          containsSemantics(hasExpandedState: true, isExpanded: true));
+      update(() => reduce = true);
+      await t.pump();
+      expect(focus.hasFocus, isTrue);
+      expect(t.getSemantics(f), containsSemantics(isExpanded: true));
+      expect(find.text('1'), findsOneWidget);
+      await t.tap(find.byIcon(Icons.chevron_right));
+      await t.pump();
+      expect(t.getSemantics(f), containsSemantics(isExpanded: false));
+      expect(focus.hasFocus, isTrue);
+      await t.pumpWidget(const SizedBox());
+      focus.dispose();
+      handle.dispose();
+      expect(t.takeException(), isNull);
+    });
+  }
 }

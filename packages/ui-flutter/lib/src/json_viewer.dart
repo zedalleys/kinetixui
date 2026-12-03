@@ -117,38 +117,42 @@ class _JsonNodeState extends State<_JsonNode> {
       children: [
         Padding(
           padding: EdgeInsets.only(left: (widget.depth * 16).toDouble()),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => setState(() => _expanded = !_expanded),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                AnimatedRotation(
-                  // Reset only the decorative rotation when the preference changes:
-                  // changing duration alone leaves an active simulation running.
-                  key: ValueKey(MediaQuery.disableAnimationsOf(context)),
-                  turns: _expanded ? 0.25 : 0,
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 100),
-                  child: Icon(Icons.chevron_right,
-                      size: 14, color: c.mutedForeground),
+          child: Semantics(
+              button: true,
+              expanded: _expanded,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _expanded = !_expanded),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedRotation(
+                      // Reset only the decorative rotation when the preference changes:
+                      // changing duration alone leaves an active simulation running.
+                      key: ValueKey(MediaQuery.disableAnimationsOf(context)),
+                      turns: _expanded ? 0.25 : 0,
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 100),
+                      child: Icon(Icons.chevron_right,
+                          size: 14, color: c.mutedForeground),
+                    ),
+                    if (widget.name != null)
+                      Text('"${widget.name}": ',
+                          style: _mono(c.mutedForeground)),
+                    Text(openBracket, style: _mono(c.foreground)),
+                    if (!_expanded) ...[
+                      Text(
+                        ' ${entries.length} ${isArray ? 'item' : 'key'}${entries.length == 1 ? '' : 's'} ',
+                        style: _mono(c.mutedForeground),
+                      ),
+                      Text(closeBracket, style: _mono(c.foreground)),
+                      if (!widget.isLast)
+                        Text(',', style: _mono(c.mutedForeground)),
+                    ],
+                  ],
                 ),
-                if (widget.name != null)
-                  Text('"${widget.name}": ', style: _mono(c.mutedForeground)),
-                Text(openBracket, style: _mono(c.foreground)),
-                if (!_expanded) ...[
-                  Text(
-                    ' ${entries.length} ${isArray ? 'item' : 'key'}${entries.length == 1 ? '' : 's'} ',
-                    style: _mono(c.mutedForeground),
-                  ),
-                  Text(closeBracket, style: _mono(c.foreground)),
-                  if (!widget.isLast)
-                    Text(',', style: _mono(c.mutedForeground)),
-                ],
-              ],
-            ),
-          ),
+              )),
         ),
         if (_expanded) ...[
           for (var i = 0; i < entries.length; i++)
