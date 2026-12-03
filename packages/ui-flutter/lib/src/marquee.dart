@@ -21,10 +21,15 @@ class KinetixMarquee extends StatefulWidget {
   const KinetixMarquee(
       {super.key,
       required this.child,
-      this.duration = const Duration(seconds: 32)});
+      this.duration = const Duration(seconds: 32),
+      this.autoScroll = true});
 
   final Widget child;
   final Duration duration;
+
+  /// Caller-owned automatic-motion choice. False presents one unmasked,
+  /// manually scrollable copy. Compose a reachable Stop/Start control.
+  final bool autoScroll;
 
   @override
   State<KinetixMarquee> createState() => _KinetixMarqueeState();
@@ -64,10 +69,15 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
   @override
   void didUpdateWidget(covariant KinetixMarquee oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.duration != widget.duration) {
-      _controller.duration = widget.duration;
-      // repeat starts at the controller's current phase, not an obsolete zero.
-      if (_runs) _controller.repeat();
+    final changedDuration = oldWidget.duration != widget.duration;
+    if (changedDuration) _controller.duration = widget.duration;
+    final nextRuns = KinetixLoopMotion.runsOf(context) && widget.autoScroll;
+    if (nextRuns != _runs) {
+      _runs = nextRuns;
+      KinetixLoopMotion.sync(_controller, runs: _runs);
+    } else if (_runs && changedDuration) {
+      // Retarget from the current phase, not an obsolete zero.
+      _controller.repeat();
     }
     _scheduleMeasure();
   }
@@ -75,7 +85,7 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _runs = KinetixLoopMotion.runsOf(context);
+    _runs = KinetixLoopMotion.runsOf(context) && widget.autoScroll;
     KinetixLoopMotion.sync(_controller, runs: _runs);
     // The moving row is only built while running, so it is measured then.
     _scheduleMeasure();
@@ -91,7 +101,8 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
   Widget build(BuildContext context) {
     if (!_runs) {
       return SingleChildScrollView(
-          scrollDirection: Axis.horizontal, child: widget.child);
+          scrollDirection: Axis.horizontal,
+          child: KeyedSubtree(key: _contentKey, child: widget.child));
     }
     return ClipRect(
       child: ShaderMask(
@@ -124,7 +135,12 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
                         child: KeyedSubtree(
                             key: _contentKey, child: widget.child)),
                   ),
-                  Semantics(excludeSemantics: true, child: widget.child),
+                  Semantics(
+                    excludeSemantics: true,
+                    child: IgnorePointer(
+                      child: ExcludeFocus(child: widget.child),
+                    ),
+                  ),
                 ],
               ),
             );
