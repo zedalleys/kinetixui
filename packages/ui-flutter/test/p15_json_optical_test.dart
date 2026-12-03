@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -37,8 +36,9 @@ Future<Map<String, double>> sample(
           y >= 0 &&
           x < image!.width &&
           y < image.height &&
-          bytes!.getUint8((y * image.width + x) * 4 + 3) > 32)
+          bytes!.getUint8((y * image.width + x) * 4 + 3) > 32) {
         points.add(Offset(x.toDouble(), y.toDouble()));
+      }
     }
   }
   expect(
