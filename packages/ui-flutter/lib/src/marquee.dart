@@ -50,6 +50,27 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
   }
 
   bool _runs = true;
+  bool _measureScheduled = false;
+
+  void _scheduleMeasure() {
+    if (!_runs || _measureScheduled) return;
+    _measureScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _measureScheduled = false;
+      if (mounted && _runs) _measure();
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant KinetixMarquee oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.duration != widget.duration) {
+      _controller.duration = widget.duration;
+      // repeat starts at the controller's current phase, not an obsolete zero.
+      if (_runs) _controller.repeat();
+    }
+    _scheduleMeasure();
+  }
 
   @override
   void didChangeDependencies() {
@@ -57,7 +78,7 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
     _runs = KinetixLoopMotion.runsOf(context);
     KinetixLoopMotion.sync(_controller, runs: _runs);
     // The moving row is only built while running, so it is measured then.
-    if (_runs) WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    _scheduleMeasure();
   }
 
   @override
@@ -94,7 +115,15 @@ class _KinetixMarqueeState extends State<KinetixMarquee>
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  KeyedSubtree(key: _contentKey, child: widget.child),
+                  NotificationListener<SizeChangedLayoutNotification>(
+                    onNotification: (_) {
+                      _scheduleMeasure();
+                      return false;
+                    },
+                    child: SizeChangedLayoutNotifier(
+                        child: KeyedSubtree(
+                            key: _contentKey, child: widget.child)),
+                  ),
                   Semantics(excludeSemantics: true, child: widget.child),
                 ],
               ),
