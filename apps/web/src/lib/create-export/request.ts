@@ -44,6 +44,12 @@ export type PreparedRequest = {
   instruction: string;
   /** Requirement-level classification: what of what was asked can be built at all. */
   support: SupportLevel;
+  /**
+   * The same judgement, per requirement. A7's preview has to show a reader which of the things they
+   * asked for can be built, and the met/unmet split already exists here — recomputing it in the UI
+   * would be a second rule for one question, and `kebab` lives in the engine besides.
+   */
+  requirementSupport: { text: string; support: SupportLevel; reason: string }[];
   classes: ClassifiedRefusal[];
   /** The refs the provider may plan with — a subset of the canonical registries, never a superset. */
   allowedRefs: string[];
@@ -119,6 +125,11 @@ export function prepareRequest(input: {
     requirements.length === 0 ? "full" : met.length === requirements.length ? "full" : met.length > 0 ? "partial" : "none";
 
   const unmet = requirements.filter((r) => !exportableNames.has(kebab(r)));
+  const requirementSupport = requirements.map((text) => (
+    exportableNames.has(kebab(text))
+      ? { text, support: "full" as SupportLevel, reason: "names a part of the exportable surface" }
+      : { text, support: "none" as SupportLevel, reason: "outside the exportable surface, so the generated application will not contain it" }
+  ));
   const classes = [
     ...classifyRequestRefusal(classified),
     ...(unmet.length > 0
@@ -140,6 +151,7 @@ export function prepareRequest(input: {
     capability,
     instruction: `${input.brief}\n\n${describeCapability(capability)}`,
     support,
+    requirementSupport,
     classes,
     allowedRefs: [...EXPORTABLE_REFS, ...composableBlocks.map((b) => `block:${kebab(b)}`)].sort(),
   };
