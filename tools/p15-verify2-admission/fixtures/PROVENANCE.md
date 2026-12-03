@@ -1,0 +1,1 @@
+Historical JSON format only: P14 host5a19207e48d5ea0d20a537f7e11d95e6ff0e8b58, final-host.xcresult, originalrun20261203T062318.037184Z-0daf5b099fca. Exported using installed Xcode27.2 xcresulttool. Nine historical cases are not new P15 acceptance. Gate tests use synthetic source/run metadata with these structural sample formats.

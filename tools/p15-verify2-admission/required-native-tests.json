@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "tests": [
+    "BusinessUITests/testButtonLabelRoleActionAndDisabled()",
+    "BusinessUITests/testCheckboxBothDirections()",
+    "BusinessUITests/testCompactDatePickerValueAndNativePresentation()",
+    "BusinessUITests/testGraphicalDatePickerNativeSelectionAndParentReplacement()",
+    "BusinessUITests/testGraphicalDatePickerRTLDarkLargeContext()",
+    "BusinessUITests/testMixedCheckboxIsNeitherCheckedNorSelected()",
+    "BusinessUITests/testSwitchBothDirections()",
+    "BusinessUITests/testTabsSelectedAndUnselectedRemainOperable()",
+    "BusinessUITests/testToggleBothDirections()"
+  ],
+  "scope": "P14 initial9, additionalP15fixtureids must be registered before hostedadmission"
+}

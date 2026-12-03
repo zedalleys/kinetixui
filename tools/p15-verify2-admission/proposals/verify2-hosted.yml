@@ -1,0 +1,47 @@
+# LOCAL PROPOSAL ONLY. Not installed in .github/workflows. Owner must first
+# settle runner/Xcode availability, trust, required-check name and cost.
+name: VERIFY-2 launched native AX (admission proposal)
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Owner-confirmed compatible existing macOS runner label
+        required: true
+        type: string
+      developer_dir:
+        description: Owner-confirmed installed Xcode Developer directory
+        required: true
+        type: string
+      runtime_id:
+        description: Exact already-installed iOS simulator runtime identifier
+        required: true
+        type: string
+      device_name:
+        description: Exact already-existing simulator name in that runtime
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: verify2-native-ax-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  launched-native-ax:
+    name: VERIFY-2 / launched native AX
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute one required native run, no automatic retry
+        env:
+          DEVELOPER_DIR: ${{ inputs.developer_dir }}
+          VERIFY2_RUNTIME: ${{ inputs.runtime_id }}
+          VERIFY2_DEVICE: ${{ inputs.device_name }}
+        run: node tools/p15-verify2-admission/run-host.mjs --execute
+      - name: Collect synthetic native receipts even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify2-native-ax-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .verify2-output/
+          if-no-files-found: error

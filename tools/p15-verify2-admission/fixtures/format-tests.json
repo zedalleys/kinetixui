@@ -1,0 +1,125 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "29DA4034-2321-4A52-90BC-860D2322F2B2",
+      "deviceName" : "KinetixP13Chart",
+      "modelName" : "iPhone 17",
+      "osBuildNumber" : "24B8117",
+      "osVersion" : "27.2",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "7s",
+                  "durationInSeconds" : 7.399662017822266,
+                  "name" : "testButtonLabelRoleActionAndDisabled()",
+                  "nodeIdentifier" : "BusinessUITests/testButtonLabelRoleActionAndDisabled()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testButtonLabelRoleActionAndDisabled",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "8s",
+                  "durationInSeconds" : 8.55179500579834,
+                  "name" : "testCheckboxBothDirections()",
+                  "nodeIdentifier" : "BusinessUITests/testCheckboxBothDirections()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testCheckboxBothDirections",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.823575973510742,
+                  "name" : "testCompactDatePickerValueAndNativePresentation()",
+                  "nodeIdentifier" : "BusinessUITests/testCompactDatePickerValueAndNativePresentation()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testCompactDatePickerValueAndNativePresentation",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "9s",
+                  "durationInSeconds" : 9.927924036979675,
+                  "name" : "testGraphicalDatePickerNativeSelectionAndParentReplacement()",
+                  "nodeIdentifier" : "BusinessUITests/testGraphicalDatePickerNativeSelectionAndParentReplacement()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testGraphicalDatePickerNativeSelectionAndParentReplacement",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.291177034378052,
+                  "name" : "testGraphicalDatePickerRTLDarkLargeContext()",
+                  "nodeIdentifier" : "BusinessUITests/testGraphicalDatePickerRTLDarkLargeContext()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testGraphicalDatePickerRTLDarkLargeContext",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.120223999023438,
+                  "name" : "testMixedCheckboxIsNeitherCheckedNorSelected()",
+                  "nodeIdentifier" : "BusinessUITests/testMixedCheckboxIsNeitherCheckedNorSelected()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testMixedCheckboxIsNeitherCheckedNorSelected",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.177138924598694,
+                  "name" : "testSwitchBothDirections()",
+                  "nodeIdentifier" : "BusinessUITests/testSwitchBothDirections()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testSwitchBothDirections",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.084803104400635,
+                  "name" : "testTabsSelectedAndUnselectedRemainOperable()",
+                  "nodeIdentifier" : "BusinessUITests/testTabsSelectedAndUnselectedRemainOperable()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testTabsSelectedAndUnselectedRemainOperable",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "10s",
+                  "durationInSeconds" : 10.168779015541077,
+                  "name" : "testToggleBothDirections()",
+                  "nodeIdentifier" : "BusinessUITests/testToggleBothDirections()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests/testToggleBothDirections",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "BusinessUITests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests/BusinessUITests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "BusinessUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/BusinessHost/BusinessUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "BusinessHost",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}
