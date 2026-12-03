@@ -23,7 +23,18 @@ const PasswordInput = React.forwardRef<
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}
-          className={cn("rounded-[2px] outline-none transition-colors hover:text-foreground focus-visible:text-foreground")}
+          // The drawn icon stays 16px (the add-on fixes `[&_svg]:size-4`); the BUTTON is what grows, so the
+          // target gets bigger and nothing on screen moves. 24px is WCAG 2.2 SC 2.5.8's minimum, and it is
+          // needed rather than merely comfortable here: the Spacing exception is unavailable, because the
+          // field's own `<input>` is another target and its box sits 8px from this button's centre, inside
+          // the 12px radius the exception measures. 40px on a coarse pointer is the comfortable-touch floor
+          // the rest of the system enforces. Both fit inside the shell's 48px height, so neither changes the
+          // field's geometry, and the input keeps its own centre either way.
+          className={cn(
+            "inline-flex size-6 shrink-0 items-center justify-center rounded-[2px] outline-none transition-colors",
+            "[@media(pointer:coarse)]:size-10",
+            "hover:text-foreground focus-visible:text-foreground",
+          )}
         >
           {visible ? <EyeOff /> : <Eye />}
         </button>
