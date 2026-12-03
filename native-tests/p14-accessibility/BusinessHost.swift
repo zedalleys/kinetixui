@@ -38,7 +38,7 @@ struct Fixture: View {
         .preferredColorScheme(dark ? .dark : .light)
         .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
         .environment(\.dynamicTypeSize, large ? .accessibility2 : .large)
-        .environment(\.accessibilityReduceMotion, true)
+        .transaction { $0.animation = nil; $0.disablesAnimations = true }
         .environment(\.locale, Locale(identifier: "en_US"))
         .environment(\.calendar, calendar)
         .environment(\.timeZone, TimeZone(secondsFromGMT: 0)!)
