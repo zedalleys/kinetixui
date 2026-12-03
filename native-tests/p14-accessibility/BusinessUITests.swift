@@ -191,7 +191,8 @@ final class BusinessUITests: XCTestCase {
     }
     func testP15PriorityRTLThemeDynamicTypeContext() {
         for scene in ["progress", "disclosure", "chart-finite"] {
-            let app = launch(scene, extra: ["--rtl", "--dark", "--large"])
+            let app = launch(scene, extra: ["--rtl", "--dark", "--large", "--probe-context"])
+            XCTAssertEqual(app.staticTexts["observedContext"].label, "Observed rtl dark accessibility2", "Actual descendant environment must match the requested native context")
             var measured: [String: Any] = ["scene": scene, "requestedContext": "RTL dark accessibility2", "systemReduceMotionChanged": false, "fixtureTransactionSuppressesAnimations": true]
             if scene == "progress" {
                 let control = element(app, "progress")

@@ -36,6 +36,7 @@ struct Fixture: View {
                 VStack(alignment: .leading, spacing: 24) {
                     Text("KinetixUI native accessibility fixture").font(.headline)
                     Text("Scene: \(scene)").accessibilityIdentifier("fixtureScene")
+                    if args.contains("--probe-context") { NativeContextObservation() }
                     fixture
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -120,5 +121,18 @@ struct Fixture: View {
             }.accessibilityIdentifier("replaceDate")
         default: Text("Unknown fixture")
         }
+    }
+}
+
+private struct NativeContextObservation: View {
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.dynamicTypeSize) private var size
+    var body: some View {
+        let directionWord = direction == .rightToLeft ? "rtl" : "ltr"
+        let schemeWord = scheme == .dark ? "dark" : "light"
+        Text("Observed " + directionWord + " " + schemeWord + " " + String(describing: size))
+            .font(.system(size: 10))
+            .accessibilityIdentifier("observedContext")
     }
 }
