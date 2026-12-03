@@ -40,10 +40,18 @@ class KinetixChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
     final snapshot = List<KinetixChartPoint>.of(points);
-    if (snapshot.isEmpty) return Text(emptyLabel);
+    if (snapshot.isEmpty)
+      return SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Center(child: Text(emptyLabel)));
     // A nonfinite reading invalidates the whole plot, rather than silently
     // manufacturing zero or presenting a plausible partial dataset.
-    if (snapshot.any((p) => !p.value.isFinite)) return Text(invalidLabel);
+    if (snapshot.any((p) => !p.value.isFinite))
+      return SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Center(child: Text(invalidLabel)));
     final direction = Directionality.of(context);
     final scaler = MediaQuery.textScalerOf(context);
     return Semantics(
