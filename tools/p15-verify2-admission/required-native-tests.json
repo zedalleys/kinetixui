@@ -12,7 +12,8 @@
     "BusinessUITests/testToggleBothDirections()",
     "BusinessUITests/testP15ProgressFiniteCallerUpdates()",
     "BusinessUITests/testP15DisclosureExpandedStateAndControlledInteraction()",
-    "BusinessUITests/testP15ChartFiniteCallerUpdates()"
+    "BusinessUITests/testP15ChartFiniteCallerUpdates()",
+    "BusinessUITests/testP15PriorityRTLThemeDynamicTypeContext()"
   ],
-  "scope": "P15 existing9 plus3 source-registered fixtures; no optional requiredcase"
+  "scope": "P15 preserved9 plus3 priorityfixtures plus actualenvironment acceptance; all13 required"
 }
