@@ -37,10 +37,15 @@ void main() {
       Rect primary() => t.getRect(find.byType(SizeChangedLayoutNotifier));
       expect(primary().width, 600);
       final origin = primary().left;
+      var elapsed = 0;
       for (final delta in [250, 250, 250, 249, 2, 249, 750, 1001]) {
         await t.pump(Duration(milliseconds: delta));
+        elapsed += delta;
         expect(t.takeException(), isNull);
         final a = primary();
+        expect(a.left - origin, closeTo(-(elapsed % 1000) * .6, .01),
+            reason:
+                'P15 actual physical phase follows negative content-width loop');
         final b = a.shift(const Offset(600, 0));
         expect(a.left, lessThanOrEqualTo(viewport.left + .01),
             reason:
