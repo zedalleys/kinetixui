@@ -251,14 +251,28 @@ for (const route of paths) {
       const style = getComputedStyle(el);
       // Marked so the same element can be read again with focus moved away. The signature is what
       // the second pass compares: an indicator has to APPEAR on focus to be one.
-      const signature = [
-        style.outlineStyle,
-        style.outlineWidth,
-        style.outlineColor,
-        style.boxShadow,
-        style.borderTopWidth,
-        style.borderTopColor,
-      ].join(" | ");
+      //
+      // The signature covers the focused element AND its subtree, because a component is entitled
+      // to paint the indicator on a row inside the focusable element rather than on the element
+      // itself — TreeView is built that way. An element-only signature cannot see that, and would
+      // report a correctly indicated control as unindicated. Capped at 40 descendants so a stop
+      // containing a large subtree cannot make the walk quadratic.
+      const visual = (el) => {
+        const s = getComputedStyle(el);
+        return [
+          s.outlineStyle,
+          s.outlineWidth,
+          s.outlineColor,
+          s.boxShadow,
+          s.borderTopWidth,
+          s.borderTopColor,
+        ].join(" | ");
+      };
+      const subtree = (el) =>
+        [el, ...Array.from(el.querySelectorAll("*")).slice(0, 40)]
+          .map(visual)
+          .join(" || ");
+      const signature = subtree(el);
       if (el.tagName !== "NEXTJS-PORTAL")
         el.setAttribute("data-kx-focus-probe", String(index));
       return {
@@ -346,17 +360,22 @@ for (const route of paths) {
   const unfocused = await page.evaluate(() =>
     Object.fromEntries(
       [...document.querySelectorAll("[data-kx-focus-probe]")].map((el) => {
-        const s = getComputedStyle(el);
-        return [
-          el.getAttribute("data-kx-focus-probe"),
-          [
+        const visual = (node) => {
+          const s = getComputedStyle(node);
+          return [
             s.outlineStyle,
             s.outlineWidth,
             s.outlineColor,
             s.boxShadow,
             s.borderTopWidth,
             s.borderTopColor,
-          ].join(" | "),
+          ].join(" | ");
+        };
+        return [
+          el.getAttribute("data-kx-focus-probe"),
+          [el, ...Array.from(el.querySelectorAll("*")).slice(0, 40)]
+            .map(visual)
+            .join(" || "),
         ];
       }),
     ),
