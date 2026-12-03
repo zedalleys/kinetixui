@@ -1046,12 +1046,19 @@ const ChartContainer = React.forwardRef<
     /**
      * How a category axis presents labels that do not fit.
      *
-     * The DEFAULT IS `"verbatim"`: Recharts' own behaviour, unchanged. The
-     * owner's standing decision for this milestone is that the adaptive ladder
-     * stays opt-in, so no existing chart changes appearance unless its consumer
-     * asks. The evidence for and against defaulting to `"adaptive"` is in
-     * /mnt/project-files/m5.53-fullday/M5.53-CHARTS-AXIS-DECISION.md; the
-     * default-adaptive variant is candidate `ab907f06`.
+     * The DEFAULT HERE IS `"verbatim"`: Recharts' own behaviour, unchanged, so
+     * no existing chart changes appearance unless its consumer asks.
+     *
+     * The owner has decided (2026-12-03, D2) that the adaptive ladder is the
+     * INTENDED FUTURE DEFAULT, with `"verbatim"` preserved as the legacy
+     * opt-out. That flip is a separate candidate — branch
+     * `claude/m553-e2-charts-adaptive-default` — and is deferred beyond 0.28.0
+     * (D1), so this release keeps `"verbatim"` and nothing here is pre-empted.
+     * When the flip lands, `axisLabels="verbatim"` reproduces today's rendering
+     * exactly: measured identical to the pre-adaptive build `488171ca` in 240
+     * of 240 cells. Evidence: /mnt/project-files/m5.55-integration-closure/.
+     * (An earlier default-adaptive variant also exists at `ab907f06`, from
+     * before this default was pinned.)
      *
      * `"adaptive"` applies the ladder in `planCategoryAxis`:
      * complete labels while they fit, then fewer of them, then two lines, then
