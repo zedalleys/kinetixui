@@ -13,8 +13,9 @@
  * failure M5.53 asks to end: "Manifest declarations must never exceed verified implementation
  * evidence."
  */
-import { ADAPTERS, type Control } from "../create-studio/registry";
+import { ADAPTERS, validateProps, type Control } from "../create-studio/registry";
 import { EXPORTABLE_REFS } from "./adapter";
+import { BLOCK_COMPOSITIONS, COMPOSABLE_BLOCKS, NOT_COMPOSABLE } from "./blocks";
 
 export type PropertyCapability = {
   name: string;
@@ -36,11 +37,22 @@ export type RefCapability = {
 
 export type UnsupportedCapability = { subject: string; reason: string };
 
+export type BlockCapability = {
+  id: string;
+  status: "composable" | "not-composable";
+  /** For a composable block, the refs its expansion produces. Empty otherwise. */
+  composedOf: string[];
+  /** What the expansion cannot reproduce, or why it cannot be composed at all. */
+  notes: string[];
+  industries: string[];
+};
+
 export type ExportCapability = {
   /** Where the surface comes from, so a reader can check it rather than trust it. */
   source: string;
   components: RefCapability[];
   layouts: RefCapability[];
+  blocks: BlockCapability[];
   /** Interaction contracts the exported application can express. */
   interactions: { supported: string[]; reason: string };
   /** Export targets, and which of them this adapter actually emits. */
@@ -56,22 +68,54 @@ function describeRef(ref: string): RefCapability {
     ...(control.values ? { values: control.values } : {}),
     ...(control.min !== undefined ? { min: control.min } : {}),
     ...(control.max !== undefined ? { max: control.max } : {}),
-    // Required means validateProps rejects an empty value for it, which is an accessible-name rule
-    // in every current case. Derived from the registry's own rules, not a second list.
-    required: REQUIRED_PROPS[ref]?.includes(name) ?? false,
+    // Required is PROBED from validateProps, not read from a list. See deriveRequired below.
+    required: deriveRequired(ref).includes(name),
     default: (adapter.defaults[name] ?? null) as string | number | boolean | null,
   }));
   return { ref, label: adapter.label, container: adapter.container, properties };
 }
 
 /**
- * The accessible-name rules validateProps enforces, named by the property they apply to. These are
- * read off registry.ts's own tail (`Input requires an accessible label`, `Frame requires an
- * accessible name`, `Tabs require accessible names`) — if that function gains a rule and this list
- * does not, `capability.test.ts` fails rather than the description quietly going stale.
+ * Which properties are required, asked of `validateProps` rather than remembered.
+ *
+ * This replaced a hand-written list, and the reason is worth keeping: M5.53 shipped its two halves
+ * on separate branches, one of which added six accessible-name rules to `validateProps` while the
+ * other held the list of which properties were required. Each half passed its own suite. Joining
+ * them failed immediately — `component:Alert.title: capability says required=false, validateProps
+ * says true` — which is the "separate incompatible allowlists" failure M5.54 A3 names, caught by a
+ * test rather than by a reader.
+ *
+ * So the capability no longer keeps a second list. It probes: set each text property to whitespace
+ * and see whether the registry's own validator objects. A rule added to `validateProps` is therefore
+ * in the capability the moment it exists, with nothing to update.
+ */
+const PROBE = "   ";
+const requiredCache = new Map<string, readonly string[]>();
+export function deriveRequired(ref: string): readonly string[] {
+  const cached = requiredCache.get(ref);
+  if (cached) return cached;
+  const out: string[] = [];
+  for (const [name, control] of Object.entries(ADAPTERS[ref].controls))
+    if (control.type === "text" && validateProps(ref, { [name]: PROBE }).length > 0) out.push(name);
+  const frozen = Object.freeze(out);
+  requiredCache.set(ref, frozen);
+  return frozen;
+}
+
+/**
+ * The same facts, DECLARED, so that a change to the registry's rules is noticed rather than merely
+ * absorbed. `capability.test.ts` asserts the declaration equals the probe: the probe keeps the
+ * capability correct, and the declaration keeps the change deliberate. One of the two has to be
+ * written down for anyone to notice an accessible-name rule disappearing.
  */
 export const REQUIRED_PROPS: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  "component:Alert": ["title"],
+  "component:Avatar": ["fallback"],
+  "component:DescriptionList": ["firstTerm", "firstDetail"],
   "component:Input": ["label"],
+  "component:Metric": ["label", "value"],
+  "component:Progress": ["label"],
+  "component:Switch": ["label"],
   "component:Tabs": ["firstLabel", "secondLabel"],
   "layout:section": ["name"],
 });
@@ -82,6 +126,18 @@ export function exportCapability(): ExportCapability {
     source: "ADAPTERS in apps/web/src/lib/create-studio/registry.ts, filtered to what the recovered exporter emits",
     components: refs.filter((r) => r.startsWith("component:")).map(describeRef),
     layouts: refs.filter((r) => r.startsWith("layout:")).map(describeRef),
+    blocks: [
+      ...BLOCK_COMPOSITIONS.map((composition) => ({
+        id: composition.id,
+        status: "composable" as const,
+        composedOf: [...new Set(composition.nodes.map((spec) => spec.ref))].sort(),
+        notes: [...composition.fidelity],
+        industries: [...composition.industries],
+      })),
+      ...NOT_COMPOSABLE.map((entry) => ({
+        id: entry.id, status: "not-composable" as const, composedOf: [], notes: [entry.reason], industries: [],
+      })),
+    ].sort((a, b) => a.id.localeCompare(b.id)),
     interactions: {
       supported: [],
       reason:
@@ -103,6 +159,41 @@ export function exportCapability(): ExportCapability {
 }
 
 /**
+ * The accessible-name rules, as the quality engine's `NAME_RULES` keys them: by component NAME, with
+ * a reason per property. The engine is a `.mjs` module and cannot import this file — `registry.ts`
+ * imports JSON without import attributes, so plain Node cannot load it — so the rules exist in two
+ * places and `contract.test.ts` binds them. They can no longer diverge silently, which is the part
+ * that was actually broken: the engine's table covered Input and Tabs only, so it reported no
+ * blocking finding on a document whose Alert had no title and whose Switch had no accessible name,
+ * both of which `validateProps` rejects at export. Collapsing the two copies needs a shared
+ * generated artifact, which is an owner decision and not taken here.
+ */
+export function accessibleNameRules(): Record<string, [string, string][]> {
+  const out: Record<string, [string, string][]> = {};
+  for (const ref of EXPORTABLE_REFS) {
+    if (!ref.startsWith("component:")) continue;
+    const name = ref.slice("component:".length);
+    const required = deriveRequired(ref);
+    if (required.length === 0) continue;
+    out[name] = required.map((property) => [property, `a ${name} node needs ${property} so a screen reader can announce it`]);
+  }
+  return out;
+}
+
+/**
+ * Who consumes this contract, and for what. Listed so that "one contract" is a checkable claim
+ * rather than an intention: `contract.test.ts` holds one assertion per row.
+ */
+export const CAPABILITY_CONSUMERS = Object.freeze([
+  { consumer: "local generator", via: "prepareRequest -> scopedRegistries", checks: "may only plan refs the contract allows" },
+  { consumer: "blueprint validator", via: "canonical registries", checks: "every contract ref resolves canonically" },
+  { consumer: "quality auditor", via: "accessibleNameRules()", checks: "its NAME_RULES equals the contract's" },
+  { consumer: "React exporter", via: "exportBlockers + EMITTERS", checks: "refuses exactly what the contract excludes" },
+  { consumer: "Figma compiler", via: "compile()", checks: "emits ops for every contract ref" },
+  { consumer: "local preview", via: "exportCapability()", checks: "shows the contract, not a copy of it" },
+] as const);
+
+/**
  * The same surface as a sentence a provider can be given. This is the text that goes INTO the
  * request, which is the whole correction: the provider is told what may be built before it plans,
  * instead of being told afterwards that its plan cannot be exported.
@@ -119,6 +210,7 @@ export function describeCapability(capability: ExportCapability = exportCapabili
     "Components:",
     ...capability.components.map(line),
     `Interactions: ${capability.interactions.supported.length === 0 ? "none" : capability.interactions.supported.join(", ")} — ${capability.interactions.reason}`,
+    `Composable blocks (each expands to components, no wrapper): ${capability.blocks.filter((b) => b.status === "composable").map((b) => b.id).join(", ") || "none"}`,
     `Export targets emitted: ${capability.platforms.filter((p) => p.emitted).map((p) => p.target).join(", ") || "none"}`,
     "Not available:",
     ...capability.unsupported.map((u) => `  ${u.subject} — ${u.reason}`),

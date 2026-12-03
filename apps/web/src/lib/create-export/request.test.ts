@@ -18,6 +18,8 @@ import { exportableProvider } from "./provider";
 import { ADAPTERS, validateProps } from "../create-studio/registry";
 import { EXPORTABLE_REFS } from "./adapter";
 import { generateExportable, prepareRequest, ProviderRefusal, pruneUnexportable, scopedRegistries, type GenerationStatus } from "./request";
+import { exportToReact } from "./adapter";
+import { classifyExportRefusal } from "./refusal";
 
 const EVIDENCE = process.env.M553_EVIDENCE ?? join(tmpdir(), "m553-request-evidence");
 mkdirSync(EVIDENCE, { recursive: true });
@@ -36,7 +38,9 @@ describe("capability-aware request preparation", () => {
     for (const id of scoped.spaces.component.ids) expect(registries.spaces.component.ids.has(id)).toBe(true);
     for (const id of scoped.spaces.block.ids) expect(registries.spaces.block.ids.has(id)).toBe(true);
     expect(scoped.spaces.component.ids.size).toBeLessThan(registries.spaces.component.ids.size);
-    expect(scoped.spaces.block.ids.size).toBe(0);
+    // Three of twenty-two blocks, since M5.54 folded the composable set into the contract.
+    expect(scoped.spaces.block.ids.size).toBe(3);
+    expect(scoped.spaces.block.ids.size).toBeLessThan(registries.spaces.block.ids.size);
   });
 
   it("reports full, partial and no support from what the request actually names", () => {
@@ -75,15 +79,45 @@ describe("the six outcome states", () => {
     }
   });
 
-  it("unsupported: a catalogue-wide provider is refused in strict mode, and the classes say why", () => {
+  it("the historical refusal is resolved: the catalogue-wide provider now exports under the contract", () => {
+    // M5.53 recorded this provider as unexportable for any brief, because it emits only blocks and
+    // the v2 model has no block node kind. It still emits only blocks. What changed is that the
+    // contract scopes its catalogue to the three COMPOSABLE blocks and expands them into components
+    // after generation — so the same provider now produces a whole application. Nothing was
+    // weakened to get here: the canonical validator runs on the expanded tree, and the exporter
+    // still refuses its own inputs independently.
     const result = record(generateExportable({
       request: prepare(FIXTURES[0].description), provider: mockProvider(), buildBlueprint, check, validateProps,
       registries: registries as never, mode: "strict",
     }));
-    // With the catalogue scoped, the block-only mock provider cannot even resolve a ref, so the
-    // engine rejects its output before export. Either way the result is not an application, and the
-    // state distinguishes "you asked for something unbuildable" from "the output was invalid".
-    expect(["unsupported", "invalid-output"]).toContain(result.status);
+    expect(result.status).toBe("fully-supported");
+    if (result.status === "fully-supported") {
+      expect(result.expansions.length).toBeGreaterThan(0);
+      expect(result.source).toContain('from "@kinetixui/ui"');
+    }
+  });
+
+  it("and the diagnosis still holds: unscoped, that provider's document is refused by the exporter", () => {
+    // The M5.53 finding stays reproducible rather than merely remembered, and the path has to be the
+    // ORIGINAL one to count: full registries, no scoping, no expansion. Generation succeeds, the
+    // canonical validator accepts, and the exporter refuses — all five fixtures, measured again in
+    // refusal.test.ts; here on the first, in the same file as the resolved case so the two sit side
+    // by side.
+    const doc = buildBlueprint({ brief: FIXTURES[0].description, provider: mockProvider() }).doc;
+    expect(check(doc).ok).toBe(true);
+    const outcome = exportToReact(doc);
+    expect(outcome.status).toBe("refused");
+    if (outcome.status === "refused") {
+      expect(classifyExportRefusal(outcome.diagnostics).map((c) => c.class)).toContain("unsupported-block-reference");
+      // Scoping an EMPTY composable set is a different condition and worth distinguishing: the block
+      // refs then resolve against nothing, so the engine rejects the proposal as invalid output
+      // rather than the exporter refusing a valid document.
+      const scopedToNothing = generateExportable({
+        request: prepare(FIXTURES[0].description), provider: mockProvider(), buildBlueprint, check, validateProps,
+        registries: registries as never, composableBlocks: [], mode: "strict",
+      });
+      expect(scopedToNothing.status).toBe("invalid-output");
+    }
   });
 
   it("unsupported: an all-block document in partial mode is still refused, never a zero-page application", () => {

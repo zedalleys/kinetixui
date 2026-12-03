@@ -10,7 +10,7 @@
 import { describe, expect, it } from "vitest";
 import { ADAPTERS, validateProps } from "../create-studio/registry";
 import { EXPORT_TARGETS } from "../create/export-targets";
-import { describeCapability, exportCapability, REQUIRED_PROPS } from "./capability";
+import { describeCapability, deriveRequired, exportCapability, REQUIRED_PROPS } from "./capability";
 import { EXPORTABLE_REFS } from "./adapter";
 
 describe("the exportable capability surface", () => {
@@ -25,16 +25,25 @@ describe("the exportable capability surface", () => {
     }
   });
 
-  it("agrees with validateProps about which properties are required", () => {
-    for (const ref of EXPORTABLE_REFS) {
-      for (const [name, control] of Object.entries(ADAPTERS[ref].controls)) {
-        if (control.type !== "text") continue;
-        const errors = validateProps(ref, { [name]: "   " });
-        const validatorRequires = errors.length > 0;
-        const weSay = (REQUIRED_PROPS[ref] ?? []).includes(name);
-        expect(weSay, `${ref}.${name}: capability says required=${weSay}, validateProps says ${validatorRequires} (${errors.join("; ")})`).toBe(validatorRequires);
+  it("probes validateProps for required properties rather than remembering them", () => {
+    const capability = exportCapability();
+    for (const entry of [...capability.components, ...capability.layouts]) {
+      for (const property of entry.properties) {
+        if (property.type !== "text") continue;
+        const errors = validateProps(entry.ref, { [property.name]: "   " });
+        expect(property.required, `${entry.ref}.${property.name}: capability says ${property.required}, validateProps says ${errors.length > 0} (${errors.join("; ")})`).toBe(errors.length > 0);
       }
     }
+  });
+
+  it("declares the same set it probes, so a rule leaving the registry is noticed", () => {
+    // The probe keeps the capability correct whatever the registry does. The declaration is the
+    // tripwire: if an accessible-name rule is removed, the probe quietly agrees and this fails.
+    const declared = Object.fromEntries(Object.entries(REQUIRED_PROPS).map(([ref, names]) => [ref, [...names].sort()]));
+    const probed = Object.fromEntries(
+      EXPORTABLE_REFS.map((ref) => [ref, [...deriveRequired(ref)].sort()]).filter(([, names]) => (names as string[]).length > 0),
+    );
+    expect(probed).toEqual(declared);
   });
 
   it("claims no interaction it cannot emit, and no platform it does not write", () => {

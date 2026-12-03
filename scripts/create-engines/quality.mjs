@@ -37,16 +37,39 @@ export const worst = (findings) => ORDER.find((s) => findings.some((f) => f.seve
 const DIMENSION_PROPS = new Set(["gap", "padding", "margin", "spacing", "inset"]);
 
 /**
- * The accessible-name rules, mirroring `validateProps` in apps/web/src/lib/create-studio/registry.ts
- * rather than restating them: an Input needs a label, a Frame needs a name, Tabs need both tab names.
+ * The accessible-name rules, mirroring `validateProps` in apps/web/src/lib/create-studio/registry.ts.
+ *
+ * This table was incomplete, and the gap mattered: it covered Input and Tabs only, so after M5.53
+ * added six components it reported NO blocking finding on a document whose Alert had no title or
+ * whose Switch had no accessible name — both of which `validateProps` rejects at export. A
+ * blocking-severity audit that silently stops covering new components is worse than no audit, because
+ * a green result is taken as a result.
+ *
+ * It stays a second copy because this is a `.mjs` module and `registry.ts` imports JSON without
+ * import attributes, so plain Node cannot load it. What changed is that the copy can no longer
+ * diverge unnoticed: `apps/web/src/lib/create-export/contract.test.ts` derives the expected table
+ * from the capability contract and asserts this one equals it.
  */
 const NAME_RULES = {
-  Input: [["label", "an Input needs a label a screen reader can announce"]],
+  Alert: [["title", "an Alert node needs title so a screen reader can announce it"]],
+  Avatar: [["fallback", "an Avatar node needs fallback so a screen reader can announce it"]],
+  DescriptionList: [
+    ["firstTerm", "a DescriptionList node needs firstTerm so a screen reader can announce it"],
+    ["firstDetail", "a DescriptionList node needs firstDetail so a screen reader can announce it"],
+  ],
+  Input: [["label", "an Input node needs label so a screen reader can announce it"]],
+  Metric: [
+    ["label", "a Metric node needs label so a screen reader can announce it"],
+    ["value", "a Metric node needs value so a screen reader can announce it"],
+  ],
+  Progress: [["label", "a Progress node needs label so a screen reader can announce it"]],
+  Switch: [["label", "a Switch node needs label so a screen reader can announce it"]],
   Tabs: [
-    ["firstLabel", "a Tabs node needs a name for its first tab"],
-    ["secondLabel", "a Tabs node needs a name for its second tab"],
+    ["firstLabel", "a Tabs node needs firstLabel so a screen reader can announce it"],
+    ["secondLabel", "a Tabs node needs secondLabel so a screen reader can announce it"],
   ],
 };
+export { NAME_RULES };
 
 const nodesOf = (doc) => {
   const out = [];

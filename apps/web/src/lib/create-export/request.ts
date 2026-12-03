@@ -18,6 +18,7 @@
  */
 import { EXPORTABLE_REFS, exportToReact, type ExportDiagnostic } from "./adapter";
 import { describeCapability, exportCapability, type ExportCapability } from "./capability";
+import { COMPOSABLE_BLOCKS, expandBlocks, type Expansion } from "./blocks";
 import { classifyExportRefusal, classifyRequestRefusal, type ClassifiedRefusal } from "./refusal";
 
 export type SupportLevel = "full" | "partial" | "none";
@@ -51,8 +52,8 @@ export type PreparedRequest = {
 export type RemovedNode = { nodeId: string; ref?: string; reason: string };
 
 export type GenerationResult =
-  | { status: "fully-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: []; diagnostics: [] }
-  | { status: "partially-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: RemovedNode[]; diagnostics: ExportDiagnostic[] }
+  | { status: "fully-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: []; diagnostics: []; expansions: Expansion[] }
+  | { status: "partially-supported"; request: PreparedRequest; document: unknown; source: string; theme: string; removed: RemovedNode[]; diagnostics: ExportDiagnostic[]; expansions: Expansion[] }
   | { status: "unsupported"; request: PreparedRequest; diagnostics: ExportDiagnostic[]; classes: ClassifiedRefusal[] }
   | { status: "invalid-output"; request: PreparedRequest; errors: string[] }
   | { status: "provider-refused"; request: PreparedRequest; reason: string }
@@ -77,7 +78,7 @@ const kebab = (name: string) =>
 export function scopedRegistries(registries: {
   spaces: Record<string, { ids: Set<string>; [k: string]: unknown }>;
   [k: string]: unknown;
-}, composableBlocks: readonly string[] = []) {
+}, composableBlocks: readonly string[] = COMPOSABLE_BLOCKS) {
   const components = new Set(
     EXPORTABLE_REFS.filter((r) => r.startsWith("component:")).map((r) => kebab(r)),
   );
@@ -97,15 +98,17 @@ export function prepareRequest(input: {
   requirements?: readonly string[];
   requestId?: string;
   classifyRequirements: (requirements: readonly string[]) => { supported: string[]; unknown: string[]; unverifiedPro: string[] };
+  /** Defaults to the contract's own list; a caller overrides it only to test a narrower surface. */
   composableBlocks?: readonly string[];
 }): PreparedRequest {
   const capability = exportCapability();
+  const composableBlocks = input.composableBlocks ?? COMPOSABLE_BLOCKS;
   const requirements = [...(input.requirements ?? [])];
   const classified = input.classifyRequirements(requirements);
   const exportableNames = new Set([
     ...capability.components.map((c) => kebab(c.ref)),
     ...capability.layouts.map((c) => kebab(c.ref)),
-    ...(input.composableBlocks ?? []).map(kebab),
+    ...composableBlocks.map(kebab),
   ]);
 
   // Support is about what was ASKED for, measured against what can be emitted. A requirement the
@@ -138,7 +141,7 @@ export function prepareRequest(input: {
     instruction: `${input.brief}\n\n${describeCapability(capability)}`,
     support,
     classes,
-    allowedRefs: [...EXPORTABLE_REFS, ...(input.composableBlocks ?? []).map((b) => `block:${kebab(b)}`)].sort(),
+    allowedRefs: [...EXPORTABLE_REFS, ...composableBlocks.map((b) => `block:${kebab(b)}`)].sort(),
   };
 }
 
@@ -234,7 +237,7 @@ export function generateExportable(input: {
   mode?: "strict" | "partial";
 }): GenerationResult {
   const { request, provider, mode = "strict" } = input;
-  const scoped = scopedRegistries(input.registries, input.composableBlocks ?? []);
+  const scoped = scopedRegistries(input.registries, input.composableBlocks ?? COMPOSABLE_BLOCKS);
 
   let doc: unknown;
   try {
@@ -259,6 +262,19 @@ export function generateExportable(input: {
   if (!verdict.ok)
     return { status: "invalid-output", request, errors: findingsOf(verdict) };
 
+  // A composable block is part of the contract, so a provider may plan one — and it has to be
+  // expanded into components before export, because the v2 model has no block node kind. Expansion
+  // happens here rather than inside the exporter so the EXPANDED document is what gets validated,
+  // quality-audited and exported: the alternative is a document that passed validation and an export
+  // built from a different tree.
+  const expanded = expandBlocks(doc);
+  const expansions = expanded.expansions;
+  doc = expanded.document;
+  if (expansions.length > 0) {
+    const reverdict = input.check(doc);
+    if (!reverdict.ok) return { status: "invalid-output", request, errors: findingsOf(reverdict) };
+  }
+
   // The canonical validator checks document structure, references and provenance; it does NOT check
   // a node's properties against its adapter's controls — `validateProps` in the Studio registry is
   // the only thing that does, and before this it ran for the first time inside `migrateDocument`,
@@ -271,7 +287,7 @@ export function generateExportable(input: {
 
   const outcome = exportToReact(doc);
   if (outcome.status === "exported")
-    return { status: "fully-supported", request, document: doc, source: outcome.output.source, theme: outcome.output.theme, removed: [], diagnostics: [] };
+    return { status: "fully-supported", request, document: doc, source: outcome.output.source, theme: outcome.output.theme, removed: [], diagnostics: [], expansions };
 
   if (mode !== "partial")
     return { status: "unsupported", request, diagnostics: outcome.diagnostics, classes: classifyExportRefusal(outcome.diagnostics) };
@@ -290,5 +306,5 @@ export function generateExportable(input: {
     // which is a defect here rather than a property of the request.
     return { status: "operational-failure", request, stage: "prune", error: `pruned document still refused: ${second.diagnostics.map((d) => d.code).join(", ")}` };
 
-  return { status: "partially-supported", request, document, source: second.output.source, theme: second.output.theme, removed, diagnostics: [...outcome.diagnostics] };
+  return { status: "partially-supported", request, document, source: second.output.source, theme: second.output.theme, removed, diagnostics: [...outcome.diagnostics], expansions };
 }
