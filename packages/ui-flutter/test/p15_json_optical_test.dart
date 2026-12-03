@@ -141,6 +141,7 @@ void main() {
       await t.tap(find.byIcon(Icons.chevron_right));
       await t.pumpAndSettle();
       expect(find.text('1'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Value')), findsOneWidget);
       final open = await sample(t, key, '${direction.name}-expanded', out);
       expect(
         open['topXVariance']! - open['bottomXVariance']!,

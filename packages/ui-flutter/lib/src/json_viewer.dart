@@ -130,7 +130,11 @@ class _JsonNodeState extends State<_JsonNode> {
                       // Reset only the decorative rotation when the preference changes:
                       // changing duration alone leaves an active simulation running.
                       key: ValueKey(MediaQuery.disableAnimationsOf(context)),
-                      turns: _expanded ? 0.25 : 0,
+                      turns: _expanded
+                          ? (Directionality.of(context) == TextDirection.rtl
+                              ? -0.25
+                              : 0.25)
+                          : 0,
                       duration: MediaQuery.disableAnimationsOf(context)
                           ? Duration.zero
                           : const Duration(milliseconds: 100),

@@ -86,8 +86,8 @@ void main() {
       await t.pump(const Duration(milliseconds: 40));
       final first = turn();
       debugPrint('P14_JSON reverseStart40ms=$first');
-      expect(first, greaterThan(0));
-      expect(first, lessThan(.25));
+      expect(first, lessThan(0));
+      expect(first, greaterThan(-.25));
       await t.tap(find.byIcon(Icons.chevron_right));
       await t.pump();
       expect(
@@ -96,7 +96,7 @@ void main() {
         reason: 'P14 no obsolete reverse restart',
       );
       await t.pump(const Duration(milliseconds: 20));
-      expect(turn(), lessThan(first));
+      expect(turn().abs(), lessThan(first.abs()));
       await t.pumpAndSettle();
       expect(turn(), 0);
       await t.pumpWidget(const SizedBox());
