@@ -226,6 +226,23 @@ const topUnmatched = await page.locator("#result-list > li").first().locator(".u
 const partialLine = (await page.locator("#result-list > li .unmatched").first().textContent().catch(() => "")) ?? "";
 check("a half-matched result names the reader's words it did not match", /Did not match: \S/.test(partialLine), partialLine.trim() || "no .unmatched line anywhere");
 check("a result that matched every word discloses nothing", topUnmatched === 0, `${topUnmatched} lines on the full match`);
+/* ---- M5.54: the two engine repairs are visible in the rendered surface, not only in node ---- */
+// The harness serves the same engine.mjs the suites import, but "the same module" is a claim about the
+// build, not about what a reader sees. These assert the behaviour through the page.
+await page.locator("#q").fill("alerts");
+// The claim is that `Alert` is REACHABLE from the plural, not that it leads: `Notification Center`
+// carries the exact term "unread alerts" and an exact match is designed to beat a folded one. An
+// earlier draft of this check asserted the lead and failed, which is the guarantee working.
+const alertsCards = await page.locator("#result-list > li").allTextContents();
+const reachesAlert = alertsCards.some((t) => /^Alert\b/.test(t.trim()));
+const topIsExact = /Notification Center/.test(alertsCards[0] ?? "");
+check("a plural query reaches the entity named after its singular", reachesAlert, `${alertsCards.length} results, Alert ${reachesAlert ? "present" : "ABSENT"}`);
+check("and an exact match still outranks the folded one", topIsExact, (alertsCards[0] ?? "no results").split("\n")[0]);
+await page.locator("#q").fill("سجل النشاط الأخير للتدقيق");
+const auditTop = (await page.locator("#result-list > li").first().textContent({ timeout: 2000 }).catch(() => "")) ?? "";
+check("a generic audit query is led by the catalogue entry, not the device module", /Timeline/.test(auditTop) && !/Device Activity/.test(auditTop.split("\n")[0] ?? ""), auditTop.split("\n")[0]?.trim() || "no results");
+await page.locator("#clear-all").click();
+
 await page.locator("#clear-all").click();
 
 await page.screenshot({ path: `${EVIDENCE}/rtl-1280.png` });

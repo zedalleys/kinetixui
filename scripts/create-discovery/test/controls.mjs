@@ -325,6 +325,58 @@ const ARMS = [
     why: "The harness returned to strict mode, where an Arabic or English purpose query renders nothing.",
     apply: (d) => mutate(d, "scripts/create-discovery/harness/app.mjs", '  const res = search(corpus, { q: state.q, facets: state.facets, mode: "purpose" }, index);', "  const res = search(corpus, { q: state.q, facets: state.facets }, index);"),
   },
+
+  /* ---------------------------------------------------------------- M5.54: the two engine repairs */
+  {
+    id: "C17-plural-query-cannot-reach-its-singular",
+    gate: "unit",
+    why: "The singular fold removed, which is the defect itself: a reader typing `alerts` cannot reach the component titled `Alert`.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/normalise.mjs", '  if (token.endsWith("s")) push(token.slice(0, -1));', "  void push;"),
+  },
+  {
+    id: "C18-arabic-sound-plural-not-folded",
+    gate: "unit",
+    why: "Only the Arabic half of the fold removed. An English plural still works, so an arm that caught both would be measuring the wrong thing.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/normalise.mjs", '  if (token.endsWith("\\u0627\\u062a")) push(token.slice(0, -2)); // Arabic sound plural -\u0101t', "  // arm C18"),
+  },
+  {
+    id: "C19-folded-match-scored-as-exact",
+    gate: "unit",
+    why: "A folded match scored like an exact one, so a plural query outranks the reader who typed the name precisely — the guarantee rule 1 was committed with.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", 'const w = (WEIGHTS[f.field] ?? 1) * (attempt.kind === "exact" ? 2 : 1) * (covered ? FULL_TERM : 1);', 'const w = (WEIGHTS[f.field] ?? 1) * 2 * (covered ? FULL_TERM : 1);'),
+  },
+  {
+    id: "C20-full-term-weight-removed",
+    gate: "unit",
+    why: "The full-term weight flattened to 1, which puts the device-specific entry back at the head of a generic audit query.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "const FULL_TERM = 1.5;", "const FULL_TERM = 1;"),
+  },
+  {
+    id: "C21-full-term-bonus-given-to-single-words",
+    gate: "unit",
+    why: "The two-word floor dropped, so every single-word term takes the bonus and the rule stops being a rule.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "return field.tokens.length >= 2 && field.tokens.every((t) => queryTokens.has(t));", "return field.tokens.every((t) => queryTokens.has(t));"),
+  },
+  {
+    id: "C22-folded-attempt-matches-by-prefix",
+    gate: "unit",
+    why: "The folded attempt loosened to a prefix match, which compounds two loosenings: `acces` folds to `acce` and matches `accordion`. An earlier draft shipped this.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", '...singularCandidates(token).map((t) => ({ kind: "singular", test: (f, x) => f.tokens.includes(x), token: t })),', '...singularCandidates(token).map((t) => ({ kind: "singular", test: (f, x) => f.tokens.some((y) => y.startsWith(x)), token: t })),'),
+  },
+  {
+    id: "C23-canonical-description-measurement-faked",
+    gate: "unit",
+    why: "The compatibility reader told to treat a composition description as a term list, which would make the canonical arm look like it carries recall it does not.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", "      const terms = v?.terms ?? r.terms ?? r.synonyms ?? [];", "      const terms = v?.terms ?? r.terms ?? r.synonyms ?? String(purpose ?? \"\").split(/\\s+/);"),
+  },
+
+  /* ---------------------------------------------------------- M5.54: the repairs in the browser */
+  {
+    id: "C24-harness-serves-a-stale-engine",
+    gate: "browser",
+    why: "The harness build stops copying the engine the suites import, so the page can pass on behaviour node no longer has. The two-instruments failure, as an arm.",
+    apply: (d) => mutate(d, "scripts/create-discovery/harness/build.mjs", 'copyFileSync(`${ROOT}scripts/create-discovery/engine.mjs`, `${OUT}/engine.mjs`);', "// arm C24"),
+  },
 ];
 
 /* ------------------------------------------------------------------------------------------ baseline first */
