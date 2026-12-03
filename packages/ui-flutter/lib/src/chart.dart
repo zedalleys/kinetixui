@@ -40,18 +40,20 @@ class KinetixChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
     final snapshot = List<KinetixChartPoint>.of(points);
-    if (snapshot.isEmpty)
+    if (snapshot.isEmpty) {
       return SizedBox(
           height: height,
           width: double.infinity,
           child: Center(child: Text(emptyLabel)));
+    }
     // A nonfinite reading invalidates the whole plot, rather than silently
     // manufacturing zero or presenting a plausible partial dataset.
-    if (snapshot.any((p) => !p.value.isFinite))
+    if (snapshot.any((p) => !p.value.isFinite)) {
       return SizedBox(
           height: height,
           width: double.infinity,
           child: Center(child: Text(invalidLabel)));
+    }
     final direction = Directionality.of(context);
     final scaler = MediaQuery.textScalerOf(context);
     return Semantics(
@@ -104,7 +106,9 @@ class _BarChartPainter extends CustomPainter {
         !size.height.isFinite ||
         size.width <= 0 ||
         chartHeight <= 4 ||
-        palette.isEmpty) return;
+        palette.isEmpty) {
+      return;
+    }
     // Normalize before subtracting to avoid overflow of max - min for
     // finite values near opposite IEEE754 extremes.
     final maxAbs = points.fold<double>(0, (m, p) => math.max(m, p.value.abs()));
