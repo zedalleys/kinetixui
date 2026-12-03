@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+SemanticsHandle? _fixtureSemantics;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:kinetix_ui/kinetix_ui.dart';
 
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // Owned synthetic app keeps semantics enabled until its process exits, so
+  // post-test host inspection observes an intentional final scene, not stale PNG context.
+  _fixtureSemantics = SemanticsBinding.instance.ensureSemantics();
+  assert(_fixtureSemantics != null);
   for (final rtl in [false, true]) {
     testWidgets(
       'P14 native chart signed invalid empty ${rtl ? 'RTL' : 'LTR'}',
@@ -95,6 +101,9 @@ void main() {
         expect(t.getSize(find.byType(KinetixChart)).height, 200);
         expect(t.takeException(), isNull);
         sem.dispose();
+      update(() => points = [const KinetixChartPoint(label:'Synthetic zero',value:0),const KinetixChartPoint(label:'Synthetic positive',value:10),const KinetixChartPoint(label:'Synthetic negative',value:-3)]);
+      await t.pumpAndSettle();
+      expect(find.bySemanticsLabel(RegExp('Synthetic negative: -3.0')),findsOneWidget);
       },
     );
   }

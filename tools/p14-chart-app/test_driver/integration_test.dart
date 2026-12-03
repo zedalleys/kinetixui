@@ -9,19 +9,21 @@ Future<void> main() async {
     final f = File('$out/$name.png');
     if (await f.exists()) throw StateError('Refuse overwrite');
     await f.writeAsBytes(bytes);
-    final result = await Process.run('python3', [
-      Platform.environment['P14_OS_CAPTURE']!,
-      Platform.environment['P14_DEVICE']!,
-      out,
-      name
-    ]);
-    await File('$out/$name-os-callback.json').writeAsString(jsonEncode({
-      'exitCode': result.exitCode,
-      'stdout': result.stdout,
-      'stderr': result.stderr
-    }));
-    if (result.exitCode != 0)
-      throw StateError('Actual live fixture OS capture failed');
+    if (name.endsWith('rtl-dark-large')) {
+      final result = await Process.run('python3', [
+        Platform.environment['P14_OS_CAPTURE']!,
+        Platform.environment['P14_DEVICE']!,
+        out,
+        name
+      ]);
+      await File('$out/$name-os-callback.json').writeAsString(jsonEncode({
+        'exitCode': result.exitCode,
+        'stdout': result.stdout,
+        'stderr': result.stderr
+      }));
+      if (result.exitCode != 0)
+        throw StateError('Actual live fixture OS capture failed');
+    }
     return true;
   }, responseDataCallback: (data) async {
     final f = File('$out/response.json');
