@@ -158,3 +158,36 @@ describe("C2-D3 — an older result must not be promoted over a newer failure", 
     expect(session.latest()?.sequence).toBe(settled.sequence);
   });
 });
+
+describe("C2-D4 — a failure reason must survive whatever was thrown", () => {
+  /**
+   * `String((error as Error).message)` recorded the literal text "undefined" for anything thrown
+   * that is not an Error, which is most of what a fetch layer throws. Each case below names what a
+   * reader needs: the sentence, the string, the field, or an honest statement that there was none.
+   */
+  const cases: { what: string; thrown: unknown; expected: RegExp }[] = [
+    { what: "an Error", thrown: new Error("socket hang up"), expected: /^socket hang up$/ },
+    { what: "a string", thrown: "quota exceeded", expected: /^quota exceeded$/ },
+    { what: "an object with a message", thrown: { message: "502 from the generator" }, expected: /502 from the generator/ },
+    { what: "an object with only a code", thrown: { code: 429, retryAfter: 30 }, expected: /429/ },
+    { what: "a value with nothing in it", thrown: null, expected: /no message/ },
+  ];
+
+  for (const c of cases) {
+    it(`reports ${c.what} in words a reader can act on`, async () => {
+      const session = createExportSession();
+      const settled = await session.submit(() => { throw c.thrown; });
+      expect(settled.disposition).toBe("failed");
+      expect(settled.error, `${c.what}: ${settled.error}`).toMatch(c.expected);
+      expect(settled.error, "the reason must never be the literal text 'undefined'").not.toBe("undefined");
+    });
+  }
+
+  it("a thrown Error still wins over its serialisation: the control", async () => {
+    const session = createExportSession();
+    const error = new Error("the one sentence that matters");
+    (error as unknown as { code: number }).code = 500;
+    const settled = await session.submit(() => { throw error; });
+    expect(settled.error).toBe("the one sentence that matters");
+  });
+});

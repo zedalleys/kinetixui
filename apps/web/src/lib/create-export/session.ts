@@ -48,6 +48,32 @@ export function eligibility(result: GenerationResult | undefined): Eligibility {
   }
 }
 
+/**
+ * The reason a run failed, in words a reader can act on.
+ *
+ * This was `String((error as Error).message)`, which is `"undefined"` for anything thrown that is
+ * not an Error — a string, a plain object with a `code`, a rejection carrying a response body. The
+ * failure reason was destroyed exactly when a retry decision depended on it, and the cast made the
+ * typechecker agree that it could not happen.
+ */
+function reasonOf(error: unknown): string {
+  if (error instanceof Error && error.message) return error.message;
+  if (typeof error === "string" && error) return error;
+  if (error && typeof error === "object") {
+    const message = (error as { message?: unknown }).message;
+    if (typeof message === "string" && message) return message;
+    try {
+      // A plain object's own fields are the only reason it carries. `String({})` is
+      // "[object Object]", which says less than nothing.
+      const json = JSON.stringify(error);
+      if (json && json !== "{}") return json;
+    } catch {
+      // A circular or unserialisable value falls through to the generic sentence below.
+    }
+  }
+  return `the run threw a value with no message (${Object.prototype.toString.call(error)})`;
+}
+
 export class ExportSession {
   #next = 1;
   /**
@@ -122,7 +148,7 @@ export class ExportSession {
     } catch (error) {
       settled = controller.signal.aborted
         ? { sequence, disposition: "cancelled" }
-        : { sequence, disposition: "failed", error: String((error as Error).message) };
+        : { sequence, disposition: "failed", error: reasonOf(error) };
     } finally {
       if (timer) clearTimeout(timer);
       options.signal?.removeEventListener("abort", abort);
