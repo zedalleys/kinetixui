@@ -145,5 +145,8 @@
   "preservedP12EntriesSHA256": "74aed3796b320d42b1d4a1065e3c626a6126debcdd2e7281dce462f0332913a3",
   "sourceMethod": "Only purpose and terms replaced from the verified bilingual reference; no ranking, vocabulary, query, source-fact, taxonomy or publication changes",
   "historicalSourceProvenance": "c75db72a53f2f9e95192a657009ff0c037cc1d61 is sender-declared; original Git object remains unavailable",
-  "frozenRecallCeiling": "37/40; three partial rows and eight out-of-scope locale rows retained"
+  "frozenRecallCeiling": "37/40; three partial rows and eight out-of-scope locale rows retained",
+  "remediationParent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+  "remediationProjectionSHA256": "662e0dc26f740d79cc10988f79f57f26985e94d4cde64508600f5eafe2988960",
+  "remediationMethod": "P16-R3 source-backed additive purpose/term corrections; original referenceProjectionSHA256 and original source provenance remain preserved. Complete changes are recorded in tools/p16-r3-remediation/SEMANTIC-CHANGE-LEDGER.json; no engine or benchmark change."
 }

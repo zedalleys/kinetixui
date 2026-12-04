@@ -27,7 +27,7 @@ test('all167 P12 entries remain exact while131 canonical records gain verified b
  assert.equal(count,131);assert.equal(new Set(provenance.referenceRecordOrder).size,131);
  assert.deepEqual(new Set(canonical.keys()),new Set(provenance.referenceRecordOrder));
  const projection=Object.fromEntries(provenance.referenceRecordOrder.map(id=>[id,canonical.get(id)]));
- assert.equal(hash(projection),provenance.referenceProjectionSHA256,'canonical bilingual text and synonym lists must match the verified reference');
+ assert.equal(hash(projection),provenance.remediationProjectionSHA256 ?? provenance.referenceProjectionSHA256,'canonical bilingual text and synonym lists must match the explicitly pinned delivery projection; original reference identity is retained');
 });
 test('stable record ordering and each dependency/status/platform value are preserved',()=>{for(const[f,bag]of scopes){assert.deepEqual(Object.keys(delivered[f][bag]),Object.keys(baseline[f][bag]));for(const[id,r]of Object.entries(baseline[f][bag])){const n=delivered[f][bag][id];for(const k of Object.keys(r))assert.deepEqual(n[k],r[k]);}}});
 test('A0 refuses a zero-record matching baseline rather than vacuously passing',()=>{let b=clone(baseline);b['components.manifest.json'].components={};assert.equal(structural(b,delivered).A0.status,'FAIL');});

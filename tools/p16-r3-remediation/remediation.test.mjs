@@ -7,3 +7,13 @@ test('declared platform differs from verified behavior',()=>assert.equal(assessR
 test('unknown platform cannot inherit a component capability',()=>assert.equal(assessRequirement(facts,'component:data-table',{platform:'QuantumOS',capability:'sorting',declaredPlatforms:c['data-table'].platforms}).status,'unavailable-platform'));
 test('consumer composition is opt-in, never built-in capability',()=>{const args={platform:'React',capability:'export',declaredPlatforms:c['data-table'].platforms};assert.equal(assessRequirement(facts,'component:data-table',args).eligible,false);assert.equal(assessRequirement(facts,'component:data-table',{...args,requiresBuiltIn:false}).eligible,true);});
 test('recipe does not become standalone export',()=>assert.equal(assessRequirement(facts,'component:combobox',{platform:'React',capability:'standalone-export',declaredPlatforms:c.combobox.platforms}).eligible,false));
+
+// Authorized editorial changes must be explained individually; a new hash alone is insufficient.
+import {execFileSync} from 'node:child_process';
+test('every edited semantic field follows the source-backed change ledger; all other purpose terms remain exact',()=>{
+ const before={};for(const [f,bag,ns]of [['components.manifest.json','components','component'],['blocks.manifest.json','blocks','block']]){const d=JSON.parse(execFileSync('git',['show','0aa144cd6c7c4754646b05831c94e32cbd11d175:'+f],{encoding:'utf8'}));for(const [id,r]of Object.entries(d[bag]))before[ns+':'+id]={purpose:r.purpose,terms:r.terms};}
+ const ledger=JSON.parse(readFileSync(new URL('./SEMANTIC-CHANGE-LEDGER.json',import.meta.url)));
+ for(const change of ledger.changes){assert.deepEqual(before[change.id],change.before,'unexplained prior state '+change.id);assert.ok(change.reason&&change.support.path&&change.support.sha256);before[change.id]=change.after;}
+ for(const [f,bag,ns]of [['components.manifest.json','components','component'],['blocks.manifest.json','blocks','block']]){const d=JSON.parse(readFileSync(f));for(const [id,r]of Object.entries(d[bag]))assert.deepEqual({purpose:r.purpose,terms:r.terms},before[ns+':'+id]);}
+ const p=JSON.parse(readFileSync('tools/p16-metadata-relay/BILINGUAL-PROVENANCE.json'));assert.equal(p.referenceProjectionSHA256,'c719b7cda0a5fd408097529a2ec09dc4b1bd7fc50e4b69a5fcc39ec554d18c82');assert.equal(p.remediationParent,'0aa144cd6c7c4754646b05831c94e32cbd11d175');
+});
