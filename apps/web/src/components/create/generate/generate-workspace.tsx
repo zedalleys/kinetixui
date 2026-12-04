@@ -147,6 +147,13 @@ export function GenerateWorkspace() {
     return () => { live = false; };
   }, []);
 
+  // Disposal. The capability request above is only ignored on unmount, which is right for a GET
+  // that is nearly done by then; a generation run is a POST that can have minutes left, so leaving
+  // it open is work the server keeps doing for no one — and its continuation would call setState on
+  // a component that is gone. Aborting the controller settles the run as `cancelled` through the
+  // same path a Cancel press uses, so unmount needs no disposition of its own.
+  React.useEffect(() => () => { abort.current?.abort(); }, []);
+
   const requirements = React.useMemo(
     () => requirementText.split("\n").map((line) => line.trim()).filter(Boolean),
     [requirementText],
