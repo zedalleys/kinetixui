@@ -36,7 +36,13 @@ const RUN = {
  * is recorded, so "the in-flight request was aborted" is a reading rather than an inference.
  */
 function controllableFetch() {
-  const posts: { body: unknown; signal: AbortSignal | undefined; settle: (r: { status: number; body: unknown }) => void }[] = [];
+  const posts: {
+    body: unknown;
+    signal: AbortSignal | undefined;
+    settle: (r: { status: number; body: unknown }) => void;
+    /** The connection going away, which is not an abort and carries its own reason. */
+    reject: (error: unknown) => void;
+  }[] = [];
   vi.stubGlobal("fetch", vi.fn((_url: string, init?: RequestInit) => {
     if (!init || init.method !== "POST") {
       return Promise.resolve({ ok: true, status: 200, json: async () => CAPABILITY } as Response);
@@ -47,6 +53,7 @@ function controllableFetch() {
         signal: init.signal ?? undefined,
         settle: (r: { status: number; body: unknown }) =>
           resolve({ ok: r.status < 400, status: r.status, json: async () => r.body } as Response),
+        reject,
       };
       posts.push(entry);
       init.signal?.addEventListener("abort", () => {
@@ -228,5 +235,106 @@ describe("Lane B — accessibility during generation", () => {
     // Cancel is unmounted when the run settles; focus must land on the row's new first button
     // rather than on the body.
     await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: /Retry/ })));
+  });
+});
+
+describe("M5.13 §10 — the timeout, as its own condition", () => {
+  /**
+   * The component's timeout is 120s, so a real one cannot be waited for. Fake timers advance it,
+   * which is the only honest way to reach the branch: the alternative — asserting the timeout
+   * message from a hand-set phase — would test the renderer and not the lifecycle.
+   */
+  const reachTheTimeout = async (posts: ReturnType<typeof controllableFetch>) => {
+    await vi.advanceTimersByTimeAsync(120_001);
+    await waitFor(() => expect(posts[0].signal?.aborted).toBe(true));
+  };
+
+  it("says a timeout is a timeout, keeps the description and offers Retry", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const posts = controllableFetch();
+      await start(posts, "a clinic appointment application");
+      await reachTheTimeout(posts);
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/passed two minutes/));
+      // A timeout is not a cancellation and not a failure: no alert, and the words differ.
+      expect(screen.queryByRole("alert")).toBeNull();
+      expect(screen.getByRole("status")).not.toHaveTextContent(/^Cancelled/);
+      expect(screen.getByLabelText("What should it do?")).toHaveValue("a clinic appointment application");
+      expect(screen.getByRole("button", { name: /Retry/ })).toBeEnabled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("recovers from the timeout: Retry runs the same description and succeeds", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const posts = controllableFetch();
+      await start(posts, "a clinic appointment application");
+      await reachTheTimeout(posts);
+      await waitFor(() => expect(screen.getByRole("button", { name: /Retry/ })).toBeEnabled());
+      await userEvent.click(screen.getByRole("button", { name: /Retry/ }));
+      await waitFor(() => expect(posts).toHaveLength(2));
+      expect((posts[1].body as { brief: string }).brief).toBe("a clinic appointment application");
+      posts[1].settle({ status: 200, body: RUN });
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Generated: fully-supported/));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("M5.13 §10 — interrupted recovery", () => {
+  it("a dropped connection is a failure with its own reason, and the next run succeeds", async () => {
+    const posts = controllableFetch();
+    await start(posts, "a clinic appointment application");
+    // Not an AbortError: the network went away. This is the shape that used to be recorded as the
+    // literal text "undefined", which is why the reason is asserted and not just the phase.
+    posts[0].reject(new TypeError("Failed to fetch"));
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/Failed to fetch/));
+
+    await userEvent.click(screen.getByRole("button", { name: /Retry/ }));
+    await waitFor(() => expect(posts).toHaveLength(2));
+    posts[1].settle({ status: 200, body: RUN });
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Generated: fully-supported/));
+    // The failure notice is gone once the recovery succeeded: one state on screen, not two.
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("a cancelled run can be started again, and the cancellation says the earlier result survives", async () => {
+    const posts = controllableFetch();
+    await start(posts);
+    posts[0].settle({ status: 200, body: RUN });
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Generated: fully-supported/));
+
+    // A second run, cancelled. The status promises the previous result is still below, so that is
+    // asserted rather than taken on trust.
+    await userEvent.click(screen.getByRole("button", { name: /Retry/ }));
+    await waitFor(() => expect(posts).toHaveLength(2));
+    await userEvent.click(screen.getByRole("button", { name: /Cancel/ }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/^Cancelled\./));
+    expect(screen.getByRole("status")).toHaveTextContent(/previous result is still below/);
+    expect(screen.getByText(/Generated source/i), "the earlier result is still on screen").toBeInTheDocument();
+
+    // And a third run recovers from the cancellation.
+    await userEvent.click(screen.getByRole("button", { name: /Retry/ }));
+    await waitFor(() => expect(posts).toHaveLength(3));
+    posts[2].settle({ status: 200, body: RUN });
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/Generated: fully-supported/));
+  });
+});
+
+describe("M5.13 §10 — focus is moved, never stolen", () => {
+  it("leaves focus alone when the user is typing somewhere else as the run settles", async () => {
+    const posts = controllableFetch();
+    await start(posts);
+    const brief = screen.getByLabelText("What should it do?");
+    brief.focus();
+    expect(document.activeElement).toBe(brief);
+    posts[0].settle({ status: 500, body: { message: "the generator fell over" } });
+    await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
+    // The refocus exists for the keyboard user standing on Cancel when it unmounts. Moving focus
+    // out of a field someone is typing in would be the opposite of help.
+    expect(document.activeElement, "focus must not be taken from the description").toBe(brief);
   });
 });
