@@ -25,10 +25,28 @@
         "Flutter": "packages/ui-flutter/test/blocks/sign_in_block_test.dart"
       },
       "purpose": {
-        "en": "Card + inputs + a primary and a provider button."
+        "en": "Let a returning user authenticate by email and password or an identity provider.",
+        "ar": "تمكين المستخدم العائد من الدخول بالبريد وكلمة المرور أو عبر مزود هوية."
       },
       "terms": {
-        "en": []
+        "en": [
+          "login page",
+          "sign in",
+          "log in",
+          "authentication",
+          "sso",
+          "continue with google",
+          "returning user",
+          "credentials"
+        ],
+        "ar": [
+          "صفحة تسجيل الدخول",
+          "تسجيل الدخول",
+          "المصادقة",
+          "الدخول الموحد",
+          "المتابعة بحساب جوجل",
+          "بيانات الدخول"
+        ]
       }
     },
     "stat-cards": {
@@ -45,10 +63,29 @@
         "Flutter": "packages/ui-flutter/test/blocks/stat_cards_block_test.dart"
       },
       "purpose": {
-        "en": "A row of Metric cards for a dashboard header."
+        "en": "Open a dashboard with the four or five numbers its audience checks first.",
+        "ar": "افتتاح لوحة تحكم بالأرقام الأربعة أو الخمسة التي يتحقق منها جمهورها أولاً."
       },
       "terms": {
-        "en": []
+        "en": [
+          "dashboard header",
+          "kpi row",
+          "key metrics",
+          "summary numbers",
+          "overview stats",
+          "at a glance",
+          "today's numbers",
+          "scorecard"
+        ],
+        "ar": [
+          "رأس لوحة التحكم",
+          "صف المؤشرات",
+          "المقاييس الرئيسية",
+          "أرقام الملخص",
+          "إحصاءات عامة",
+          "نظرة سريعة",
+          "أرقام اليوم"
+        ]
       }
     },
     "pricing-tier": {
@@ -64,10 +101,28 @@
         "Flutter": "packages/ui-flutter/test/blocks/pricing_tier_block_test.dart"
       },
       "purpose": {
-        "en": "Card with a feature list and a CTA."
+        "en": "Present one plan with what it includes and the action to choose it.",
+        "ar": "عرض خطة واحدة مع ما تشمله والإجراء لاختيارها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "pricing plan",
+          "subscription tier",
+          "plans and pricing",
+          "feature list",
+          "choose a plan",
+          "monthly price",
+          "packages"
+        ],
+        "ar": [
+          "خطة الأسعار",
+          "مستوى الاشتراك",
+          "الخطط والأسعار",
+          "قائمة الميزات",
+          "اختيار خطة",
+          "السعر الشهري",
+          "الباقات"
+        ]
       }
     },
     "cta-banner": {
@@ -84,10 +139,27 @@
         "Flutter": "packages/ui-flutter/test/blocks/cta_banner_block_test.dart"
       },
       "purpose": {
-        "en": "Heading, sub-copy, and a primary / secondary action."
+        "en": "Ask a visitor to take the one step a marketing page exists for.",
+        "ar": "دعوة الزائر لاتخاذ الخطوة الواحدة التي وُجدت صفحة التسويق من أجلها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "call to action",
+          "sign up banner",
+          "get started",
+          "book a demo",
+          "conversion banner",
+          "contact us",
+          "start free trial"
+        ],
+        "ar": [
+          "دعوة لاتخاذ إجراء",
+          "لافتة التسجيل",
+          "ابدأ الآن",
+          "احجز عرضاً توضيحياً",
+          "تواصل معنا",
+          "ابدأ تجربة مجانية"
+        ]
       }
     },
     "table-toolbar": {
@@ -104,10 +176,31 @@
         "Flutter": "packages/ui-flutter/test/blocks/table_toolbar_block_test.dart"
       },
       "purpose": {
-        "en": "Search, a filter Select, an action, and a Table."
+        "en": "Put search, filtering and the table's actions above the rows they operate on.",
+        "ar": "وضع البحث والتصفية وإجراءات الجدول فوق الصفوف التي تعمل عليها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "search and filter a table",
+          "table controls",
+          "filter rows",
+          "search records",
+          "bulk actions",
+          "table header controls",
+          "export button",
+          "find in table",
+          "records toolbar"
+        ],
+        "ar": [
+          "بحث وتصفية الجدول",
+          "أدوات الجدول",
+          "تصفية الصفوف",
+          "البحث في السجلات",
+          "إجراءات جماعية",
+          "أدوات رأس الجدول",
+          "زر التصدير",
+          "شريط أدوات السجلات"
+        ]
       }
     },
     "settings-list": {
@@ -123,10 +216,30 @@
         "Flutter": "packages/ui-flutter/test/blocks/settings_list_block_test.dart"
       },
       "purpose": {
-        "en": "List rows with a Switch per item."
+        "en": "Lay out a screen of preferences, each a labelled row with its own switch.",
+        "ar": "عرض شاشة من التفضيلات، كل منها صف معنون بمفتاحه الخاص."
       },
       "terms": {
-        "en": []
+        "en": [
+          "settings page",
+          "preferences",
+          "account settings",
+          "notification settings",
+          "toggles list",
+          "options screen",
+          "privacy settings",
+          "configuration"
+        ],
+        "ar": [
+          "صفحة الإعدادات",
+          "التفضيلات",
+          "إعدادات الحساب",
+          "إعدادات التنبيهات",
+          "قائمة المفاتيح",
+          "شاشة الخيارات",
+          "إعدادات الخصوصية",
+          "مفاتيح الإعدادات"
+        ]
       }
     },
     "team-members": {
@@ -142,10 +255,37 @@
         "Flutter": "packages/ui-flutter/test/blocks/team_members_block_test.dart"
       },
       "purpose": {
-        "en": "Avatar, name/role, and a per-row action."
+        "en": "List the people with access to an account, their role, and the action to change it.",
+        "ar": "سرد الأشخاص الذين لديهم وصول إلى الحساب ودورهم والإجراء لتغييره."
       },
       "terms": {
-        "en": []
+        "en": [
+          "team management",
+          "members list",
+          "roles and permissions",
+          "invite a user",
+          "manage access",
+          "staff list",
+          "who has access",
+          "user administration",
+          "change role",
+          "remove member",
+          "collaborators",
+          "manage teammates"
+        ],
+        "ar": [
+          "إدارة الفريق",
+          "قائمة الأعضاء",
+          "الأدوار والصلاحيات",
+          "دعوة مستخدم",
+          "إدارة الوصول",
+          "قائمة الموظفين",
+          "من لديه وصول",
+          "إدارة المستخدمين",
+          "تغيير الدور",
+          "إزالة عضو",
+          "إدارة أعضاء الفريق"
+        ]
       }
     },
     "comment-box": {
@@ -161,10 +301,27 @@
         "Flutter": "packages/ui-flutter/test/blocks/comment_box_block_test.dart"
       },
       "purpose": {
-        "en": "Avatar, Textarea, and a submit action."
+        "en": "Let a user add a comment to a thread, with their identity shown and a submit action.",
+        "ar": "تمكين المستخدم من إضافة تعليق إلى محادثة، مع إظهار هويته وإجراء الإرسال."
       },
       "terms": {
-        "en": []
+        "en": [
+          "add a comment",
+          "reply",
+          "discussion",
+          "post a note",
+          "feedback box",
+          "leave a comment",
+          "thread reply"
+        ],
+        "ar": [
+          "إضافة تعليق",
+          "رد",
+          "مناقشة",
+          "نشر ملاحظة",
+          "مربع الملاحظات",
+          "اترك تعليقاً"
+        ]
       }
     },
     "empty-state": {
@@ -181,10 +338,27 @@
         "Flutter": "packages/ui-flutter/test/blocks/empty_state_block_test.dart"
       },
       "purpose": {
-        "en": "Centered icon, heading, description, and a CTA."
+        "en": "Turn a screen with no data yet into an invitation to create the first one.",
+        "ar": "تحويل شاشة بلا بيانات إلى دعوة لإنشاء أول عنصر."
       },
       "terms": {
-        "en": []
+        "en": [
+          "no items yet",
+          "first record",
+          "nothing to show",
+          "zero state",
+          "blank slate",
+          "create your first",
+          "get started"
+        ],
+        "ar": [
+          "لا توجد عناصر بعد",
+          "أول سجل",
+          "لا يوجد ما يُعرض",
+          "حالة فارغة",
+          "أنشئ أول عنصر",
+          "البداية"
+        ]
       }
     },
     "alert-stack": {
@@ -201,10 +375,28 @@
         "Flutter": "packages/ui-flutter/test/blocks/alert_stack_block_test.dart"
       },
       "purpose": {
-        "en": "Default, destructive, and success variants."
+        "en": "Show several messages of different severity together without one drowning the others.",
+        "ar": "إظهار عدة رسائل بدرجات خطورة مختلفة معاً دون أن تطغى إحداها على الأخرى."
       },
       "terms": {
-        "en": []
+        "en": [
+          "multiple warnings",
+          "validation summary",
+          "errors and successes",
+          "message list",
+          "notices",
+          "severity levels",
+          "form errors"
+        ],
+        "ar": [
+          "تحذيرات متعددة",
+          "ملخص التحقق",
+          "أخطاء ونجاحات",
+          "قائمة الرسائل",
+          "إشعارات",
+          "درجات الخطورة",
+          "أخطاء النموذج"
+        ]
       }
     },
     "testimonial": {
@@ -220,10 +412,27 @@
         "Flutter": "packages/ui-flutter/test/blocks/testimonial_block_test.dart"
       },
       "purpose": {
-        "en": "Quote with an attributed author."
+        "en": "Carry one customer's words with their name and role, as social proof on a page.",
+        "ar": "حمل كلمات عميل واحد مع اسمه ومنصبه، كدليل اجتماعي على الصفحة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "customer quote",
+          "social proof",
+          "review",
+          "case study quote",
+          "what clients say",
+          "endorsement",
+          "success story"
+        ],
+        "ar": [
+          "شهادة عميل",
+          "دليل اجتماعي",
+          "مراجعة",
+          "اقتباس دراسة حالة",
+          "آراء العملاء",
+          "قصة نجاح"
+        ]
       }
     },
     "create-account": {
@@ -239,10 +448,29 @@
         "Flutter": "packages/ui-flutter/test/blocks/create_account_block_test.dart"
       },
       "purpose": {
-        "en": "Sign-up card with a password strength meter that names what is missing."
+        "en": "Register a new user and tell them what their password is still missing while they type.",
+        "ar": "تسجيل مستخدم جديد وبيان ما ينقص كلمة مروره أثناء الكتابة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "sign up",
+          "register",
+          "create an account",
+          "new user registration",
+          "password requirements",
+          "join",
+          "enrolment",
+          "patient registration"
+        ],
+        "ar": [
+          "إنشاء حساب",
+          "التسجيل",
+          "حساب جديد",
+          "تسجيل مستخدم جديد",
+          "متطلبات كلمة المرور",
+          "الانضمام",
+          "تسجيل المرضى"
+        ]
       }
     },
     "profile-form": {
@@ -258,10 +486,28 @@
         "Flutter": "packages/ui-flutter/test/blocks/profile_form_block_test.dart"
       },
       "purpose": {
-        "en": "Avatar, name, bio and a radio group for who can see it."
+        "en": "Let a user maintain their own name, picture, bio and who can see them.",
+        "ar": "تمكين المستخدم من تعديل اسمه وصورته ونبذته ومن يمكنه رؤيته."
       },
       "terms": {
-        "en": []
+        "en": [
+          "edit profile",
+          "my account",
+          "personal details",
+          "profile picture",
+          "visibility",
+          "account information",
+          "update details"
+        ],
+        "ar": [
+          "تعديل الملف الشخصي",
+          "حسابي",
+          "البيانات الشخصية",
+          "صورة الملف الشخصي",
+          "مستوى الظهور",
+          "معلومات الحساب",
+          "تحديث البيانات"
+        ]
       }
     },
     "account-security": {
@@ -277,10 +523,29 @@
         "Flutter": "packages/ui-flutter/test/blocks/account_security_block_test.dart"
       },
       "purpose": {
-        "en": "Two-factor, recovery codes and the sessions you can end."
+        "en": "Let a user manage two-factor authentication, recovery codes and the sessions they can end.",
+        "ar": "تمكين المستخدم من إدارة التحقق بخطوتين ورموز الاستعادة والجلسات التي يمكنه إنهاؤها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "two factor authentication",
+          "security settings",
+          "active sessions",
+          "recovery codes",
+          "sign out everywhere",
+          "2fa setup",
+          "account protection",
+          "device access"
+        ],
+        "ar": [
+          "التحقق بخطوتين",
+          "إعدادات الأمان",
+          "الجلسات النشطة",
+          "رموز الاستعادة",
+          "تسجيل الخروج من كل الأجهزة",
+          "حماية الحساب",
+          "وصول الأجهزة"
+        ]
       }
     },
     "onboarding-checklist": {
@@ -296,10 +561,29 @@
         "Flutter": "packages/ui-flutter/test/blocks/onboarding_checklist_block_test.dart"
       },
       "purpose": {
-        "en": "Setup steps with progress counted in steps, not percent."
+        "en": "Show a new account the setup steps it has left, counted in steps rather than a percentage.",
+        "ar": "إظهار خطوات الإعداد المتبقية لحساب جديد، معدودة بالخطوات لا بالنسبة المئوية."
       },
       "terms": {
-        "en": []
+        "en": [
+          "setup steps",
+          "getting started checklist",
+          "activation",
+          "complete your profile",
+          "steps remaining",
+          "onboarding progress",
+          "first week tasks",
+          "course checklist"
+        ],
+        "ar": [
+          "خطوات الإعداد",
+          "قائمة البدء",
+          "التنشيط",
+          "أكمل ملفك الشخصي",
+          "الخطوات المتبقية",
+          "تقدم التهيئة",
+          "قائمة مهام المقرر"
+        ]
       }
     },
     "editor-toolbar": {
@@ -315,10 +599,25 @@
         "Flutter": "packages/ui-flutter/test/blocks/editor_toolbar_block_test.dart"
       },
       "purpose": {
-        "en": "Mode, formatting marks and their keyboard shortcuts."
+        "en": "Give a content editor its mode, its formatting marks and their keyboard shortcuts.",
+        "ar": "منح محرر المحتوى نمطه وعلامات تنسيقه واختصارات لوحة المفاتيح لها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "formatting toolbar",
+          "rich text controls",
+          "bold italic underline",
+          "editor controls",
+          "writing tools",
+          "markdown toolbar"
+        ],
+        "ar": [
+          "شريط التنسيق",
+          "أدوات النص المنسق",
+          "عريض مائل مسطر",
+          "أدوات المحرر",
+          "أدوات الكتابة"
+        ]
       }
     },
     "filter-panel": {
@@ -334,10 +633,34 @@
         "Flutter": "packages/ui-flutter/test/blocks/filter_panel_block_test.dart"
       },
       "purpose": {
-        "en": "Removable tags, a price slider and the filters behind them."
+        "en": "Narrow a catalogue by price, category and attributes, showing which filters are in force.",
+        "ar": "تضييق كتالوج بحسب السعر والتصنيف والسمات، مع إظهار التصفيات المطبقة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "product filters",
+          "refine results",
+          "filter by price",
+          "facets",
+          "category filter",
+          "applied filters",
+          "narrow search",
+          "browse catalogue",
+          "shop by",
+          "search filters"
+        ],
+        "ar": [
+          "تصفية المنتجات",
+          "تحسين النتائج",
+          "تصفية حسب السعر",
+          "عوامل التصفية",
+          "تصفية التصنيف",
+          "التصفيات المطبقة",
+          "تضييق البحث",
+          "تصفح الكتالوج",
+          "قائمة المنتجات",
+          "التسوق حسب"
+        ]
       }
     },
     "dashboard-tabs": {
@@ -353,10 +676,25 @@
         "Flutter": "packages/ui-flutter/test/blocks/dashboard_tabs_block_test.dart"
       },
       "purpose": {
-        "en": "Tabbed metrics with the chart box reserved before it loads."
+        "en": "Split a dashboard's metrics across tabs, holding the chart's space before it loads.",
+        "ar": "تقسيم مقاييس لوحة التحكم على تبويبات، مع حفظ مساحة المخطط قبل تحميله."
       },
       "terms": {
-        "en": []
+        "en": [
+          "dashboard views",
+          "metric tabs",
+          "analytics tabs",
+          "report sections",
+          "switch dashboard view",
+          "chart panels"
+        ],
+        "ar": [
+          "عروض لوحة التحكم",
+          "تبويبات المقاييس",
+          "تبويبات التحليلات",
+          "أقسام التقرير",
+          "تبديل عرض اللوحة"
+        ]
       }
     },
     "loading-state": {
@@ -372,10 +710,25 @@
         "Flutter": "packages/ui-flutter/test/blocks/loading_state_block_test.dart"
       },
       "purpose": {
-        "en": "Skeletons shaped like the content, and a region that says so."
+        "en": "Hold a page's shape while it loads and tell assistive technology that it is loading.",
+        "ar": "حفظ شكل الصفحة أثناء تحميلها وإبلاغ التقنيات المساعدة بأنها قيد التحميل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "page loading",
+          "skeleton screen",
+          "loading placeholder",
+          "pending page",
+          "while data loads",
+          "accessible loading"
+        ],
+        "ar": [
+          "تحميل الصفحة",
+          "شاشة هيكلية",
+          "عنصر تحميل مؤقت",
+          "أثناء تحميل البيانات",
+          "تحميل ميسّر"
+        ]
       }
     },
     "order-summary": {
@@ -391,10 +744,39 @@
         "Flutter": "packages/ui-flutter/test/blocks/order_summary_block_test.dart"
       },
       "purpose": {
-        "en": "Line items with steppers, a promo code and the totals."
+        "en": "Show a basket's line items with their quantities, a promo code field, and the totals.",
+        "ar": "إظهار بنود السلة بكمياتها وحقل الرمز الترويجي والإجماليات."
       },
       "terms": {
-        "en": []
+        "en": [
+          "shopping cart",
+          "cart totals",
+          "basket",
+          "checkout summary",
+          "line items",
+          "promo code",
+          "discount code",
+          "coupon",
+          "quantity stepper",
+          "order total",
+          "subtotal and tax",
+          "review your order",
+          "shopping basket"
+        ],
+        "ar": [
+          "سلة الشراء",
+          "إجمالي السلة",
+          "عربة التسوق",
+          "ملخص الدفع",
+          "بنود الطلب",
+          "رمز ترويجي",
+          "رمز الخصم",
+          "كوبون",
+          "إجمالي الطلب",
+          "المجموع والضريبة",
+          "مراجعة الطلب",
+          "سلة المشتريات"
+        ]
       }
     },
     "boarding-pass": {
@@ -410,10 +792,28 @@
         "Flutter": "packages/ui-flutter/test/blocks/boarding_pass_block_test.dart"
       },
       "purpose": {
-        "en": "PassCard fields, a tear line and a supplied code with its confirmation reference."
+        "en": "Present a travel document's fields with its tear line and the reference it was confirmed under.",
+        "ar": "عرض حقول وثيقة سفر مع خط القطع والمرجع الذي تم التأكيد به."
       },
       "terms": {
-        "en": []
+        "en": [
+          "boarding pass",
+          "flight ticket",
+          "travel document",
+          "gate and seat",
+          "check in confirmation",
+          "trip details",
+          "e ticket"
+        ],
+        "ar": [
+          "بطاقة الصعود",
+          "تذكرة الطيران",
+          "وثيقة سفر",
+          "البوابة والمقعد",
+          "تأكيد تسجيل الوصول",
+          "تفاصيل الرحلة",
+          "تذكرة إلكترونية"
+        ]
       }
     },
     "receipt": {
@@ -429,10 +829,33 @@
         "Flutter": "packages/ui-flutter/test/blocks/receipt_block_test.dart"
       },
       "purpose": {
-        "en": "Issuer, amount paid, reference, payment details and the breakdown, with download, print and share actions."
+        "en": "Issue proof of a completed payment — issuer, amount, reference, method, breakdown, download.",
+        "ar": "إصدار إثبات دفعة مكتملة، يشمل الجهة والمبلغ والمرجع وطريقة الدفع والتفصيل والتحميل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "receipt",
+          "invoice",
+          "proof of payment",
+          "download receipt",
+          "payment confirmation",
+          "tax invoice",
+          "order receipt",
+          "paid",
+          "transaction record",
+          "billing document"
+        ],
+        "ar": [
+          "إيصال",
+          "فاتورة",
+          "إثبات الدفع",
+          "تحميل الإيصال",
+          "تأكيد الدفع",
+          "فاتورة ضريبية",
+          "إيصال الطلب",
+          "مدفوع",
+          "سجل المعاملة"
+        ]
       }
     }
   }

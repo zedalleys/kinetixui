@@ -127,10 +127,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Reveal and collapse labelled sections of related content."
+        "en": "Collapse a long page of questions or policy text into sections a reader opens one at a time.",
+        "ar": "طيّ صفحة طويلة من الأسئلة أو النصوص التنظيمية إلى أقسام يفتحها القارئ واحداً تلو الآخر."
       },
       "terms": {
-        "en": []
+        "en": [
+          "faq",
+          "frequently asked questions",
+          "help topics",
+          "terms and conditions",
+          "expandable sections"
+        ],
+        "ar": [
+          "الأسئلة الشائعة",
+          "أسئلة متكررة",
+          "مواضيع المساعدة",
+          "الشروط والأحكام",
+          "أقسام قابلة للطي"
+        ]
       }
     },
     "address-fields": {
@@ -165,10 +179,29 @@
         }
       },
       "purpose": {
-        "en": "Collect supplied postal address fields without verifying deliverability."
+        "en": "Collect a postal address in the order and the field names the chosen country actually uses.",
+        "ar": "جمع عنوان بريدي بالترتيب وبأسماء الحقول التي تستخدمها الدولة المختارة فعلاً."
       },
       "terms": {
-        "en": []
+        "en": [
+          "shipping address",
+          "billing address",
+          "delivery address",
+          "postcode",
+          "zip code",
+          "street address",
+          "city",
+          "state"
+        ],
+        "ar": [
+          "عنوان الشحن",
+          "عنوان الفاتورة",
+          "عنوان التوصيل",
+          "الرمز البريدي",
+          "اسم الشارع",
+          "المدينة",
+          "المنطقة"
+        ]
       }
     },
     "alert": {
@@ -184,12 +217,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present an inline message with supplied severity and explanatory content."
+        "en": "Tell a reader something about the page they are on — a warning, a result, a caution.",
+        "ar": "إبلاغ القارئ بشيء يتعلق بالصفحة التي يطالعها، مثل تحذير أو نتيجة أو تنبيه."
       },
       "terms": {
         "en": [
-          "critical alerts",
-          "warning message"
+          "warning",
+          "error message",
+          "notice",
+          "caution",
+          "important",
+          "inline message",
+          "reminder"
+        ],
+        "ar": [
+          "تحذير",
+          "رسالة خطأ",
+          "إشعار",
+          "تنبيه",
+          "مهم",
+          "رسالة داخل الصفحة",
+          "تذكير"
         ]
       }
     },
@@ -206,10 +254,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Ask for an explicit response to an important supplied action."
+        "en": "Make a user confirm something that cannot be undone before it happens.",
+        "ar": "إلزام المستخدم بتأكيد أمر لا يمكن التراجع عنه قبل حدوثه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "confirm delete",
+          "are you sure",
+          "destructive action",
+          "confirmation dialog",
+          "irreversible",
+          "cancel subscription"
+        ],
+        "ar": [
+          "تأكيد الحذف",
+          "هل أنت متأكد",
+          "إجراء غير قابل للتراجع",
+          "نافذة تأكيد",
+          "إلغاء الاشتراك"
+        ]
       }
     },
     "amount-display": {
@@ -241,10 +304,32 @@
         }
       },
       "purpose": {
-        "en": "Present a supplied amount with its supplied currency and formatting."
+        "en": "Present a money amount with its currency, in the format and direction the locale uses.",
+        "ar": "عرض مبلغ مالي مع عملته، بالصيغة والاتجاه الذي يستخدمه الإعداد المحلي."
       },
       "terms": {
-        "en": []
+        "en": [
+          "price",
+          "total",
+          "currency",
+          "money",
+          "balance",
+          "amount due",
+          "subtotal",
+          "invoice amount",
+          "salary"
+        ],
+        "ar": [
+          "السعر",
+          "الإجمالي",
+          "العملة",
+          "المبلغ",
+          "الرصيد",
+          "المبلغ المستحق",
+          "المجموع الجزئي",
+          "مبلغ الفاتورة",
+          "الراتب"
+        ]
       }
     },
     "app-bar": {
@@ -260,10 +345,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present application title and primary navigation or action content."
+        "en": "Carry the current screen's title and its primary action across the top of an application.",
+        "ar": "حمل عنوان الشاشة الحالية وإجراءها الرئيسي في أعلى التطبيق."
       },
       "terms": {
-        "en": []
+        "en": [
+          "top bar",
+          "header bar",
+          "screen title",
+          "app header",
+          "toolbar",
+          "primary action"
+        ],
+        "ar": [
+          "الشريط العلوي",
+          "شريط الرأس",
+          "عنوان الشاشة",
+          "رأس التطبيق",
+          "شريط الأدوات",
+          "الإجراء الرئيسي"
+        ]
       }
     },
     "aspect-ratio": {
@@ -279,10 +380,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Keep media or arbitrary content within a supplied aspect ratio."
+        "en": "Hold the space an image or video will occupy so the page does not jump while it loads.",
+        "ar": "حفظ المساحة التي ستشغلها الصورة أو الفيديو حتى لا تتحرك الصفحة أثناء التحميل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "image placeholder",
+          "video frame",
+          "thumbnail box",
+          "media slot",
+          "layout shift"
+        ],
+        "ar": [
+          "إطار صورة",
+          "إطار فيديو",
+          "صورة مصغرة",
+          "حجز مساحة الوسائط",
+          "اهتزاز التصميم"
+        ]
       }
     },
     "audio-player": {
@@ -303,10 +418,29 @@
         }
       },
       "purpose": {
-        "en": "Present audio playback controls for a supplied media source."
+        "en": "Play a recording a user needs to hear through — a lesson, a dictation, a call.",
+        "ar": "تشغيل تسجيل يحتاج المستخدم للاستماع إليه، مثل درس أو إملاء أو مكالمة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "play audio",
+          "recording",
+          "podcast",
+          "lesson audio",
+          "voice note",
+          "dictation",
+          "call recording",
+          "pronunciation"
+        ],
+        "ar": [
+          "تشغيل الصوت",
+          "تسجيل",
+          "بودكاست",
+          "صوت الدرس",
+          "ملاحظة صوتية",
+          "تسجيل مكالمة",
+          "النطق"
+        ]
       }
     },
     "avatar": {
@@ -322,10 +456,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Identify a person or item using supplied image or fallback content."
+        "en": "Stand for one person or organisation by picture, with initials when there is none.",
+        "ar": "تمثيل شخص أو جهة واحدة بصورة، مع الأحرف الأولى عند غيابها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "profile picture",
+          "user photo",
+          "initials",
+          "person",
+          "account image",
+          "patient photo"
+        ],
+        "ar": [
+          "صورة الملف الشخصي",
+          "صورة المستخدم",
+          "الأحرف الأولى",
+          "الشخص",
+          "صورة الحساب"
+        ]
       }
     },
     "avatar-group": {
@@ -354,10 +503,27 @@
         }
       },
       "purpose": {
-        "en": "Present a group of supplied avatars and overflow context."
+        "en": "Show who is on a team, a thread or a shift, with a count for the rest.",
+        "ar": "إظهار من في الفريق أو المحادثة أو الوردية، مع عدد الباقين."
       },
       "terms": {
-        "en": []
+        "en": [
+          "team members",
+          "participants",
+          "assignees",
+          "collaborators",
+          "who is here",
+          "shift staff",
+          "attendees"
+        ],
+        "ar": [
+          "أعضاء الفريق",
+          "المشاركون",
+          "المسؤولون",
+          "المتعاونون",
+          "موظفو الوردية",
+          "الحاضرون"
+        ]
       }
     },
     "badge": {
@@ -373,10 +539,29 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a compact supplied label or state marker."
+        "en": "Carry one short status or count beside the thing it describes — paid, overdue, 3 new.",
+        "ar": "حمل حالة واحدة قصيرة أو عدد بجانب الشيء الذي تصفه، مثل مدفوع أو متأخر أو ثلاثة جديدة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "status label",
+          "count",
+          "paid",
+          "pending",
+          "overdue",
+          "new",
+          "tag",
+          "state"
+        ],
+        "ar": [
+          "تسمية الحالة",
+          "العدد",
+          "مدفوع",
+          "قيد الانتظار",
+          "متأخر",
+          "جديد",
+          "وسم"
+        ]
       }
     },
     "banner": {
@@ -392,10 +577,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a prominent supplied message and optional action."
+        "en": "Announce something that affects the whole product — maintenance, an outage, a new policy.",
+        "ar": "الإعلان عن أمر يؤثر على المنتج بالكامل، مثل صيانة أو انقطاع أو سياسة جديدة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "site wide notice",
+          "maintenance",
+          "outage",
+          "announcement",
+          "policy change",
+          "system message"
+        ],
+        "ar": [
+          "إشعار عام",
+          "صيانة",
+          "انقطاع الخدمة",
+          "إعلان",
+          "تغيير السياسة",
+          "رسالة النظام"
+        ]
       }
     },
     "breadcrumb": {
@@ -411,10 +612,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Show the supplied navigation path to the current location."
+        "en": "Show where a page sits in a hierarchy and let the reader step back up it.",
+        "ar": "بيان موضع الصفحة في التسلسل الهرمي وتمكين القارئ من الرجوع إلى أعلاه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "you are here",
+          "path",
+          "hierarchy",
+          "parent page",
+          "navigation trail",
+          "category path"
+        ],
+        "ar": [
+          "أنت هنا",
+          "المسار",
+          "التسلسل الهرمي",
+          "الصفحة الأم",
+          "مسار التنقل",
+          "مسار التصنيف"
+        ]
       }
     },
     "button": {
@@ -430,10 +647,32 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Let a user activate a supplied action."
+        "en": "Commit the user to an action — submit, pay, confirm, export, download.",
+        "ar": "تنفيذ إجراء المستخدم، مثل إرسال أو دفع أو تأكيد أو تصدير أو تحميل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "submit",
+          "save",
+          "pay now",
+          "confirm",
+          "download",
+          "export",
+          "call to action",
+          "primary action",
+          "continue"
+        ],
+        "ar": [
+          "إرسال",
+          "حفظ",
+          "ادفع الآن",
+          "تأكيد",
+          "تحميل",
+          "تصدير",
+          "دعوة لاتخاذ إجراء",
+          "الإجراء الرئيسي",
+          "متابعة"
+        ]
       }
     },
     "button-group": {
@@ -449,10 +688,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Group related supplied action controls."
+        "en": "Keep related actions together so a user reads them as one set of choices.",
+        "ar": "الإبقاء على الإجراءات المرتبطة مجتمعة ليقرأها المستخدم كمجموعة خيارات واحدة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "action set",
+          "grouped buttons",
+          "related actions",
+          "split action",
+          "toolbar actions"
+        ],
+        "ar": [
+          "مجموعة إجراءات",
+          "أزرار مجمعة",
+          "إجراءات مرتبطة",
+          "إجراءات شريط الأدوات"
+        ]
       }
     },
     "calendar": {
@@ -473,13 +725,25 @@
         }
       },
       "purpose": {
-        "en": "Select dates using a calendar with supplied state and restrictions."
+        "en": "Pick a day from a month a reader can see, for an appointment, a booking or a report range.",
+        "ar": "اختيار يوم من شهر معروض أمام القارئ، لموعد أو حجز أو نطاق تقرير."
       },
       "terms": {
         "en": [
           "appointment date",
-          "medical appointment",
-          "schedule date"
+          "booking date",
+          "month view",
+          "availability",
+          "schedule a day",
+          "pick a date"
+        ],
+        "ar": [
+          "تاريخ الموعد",
+          "تاريخ الحجز",
+          "عرض الشهر",
+          "الأوقات المتاحة",
+          "حجز موعد",
+          "اختيار تاريخ"
         ]
       }
     },
@@ -496,11 +760,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Group related content and actions in a visual container."
+        "en": "Group one subject's facts and its action into a surface a reader can scan in a list or a grid.",
+        "ar": "تجميع معلومات موضوع واحد مع إجرائه في سطح يستطيع القارئ تفحصه في قائمة أو شبكة."
       },
       "terms": {
         "en": [
-          "product information"
+          "product card",
+          "summary panel",
+          "tile",
+          "record card",
+          "dashboard panel"
+        ],
+        "ar": [
+          "بطاقة منتج",
+          "لوحة ملخص",
+          "مربع معلومات",
+          "بطاقة سجل",
+          "لوحة لوحة التحكم"
         ]
       }
     },
@@ -517,11 +793,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Browse supplied slides while retaining navigation controls."
+        "en": "Step through a set of images or cards in a space too small to show them all.",
+        "ar": "التنقل بين مجموعة من الصور أو البطاقات في مساحة أصغر من أن تعرضها كلها."
       },
       "terms": {
         "en": [
-          "product information"
+          "image gallery",
+          "product photos",
+          "slider",
+          "featured items",
+          "swipe through",
+          "slideshow",
+          "testimonials carousel"
+        ],
+        "ar": [
+          "معرض صور",
+          "صور المنتج",
+          "شريط متحرك",
+          "عناصر مميزة",
+          "تمرير بالسحب",
+          "عرض شرائح"
         ]
       }
     },
@@ -543,10 +834,33 @@
         }
       },
       "purpose": {
-        "en": "Visualize supplied data using the supported chart presentation contract."
+        "en": "Plot a trend or a comparison over time or category — revenue, enrolment, yield, readings.",
+        "ar": "رسم اتجاه أو مقارنة عبر الزمن أو الفئات، مثل الإيرادات أو التسجيل أو المحصول أو القراءات."
       },
       "terms": {
-        "en": []
+        "en": [
+          "graph",
+          "trend",
+          "revenue over time",
+          "analytics",
+          "bar chart",
+          "line chart",
+          "comparison",
+          "yield",
+          "sales trend",
+          "enrolment"
+        ],
+        "ar": [
+          "رسم بياني",
+          "اتجاه",
+          "الإيرادات عبر الزمن",
+          "تحليلات",
+          "مخطط أعمدة",
+          "مخطط خطي",
+          "مقارنة",
+          "المحصول",
+          "اتجاه المبيعات"
+        ]
       }
     },
     "checkbox": {
@@ -562,10 +876,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Express a checked, unchecked or supported mixed selection state."
+        "en": "Let a user agree to a term or turn on any number of independent options at once.",
+        "ar": "تمكين المستخدم من الموافقة على شرط أو تشغيل أي عدد من الخيارات المستقلة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "consent",
+          "agree to terms",
+          "opt in",
+          "select multiple",
+          "tick box",
+          "preferences"
+        ],
+        "ar": [
+          "الموافقة",
+          "الموافقة على الشروط",
+          "الاشتراك",
+          "اختيار متعدد",
+          "مربع اختيار",
+          "التفضيلات"
+        ]
       }
     },
     "circular-progress": {
@@ -581,10 +911,28 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present determinate or indeterminate progress in a circular indicator."
+        "en": "Show how far through a quota, a goal or a score a reader is, in a small round gauge.",
+        "ar": "إظهار مدى تقدم القارئ في حصة أو هدف أو درجة، في مقياس دائري صغير."
       },
       "terms": {
-        "en": []
+        "en": [
+          "completion",
+          "quota used",
+          "goal progress",
+          "score",
+          "percentage",
+          "storage used",
+          "attendance"
+        ],
+        "ar": [
+          "نسبة الإكمال",
+          "الحصة المستخدمة",
+          "تقدم الهدف",
+          "الدرجة",
+          "النسبة المئوية",
+          "المساحة المستخدمة",
+          "نسبة الحضور"
+        ]
       }
     },
     "code-block": {
@@ -600,10 +948,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Display supplied source text with code-oriented formatting."
+        "en": "Show a snippet a developer will copy, with its language and a copy action.",
+        "ar": "إظهار مقطع برمجي سينسخه المطور، مع لغته وإجراء النسخ."
       },
       "terms": {
-        "en": []
+        "en": [
+          "code sample",
+          "snippet",
+          "copy code",
+          "api example",
+          "developer docs",
+          "install command"
+        ],
+        "ar": [
+          "مثال برمجي",
+          "مقطع كود",
+          "نسخ الكود",
+          "مثال واجهة برمجية",
+          "توثيق المطورين",
+          "أمر التثبيت"
+        ]
       }
     },
     "collapsible": {
@@ -619,10 +983,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Reveal or hide supplied content from a disclosure trigger."
+        "en": "Hide detail a reader rarely needs behind a single disclosure they control.",
+        "ar": "إخفاء التفاصيل التي يحتاجها القارئ نادراً خلف زر إظهار واحد يتحكم به."
       },
       "terms": {
-        "en": []
+        "en": [
+          "show more",
+          "advanced options",
+          "read more",
+          "hidden detail",
+          "expand"
+        ],
+        "ar": [
+          "إظهار المزيد",
+          "خيارات متقدمة",
+          "قراءة المزيد",
+          "تفاصيل مخفية",
+          "توسيع"
+        ]
       }
     },
     "color-picker": {
@@ -643,10 +1021,26 @@
         }
       },
       "purpose": {
-        "en": "Choose a supplied color value using supported color controls."
+        "en": "Let a user choose a brand or label colour, including the exact value they already own.",
+        "ar": "تمكين المستخدم من اختيار لون العلامة أو التصنيف، بما في ذلك القيمة الدقيقة التي يملكها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "brand colour",
+          "theme colour",
+          "label colour",
+          "hex value",
+          "palette",
+          "customisation"
+        ],
+        "ar": [
+          "لون العلامة التجارية",
+          "لون السمة",
+          "لون التصنيف",
+          "قيمة اللون",
+          "لوحة ألوان",
+          "تخصيص"
+        ]
       }
     },
     "combobox": {
@@ -676,10 +1070,23 @@
         }
       },
       "purpose": {
-        "en": "Compose Command and Popover into a searchable selection recipe."
+        "en": "Search a long list of known values and pick one, when a plain dropdown would be unusable.",
+        "ar": "البحث في قائمة طويلة من القيم المعروفة واختيار واحدة، حين تصبح القائمة المنسدلة العادية غير عملية."
       },
       "terms": {
-        "en": []
+        "en": [
+          "searchable dropdown",
+          "autocomplete",
+          "type ahead",
+          "find a value",
+          "long option list"
+        ],
+        "ar": [
+          "قائمة قابلة للبحث",
+          "إكمال تلقائي",
+          "بحث أثناء الكتابة",
+          "قائمة خيارات طويلة"
+        ]
       }
     },
     "command": {
@@ -695,10 +1102,31 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Search and activate a supplied collection of command items."
+        "en": "Let a user reach any action or record by typing, from a keyboard-opened palette.",
+        "ar": "تمكين المستخدم من الوصول إلى أي إجراء أو سجل بالكتابة، من لوحة تُفتح بلوحة المفاتيح."
       },
       "terms": {
-        "en": []
+        "en": [
+          "command palette",
+          "search everything",
+          "quick search",
+          "keyboard search",
+          "find a record",
+          "global search",
+          "jump to",
+          "spotlight",
+          "search and filter"
+        ],
+        "ar": [
+          "لوحة الأوامر",
+          "بحث شامل",
+          "بحث سريع",
+          "بحث بلوحة المفاتيح",
+          "إيجاد سجل",
+          "بحث عام",
+          "الانتقال إلى",
+          "بحث وتصفية"
+        ]
       }
     },
     "comparison-slider": {
@@ -714,10 +1142,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Compare two supplied visual surfaces with an adjustable divider."
+        "en": "Compare two images at the same place by dragging a divider across them.",
+        "ar": "مقارنة صورتين في الموضع نفسه بسحب فاصل عبرهما."
       },
       "terms": {
-        "en": []
+        "en": [
+          "before and after",
+          "image compare",
+          "treatment result",
+          "crop growth",
+          "side by side photo",
+          "progress photo"
+        ],
+        "ar": [
+          "قبل وبعد",
+          "مقارنة الصور",
+          "نتيجة العلاج",
+          "نمو المحصول",
+          "صورة متقابلة",
+          "صورة التقدم"
+        ]
       }
     },
     "context-menu": {
@@ -733,10 +1177,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present contextual actions for supplied content."
+        "en": "Offer the actions that apply to one row or object where the user right-clicks it.",
+        "ar": "عرض الإجراءات الخاصة بصف أو عنصر واحد عند النقر عليه بالزر الأيمن."
       },
       "terms": {
-        "en": []
+        "en": [
+          "right click menu",
+          "row actions",
+          "more actions",
+          "quick actions",
+          "per item menu"
+        ],
+        "ar": [
+          "قائمة النقر الأيمن",
+          "إجراءات الصف",
+          "إجراءات إضافية",
+          "إجراءات سريعة"
+        ]
       }
     },
     "country-select": {
@@ -768,10 +1225,26 @@
         }
       },
       "purpose": {
-        "en": "Choose a country from the supported supplied selection presentation."
+        "en": "Pick a country for shipping, billing, tax or a phone code, with the names a user recognises.",
+        "ar": "اختيار دولة للشحن أو الفاتورة أو الضريبة أو رمز الهاتف، بالأسماء التي يعرفها المستخدم."
       },
       "terms": {
-        "en": []
+        "en": [
+          "country",
+          "nationality",
+          "region",
+          "shipping country",
+          "dialling code",
+          "tax jurisdiction"
+        ],
+        "ar": [
+          "الدولة",
+          "الجنسية",
+          "المنطقة",
+          "دولة الشحن",
+          "رمز الاتصال",
+          "النطاق الضريبي"
+        ]
       }
     },
     "data-grid": {
@@ -792,10 +1265,28 @@
         }
       },
       "purpose": {
-        "en": "Present and interact with tabular data using supported grid features."
+        "en": "Work a large table in place — edit cells, freeze columns, scroll thousands of rows.",
+        "ar": "التعامل مع جدول كبير في مكانه، بتعديل الخلايا وتثبيت الأعمدة وتمرير آلاف الصفوف."
       },
       "terms": {
-        "en": []
+        "en": [
+          "editable table",
+          "spreadsheet",
+          "large dataset",
+          "frozen columns",
+          "cell editing",
+          "bulk edit",
+          "inventory grid"
+        ],
+        "ar": [
+          "جدول قابل للتعديل",
+          "جدول بيانات",
+          "بيانات ضخمة",
+          "أعمدة مثبتة",
+          "تعديل الخلايا",
+          "تعديل جماعي",
+          "شبكة المخزون"
+        ]
       }
     },
     "data-table": {
@@ -816,12 +1307,37 @@
         }
       },
       "purpose": {
-        "en": "Browse supplied records with the supported table interactions."
+        "en": "List records a user sorts, filters, pages and exports — orders, students, patients, assets.",
+        "ar": "سرد سجلات يرتبها المستخدم ويصفيها ويتنقل بينها ويصدرها، مثل الطلبات أو الطلاب أو المرضى أو الأصول."
       },
       "terms": {
         "en": [
-          "enterprise records",
-          "inventory records"
+          "records table",
+          "orders list",
+          "student grades",
+          "gradebook",
+          "patient list",
+          "report",
+          "export data",
+          "sortable table",
+          "inventory list",
+          "transactions",
+          "audit rows",
+          "user list"
+        ],
+        "ar": [
+          "جدول السجلات",
+          "قائمة الطلبات",
+          "درجات الطلاب",
+          "سجل الدرجات",
+          "قائمة المرضى",
+          "تقرير",
+          "تصدير البيانات",
+          "جدول قابل للترتيب",
+          "قائمة المخزون",
+          "المعاملات",
+          "صفوف التدقيق",
+          "قائمة المستخدمين"
         ]
       }
     },
@@ -843,10 +1359,26 @@
         }
       },
       "purpose": {
-        "en": "Choose a date using the supported field and calendar composition."
+        "en": "Collect a single date in a form — a birth date, a due date, a start date.",
+        "ar": "جمع تاريخ واحد في نموذج، مثل تاريخ الميلاد أو تاريخ الاستحقاق أو تاريخ البدء."
       },
       "terms": {
-        "en": []
+        "en": [
+          "date of birth",
+          "due date",
+          "start date",
+          "expiry date",
+          "deadline",
+          "pick a date"
+        ],
+        "ar": [
+          "تاريخ الميلاد",
+          "تاريخ الاستحقاق",
+          "تاريخ البدء",
+          "تاريخ الانتهاء",
+          "الموعد النهائي",
+          "اختيار تاريخ"
+        ]
       }
     },
     "date-range-input": {
@@ -878,10 +1410,26 @@
         }
       },
       "purpose": {
-        "en": "Collect a supplied start and end date range."
+        "en": "Collect a stay, a reporting period or a leave request as two dates that must agree.",
+        "ar": "جمع مدة إقامة أو فترة تقرير أو طلب إجازة على هيئة تاريخين متوافقين."
       },
       "terms": {
-        "en": []
+        "en": [
+          "check in check out",
+          "stay dates",
+          "reporting period",
+          "date range",
+          "from and to",
+          "leave request"
+        ],
+        "ar": [
+          "تاريخ الوصول والمغادرة",
+          "مدة الإقامة",
+          "فترة التقرير",
+          "نطاق زمني",
+          "من وإلى",
+          "طلب إجازة"
+        ]
       }
     },
     "description-list": {
@@ -897,12 +1445,31 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present labelled metadata values without inferring missing facts."
+        "en": "Lay out a record's fields as label and value pairs — a patient summary, an order's details, a profile.",
+        "ar": "عرض حقول سجل على هيئة أزواج من التسمية والقيمة، مثل ملخص المريض أو تفاصيل الطلب أو الملف الشخصي."
       },
       "terms": {
         "en": [
-          "enterprise record",
-          "record details"
+          "record summary",
+          "patient summary",
+          "key value pairs",
+          "details panel",
+          "order details",
+          "profile fields",
+          "specifications",
+          "case summary",
+          "field list"
+        ],
+        "ar": [
+          "ملخص السجل",
+          "ملخص المريض",
+          "أزواج تسمية وقيمة",
+          "لوحة التفاصيل",
+          "تفاصيل الطلب",
+          "حقول الملف الشخصي",
+          "المواصفات",
+          "ملخص الحالة",
+          "بيانات المريض"
         ]
       }
     },
@@ -919,10 +1486,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present focused content and actions in a modal dialog."
+        "en": "Hold a short task — an invite, an edit, a detail view — over the page without leaving it.",
+        "ar": "احتواء مهمة قصيرة مثل دعوة أو تعديل أو عرض تفاصيل فوق الصفحة دون مغادرتها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "modal",
+          "popup window",
+          "invite dialog",
+          "edit in place",
+          "quick form",
+          "detail view",
+          "overlay form"
+        ],
+        "ar": [
+          "نافذة منبثقة",
+          "نافذة حوارية",
+          "نافذة دعوة",
+          "تعديل سريع",
+          "نموذج سريع",
+          "عرض التفاصيل"
+        ]
       }
     },
     "diff-viewer": {
@@ -943,10 +1527,26 @@
         }
       },
       "purpose": {
-        "en": "Compare supplied text versions with visible differences."
+        "en": "Show what changed between two versions of a document, a record or a configuration.",
+        "ar": "إظهار ما تغيّر بين نسختين من مستند أو سجل أو إعداد."
       },
       "terms": {
-        "en": []
+        "en": [
+          "compare versions",
+          "what changed",
+          "revision history",
+          "before and after",
+          "change review",
+          "audit change"
+        ],
+        "ar": [
+          "مقارنة النسخ",
+          "ما الذي تغير",
+          "سجل المراجعات",
+          "قبل وبعد",
+          "مراجعة التغيير",
+          "تدقيق التغيير"
+        ]
       }
     },
     "direction-provider": {
@@ -980,10 +1580,25 @@
         }
       },
       "purpose": {
-        "en": "Apply a supplied logical text and layout direction to content."
+        "en": "Set the whole interface to right-to-left or left-to-right for an Arabic, Hebrew or Persian audience.",
+        "ar": "ضبط اتجاه الواجهة بالكامل من اليمين إلى اليسار أو العكس لجمهور عربي أو عبري أو فارسي."
       },
       "terms": {
-        "en": []
+        "en": [
+          "rtl",
+          "right to left",
+          "arabic layout",
+          "localisation",
+          "text direction",
+          "bidirectional"
+        ],
+        "ar": [
+          "من اليمين إلى اليسار",
+          "اتجاه النص",
+          "تعريب الواجهة",
+          "توطين",
+          "اتجاه ثنائي"
+        ]
       }
     },
     "drawer": {
@@ -999,10 +1614,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied content in an edge-attached overlay."
+        "en": "Slide in a panel of detail or filters from the edge, keeping the list behind it in view.",
+        "ar": "إظهار لوحة تفاصيل أو تصفية من الحافة، مع الإبقاء على القائمة خلفها مرئية."
       },
       "terms": {
-        "en": []
+        "en": [
+          "side panel",
+          "slide out",
+          "filters panel",
+          "detail panel",
+          "off canvas",
+          "edge panel"
+        ],
+        "ar": [
+          "لوحة جانبية",
+          "لوحة منسحبة",
+          "لوحة التصفية",
+          "لوحة التفاصيل",
+          "لوحة من الحافة"
+        ]
       }
     },
     "dropdown-menu": {
@@ -1018,10 +1648,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Choose from supplied menu actions."
+        "en": "Group the actions available from one button, including the account and overflow menus.",
+        "ar": "تجميع الإجراءات المتاحة من زر واحد، بما في ذلك قوائم الحساب والإجراءات الإضافية."
       },
       "terms": {
-        "en": []
+        "en": [
+          "account menu",
+          "more options",
+          "actions menu",
+          "kebab menu",
+          "overflow",
+          "user menu",
+          "settings menu"
+        ],
+        "ar": [
+          "قائمة الحساب",
+          "خيارات أكثر",
+          "قائمة الإجراءات",
+          "قائمة المستخدم",
+          "قائمة الإعدادات"
+        ]
       }
     },
     "empty": {
@@ -1037,10 +1683,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Explain an empty result or collection with supplied recovery content."
+        "en": "Say why a list is empty and what to do next, instead of showing a blank area.",
+        "ar": "بيان سبب خلو القائمة وما يمكن فعله بعد ذلك، بدل عرض مساحة فارغة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "no results",
+          "nothing here yet",
+          "first run",
+          "no data",
+          "empty list",
+          "get started"
+        ],
+        "ar": [
+          "لا توجد نتائج",
+          "لا يوجد شيء بعد",
+          "لا توجد بيانات",
+          "قائمة فارغة",
+          "البداية"
+        ]
       }
     },
     "fab": {
@@ -1056,10 +1717,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Expose a prominent supplied floating action."
+        "en": "Keep the one action a screen is for within thumb reach on a phone.",
+        "ar": "إبقاء الإجراء الرئيسي للشاشة في متناول الإبهام على الهاتف."
       },
       "terms": {
-        "en": []
+        "en": [
+          "floating action",
+          "add new",
+          "compose",
+          "primary mobile action",
+          "quick add",
+          "new record"
+        ],
+        "ar": [
+          "زر إجراء عائم",
+          "إضافة جديد",
+          "إنشاء",
+          "الإجراء الرئيسي على الهاتف",
+          "إضافة سريعة",
+          "سجل جديد"
+        ]
       }
     },
     "field": {
@@ -1075,10 +1752,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Associate a form control with its label, description and error content."
+        "en": "Give one input its label, its hint and its error message, tied together for a screen reader.",
+        "ar": "منح حقل إدخال واحد تسميته وتلميحه ورسالة خطئه، مرتبطة معاً لقارئ الشاشة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "form field",
+          "label and error",
+          "validation message",
+          "required field",
+          "helper text"
+        ],
+        "ar": [
+          "حقل نموذج",
+          "تسمية ورسالة خطأ",
+          "رسالة تحقق",
+          "حقل مطلوب",
+          "نص مساعد"
+        ]
       }
     },
     "file-upload": {
@@ -1099,13 +1790,27 @@
         }
       },
       "purpose": {
-        "en": "Select files and present supplied file records and action callbacks."
+        "en": "Take a document, image or assignment from the user's device, with progress and a size limit.",
+        "ar": "استلام مستند أو صورة أو واجب من جهاز المستخدم، مع بيان التقدم وحد الحجم."
       },
       "terms": {
         "en": [
-          "supporting documents",
-          "attachments",
-          "assignment submission"
+          "upload",
+          "attach a file",
+          "submit a document",
+          "assignment submission",
+          "attachment",
+          "drag and drop",
+          "evidence upload"
+        ],
+        "ar": [
+          "رفع ملف",
+          "إرفاق ملف",
+          "تسليم مستند",
+          "تسليم الواجب",
+          "مرفق",
+          "سحب وإفلات",
+          "رفع المستندات"
         ]
       }
     },
@@ -1122,10 +1827,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied footer content and secondary navigation."
+        "en": "Close a site with the legal, contact and sitemap links a visitor looks for at the bottom.",
+        "ar": "إنهاء الموقع بروابط القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "site footer",
+          "legal links",
+          "privacy policy link",
+          "contact details",
+          "sitemap"
+        ],
+        "ar": [
+          "تذييل الموقع",
+          "روابط قانونية",
+          "سياسة الخصوصية",
+          "بيانات التواصل",
+          "خريطة الموقع"
+        ]
       }
     },
     "form": {
@@ -1159,10 +1878,32 @@
         }
       },
       "purpose": {
-        "en": "Compose labelled fields and supplied form handling behavior."
+        "en": "Collect and validate a set of answers, then submit them and report what went wrong where.",
+        "ar": "جمع مجموعة من الإجابات والتحقق منها ثم إرسالها وبيان موضع الخطأ."
       },
       "terms": {
-        "en": []
+        "en": [
+          "intake form",
+          "registration",
+          "application form",
+          "sign up",
+          "checkout form",
+          "survey",
+          "submit details",
+          "patient intake",
+          "enrolment"
+        ],
+        "ar": [
+          "نموذج استقبال",
+          "تسجيل",
+          "نموذج طلب",
+          "إنشاء حساب",
+          "نموذج الدفع",
+          "استبيان",
+          "إرسال البيانات",
+          "استقبال المريض",
+          "التسجيل في المقرر"
+        ]
       }
     },
     "guest-picker": {
@@ -1194,10 +1935,25 @@
         }
       },
       "purpose": {
-        "en": "Choose supplied guest counts within the supported selection contract."
+        "en": "Count the travellers or attendees a booking is for, by category and within a capacity.",
+        "ar": "تحديد عدد المسافرين أو الحاضرين في الحجز، بحسب الفئة وضمن السعة المتاحة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "number of guests",
+          "adults and children",
+          "occupancy",
+          "party size",
+          "attendees",
+          "room capacity"
+        ],
+        "ar": [
+          "عدد الضيوف",
+          "البالغون والأطفال",
+          "عدد الأشخاص",
+          "سعة الغرفة",
+          "الحاضرون"
+        ]
       }
     },
     "hover-card": {
@@ -1213,10 +1969,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Reveal supplemental supplied context associated with a trigger."
+        "en": "Preview a person, a product or a link without making the reader navigate to it.",
+        "ar": "معاينة شخص أو منتج أو رابط دون إلزام القارئ بالانتقال إليه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "preview on hover",
+          "profile preview",
+          "link preview",
+          "quick look",
+          "tooltip card"
+        ],
+        "ar": [
+          "معاينة عند التمرير",
+          "معاينة الملف الشخصي",
+          "معاينة الرابط",
+          "نظرة سريعة"
+        ]
       }
     },
     "image": {
@@ -1232,11 +2001,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a supplied image with alternative-text and loading presentation."
+        "en": "Present a picture at the right size for the device, with its alternative text.",
+        "ar": "عرض صورة بالحجم المناسب للجهاز، مع نصها البديل."
       },
       "terms": {
         "en": [
-          "product image"
+          "photo",
+          "picture",
+          "product image",
+          "responsive image",
+          "alt text",
+          "illustration",
+          "thumbnail"
+        ],
+        "ar": [
+          "صورة",
+          "صورة منتج",
+          "صورة متوافقة",
+          "النص البديل",
+          "رسم توضيحي",
+          "صورة مصغرة"
         ]
       }
     },
@@ -1253,10 +2037,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied informational feedback."
+        "en": "Announce a change to assistive technology when the change is not where the focus is.",
+        "ar": "إعلان تغيير للتقنيات المساعدة حين يقع التغيير بعيداً عن موضع التركيز."
       },
       "terms": {
-        "en": []
+        "en": [
+          "screen reader announcement",
+          "live region",
+          "accessibility announcement",
+          "status update",
+          "aria live"
+        ],
+        "ar": [
+          "إعلان لقارئ الشاشة",
+          "منطقة حية",
+          "إعلان إمكانية الوصول",
+          "تحديث الحالة"
+        ]
       }
     },
     "input": {
@@ -1272,10 +2069,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Collect an editable single-line text value."
+        "en": "Take one line of text — a name, an email, a reference, a search term.",
+        "ar": "استلام سطر واحد من النص، مثل اسم أو بريد إلكتروني أو رقم مرجعي أو كلمة بحث."
       },
       "terms": {
-        "en": []
+        "en": [
+          "text box",
+          "name",
+          "email address",
+          "reference number",
+          "search box",
+          "single line"
+        ],
+        "ar": [
+          "مربع نص",
+          "الاسم",
+          "البريد الإلكتروني",
+          "الرقم المرجعي",
+          "مربع البحث",
+          "سطر واحد"
+        ]
       }
     },
     "input-group": {
@@ -1291,10 +2104,28 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Group an input with related adornments or controls."
+        "en": "Attach a unit, a currency, a prefix or an action to an input so the two read as one control.",
+        "ar": "إلحاق وحدة أو عملة أو بادئة أو إجراء بحقل إدخال ليُقرأ الاثنان كعنصر واحد."
       },
       "terms": {
-        "en": []
+        "en": [
+          "currency input",
+          "amount with unit",
+          "prefix",
+          "suffix",
+          "card number",
+          "payment field",
+          "search with button"
+        ],
+        "ar": [
+          "حقل مبلغ",
+          "مبلغ مع وحدة",
+          "بادئة",
+          "لاحقة",
+          "رقم البطاقة",
+          "حقل الدفع",
+          "بحث مع زر"
+        ]
       }
     },
     "input-otp": {
@@ -1313,10 +2144,25 @@
         "React": "InputOTP"
       },
       "purpose": {
-        "en": "Collect a supplied one-time-code entry without authenticating it."
+        "en": "Collect the short code a user was sent by SMS, email or an authenticator app.",
+        "ar": "جمع الرمز القصير المُرسل إلى المستخدم عبر رسالة نصية أو بريد أو تطبيق مصادقة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "one time password",
+          "verification code",
+          "two factor",
+          "sms code",
+          "confirm your identity",
+          "2fa"
+        ],
+        "ar": [
+          "رمز لمرة واحدة",
+          "رمز التحقق",
+          "التحقق بخطوتين",
+          "رمز الرسالة النصية",
+          "تأكيد الهوية"
+        ]
       }
     },
     "json-viewer": {
@@ -1337,10 +2183,25 @@
         }
       },
       "purpose": {
-        "en": "Inspect supplied structured JSON data."
+        "en": "Let a developer or support agent read a nested payload without reformatting it by hand.",
+        "ar": "تمكين المطور أو موظف الدعم من قراءة حِزمة متداخلة دون تنسيقها يدوياً."
       },
       "terms": {
-        "en": []
+        "en": [
+          "api response",
+          "payload",
+          "debug data",
+          "webhook body",
+          "raw data",
+          "support diagnostics"
+        ],
+        "ar": [
+          "استجابة الواجهة البرمجية",
+          "حِزمة البيانات",
+          "بيانات التشخيص",
+          "البيانات الخام",
+          "تشخيص الدعم"
+        ]
       }
     },
     "kanban-board": {
@@ -1371,10 +2232,31 @@
         }
       },
       "purpose": {
-        "en": "Present supplied items in workflow columns using supported move interactions."
+        "en": "Move work between stages by dragging it — tickets, applications, referrals, leads.",
+        "ar": "نقل العمل بين المراحل بالسحب، مثل التذاكر أو الطلبات أو الإحالات أو العملاء المحتملين."
       },
       "terms": {
-        "en": []
+        "en": [
+          "board",
+          "pipeline",
+          "stages",
+          "tickets",
+          "workflow stages",
+          "drag between columns",
+          "applications pipeline",
+          "lead stages",
+          "referral tracking"
+        ],
+        "ar": [
+          "لوحة المهام",
+          "خط المراحل",
+          "المراحل",
+          "التذاكر",
+          "مراحل سير العمل",
+          "سحب بين الأعمدة",
+          "متابعة الطلبات",
+          "متابعة الإحالات"
+        ]
       }
     },
     "kbd": {
@@ -1390,10 +2272,22 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Display the name of a supplied keyboard key or shortcut."
+        "en": "Name a keyboard shortcut in documentation, a menu or a command palette.",
+        "ar": "ذكر اختصار لوحة المفاتيح في التوثيق أو القائمة أو لوحة الأوامر."
       },
       "terms": {
-        "en": []
+        "en": [
+          "keyboard shortcut",
+          "hotkey",
+          "key combination",
+          "shortcut hint"
+        ],
+        "ar": [
+          "اختصار لوحة المفاتيح",
+          "مفتاح سريع",
+          "تركيبة مفاتيح",
+          "تلميح الاختصار"
+        ]
       }
     },
     "label": {
@@ -1409,10 +2303,22 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Name an associated form control."
+        "en": "Name a control so that clicking the words focuses it and a screen reader announces it.",
+        "ar": "تسمية عنصر تحكم بحيث يؤدي النقر على الكلمات إلى تحديده ويعلنه قارئ الشاشة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "field label",
+          "control name",
+          "accessible name",
+          "caption"
+        ],
+        "ar": [
+          "تسمية الحقل",
+          "اسم العنصر",
+          "الاسم الميسّر",
+          "عنوان الحقل"
+        ]
       }
     },
     "list": {
@@ -1428,10 +2334,29 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied items in an ordered or unordered list."
+        "en": "Present rows of one kind of thing with their secondary detail and a per-row action.",
+        "ar": "عرض صفوف من نوع واحد مع تفاصيلها الثانوية وإجراء لكل صف."
       },
       "terms": {
-        "en": []
+        "en": [
+          "item list",
+          "rows",
+          "feed",
+          "activity list",
+          "settings rows",
+          "search results",
+          "message list",
+          "task list"
+        ],
+        "ar": [
+          "قائمة العناصر",
+          "الصفوف",
+          "قائمة النشاط",
+          "صفوف الإعدادات",
+          "نتائج البحث",
+          "قائمة الرسائل",
+          "قائمة المهام"
+        ]
       }
     },
     "markdown-editor": {
@@ -1452,10 +2377,27 @@
         }
       },
       "purpose": {
-        "en": "Edit supplied Markdown text using supported editing controls."
+        "en": "Write formatted long-form content — a knowledge base article, a lesson, a release note.",
+        "ar": "كتابة محتوى طويل منسّق، مثل مقال في قاعدة المعرفة أو درس أو ملاحظات إصدار."
       },
       "terms": {
-        "en": []
+        "en": [
+          "rich text editor",
+          "article editor",
+          "documentation",
+          "lesson content",
+          "knowledge base",
+          "compose post",
+          "wysiwyg"
+        ],
+        "ar": [
+          "محرر نصوص",
+          "محرر مقالات",
+          "التوثيق",
+          "محتوى الدرس",
+          "قاعدة المعرفة",
+          "إنشاء منشور"
+        ]
       }
     },
     "marquee": {
@@ -1471,10 +2413,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present repeating supplied content in a moving strip with its motion limitations."
+        "en": "Scroll a strip of logos or short notices continuously across a marketing surface.",
+        "ar": "تمرير شريط من الشعارات أو الإشعارات القصيرة باستمرار على سطح تسويقي."
       },
       "terms": {
-        "en": []
+        "en": [
+          "logo strip",
+          "trusted by",
+          "ticker",
+          "scrolling notices",
+          "partner logos",
+          "announcement strip"
+        ],
+        "ar": [
+          "شريط الشعارات",
+          "موثوق من",
+          "شريط متحرك",
+          "إشعارات متمررة",
+          "شعارات الشركاء"
+        ]
       }
     },
     "menubar": {
@@ -1490,10 +2447,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Organize supplied application actions into menus."
+        "en": "Give a desktop-style application its File, Edit and View menus along one row.",
+        "ar": "منح التطبيق المكتبي قوائمه مثل ملف وتحرير وعرض في صف واحد."
       },
       "terms": {
-        "en": []
+        "en": [
+          "application menu",
+          "file edit view",
+          "desktop menus",
+          "editor menu",
+          "top menu row"
+        ],
+        "ar": [
+          "قائمة التطبيق",
+          "قوائم مكتبية",
+          "قائمة المحرر",
+          "صف القوائم العلوي"
+        ]
       }
     },
     "message-bubble": {
@@ -1517,12 +2487,26 @@
         "React": "TypingIndicator"
       },
       "purpose": {
-        "en": "Present a supplied incoming or outgoing message, timestamp and supported delivery state."
+        "en": "Carry one message in a conversation, with who sent it and whether it arrived.",
+        "ar": "حمل رسالة واحدة في محادثة، مع بيان مرسلها وما إذا وصلت."
       },
       "terms": {
         "en": [
+          "chat message",
           "conversation",
-          "message delivery"
+          "support chat",
+          "sent and delivered",
+          "patient messaging",
+          "thread",
+          "direct message"
+        ],
+        "ar": [
+          "رسالة محادثة",
+          "محادثة",
+          "دعم فوري",
+          "تم الإرسال والتسليم",
+          "مراسلة المرضى",
+          "رسالة مباشرة"
         ]
       }
     },
@@ -1539,10 +2523,34 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a supplied headline value with optional comparison context."
+        "en": "State one number that matters now, with its label and its movement since last period.",
+        "ar": "بيان رقم واحد مهم الآن، مع تسميته وحركته عن الفترة السابقة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "kpi",
+          "stat",
+          "dashboard number",
+          "total today",
+          "change since",
+          "headline figure",
+          "sensor reading",
+          "occupancy rate",
+          "revenue today",
+          "active users"
+        ],
+        "ar": [
+          "مؤشر أداء",
+          "إحصاء",
+          "رقم لوحة التحكم",
+          "إجمالي اليوم",
+          "التغير عن",
+          "الرقم الرئيسي",
+          "قراءة المستشعر",
+          "نسبة الإشغال",
+          "إيرادات اليوم",
+          "المستخدمون النشطون"
+        ]
       }
     },
     "modal": {
@@ -1558,10 +2566,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied content in the supported modal surface."
+        "en": "Interrupt the page for one task the user must finish or dismiss before carrying on.",
+        "ar": "مقاطعة الصفحة لمهمة واحدة يجب على المستخدم إتمامها أو إغلاقها قبل المتابعة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "blocking dialog",
+          "popup",
+          "must complete",
+          "interrupt",
+          "focused task",
+          "overlay"
+        ],
+        "ar": [
+          "نافذة حاجزة",
+          "نافذة منبثقة",
+          "مهمة إلزامية",
+          "مقاطعة",
+          "مهمة مركزة"
+        ]
       }
     },
     "multi-select": {
@@ -1577,10 +2600,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Choose multiple supplied options while retaining their values."
+        "en": "Assign several values at once — tags, permissions, recipients, categories.",
+        "ar": "إسناد عدة قيم في وقت واحد، مثل الوسوم أو الصلاحيات أو المستلمين أو التصنيفات."
       },
       "terms": {
-        "en": []
+        "en": [
+          "tags",
+          "permissions",
+          "roles",
+          "recipients",
+          "categories",
+          "assign multiple",
+          "labels"
+        ],
+        "ar": [
+          "الوسوم",
+          "الصلاحيات",
+          "الأدوار",
+          "المستلمون",
+          "التصنيفات",
+          "إسناد متعدد"
+        ]
       }
     },
     "native-select": {
@@ -1608,10 +2648,23 @@
         }
       },
       "purpose": {
-        "en": "Choose an option through a native browser or platform selection control."
+        "en": "Choose one value from a short list using the device's own picker, which mobile users know.",
+        "ar": "اختيار قيمة واحدة من قائمة قصيرة باستخدام أداة اختيار الجهاز نفسه المعروفة لمستخدمي الهاتف."
       },
       "terms": {
-        "en": []
+        "en": [
+          "dropdown",
+          "choose one",
+          "short list",
+          "native picker",
+          "mobile select"
+        ],
+        "ar": [
+          "قائمة منسدلة",
+          "اختيار واحد",
+          "قائمة قصيرة",
+          "أداة اختيار الجهاز"
+        ]
       }
     },
     "navigation-bar": {
@@ -1627,10 +2680,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied primary navigation destinations."
+        "en": "Carry a site's main sections and its sign-in across the top of every page.",
+        "ar": "حمل أقسام الموقع الرئيسية وتسجيل الدخول في أعلى كل صفحة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "site navigation",
+          "main menu",
+          "top navigation",
+          "header links",
+          "nav bar",
+          "primary navigation"
+        ],
+        "ar": [
+          "تنقل الموقع",
+          "القائمة الرئيسية",
+          "شريط التنقل العلوي",
+          "روابط الرأس",
+          "التنقل الرئيسي"
+        ]
       }
     },
     "navigation-menu": {
@@ -1658,10 +2726,28 @@
         }
       },
       "purpose": {
-        "en": "Organize supplied navigation links and related content."
+        "en": "Open a panel of grouped destinations from a top-level nav item, as a large site needs.",
+        "ar": "فتح لوحة من الوجهات المجمعة من عنصر تنقل رئيسي، كما تحتاج المواقع الكبيرة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "mega menu",
+          "grouped links",
+          "product menu",
+          "site sections",
+          "dropdown navigation",
+          "category menu",
+          "course menu"
+        ],
+        "ar": [
+          "قائمة موسعة",
+          "روابط مجمعة",
+          "قائمة المنتجات",
+          "أقسام الموقع",
+          "تنقل منسدل",
+          "قائمة التصنيفات",
+          "قائمة المقررات"
+        ]
       }
     },
     "notification-center": {
@@ -1681,10 +2767,29 @@
         "React": "NotificationItem"
       },
       "purpose": {
-        "en": "Present supplied notifications and related actions."
+        "en": "Collect the alerts, reminders and messages a user has not dealt with into one place they open.",
+        "ar": "تجميع التنبيهات والتذكيرات والرسائل التي لم يعالجها المستخدم في مكان واحد يفتحه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "notifications",
+          "reminders",
+          "appointment reminder",
+          "inbox",
+          "unread alerts",
+          "activity feed",
+          "bell",
+          "alerts list"
+        ],
+        "ar": [
+          "التنبيهات",
+          "التذكيرات",
+          "تذكير بالموعد",
+          "صندوق الإشعارات",
+          "تنبيهات غير مقروءة",
+          "قائمة التنبيهات",
+          "الجرس"
+        ]
       }
     },
     "number-input": {
@@ -1700,10 +2805,30 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Edit a supplied numeric value with supported increment controls."
+        "en": "Take a quantity, a price, an age or a threshold, with the step the domain expects.",
+        "ar": "استلام كمية أو سعر أو عمر أو حد، بالخطوة التي يتوقعها المجال."
       },
       "terms": {
-        "en": []
+        "en": [
+          "quantity",
+          "price",
+          "age",
+          "threshold",
+          "amount",
+          "stock level",
+          "dosage",
+          "how many"
+        ],
+        "ar": [
+          "الكمية",
+          "السعر",
+          "العمر",
+          "الحد",
+          "المبلغ",
+          "مستوى المخزون",
+          "الجرعة",
+          "العدد"
+        ]
       }
     },
     "page-header": {
@@ -1719,10 +2844,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a page title, description and supplied actions."
+        "en": "Open a page with its title, its context and the actions that apply to the whole page.",
+        "ar": "افتتاح الصفحة بعنوانها وسياقها والإجراءات التي تنطبق عليها بالكامل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "page title",
+          "section heading",
+          "page actions",
+          "screen header",
+          "title and subtitle"
+        ],
+        "ar": [
+          "عنوان الصفحة",
+          "عنوان القسم",
+          "إجراءات الصفحة",
+          "رأس الشاشة",
+          "العنوان والعنوان الفرعي"
+        ]
       }
     },
     "pagination": {
@@ -1738,10 +2877,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Navigate the supplied pages of a result collection."
+        "en": "Move through a result set page by page and say which page the reader is on.",
+        "ar": "التنقل بين صفحات النتائج وبيان الصفحة التي يطالعها القارئ."
       },
       "terms": {
-        "en": []
+        "en": [
+          "next page",
+          "page numbers",
+          "results pages",
+          "page 1 of 10",
+          "browse results",
+          "paging"
+        ],
+        "ar": [
+          "الصفحة التالية",
+          "أرقام الصفحات",
+          "صفحات النتائج",
+          "تصفح النتائج",
+          "ترقيم الصفحات"
+        ]
       }
     },
     "pass-card": {
@@ -1773,12 +2927,26 @@
         }
       },
       "purpose": {
-        "en": "Present supplied pass or ticket information without issuing credentials."
+        "en": "Present a ticket, boarding pass or entry permit the holder shows at a gate.",
+        "ar": "عرض تذكرة أو بطاقة صعود أو تصريح دخول يقدمها الحامل عند البوابة."
       },
       "terms": {
         "en": [
-          "service confirmation",
-          "travel confirmation"
+          "ticket",
+          "boarding pass",
+          "entry pass",
+          "qr code pass",
+          "event ticket",
+          "permit",
+          "travel document"
+        ],
+        "ar": [
+          "تذكرة",
+          "بطاقة صعود",
+          "تصريح دخول",
+          "تذكرة حدث",
+          "تصريح",
+          "وثيقة سفر"
         ]
       }
     },
@@ -1795,10 +2963,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Collect password text with supported visibility controls without authenticating it."
+        "en": "Set or enter a password, with the option to reveal it and a readout of what is still missing.",
+        "ar": "تعيين كلمة مرور أو إدخالها، مع إمكانية إظهارها وبيان ما ينقصها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "password",
+          "sign in",
+          "create account",
+          "password strength",
+          "credentials",
+          "reset password"
+        ],
+        "ar": [
+          "كلمة المرور",
+          "تسجيل الدخول",
+          "إنشاء حساب",
+          "قوة كلمة المرور",
+          "بيانات الدخول",
+          "إعادة تعيين كلمة المرور"
+        ]
       }
     },
     "phone-input": {
@@ -1830,10 +3014,25 @@
         }
       },
       "purpose": {
-        "en": "Collect supplied telephone-number input without proving ownership."
+        "en": "Collect a phone number with its country code, in the format that country writes.",
+        "ar": "جمع رقم هاتف مع رمز دولته، بالصيغة التي تكتبها تلك الدولة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "mobile number",
+          "phone number",
+          "contact number",
+          "dialling code",
+          "whatsapp number",
+          "sms contact"
+        ],
+        "ar": [
+          "رقم الجوال",
+          "رقم الهاتف",
+          "رقم التواصل",
+          "رمز الدولة",
+          "رقم واتساب"
+        ]
       }
     },
     "popover": {
@@ -1849,10 +3048,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present anchored supplemental content with supported dismissal behavior."
+        "en": "Attach a small amount of interactive detail to the control that opened it.",
+        "ar": "إلحاق قدر صغير من التفاصيل التفاعلية بالعنصر الذي فتحها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "small panel",
+          "inline detail",
+          "attached panel",
+          "quick edit",
+          "anchored popup"
+        ],
+        "ar": [
+          "لوحة صغيرة",
+          "تفاصيل ملحقة",
+          "لوحة مرتبطة",
+          "تعديل سريع"
+        ]
       }
     },
     "price-breakdown": {
@@ -1884,10 +3096,34 @@
         }
       },
       "purpose": {
-        "en": "Present supplied line items and total values without settlement authority."
+        "en": "Explain a total line by line — items, fees, tax, discount — so the final figure is defensible.",
+        "ar": "شرح الإجمالي بنداً بنداً من العناصر والرسوم والضريبة والخصم حتى يكون الرقم النهائي مفهوماً."
       },
       "terms": {
-        "en": []
+        "en": [
+          "cart totals",
+          "subtotal and tax",
+          "fees",
+          "vat",
+          "discount applied",
+          "order total",
+          "invoice breakdown",
+          "what am i paying for",
+          "shipping cost",
+          "basket total"
+        ],
+        "ar": [
+          "إجمالي السلة",
+          "المجموع والضريبة",
+          "الرسوم",
+          "ضريبة القيمة المضافة",
+          "الخصم المطبق",
+          "إجمالي الطلب",
+          "تفصيل الفاتورة",
+          "تكلفة الشحن",
+          "إجمالي عربة الشراء",
+          "سلة الشراء"
+        ]
       }
     },
     "progress": {
@@ -1903,12 +3139,29 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present determinate or indeterminate operation progress."
+        "en": "Show how far a task or a course has come along a bar, with the value spoken aloud.",
+        "ar": "إظهار مدى تقدم مهمة أو مقرر على شريط، مع النطق بالقيمة."
       },
       "terms": {
         "en": [
-          "learning progress",
-          "task progress"
+          "progress bar",
+          "course progress",
+          "completion",
+          "upload progress",
+          "percent complete",
+          "steps done",
+          "learner progress",
+          "how far along"
+        ],
+        "ar": [
+          "شريط التقدم",
+          "تقدم المقرر",
+          "نسبة الإكمال",
+          "تقدم الرفع",
+          "النسبة المنجزة",
+          "الخطوات المكتملة",
+          "تقدم الطالب",
+          "مدى التقدم"
         ]
       }
     },
@@ -1925,10 +3178,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied quoted text and attribution."
+        "en": "Set off something someone said, with attribution — a testimonial, a pull quote.",
+        "ar": "إبراز ما قاله شخص ما، مع نسبته إليه، مثل شهادة عميل أو اقتباس بارز."
       },
       "terms": {
-        "en": []
+        "en": [
+          "testimonial",
+          "customer quote",
+          "pull quote",
+          "citation",
+          "what customers say",
+          "endorsement"
+        ],
+        "ar": [
+          "شهادة عميل",
+          "اقتباس",
+          "اقتباس بارز",
+          "آراء العملاء",
+          "توصية"
+        ]
       }
     },
     "radio-group": {
@@ -1944,10 +3212,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Choose one value from supplied mutually exclusive options."
+        "en": "Choose exactly one of a few visible, mutually exclusive options — a plan, a role, a visibility.",
+        "ar": "اختيار خيار واحد فقط من عدة خيارات ظاهرة متعارضة، مثل خطة أو دور أو مستوى ظهور."
       },
       "terms": {
-        "en": []
+        "en": [
+          "choose one",
+          "plan selection",
+          "role",
+          "visibility",
+          "either or",
+          "single choice",
+          "payment method"
+        ],
+        "ar": [
+          "اختيار واحد",
+          "اختيار الخطة",
+          "الدور",
+          "مستوى الظهور",
+          "خيار واحد فقط",
+          "طريقة الدفع"
+        ]
       }
     },
     "rating": {
@@ -1963,10 +3248,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present or select a supplied rating value."
+        "en": "Collect or show a star score for a product, a service or a session.",
+        "ar": "جمع أو إظهار تقييم بالنجوم لمنتج أو خدمة أو جلسة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "stars",
+          "review score",
+          "feedback rating",
+          "satisfaction",
+          "customer review",
+          "five stars"
+        ],
+        "ar": [
+          "النجوم",
+          "تقييم المراجعة",
+          "تقييم العميل",
+          "رضا العملاء",
+          "خمس نجوم",
+          "التقييم"
+        ]
       }
     },
     "reference-code": {
@@ -1998,12 +3299,29 @@
         }
       },
       "purpose": {
-        "en": "Display and copy an exact supplied reference identifier."
+        "en": "Present a code the user must keep or quote — a booking reference, a promo code, a case number.",
+        "ar": "عرض رمز يجب على المستخدم حفظه أو ذكره، مثل مرجع حجز أو رمز ترويجي أو رقم حالة."
       },
       "terms": {
         "en": [
-          "application reference",
-          "order identifier"
+          "booking reference",
+          "promo code",
+          "coupon",
+          "discount code",
+          "confirmation number",
+          "case number",
+          "copy this code",
+          "voucher"
+        ],
+        "ar": [
+          "رقم الحجز",
+          "رمز ترويجي",
+          "كوبون",
+          "رمز خصم",
+          "رقم التأكيد",
+          "رقم الحالة",
+          "نسخ الرمز",
+          "قسيمة"
         ]
       }
     },
@@ -2023,10 +3341,24 @@
         "Angular": "ResizablePanelGroup"
       },
       "purpose": {
-        "en": "Allow supported resizing of supplied adjacent panels."
+        "en": "Let a user drag the boundary between two panes, as a code editor or a mail client does.",
+        "ar": "تمكين المستخدم من سحب الحد الفاصل بين لوحتين، كما في محرر الأكواد أو برنامج البريد."
       },
       "terms": {
-        "en": []
+        "en": [
+          "split pane",
+          "drag divider",
+          "adjustable panel",
+          "side by side",
+          "workspace layout"
+        ],
+        "ar": [
+          "لوحة مقسمة",
+          "فاصل قابل للسحب",
+          "لوحة قابلة للتحجيم",
+          "عرض جانبي",
+          "تخطيط مساحة العمل"
+        ]
       }
     },
     "result-state": {
@@ -2058,10 +3390,28 @@
         }
       },
       "purpose": {
-        "en": "Present a supplied outcome with explanatory and recovery content."
+        "en": "Close a flow by saying what happened — booked, paid, rejected — and what the user can do now.",
+        "ar": "إنهاء العملية ببيان ما حدث، مثل تم الحجز أو تم الدفع أو مرفوض، وما يمكن للمستخدم فعله."
       },
       "terms": {
-        "en": []
+        "en": [
+          "success page",
+          "confirmation",
+          "booking confirmed",
+          "payment failed",
+          "thank you",
+          "outcome",
+          "order placed"
+        ],
+        "ar": [
+          "صفحة النجاح",
+          "التأكيد",
+          "تم تأكيد الحجز",
+          "فشل الدفع",
+          "شكراً لك",
+          "النتيجة",
+          "تم إنشاء الطلب"
+        ]
       }
     },
     "scroll-area": {
@@ -2080,10 +3430,24 @@
         "React": "ScrollBar"
       },
       "purpose": {
-        "en": "Provide a scrollable viewport for supplied content."
+        "en": "Scroll a long list inside a fixed box without letting the page itself scroll away.",
+        "ar": "تمرير قائمة طويلة داخل مربع ثابت دون تمرير الصفحة نفسها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "scrolling list",
+          "fixed height list",
+          "overflow list",
+          "inner scroll",
+          "long list"
+        ],
+        "ar": [
+          "قائمة قابلة للتمرير",
+          "ارتفاع ثابت",
+          "تمرير داخلي",
+          "قائمة طويلة",
+          "فائض المحتوى"
+        ]
       }
     },
     "segmented-control": {
@@ -2099,10 +3463,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Choose a supplied value from a compact segmented set."
+        "en": "Switch between a few views of one data set — a period, a unit, a chart mode.",
+        "ar": "التبديل بين عدة عروض لمجموعة بيانات واحدة، مثل فترة أو وحدة أو نمط مخطط."
       },
       "terms": {
-        "en": []
+        "en": [
+          "day week month",
+          "view switch",
+          "unit toggle",
+          "period selector",
+          "chart mode",
+          "list or grid",
+          "celsius fahrenheit"
+        ],
+        "ar": [
+          "يوم أسبوع شهر",
+          "تبديل العرض",
+          "تبديل الوحدة",
+          "محدد الفترة",
+          "نمط المخطط",
+          "قائمة أو شبكة"
+        ]
       }
     },
     "select": {
@@ -2118,10 +3499,25 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Choose a supplied option through the supported selection surface."
+        "en": "Choose one value from a styled list that can carry grouping, icons and descriptions.",
+        "ar": "اختيار قيمة واحدة من قائمة منسقة تحتمل التجميع والأيقونات والأوصاف."
       },
       "terms": {
-        "en": []
+        "en": [
+          "dropdown",
+          "choose one",
+          "filter by",
+          "status select",
+          "grouped options",
+          "picker"
+        ],
+        "ar": [
+          "قائمة منسدلة",
+          "اختيار واحد",
+          "تصفية حسب",
+          "اختيار الحالة",
+          "خيارات مجمعة"
+        ]
       }
     },
     "separator": {
@@ -2137,10 +3533,22 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Mark a visual or semantic boundary between content groups."
+        "en": "Mark where one group of content ends and the next begins, without adding a heading.",
+        "ar": "تحديد موضع انتهاء مجموعة من المحتوى وبداية التالية دون إضافة عنوان."
       },
       "terms": {
-        "en": []
+        "en": [
+          "divider",
+          "rule",
+          "section break",
+          "visual grouping"
+        ],
+        "ar": [
+          "فاصل",
+          "خط فاصل",
+          "فصل الأقسام",
+          "تجميع بصري"
+        ]
       }
     },
     "sheet": {
@@ -2156,10 +3564,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied content in the supported sheet overlay."
+        "en": "Raise a panel from the bottom of a phone screen for a task that needs the full width.",
+        "ar": "رفع لوحة من أسفل شاشة الهاتف لمهمة تحتاج العرض الكامل."
       },
       "terms": {
-        "en": []
+        "en": [
+          "bottom sheet",
+          "mobile panel",
+          "slide up",
+          "mobile detail",
+          "phone form"
+        ],
+        "ar": [
+          "لوحة سفلية",
+          "لوحة الهاتف",
+          "لوحة منسحبة للأعلى",
+          "تفاصيل على الهاتف"
+        ]
       }
     },
     "sidebar": {
@@ -2175,10 +3596,32 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Organize supplied application navigation and auxiliary content."
+        "en": "Hold an application's persistent navigation down one side, collapsible on small screens.",
+        "ar": "احتواء تنقل التطبيق الدائم على أحد الجانبين، قابلاً للطي على الشاشات الصغيرة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "side navigation",
+          "left menu",
+          "app navigation",
+          "course navigation",
+          "lesson menu",
+          "admin navigation",
+          "collapsible menu",
+          "dashboard menu",
+          "module navigation"
+        ],
+        "ar": [
+          "التنقل الجانبي",
+          "القائمة الجانبية",
+          "تنقل التطبيق",
+          "تنقل المقرر",
+          "قائمة الدروس",
+          "تنقل الإدارة",
+          "قائمة قابلة للطي",
+          "قائمة لوحة التحكم",
+          "تنقل الوحدات"
+        ]
       }
     },
     "skeleton": {
@@ -2194,10 +3637,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Indicate pending content with a structural loading placeholder."
+        "en": "Hold the shape of content that is still loading so the page does not reflow when it arrives.",
+        "ar": "حفظ شكل المحتوى الذي ما زال يُحمّل حتى لا تتغير الصفحة عند وصوله."
       },
       "terms": {
-        "en": []
+        "en": [
+          "loading placeholder",
+          "shimmer",
+          "content loading",
+          "pending state",
+          "page loading"
+        ],
+        "ar": [
+          "عنصر تحميل مؤقت",
+          "جار التحميل",
+          "حالة الانتظار",
+          "تحميل الصفحة"
+        ]
       }
     },
     "slider": {
@@ -2213,10 +3669,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Adjust a supplied value within the supported range."
+        "en": "Set a value inside a known range by feel — a price ceiling, a brightness, a threshold.",
+        "ar": "تعيين قيمة داخل نطاق معروف بالإحساس، مثل سقف السعر أو الإضاءة أو الحد."
       },
       "terms": {
-        "en": []
+        "en": [
+          "price range",
+          "budget",
+          "brightness",
+          "volume",
+          "threshold",
+          "filter by range",
+          "set a limit"
+        ],
+        "ar": [
+          "نطاق السعر",
+          "الميزانية",
+          "الإضاءة",
+          "مستوى الصوت",
+          "الحد",
+          "تصفية بالنطاق"
+        ]
       }
     },
     "sonner": {
@@ -2237,10 +3710,27 @@
         "Flutter": "toaster"
       },
       "purpose": {
-        "en": "Present transient supplied toast notifications and actions."
+        "en": "Confirm a small action that just succeeded or failed, briefly, without taking the page over.",
+        "ar": "تأكيد إجراء صغير نجح أو فشل للتو، بإيجاز، دون الاستحواذ على الصفحة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "toast",
+          "saved",
+          "copied",
+          "snackbar",
+          "brief confirmation",
+          "undo",
+          "action feedback"
+        ],
+        "ar": [
+          "إشعار سريع",
+          "تم الحفظ",
+          "تم النسخ",
+          "تأكيد مؤقت",
+          "تراجع",
+          "استجابة الإجراء"
+        ]
       }
     },
     "spinner": {
@@ -2256,10 +3746,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Indicate ongoing activity without claiming determinate completion."
+        "en": "Say that work is in progress when there is no measurable amount of it to show.",
+        "ar": "بيان أن العمل جار حين لا يوجد مقدار قابل للقياس لعرضه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "loading",
+          "please wait",
+          "busy",
+          "in progress",
+          "indeterminate"
+        ],
+        "ar": [
+          "جار التحميل",
+          "يرجى الانتظار",
+          "قيد المعالجة",
+          "جار التنفيذ"
+        ]
       }
     },
     "stepper": {
@@ -2275,10 +3778,29 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present or navigate supplied sequential stages."
+        "en": "Break a long process into numbered steps and say which one the user is on.",
+        "ar": "تقسيم عملية طويلة إلى خطوات مرقمة وبيان الخطوة الحالية للمستخدم."
       },
       "terms": {
-        "en": []
+        "en": [
+          "wizard",
+          "multi step form",
+          "checkout steps",
+          "onboarding steps",
+          "application stages",
+          "step 2 of 4",
+          "pairing steps",
+          "progress steps"
+        ],
+        "ar": [
+          "معالج خطوات",
+          "نموذج متعدد الخطوات",
+          "خطوات الدفع",
+          "خطوات التهيئة",
+          "مراحل الطلب",
+          "الخطوة الثانية من أربع",
+          "خطوات الإقران"
+        ]
       }
     },
     "switch": {
@@ -2294,10 +3816,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Toggle a supplied binary setting."
+        "en": "Turn one setting on or off, where the change takes effect immediately.",
+        "ar": "تشغيل إعداد واحد أو إيقافه، حيث يسري التغيير فوراً."
       },
       "terms": {
-        "en": []
+        "en": [
+          "toggle setting",
+          "enable",
+          "disable",
+          "on off",
+          "preference",
+          "notifications on",
+          "feature toggle"
+        ],
+        "ar": [
+          "مفتاح الإعداد",
+          "تمكين",
+          "تعطيل",
+          "تشغيل وإيقاف",
+          "تفضيل",
+          "تشغيل التنبيهات"
+        ]
       }
     },
     "tab-bar": {
@@ -2313,10 +3852,23 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Switch among supplied application destinations."
+        "en": "Carry a phone application's top-level destinations along the bottom of the screen.",
+        "ar": "حمل الوجهات الرئيسية لتطبيق الهاتف في أسفل الشاشة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "bottom navigation",
+          "mobile tabs",
+          "app tabs",
+          "phone navigation",
+          "bottom bar"
+        ],
+        "ar": [
+          "التنقل السفلي",
+          "تبويبات الهاتف",
+          "تبويبات التطبيق",
+          "الشريط السفلي"
+        ]
       }
     },
     "table": {
@@ -2337,10 +3889,26 @@
         }
       },
       "purpose": {
-        "en": "Present tabular data with native header and cell relationships."
+        "en": "Lay out tabular facts a reader only reads, without sorting or paging machinery.",
+        "ar": "عرض معلومات جدولية للقراءة فقط، دون أدوات ترتيب أو تصفح."
       },
       "terms": {
-        "en": []
+        "en": [
+          "static table",
+          "comparison table",
+          "specifications",
+          "schedule table",
+          "price list",
+          "read only table"
+        ],
+        "ar": [
+          "جدول ثابت",
+          "جدول مقارنة",
+          "المواصفات",
+          "جدول المواعيد",
+          "قائمة الأسعار",
+          "جدول للقراءة"
+        ]
       }
     },
     "table-of-contents": {
@@ -2356,10 +3924,33 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Navigate the supplied headings within a document or page."
+        "en": "List the headings of a long document or lesson and track where the reader is in it.",
+        "ar": "سرد عناوين مستند أو درس طويل وتتبع موضع القارئ فيه."
       },
       "terms": {
-        "en": []
+        "en": [
+          "on this page",
+          "article outline",
+          "lesson outline",
+          "chapter list",
+          "document sections",
+          "jump to section",
+          "course contents",
+          "syllabus",
+          "module list"
+        ],
+        "ar": [
+          "في هذه الصفحة",
+          "مخطط المقال",
+          "مخطط الدرس",
+          "قائمة الفصول",
+          "أقسام المستند",
+          "الانتقال إلى قسم",
+          "محتويات المقرر",
+          "المنهج",
+          "قائمة الوحدات",
+          "دروس المقرر"
+        ]
       }
     },
     "tabs": {
@@ -2375,10 +3966,27 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Switch among related supplied content panels."
+        "en": "Switch between views of the same subject without leaving the page.",
+        "ar": "التبديل بين عروض الموضوع نفسه دون مغادرة الصفحة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "switch views",
+          "panels",
+          "overview and details",
+          "sections",
+          "dashboard tabs",
+          "patient tabs",
+          "settings tabs"
+        ],
+        "ar": [
+          "تبديل العروض",
+          "تبويبات",
+          "نظرة عامة وتفاصيل",
+          "أقسام",
+          "تبويبات لوحة التحكم",
+          "تبويبات الإعدادات"
+        ]
       }
     },
     "tag": {
@@ -2394,10 +4002,30 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present a compact supplied category or removable selection label."
+        "en": "Show a label a user applied and can remove — a filter in force, a topic, a skill.",
+        "ar": "إظهار وسم طبّقه المستخدم ويمكنه إزالته، مثل تصفية مطبقة أو موضوع أو مهارة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "chip",
+          "removable filter",
+          "topic",
+          "label",
+          "applied filters",
+          "keywords",
+          "skills",
+          "categories"
+        ],
+        "ar": [
+          "وسم",
+          "تصفية قابلة للإزالة",
+          "موضوع",
+          "تسمية",
+          "التصفيات المطبقة",
+          "كلمات مفتاحية",
+          "المهارات",
+          "التصنيفات"
+        ]
       }
     },
     "textarea": {
@@ -2413,10 +4041,30 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Collect editable multiline text."
+        "en": "Take several lines of free text — a note, a comment, a description, a reason.",
+        "ar": "استلام عدة أسطر من النص الحر، مثل ملاحظة أو تعليق أو وصف أو سبب."
       },
       "terms": {
-        "en": []
+        "en": [
+          "comment",
+          "note",
+          "description",
+          "message",
+          "reason",
+          "feedback",
+          "clinical note",
+          "multi line"
+        ],
+        "ar": [
+          "تعليق",
+          "ملاحظة",
+          "وصف",
+          "رسالة",
+          "السبب",
+          "ملاحظات",
+          "ملاحظة طبية",
+          "عدة أسطر"
+        ]
       }
     },
     "time-slot-picker": {
@@ -2448,12 +4096,29 @@
         }
       },
       "purpose": {
-        "en": "Choose a supplied time slot without creating a reservation."
+        "en": "Pick an available time from a day's slots, as an appointment, consultation or class booking does.",
+        "ar": "اختيار وقت متاح من فترات اليوم، كما يفعل حجز موعد أو استشارة أو حصة دراسية."
       },
       "terms": {
         "en": [
-          "appointment time",
-          "reservation time"
+          "appointment slot",
+          "available times",
+          "book a time",
+          "consultation booking",
+          "class booking",
+          "reserve a slot",
+          "clinic schedule",
+          "time availability"
+        ],
+        "ar": [
+          "موعد متاح",
+          "الأوقات المتاحة",
+          "حجز موعد",
+          "حجز استشارة",
+          "حجز حصة",
+          "الفترات المتاحة",
+          "جدول العيادة",
+          "حجز وقت"
         ]
       }
     },
@@ -2470,12 +4135,36 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Present supplied events or lifecycle stages in order."
+        "en": "Order events by when they happened — an audit trail, a case history, a day's schedule, a delivery.",
+        "ar": "ترتيب الأحداث بحسب وقت وقوعها، مثل سجل التدقيق أو تاريخ الحالة أو جدول اليوم أو تتبع التسليم."
       },
       "terms": {
         "en": [
-          "application status",
-          "learning progress"
+          "activity history",
+          "audit log",
+          "audit trail",
+          "case history",
+          "event history",
+          "daily schedule",
+          "order tracking",
+          "what happened when",
+          "patient history",
+          "clinician schedule",
+          "visit history",
+          "chronology"
+        ],
+        "ar": [
+          "سجل النشاط",
+          "سجل التدقيق",
+          "مسار التدقيق",
+          "تاريخ الحالة",
+          "سجل الأحداث",
+          "جدول اليوم",
+          "تتبع الطلب",
+          "تسلسل زمني",
+          "تاريخ المريض",
+          "جدول الطبيب",
+          "سجل الزيارات"
         ]
       }
     },
@@ -2492,10 +4181,28 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Toggle a supplied pressed state."
+        "en": "Press one control in or out — bold in an editor, a filter on, a layer shown.",
+        "ar": "ضغط عنصر تحكم واحد أو تحريره، مثل التثخين في محرر أو تشغيل تصفية أو إظهار طبقة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "pressed state",
+          "bold italic",
+          "filter on",
+          "show layer",
+          "pin",
+          "favourite",
+          "mute"
+        ],
+        "ar": [
+          "حالة الضغط",
+          "عريض ومائل",
+          "تشغيل التصفية",
+          "إظهار الطبقة",
+          "تثبيت",
+          "مفضلة",
+          "كتم"
+        ]
       }
     },
     "toggle-group": {
@@ -2511,10 +4218,26 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Group supplied toggle controls with the supported selection mode."
+        "en": "Offer a row of press-in options where one or several can be on at once.",
+        "ar": "تقديم صف من الخيارات القابلة للضغط حيث يمكن تشغيل واحد أو عدة منها."
       },
       "terms": {
-        "en": []
+        "en": [
+          "formatting marks",
+          "alignment",
+          "view options",
+          "multiple toggles",
+          "editor toolbar",
+          "text style"
+        ],
+        "ar": [
+          "علامات التنسيق",
+          "المحاذاة",
+          "خيارات العرض",
+          "مفاتيح متعددة",
+          "شريط أدوات المحرر",
+          "نمط النص"
+        ]
       }
     },
     "tooltip": {
@@ -2530,10 +4253,24 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Provide concise supplemental text for a supplied trigger."
+        "en": "Name an icon-only control, or explain a term, in a few words on hover and focus.",
+        "ar": "تسمية عنصر أيقوني أو شرح مصطلح بكلمات قليلة عند التمرير أو التركيز."
       },
       "terms": {
-        "en": []
+        "en": [
+          "hint",
+          "icon label",
+          "explain this",
+          "help text",
+          "what does this mean"
+        ],
+        "ar": [
+          "تلميح",
+          "تسمية الأيقونة",
+          "شرح موجز",
+          "نص مساعدة",
+          "ما معنى هذا"
+        ]
       }
     },
     "tour": {
@@ -2561,10 +4298,28 @@
         }
       },
       "purpose": {
-        "en": "Guide users through supplied interface targets and steps."
+        "en": "Walk a new user through where things are, one highlighted step at a time.",
+        "ar": "إرشاد المستخدم الجديد إلى مواضع الأشياء، خطوة واحدة مميزة في كل مرة."
       },
       "terms": {
-        "en": []
+        "en": [
+          "onboarding",
+          "product tour",
+          "walkthrough",
+          "first time user",
+          "guided steps",
+          "feature introduction",
+          "training"
+        ],
+        "ar": [
+          "التهيئة الأولى",
+          "جولة تعريفية",
+          "شرح تفاعلي",
+          "المستخدم الجديد",
+          "خطوات موجهة",
+          "التعريف بالميزات",
+          "تدريب"
+        ]
       }
     },
     "tree-view": {
@@ -2588,10 +4343,29 @@
         "React": "TreeItem"
       },
       "purpose": {
-        "en": "Navigate supplied hierarchical items."
+        "en": "Navigate nested structure a level at a time — folders, an org chart, zones within a site.",
+        "ar": "التنقل في بنية متداخلة مستوى بمستوى، مثل المجلدات أو الهيكل التنظيمي أو مناطق الموقع."
       },
       "terms": {
-        "en": []
+        "en": [
+          "folder tree",
+          "nested list",
+          "hierarchy browser",
+          "org structure",
+          "file explorer",
+          "zones and rooms",
+          "category tree",
+          "site structure"
+        ],
+        "ar": [
+          "شجرة المجلدات",
+          "قائمة متداخلة",
+          "متصفح التسلسل",
+          "الهيكل التنظيمي",
+          "مستكشف الملفات",
+          "المناطق والغرف",
+          "شجرة التصنيفات"
+        ]
       }
     },
     "virtual-list": {
@@ -2612,10 +4386,28 @@
         }
       },
       "purpose": {
-        "en": "Present a window of a supplied large collection using the supported item-height contract."
+        "en": "Scroll a list of thousands of rows at speed by rendering only what is on screen.",
+        "ar": "تمرير قائمة من آلاف الصفوف بسرعة عبر عرض ما يظهر على الشاشة فقط."
       },
       "terms": {
-        "en": []
+        "en": [
+          "long list",
+          "thousands of items",
+          "infinite scroll",
+          "product catalogue",
+          "performance list",
+          "large result set",
+          "product listing"
+        ],
+        "ar": [
+          "قائمة طويلة",
+          "آلاف العناصر",
+          "تمرير لا نهائي",
+          "كتالوج المنتجات",
+          "قائمة عالية الأداء",
+          "نتائج كثيرة",
+          "قائمة المنتجات"
+        ]
       }
     }
   }
