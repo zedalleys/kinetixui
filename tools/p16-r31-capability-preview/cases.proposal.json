@@ -1,0 +1,116 @@
+{
+  "version": "p16-r31-prototype-casebook/v0",
+  "approval": "DRAFT; not Claude-approved successor acceptance",
+  "nine": [
+    {
+      "id": "wysiwyg",
+      "query": "Markdown WYSIWYG editor",
+      "component": "component:markdown-editor",
+      "platform": "React",
+      "requirements": [
+        "wysiwyg"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "transport",
+      "query": "upload file storage service",
+      "component": "component:file-upload",
+      "platform": "React",
+      "requirements": [
+        "storage"
+      ],
+      "expectedClassification": "conditional",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "variable",
+      "query": "variable height virtual list",
+      "component": "component:virtual-list",
+      "platform": "React",
+      "requirements": [
+        "variable-height"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "infinite",
+      "query": "virtual list automatic fetching",
+      "component": "component:virtual-list",
+      "platform": "React",
+      "requirements": [
+        "automatic-fetching"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "password",
+      "query": "password strength policy readout",
+      "component": "component:password-input",
+      "platform": "React",
+      "requirements": [
+        "password-strength-readout"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "recipe",
+      "query": "Combobox standalone export",
+      "component": "component:combobox",
+      "platform": "React",
+      "requirements": [
+        "standalone-export"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "toolbar",
+      "query": "table toolbar export bulk actions",
+      "component": "block:table-toolbar",
+      "platform": "React",
+      "requirements": [
+        "automatic-export"
+      ],
+      "expectedClassification": "related-unsatisfied",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "preview-persistence",
+      "query": "save profile photo persist account",
+      "component": "block:profile-form",
+      "platform": "React",
+      "requirements": [
+        "persistence"
+      ],
+      "expectedClassification": "conditional",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    },
+    {
+      "id": "contradictory",
+      "query": "variable height fixed row virtual list",
+      "component": "component:virtual-list",
+      "platform": "React",
+      "requirements": [
+        "fixed-height-windowing",
+        "variable-height"
+      ],
+      "expectedClassification": "clarification",
+      "directlySupported": false,
+      "historicalRawRelated": true
+    }
+  ],
+  "notes": "Actual requests copied unchanged from R3 evidence; classifications reflect source inspection, not query-specific dispatch."
+}

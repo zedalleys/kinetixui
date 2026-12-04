@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": "p16-r31-capability-preview/v0",
+  "status": "PROPOSAL_NOT_APPROVED",
+  "consumerContractOwner": "Claude",
+  "sourceBaseline": {
+    "commit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+    "tree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b"
+  },
+  "adoptionApproved": false,
+  "evidence": {
+    "source:component:data-table": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/data-table.tsx",
+      "sha256": "25e18fbc3ad7a37f3f99c08068c80c3a8f4bf2982e3d78121f6e30d28b545f24",
+      "anchors": [
+        "rowSortingFeature",
+        "rowPaginationFeature",
+        "columns,",
+        "data,"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "@tanstack/react-table": "^9.2.8",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:markdown-editor": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/markdown-editor.tsx",
+      "sha256": "ffde69233a2385469383e2901ed7a1bad490dcd1c02762491b9673ec31c2515d",
+      "anchors": [
+        "plain `Textarea`",
+        "not* `contenteditable`",
+        "preview"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "lucide-react": "^1.55.0",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:file-upload": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/file-upload.tsx",
+      "sha256": "f11937e6c3da360087806679e28228622946f0e1e21b5d5d0987e340d57b154b",
+      "anchors": [
+        "onFilesSelected",
+        "onDrop",
+        "type=\"file\""
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "lucide-react": "^1.55.0",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:virtual-list": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/virtual-list.tsx",
+      "sha256": "23b3bae468f97af037712ef392bb804fd3dd5a43ae997703d75793683623b1f9",
+      "anchors": [
+        "itemHeight: number",
+        "items.slice",
+        "overscan"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:password-input": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/password-input.tsx",
+      "sha256": "0a45d2a66b93d059ecf9de63982e6cd7ec92478416aa7da1b28500a1c5625ad0",
+      "anchors": [
+        "type={visible ? \"text\" : \"password\"}",
+        "Show password"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "lucide-react": "^1.55.0",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:block:table-toolbar": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "apps/web/src/examples/blocks/table-toolbar.tsx",
+      "sha256": "ab16cdcfbe815f53aa4ddce62da9194bcaa602257a824d70ed1b2b339a30fe32",
+      "anchors": [
+        "INVOICES.map",
+        "Filter by status",
+        "Add invoice"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/web",
+      "version": "0.1.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "@kinetixui/ui": "source import; caller/package resolution required",
+        "lucide-react": "^1.55.0"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:combobox": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "components.manifest.json",
+      "sha256": "44c23398ce1aefe4cc1e793396fd5398829712ce3695c0ad4f84fde5f6ea44d2",
+      "anchors": [
+        "There is no Combobox export",
+        "CommandInput/CommandList/CommandItem"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {},
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:block:profile-form": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "apps/web/src/examples/blocks/profile-form.tsx",
+      "sha256": "b8587307175774e009c89c937bdb7ad1818c6d9526ffecad6653fa36f80a6189",
+      "anchors": [
+        "Change photo",
+        "Save changes",
+        "useState(\"team\")"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/web",
+      "version": "0.1.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "@kinetixui/ui": "source import; caller/package resolution required",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:component:button": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "packages/ui/src/components/button.tsx",
+      "sha256": "6ff0e4339109b2c6e3dff75cb413cfa9f37cc67d8c73fcb0788220139f9ea2d0",
+      "anchors": [
+        "ButtonProps",
+        "...props"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/ui",
+      "version": "0.27.0",
+      "level": "source-inspected",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "@radix-ui/react-slot": "^1.4.0",
+        "class-variance-authority": "^0.7.1",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    },
+    "source:block:create-account": {
+      "sourceCommit": "8a112337fe2420e40c3abc05e2d9753b33c8f86f",
+      "sourceTree": "61be2e49875665f7a6d31d95e70f2ad1acd8f06b",
+      "path": "apps/web/src/examples/blocks/create-account.tsx",
+      "sha256": "7a61493395676e92c97e57702e13f9d468965047b7fb46dd34efeb6042252dea",
+      "anchors": [
+        "const RULES = [",
+        "const missing = RULES.filter",
+        "aria-label=\"Password strength\"",
+        "Still needs"
+      ],
+      "platforms": [
+        "React"
+      ],
+      "package": "@kinetixui/web",
+      "version": "0.1.0",
+      "level": "source-inspected-demo",
+      "runtimeVerified": false,
+      "publicationVerified": false,
+      "externalDependencies": {
+        "@kinetixui/ui": "source import; caller/package resolution required",
+        "react": ">=18"
+      },
+      "sourceScope": "Exact frozen source only; no support extrapolation to other releases or native implementations."
+    }
+  },
+  "facts": [
+    {
+      "id": "component:data-table|React|records",
+      "component": "component:data-table",
+      "capability": "records",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:data-table|React|sorting",
+      "component": "component:data-table",
+      "capability": "sorting",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:data-table|React|pagination",
+      "component": "component:data-table",
+      "capability": "pagination",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:data-table|React|filtering",
+      "component": "component:data-table",
+      "capability": "filtering",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:filtering"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:data-table|React|export",
+      "component": "component:data-table",
+      "capability": "export",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:export"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:data-table|React|automatic-filtering",
+      "component": "component:data-table",
+      "capability": "automatic-filtering",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:data-table|React|automatic-export",
+      "component": "component:data-table",
+      "capability": "automatic-export",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:data-table"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:markdown-editor|React|markdown-source",
+      "component": "component:markdown-editor",
+      "capability": "markdown-source",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:markdown-editor"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:markdown-editor|React|markdown-preview",
+      "component": "component:markdown-editor",
+      "capability": "markdown-preview",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:markdown-editor"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:markdown-editor|React|wysiwyg",
+      "component": "component:markdown-editor",
+      "capability": "wysiwyg",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:markdown-editor"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:markdown-editor|React|full-commonmark",
+      "component": "component:markdown-editor",
+      "capability": "full-commonmark",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:markdown-editor"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:file-upload|React|selection",
+      "component": "component:file-upload",
+      "capability": "selection",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|file-records",
+      "component": "component:file-upload",
+      "capability": "file-records",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|web-drop",
+      "component": "component:file-upload",
+      "capability": "web-drop",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|size-validation",
+      "component": "component:file-upload",
+      "capability": "size-validation",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:size-validation"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|upload-transport",
+      "component": "component:file-upload",
+      "capability": "upload-transport",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:upload-transport"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|storage",
+      "component": "component:file-upload",
+      "capability": "storage",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:storage"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:file-upload|React|automatic-upload",
+      "component": "component:file-upload",
+      "capability": "automatic-upload",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:file-upload|React|automatic-size-limit",
+      "component": "component:file-upload",
+      "capability": "automatic-size-limit",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:file-upload"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:virtual-list|React|fixed-height-windowing",
+      "component": "component:virtual-list",
+      "capability": "fixed-height-windowing",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:virtual-list"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:virtual-list|React|pagination",
+      "component": "component:virtual-list",
+      "capability": "pagination",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:pagination"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:virtual-list"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:virtual-list|React|data-fetching",
+      "component": "component:virtual-list",
+      "capability": "data-fetching",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:data-fetching"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:virtual-list"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:virtual-list|React|variable-height",
+      "component": "component:virtual-list",
+      "capability": "variable-height",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:virtual-list"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:virtual-list|React|automatic-fetching",
+      "component": "component:virtual-list",
+      "capability": "automatic-fetching",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:virtual-list"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:password-input|React|password-visibility",
+      "component": "component:password-input",
+      "capability": "password-visibility",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:password-input"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "component:password-input|React|password-policy",
+      "component": "component:password-input",
+      "capability": "password-policy",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:password-policy"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:password-input"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "component:password-input|React|password-strength-readout",
+      "component": "component:password-input",
+      "capability": "password-strength-readout",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:password-input"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "block:table-toolbar|React|static-ui-composition",
+      "component": "block:table-toolbar",
+      "capability": "static-ui-composition",
+      "platforms": [
+        "React"
+      ],
+      "status": "direct",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:table-toolbar"
+      ],
+      "notes": {
+        "en": "Implemented directly in the inspected source; runtime and publication evidence remain separate.",
+        "ar": "منفّذ مباشرة في المصدر المفحوص؛ أدلة التشغيل والنشر مستقلة عن ذلك."
+      }
+    },
+    {
+      "id": "block:table-toolbar|React|search-wiring",
+      "component": "block:table-toolbar",
+      "capability": "search-wiring",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:search-wiring"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:table-toolbar"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "block:table-toolbar|React|filter-wiring",
+      "component": "block:table-toolbar",
+      "capability": "filter-wiring",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:filter-wiring"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:table-toolbar"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "block:table-toolbar|React|automatic-export",
+      "component": "block:table-toolbar",
+      "capability": "automatic-export",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:table-toolbar"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "block:table-toolbar|React|bulk-selection",
+      "component": "block:table-toolbar",
+      "capability": "bulk-selection",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:table-toolbar"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "component:combobox|React|documented-recipe",
+      "component": "component:combobox",
+      "capability": "documented-recipe",
+      "platforms": [
+        "React"
+      ],
+      "status": "composition",
+      "requires": [
+        "application:compose-and-wire"
+      ],
+      "compositionRefs": [
+        "component:command",
+        "component:popover"
+      ],
+      "evidence": [
+        "source:component:combobox"
+      ],
+      "notes": {
+        "en": "Requires the named components to be composed and wired by the consumer.",
+        "ar": "يتطلب تركيب المكوّنات المحددة وربطها في التطبيق."
+      }
+    },
+    {
+      "id": "component:combobox|React|command-popover-composition",
+      "component": "component:combobox",
+      "capability": "command-popover-composition",
+      "platforms": [
+        "React"
+      ],
+      "status": "composition",
+      "requires": [
+        "application:compose-and-wire"
+      ],
+      "compositionRefs": [
+        "component:command",
+        "component:popover"
+      ],
+      "evidence": [
+        "source:component:combobox"
+      ],
+      "notes": {
+        "en": "Requires the named components to be composed and wired by the consumer.",
+        "ar": "يتطلب تركيب المكوّنات المحددة وربطها في التطبيق."
+      }
+    },
+    {
+      "id": "component:combobox|React|standalone-export",
+      "component": "component:combobox",
+      "capability": "standalone-export",
+      "platforms": [
+        "React"
+      ],
+      "status": "unsupported",
+      "requires": [],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:combobox"
+      ],
+      "notes": {
+        "en": "The inspected implementation does not provide the requested built-in behavior.",
+        "ar": "التنفيذ المفحوص لا يوفّر السلوك المدمج المطلوب."
+      }
+    },
+    {
+      "id": "block:profile-form|React|persistence",
+      "component": "block:profile-form",
+      "capability": "persistence",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:profile-persistence"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:profile-form"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "block:profile-form|React|profile-editing-demo",
+      "component": "block:profile-form",
+      "capability": "profile-editing-demo",
+      "platforms": [
+        "React"
+      ],
+      "status": "preview",
+      "requires": [
+        "application:photo-selection",
+        "application:profile-persistence"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:block:profile-form"
+      ],
+      "notes": {
+        "en": "Demonstration or preview behavior; not a production-ready capability.",
+        "ar": "سلوك تجريبي أو للمعاينة، وليس قدرة جاهزة للإنتاج."
+      }
+    },
+    {
+      "id": "component:button|React|export",
+      "component": "component:button",
+      "capability": "export",
+      "platforms": [
+        "React"
+      ],
+      "status": "consumer",
+      "requires": [
+        "application:report-generation",
+        "application:export-handler"
+      ],
+      "compositionRefs": [],
+      "evidence": [
+        "source:component:button"
+      ],
+      "notes": {
+        "en": "Requires application implementation; this UI does not supply the behavior.",
+        "ar": "يتطلب تنفيذاً في التطبيق؛ الواجهة وحدها لا توفر هذا السلوك."
+      }
+    },
+    {
+      "id": "block:create-account|React|password-strength-readout",
+      "component": "block:create-account",
+      "capability": "password-strength-readout",
+      "platforms": [
+        "React"
+      ],
+      "status": "preview",
+      "requires": [
+        "application:password-policy-review",
+        "application:account-provider"
+      ],
+      "compositionRefs": [
+        "component:password-input",
+        "component:progress",
+        "component:field"
+      ],
+      "evidence": [
+        "source:block:create-account"
+      ],
+      "notes": {
+        "en": "Demonstrates a fixed four-rule meter and missing-requirement text. Not general password-policy validation, authentication or account persistence.",
+        "ar": "يعرض مثالاً لمؤشر ذي أربع قواعد ثابتة ونص المتطلبات الناقصة؛ لا يوفّر تحققاً عاماً من سياسة كلمات المرور أو مصادقة أو حفظ الحساب."
+      }
+    }
+  ],
+  "aliases": {
+    "sorting": {
+      "en": [
+        "sorting",
+        "sort records"
+      ],
+      "ar": [
+        "فرز",
+        "الفرز",
+        "ترتيب السجلات"
+      ]
+    },
+    "pagination": {
+      "en": [
+        "pagination",
+        "page records"
+      ],
+      "ar": [
+        "تقسيم الصفحات",
+        "ترقيم الصفحات"
+      ]
+    },
+    "wysiwyg": {
+      "en": [
+        "WYSIWYG",
+        "visual rich text"
+      ],
+      "ar": [
+        "تحرير مرئي",
+        "محرر مرئي"
+      ]
+    },
+    "storage": {
+      "en": [
+        "storage",
+        "file storage"
+      ],
+      "ar": [
+        "تخزين",
+        "تخزين الملفات"
+      ]
+    },
+    "variable-height": {
+      "en": [
+        "variable height",
+        "variable-height"
+      ],
+      "ar": [
+        "ارتفاع متغير",
+        "ارتفاعات متغيرة"
+      ]
+    },
+    "fixed-height-windowing": {
+      "en": [
+        "fixed height",
+        "fixed-height"
+      ],
+      "ar": [
+        "ارتفاع ثابت",
+        "صفوف ثابتة الارتفاع"
+      ]
+    },
+    "automatic-fetching": {
+      "en": [
+        "automatic fetching",
+        "infinite fetching"
+      ],
+      "ar": [
+        "جلب تلقائي",
+        "تحميل تلقائي للبيانات"
+      ]
+    },
+    "password-strength-readout": {
+      "en": [
+        "password strength",
+        "strength readout"
+      ],
+      "ar": [
+        "قوة كلمة المرور",
+        "مؤشر قوة كلمة المرور"
+      ]
+    },
+    "standalone-export": {
+      "en": [
+        "standalone export"
+      ],
+      "ar": [
+        "تصدير مستقل للمكوّن",
+        "واجهة مستقلة"
+      ]
+    },
+    "export": {
+      "en": [
+        "report export",
+        "export"
+      ],
+      "ar": [
+        "تصدير تقرير",
+        "تصدير"
+      ]
+    },
+    "persistence": {
+      "en": [
+        "persistence",
+        "persist"
+      ],
+      "ar": [
+        "حفظ دائم",
+        "حفظ البيانات"
+      ]
+    },
+    "markdown-preview": {
+      "en": [
+        "Markdown preview"
+      ],
+      "ar": [
+        "معاينة ماركداون"
+      ]
+    },
+    "password-visibility": {
+      "en": [
+        "password visibility",
+        "reveal password"
+      ],
+      "ar": [
+        "إظهار كلمة المرور",
+        "إخفاء كلمة المرور"
+      ]
+    }
+  },
+  "conflicts": [
+    [
+      "fixed-height-windowing",
+      "variable-height"
+    ]
+  ]
+}
