@@ -25,8 +25,8 @@
         "Flutter": "packages/ui-flutter/test/blocks/sign_in_block_test.dart"
       },
       "purpose": {
-        "en": "Let a returning user authenticate by email and password or an identity provider.",
-        "ar": "تمكين المستخدم العائد من الدخول بالبريد وكلمة المرور أو عبر مزود هوية."
+        "en": "Provide a sign-in interface for credentials or an identity provider; the application owns authentication and session handling.",
+        "ar": "توفير واجهة تسجيل الدخول ببيانات الاعتماد أو مزوّد هوية؛ يتولى التطبيق المصادقة وإدارة الجلسات."
       },
       "terms": {
         "en": [
@@ -176,29 +176,23 @@
         "Flutter": "packages/ui-flutter/test/blocks/table_toolbar_block_test.dart"
       },
       "purpose": {
-        "en": "Put search, filtering and the table's actions above the rows they operate on.",
-        "ar": "وضع البحث والتصفية وإجراءات الجدول فوق الصفوف التي تعمل عليها."
+        "en": "Demonstrate a search input, status filter and action button above a records table. The application must wire search, filtering and record actions.",
+        "ar": "عرض مثال لحقل بحث ومرشح حالة وزر إجراء فوق جدول سجلات. يتولى التطبيق ربط البحث والتصفية وإجراءات السجلات."
       },
       "terms": {
         "en": [
           "search and filter a table",
           "table controls",
-          "filter rows",
           "search records",
-          "bulk actions",
           "table header controls",
-          "export button",
           "find in table",
           "records toolbar"
         ],
         "ar": [
           "بحث وتصفية الجدول",
           "أدوات الجدول",
-          "تصفية الصفوف",
           "البحث في السجلات",
-          "إجراءات جماعية",
           "أدوات رأس الجدول",
-          "زر التصدير",
           "شريط أدوات السجلات"
         ]
       }
@@ -255,8 +249,8 @@
         "Flutter": "packages/ui-flutter/test/blocks/team_members_block_test.dart"
       },
       "purpose": {
-        "en": "List the people with access to an account, their role, and the action to change it.",
-        "ar": "سرد الأشخاص الذين لديهم وصول إلى الحساب ودورهم والإجراء لتغييره."
+        "en": "Present members, roles and access-management actions; the application owns permissions, invitations and persistence.",
+        "ar": "عرض الأعضاء والأدوار وإجراءات إدارة الوصول؛ يتولى التطبيق الصلاحيات والدعوات وحفظ البيانات."
       },
       "terms": {
         "en": [
@@ -448,8 +442,8 @@
         "Flutter": "packages/ui-flutter/test/blocks/create_account_block_test.dart"
       },
       "purpose": {
-        "en": "Register a new user and tell them what their password is still missing while they type.",
-        "ar": "تسجيل مستخدم جديد وبيان ما ينقص كلمة مروره أثناء الكتابة."
+        "en": "Provide a registration form with password-requirement feedback; the application owns account creation and persistence.",
+        "ar": "توفير نموذج تسجيل يوضح متطلبات كلمة المرور؛ يتولى التطبيق إنشاء الحساب وحفظ بياناته."
       },
       "terms": {
         "en": [
@@ -486,8 +480,8 @@
         "Flutter": "packages/ui-flutter/test/blocks/profile_form_block_test.dart"
       },
       "purpose": {
-        "en": "Let a user maintain their own name, picture, bio and who can see them.",
-        "ar": "تمكين المستخدم من تعديل اسمه وصورته ونبذته ومن يمكنه رؤيته."
+        "en": "Provide a profile-editing interface for name, biography, picture and visibility. The demonstration requires application-owned photo selection and persistence.",
+        "ar": "توفير واجهة لتعديل الاسم والنبذة والصورة ومستوى الظهور في الملف الشخصي. يتطلب المثال ربط اختيار الصورة وحفظ البيانات بإجراءات التطبيق."
       },
       "terms": {
         "en": [
@@ -523,8 +517,8 @@
         "Flutter": "packages/ui-flutter/test/blocks/account_security_block_test.dart"
       },
       "purpose": {
-        "en": "Let a user manage two-factor authentication, recovery codes and the sessions they can end.",
-        "ar": "تمكين المستخدم من إدارة التحقق بخطوتين ورموز الاستعادة والجلسات التي يمكنه إنهاؤها."
+        "en": "Present security settings and actions for two-factor authentication, recovery codes and sessions; the application owns identity and security services.",
+        "ar": "عرض إعدادات الأمان وإجراءات التحقق بخطوتين ورموز الاستعادة والجلسات؛ يتولى التطبيق خدمات الهوية والأمان."
       },
       "terms": {
         "en": [
@@ -829,17 +823,17 @@
         "Flutter": "packages/ui-flutter/test/blocks/receipt_block_test.dart"
       },
       "purpose": {
-        "en": "Issue proof of a completed payment — issuer, amount, reference, method, breakdown, download.",
-        "ar": "إصدار إثبات دفعة مكتملة، يشمل الجهة والمبلغ والمرجع وطريقة الدفع والتفصيل والتحميل."
+        "en": "Present caller-supplied payment receipt details, including issuer, amount, reference and breakdown. Download, print and share actions require application implementation.",
+        "ar": "عرض تفاصيل إيصال الدفع التي يوفّرها التطبيق، بما فيها الجهة والمبلغ والمرجع والتفاصيل. يتطلب التنزيل والطباعة والمشاركة تنفيذ إجراءاتها في التطبيق."
       },
       "terms": {
         "en": [
           "receipt",
-          "invoice",
+          "receipt details",
           "proof of payment",
           "download receipt",
           "payment confirmation",
-          "tax invoice",
+          "payment breakdown",
           "order receipt",
           "paid",
           "transaction record",
@@ -847,11 +841,11 @@
         ],
         "ar": [
           "إيصال",
-          "فاتورة",
+          "تفاصيل الإيصال",
           "إثبات الدفع",
           "تحميل الإيصال",
           "تأكيد الدفع",
-          "فاتورة ضريبية",
+          "تفاصيل المبلغ",
           "إيصال الطلب",
           "مدفوع",
           "سجل المعاملة"

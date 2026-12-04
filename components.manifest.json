@@ -326,7 +326,7 @@
           "المبلغ",
           "الرصيد",
           "المبلغ المستحق",
-          "المجموع الجزئي",
+          "المجموع الفرعي",
           "مبلغ الفاتورة",
           "الراتب"
         ]
@@ -346,7 +346,7 @@
       ],
       "purpose": {
         "en": "Carry the current screen's title and its primary action across the top of an application.",
-        "ar": "حمل عنوان الشاشة الحالية وإجراءها الرئيسي في أعلى التطبيق."
+        "ar": "عرض عنوان الشاشة الحالية وإجراءاتها الرئيسية في أعلى التطبيق."
       },
       "terms": {
         "en": [
@@ -503,8 +503,8 @@
         }
       },
       "purpose": {
-        "en": "Show who is on a team, a thread or a shift, with a count for the rest.",
-        "ar": "إظهار من في الفريق أو المحادثة أو الوردية، مع عدد الباقين."
+        "en": "Group avatar presentations for a team or conversation, with an overflow count; use the Avatar companion or the documented platform composition.",
+        "ar": "تجميع الصور الرمزية لأعضاء فريق أو محادثة مع عدد العناصر الإضافية، باستخدام الجزء المرافق لـAvatar أو التركيب الموثّق للمنصة."
       },
       "terms": {
         "en": [
@@ -540,7 +540,7 @@
       ],
       "purpose": {
         "en": "Carry one short status or count beside the thing it describes — paid, overdue, 3 new.",
-        "ar": "حمل حالة واحدة قصيرة أو عدد بجانب الشيء الذي تصفه، مثل مدفوع أو متأخر أو ثلاثة جديدة."
+        "ar": "عرض حالة موجزة أو عدد بجانب العنصر الذي يصفه، مثل مدفوع أو متأخر أو ثلاثة عناصر جديدة."
       },
       "terms": {
         "en": [
@@ -630,7 +630,10 @@
           "التسلسل الهرمي",
           "الصفحة الأم",
           "مسار التنقل",
-          "مسار التصنيف"
+          "مسار التصنيف",
+          "مسار الصفحات",
+          "الصفحة الحالية",
+          "الصفحات الرئيسية"
         ]
       }
     },
@@ -741,7 +744,7 @@
           "تاريخ الموعد",
           "تاريخ الحجز",
           "عرض الشهر",
-          "الأوقات المتاحة",
+          "التواريخ المتاحة",
           "حجز موعد",
           "اختيار تاريخ"
         ]
@@ -776,7 +779,7 @@
           "لوحة ملخص",
           "مربع معلومات",
           "بطاقة سجل",
-          "لوحة لوحة التحكم"
+          "لوحة معلومات"
         ]
       }
     },
@@ -1070,8 +1073,8 @@
         }
       },
       "purpose": {
-        "en": "Search a long list of known values and pick one, when a plain dropdown would be unusable.",
-        "ar": "البحث في قائمة طويلة من القيم المعروفة واختيار واحدة، حين تصبح القائمة المنسدلة العادية غير عملية."
+        "en": "Compose Command and Popover into a searchable single-choice dropdown for a long list of known values; this is a documented recipe, not a separate public export.",
+        "ar": "تركيب Command وPopover لإنشاء قائمة قابلة للبحث واختيار قيمة واحدة من قائمة طويلة؛ هذه وصفة موثّقة وليست مكوّناً مستقلاً مصدّراً."
       },
       "terms": {
         "en": [
@@ -1177,8 +1180,8 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Offer the actions that apply to one row or object where the user right-clicks it.",
-        "ar": "عرض الإجراءات الخاصة بصف أو عنصر واحد عند النقر عليه بالزر الأيمن."
+        "en": "Offer contextual actions for an item, using the platform interaction such as desktop right-click or a supported native gesture.",
+        "ar": "عرض إجراءات سياقية تخص عنصراً، باستخدام التفاعل المدعوم على المنصة، مثل النقر بالزر الأيمن على الحاسوب أو الإيماءة الأصلية المناسبة."
       },
       "terms": {
         "en": [
@@ -1307,8 +1310,8 @@
         }
       },
       "purpose": {
-        "en": "List records a user sorts, filters, pages and exports — orders, students, patients, assets.",
-        "ar": "سرد سجلات يرتبها المستخدم ويصفيها ويتنقل بينها ويصدرها، مثل الطلبات أو الطلاب أو المرضى أو الأصول."
+        "en": "Present caller-supplied records in a table. The React wrapper supports sorting and pagination; additional record-processing actions belong to the application.",
+        "ar": "عرض السجلات التي يوفّرها التطبيق في جدول. يدعم مكوّن React الفرز وتقسيم الصفحات، وتبقى إجراءات معالجة السجلات الإضافية من مسؤولية التطبيق."
       },
       "terms": {
         "en": [
@@ -1318,7 +1321,7 @@
           "gradebook",
           "patient list",
           "report",
-          "export data",
+          "paginated records",
           "sortable table",
           "inventory list",
           "transactions",
@@ -1332,7 +1335,7 @@
           "سجل الدرجات",
           "قائمة المرضى",
           "تقرير",
-          "تصدير البيانات",
+          "تقسيم السجلات إلى صفحات",
           "جدول قابل للترتيب",
           "قائمة المخزون",
           "المعاملات",
@@ -1420,7 +1423,9 @@
           "reporting period",
           "date range",
           "from and to",
-          "leave request"
+          "leave request",
+          "arrival date",
+          "departure date"
         ],
         "ar": [
           "تاريخ الوصول والمغادرة",
@@ -1428,7 +1433,9 @@
           "فترة التقرير",
           "نطاق زمني",
           "من وإلى",
-          "طلب إجازة"
+          "طلب إجازة",
+          "تاريخ بداية",
+          "تاريخ نهاية"
         ]
       }
     },
@@ -1537,7 +1544,10 @@
           "revision history",
           "before and after",
           "change review",
-          "audit change"
+          "audit change",
+          "added lines",
+          "removed lines",
+          "text comparison"
         ],
         "ar": [
           "مقارنة النسخ",
@@ -1545,7 +1555,10 @@
           "سجل المراجعات",
           "قبل وبعد",
           "مراجعة التغيير",
-          "تدقيق التغيير"
+          "تدقيق التغيير",
+          "الأسطر المضافة",
+          "الأسطر المحذوفة",
+          "مقارنة نصية"
         ]
       }
     },
@@ -1628,7 +1641,7 @@
         ],
         "ar": [
           "لوحة جانبية",
-          "لوحة منسحبة",
+          "لوحة منزلقة",
           "لوحة التصفية",
           "لوحة التفاصيل",
           "لوحة من الحافة"
@@ -1768,7 +1781,10 @@
           "تسمية ورسالة خطأ",
           "رسالة تحقق",
           "حقل مطلوب",
-          "نص مساعد"
+          "نص مساعد",
+          "خانة إدخال",
+          "ربط التسمية",
+          "رسالة خطأ التحقق"
         ]
       }
     },
@@ -1790,8 +1806,8 @@
         }
       },
       "purpose": {
-        "en": "Take a document, image or assignment from the user's device, with progress and a size limit.",
-        "ar": "استلام مستند أو صورة أو واجب من جهاز المستخدم، مع بيان التقدم وحد الحجم."
+        "en": "Offer file-selection actions and display application-owned file records, progress and errors. The application owns validation, upload transport and native chooser wiring.",
+        "ar": "توفير إجراءات اختيار الملفات وعرض سجلاتها ونسب التقدم والأخطاء التي يزوّد بها التطبيق. يتولى التطبيق التحقق من الملفات ونقلها وربط منتقي الملفات الأصلي."
       },
       "terms": {
         "en": [
@@ -1800,7 +1816,7 @@
           "submit a document",
           "assignment submission",
           "attachment",
-          "drag and drop",
+          "web file drag and drop",
           "evidence upload"
         ],
         "ar": [
@@ -1809,7 +1825,7 @@
           "تسليم مستند",
           "تسليم الواجب",
           "مرفق",
-          "سحب وإفلات",
+          "سحب الملفات وإفلاتها على الويب",
           "رفع المستندات"
         ]
       }
@@ -1828,7 +1844,7 @@
       ],
       "purpose": {
         "en": "Close a site with the legal, contact and sitemap links a visitor looks for at the bottom.",
-        "ar": "إنهاء الموقع بروابط القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل."
+        "ar": "إنهاء صفحة الموقع بروابط المعلومات القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل."
       },
       "terms": {
         "en": [
@@ -1981,7 +1997,7 @@
           "tooltip card"
         ],
         "ar": [
-          "معاينة عند التمرير",
+          "معاينة عند مرور المؤشر",
           "معاينة الملف الشخصي",
           "معاينة الرابط",
           "نظرة سريعة"
@@ -2017,7 +2033,7 @@
         "ar": [
           "صورة",
           "صورة منتج",
-          "صورة متوافقة",
+          "صورة متجاوبة",
           "النص البديل",
           "رسم توضيحي",
           "صورة مصغرة"
@@ -2124,7 +2140,10 @@
           "لاحقة",
           "رقم البطاقة",
           "حقل الدفع",
-          "بحث مع زر"
+          "بحث مع زر",
+          "رمز العملة",
+          "مبلغ قابل للتحرير",
+          "إضافة وحدة"
         ]
       }
     },
@@ -2183,8 +2202,8 @@
         }
       },
       "purpose": {
-        "en": "Let a developer or support agent read a nested payload without reformatting it by hand.",
-        "ar": "تمكين المطور أو موظف الدعم من قراءة حِزمة متداخلة دون تنسيقها يدوياً."
+        "en": "Inspect nested JSON objects and arrays as expandable keys and values, without manually reformatting API response data.",
+        "ar": "استعراض بيانات JSON المتداخلة، بمفاتيح وقيم قابلة للتوسيع والطي، دون إعادة تنسيق استجابة الواجهة البرمجية يدوياً."
       },
       "terms": {
         "en": [
@@ -2193,14 +2212,19 @@
           "debug data",
           "webhook body",
           "raw data",
-          "support diagnostics"
+          "support diagnostics",
+          "expandable keys",
+          "JSON values"
         ],
         "ar": [
           "استجابة الواجهة البرمجية",
-          "حِزمة البيانات",
+          "بيانات JSON",
           "بيانات التشخيص",
           "البيانات الخام",
-          "تشخيص الدعم"
+          "تشخيص الدعم",
+          "مفاتيح وقيم",
+          "شجرة JSON",
+          "توسيع البيانات"
         ]
       }
     },
@@ -2303,8 +2327,8 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Name a control so that clicking the words focuses it and a screen reader announces it.",
-        "ar": "تسمية عنصر تحكم بحيث يؤدي النقر على الكلمات إلى تحديده ويعلنه قارئ الشاشة."
+        "en": "Associate visible text with a control and its accessible name; activating a correctly associated label moves focus to the control.",
+        "ar": "ربط تسمية مرئية بعنصر التحكم واسمه الميسّر؛ يؤدي تفعيل التسمية المرتبطة به إلى نقل التركيز إليه."
       },
       "terms": {
         "en": [
@@ -2377,26 +2401,27 @@
         }
       },
       "purpose": {
-        "en": "Write formatted long-form content — a knowledge base article, a lesson, a release note.",
-        "ar": "كتابة محتوى طويل منسّق، مثل مقال في قاعدة المعرفة أو درس أو ملاحظات إصدار."
+        "en": "Edit Markdown source with a formatting toolbar and an optional rendered preview for articles, lessons and documentation.",
+        "ar": "تحرير نص ماركداون باستخدام شريط أدوات التنسيق ومعاينة اختيارية للمحتوى المنسّق، مثل المقالات والدروس والتوثيق."
       },
       "terms": {
         "en": [
-          "rich text editor",
+          "Markdown source editor",
           "article editor",
           "documentation",
           "lesson content",
           "knowledge base",
           "compose post",
-          "wysiwyg"
+          "Markdown preview"
         ],
         "ar": [
-          "محرر نصوص",
+          "محرر ماركداون",
           "محرر مقالات",
           "التوثيق",
           "محتوى الدرس",
           "قاعدة المعرفة",
-          "إنشاء منشور"
+          "إنشاء منشور",
+          "معاينة ماركداون"
         ]
       }
     },
@@ -2498,7 +2523,9 @@
           "sent and delivered",
           "patient messaging",
           "thread",
-          "direct message"
+          "direct message",
+          "incoming message",
+          "outgoing message"
         ],
         "ar": [
           "رسالة محادثة",
@@ -2506,7 +2533,10 @@
           "دعم فوري",
           "تم الإرسال والتسليم",
           "مراسلة المرضى",
-          "رسالة مباشرة"
+          "رسالة مباشرة",
+          "رسائل المحادثة",
+          "رسالة واردة",
+          "رسالة صادرة"
         ]
       }
     },
@@ -2963,25 +2993,28 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Set or enter a password, with the option to reveal it and a readout of what is still missing.",
-        "ar": "تعيين كلمة مرور أو إدخالها، مع إمكانية إظهارها وبيان ما ينقصها."
+        "en": "Enter a concealed password and reveal or hide its text with an explicit action. Password-policy validation belongs to the application.",
+        "ar": "إدخال كلمة مرور مخفية وإظهار نصها أو إخفاؤه بإجراء واضح. يتولى التطبيق التحقق من سياسة كلمة المرور."
       },
       "terms": {
         "en": [
           "password",
           "sign in",
           "create account",
-          "password strength",
+          "password visibility",
           "credentials",
-          "reset password"
+          "reset password",
+          "reveal password",
+          "concealed text"
         ],
         "ar": [
           "كلمة المرور",
           "تسجيل الدخول",
           "إنشاء حساب",
-          "قوة كلمة المرور",
+          "إظهار كلمة المرور",
           "بيانات الدخول",
-          "إعادة تعيين كلمة المرور"
+          "إعادة تعيين كلمة المرور",
+          "إخفاء كلمة المرور"
         ]
       }
     },
@@ -3139,8 +3172,8 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Show how far a task or a course has come along a bar, with the value spoken aloud.",
-        "ar": "إظهار مدى تقدم مهمة أو مقرر على شريط، مع النطق بالقيمة."
+        "en": "Present task or course completion as a horizontal progress bar, exposing the supplied value to assistive technology.",
+        "ar": "عرض نسبة اكتمال مهمة أو مقرر على شريط تقدم أفقي، مع إتاحة القيمة التي يوفّرها التطبيق للتقنيات المساعدة."
       },
       "terms": {
         "en": [
@@ -3151,7 +3184,9 @@
           "percent complete",
           "steps done",
           "learner progress",
-          "how far along"
+          "how far along",
+          "completion percentage",
+          "horizontal track"
         ],
         "ar": [
           "شريط التقدم",
@@ -3161,7 +3196,8 @@
           "النسبة المنجزة",
           "الخطوات المكتملة",
           "تقدم الطالب",
-          "مدى التقدم"
+          "مدى التقدم",
+          "نسبة الاكتمال"
         ]
       }
     },
@@ -3213,7 +3249,7 @@
       ],
       "purpose": {
         "en": "Choose exactly one of a few visible, mutually exclusive options — a plan, a role, a visibility.",
-        "ar": "اختيار خيار واحد فقط من عدة خيارات ظاهرة متعارضة، مثل خطة أو دور أو مستوى ظهور."
+        "ar": "اختيار خيار واحد فقط من مجموعة بدائل ظاهرة لا يمكن الجمع بينها، مثل خطة أو دور أو مستوى ظهور."
       },
       "terms": {
         "en": [
@@ -3262,7 +3298,7 @@
         ],
         "ar": [
           "النجوم",
-          "تقييم المراجعة",
+          "درجة التقييم",
           "تقييم العميل",
           "رضا العملاء",
           "خمس نجوم",
@@ -3311,7 +3347,10 @@
           "confirmation number",
           "case number",
           "copy this code",
-          "voucher"
+          "voucher",
+          "tracking identifier",
+          "application reference",
+          "exact copy"
         ],
         "ar": [
           "رقم الحجز",
@@ -3321,7 +3360,10 @@
           "رقم التأكيد",
           "رقم الحالة",
           "نسخ الرمز",
-          "قسيمة"
+          "قسيمة",
+          "رقم متابعة",
+          "مرجع الطلب",
+          "نسخ المعرّف"
         ]
       }
     },
@@ -3564,8 +3606,8 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Raise a panel from the bottom of a phone screen for a task that needs the full width.",
-        "ar": "رفع لوحة من أسفل شاشة الهاتف لمهمة تحتاج العرض الكامل."
+        "en": "Open an edge-attached panel for related content or actions. Supported sides follow each platform implementation; the React panel can open from any supported edge.",
+        "ar": "فتح لوحة متصلة بحافة الشاشة لعرض محتوى أو إجراءات مرتبطة. تتبع الحواف المدعومة تنفيذ كل منصة، ويدعم مكوّن React الفتح من الحواف المحددة في واجهته."
       },
       "terms": {
         "en": [
@@ -3670,7 +3712,7 @@
       ],
       "purpose": {
         "en": "Set a value inside a known range by feel — a price ceiling, a brightness, a threshold.",
-        "ar": "تعيين قيمة داخل نطاق معروف بالإحساس، مثل سقف السعر أو الإضاءة أو الحد."
+        "ar": "ضبط قيمة ضمن نطاق محدد بالسحب أو التفاعل المدعوم، مثل الحد الأعلى للسعر أو مستوى الإضاءة أو الصوت."
       },
       "terms": {
         "en": [
@@ -4182,7 +4224,7 @@
       ],
       "purpose": {
         "en": "Press one control in or out — bold in an editor, a filter on, a layer shown.",
-        "ar": "ضغط عنصر تحكم واحد أو تحريره، مثل التثخين في محرر أو تشغيل تصفية أو إظهار طبقة."
+        "ar": "تفعيل حالة الضغط لعنصر تحكم أو إلغاؤها، مثل التنسيق العريض في محرر أو تفعيل مرشح أو إظهار طبقة."
       },
       "terms": {
         "en": [
@@ -4253,20 +4295,20 @@
         "Flutter"
       ],
       "purpose": {
-        "en": "Name an icon-only control, or explain a term, in a few words on hover and focus.",
-        "ar": "تسمية عنصر أيقوني أو شرح مصطلح بكلمات قليلة عند التمرير أو التركيز."
+        "en": "Provide brief supplementary help on pointer hover or keyboard focus. The trigger still needs its own accessible name.",
+        "ar": "توفير مساعدة موجزة إضافية عند مرور المؤشر أو التركيز بلوحة المفاتيح، مع ضرورة توفير اسم ميسّر مستقل لعنصر التفعيل."
       },
       "terms": {
         "en": [
           "hint",
-          "icon label",
+          "icon help",
           "explain this",
           "help text",
           "what does this mean"
         ],
         "ar": [
           "تلميح",
-          "تسمية الأيقونة",
+          "مساعدة الأيقونة",
           "شرح موجز",
           "نص مساعدة",
           "ما معنى هذا"
@@ -4386,14 +4428,14 @@
         }
       },
       "purpose": {
-        "en": "Scroll a list of thousands of rows at speed by rendering only what is on screen.",
-        "ar": "تمرير قائمة من آلاف الصفوف بسرعة عبر عرض ما يظهر على الشاشة فقط."
+        "en": "Render the visible window of a long, application-supplied list with fixed-height rows and overscan. The application supplies data and any pagination.",
+        "ar": "عرض الجزء الظاهر من قائمة طويلة يزوّد بها التطبيق، بصفوف ثابتة الارتفاع وهامش عرض إضافي. يتولى التطبيق توفير البيانات وتقسيمها إلى صفحات عند الحاجة."
       },
       "terms": {
         "en": [
           "long list",
           "thousands of items",
-          "infinite scroll",
+          "windowed rendering",
           "product catalogue",
           "performance list",
           "large result set",
@@ -4402,11 +4444,13 @@
         "ar": [
           "قائمة طويلة",
           "آلاف العناصر",
-          "تمرير لا نهائي",
+          "عرض افتراضي للقائمة",
           "كتالوج المنتجات",
           "قائمة عالية الأداء",
           "نتائج كثيرة",
-          "قائمة المنتجات"
+          "قائمة المنتجات",
+          "تمرير الصفوف",
+          "عناصر القائمة"
         ]
       }
     }

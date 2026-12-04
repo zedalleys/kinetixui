@@ -1,0 +1,110 @@
+{
+  "schema": "p16-r3-preview-boundaries/v1",
+  "scope": "Nonproduction, source-inspected React contracts at frozen parent; unsupported or unknown capabilities are never inferred from prose. No automatic natural-language capability classifier.",
+  "facts": {
+    "component:data-table": {
+      "React": {
+        "builtIn": [
+          "records",
+          "sorting",
+          "pagination"
+        ],
+        "consumer": [
+          "filtering",
+          "export"
+        ],
+        "unsupported": [
+          "automatic-filtering",
+          "automatic-export"
+        ]
+      }
+    },
+    "component:markdown-editor": {
+      "React": {
+        "builtIn": [
+          "markdown-source",
+          "markdown-preview"
+        ],
+        "consumer": [],
+        "unsupported": [
+          "wysiwyg",
+          "full-commonmark"
+        ]
+      }
+    },
+    "component:file-upload": {
+      "React": {
+        "builtIn": [
+          "selection",
+          "file-records",
+          "web-drop"
+        ],
+        "consumer": [
+          "size-validation",
+          "upload-transport",
+          "storage"
+        ],
+        "unsupported": [
+          "automatic-upload",
+          "automatic-size-limit"
+        ]
+      }
+    },
+    "component:virtual-list": {
+      "React": {
+        "builtIn": [
+          "fixed-height-windowing"
+        ],
+        "consumer": [
+          "pagination",
+          "data-fetching"
+        ],
+        "unsupported": [
+          "variable-height",
+          "automatic-fetching"
+        ]
+      }
+    },
+    "component:password-input": {
+      "React": {
+        "builtIn": [
+          "password-visibility"
+        ],
+        "consumer": [
+          "password-policy"
+        ],
+        "unsupported": [
+          "password-strength-readout"
+        ]
+      }
+    },
+    "block:table-toolbar": {
+      "React": {
+        "builtIn": [
+          "static-ui-composition"
+        ],
+        "consumer": [
+          "search-wiring",
+          "filter-wiring"
+        ],
+        "unsupported": [
+          "automatic-export",
+          "bulk-selection"
+        ]
+      }
+    },
+    "component:combobox": {
+      "React": {
+        "builtIn": [
+          "documented-recipe"
+        ],
+        "consumer": [
+          "command-popover-composition"
+        ],
+        "unsupported": [
+          "standalone-export"
+        ]
+      }
+    }
+  }
+}

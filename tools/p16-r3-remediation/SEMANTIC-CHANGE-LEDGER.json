@@ -1,0 +1,2973 @@
+{
+  "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+  "method": "Source-backed model editorial remediation; no independent Arabic certification",
+  "changes": [
+    {
+      "id": "component:data-table",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "List records a user sorts, filters, pages and exports — orders, students, patients, assets.",
+          "ar": "سرد سجلات يرتبها المستخدم ويصفيها ويتنقل بينها ويصدرها، مثل الطلبات أو الطلاب أو المرضى أو الأصول."
+        },
+        "terms": {
+          "en": [
+            "records table",
+            "orders list",
+            "student grades",
+            "gradebook",
+            "patient list",
+            "report",
+            "export data",
+            "sortable table",
+            "inventory list",
+            "transactions",
+            "audit rows",
+            "user list"
+          ],
+          "ar": [
+            "جدول السجلات",
+            "قائمة الطلبات",
+            "درجات الطلاب",
+            "سجل الدرجات",
+            "قائمة المرضى",
+            "تقرير",
+            "تصدير البيانات",
+            "جدول قابل للترتيب",
+            "قائمة المخزون",
+            "المعاملات",
+            "صفوف التدقيق",
+            "قائمة المستخدمين"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present caller-supplied records in a table. The React wrapper supports sorting and pagination; additional record-processing actions belong to the application.",
+          "ar": "عرض السجلات التي يوفّرها التطبيق في جدول. يدعم مكوّن React الفرز وتقسيم الصفحات، وتبقى إجراءات معالجة السجلات الإضافية من مسؤولية التطبيق."
+        },
+        "terms": {
+          "en": [
+            "records table",
+            "orders list",
+            "student grades",
+            "gradebook",
+            "patient list",
+            "report",
+            "paginated records",
+            "sortable table",
+            "inventory list",
+            "transactions",
+            "audit rows",
+            "user list"
+          ],
+          "ar": [
+            "جدول السجلات",
+            "قائمة الطلبات",
+            "درجات الطلاب",
+            "سجل الدرجات",
+            "قائمة المرضى",
+            "تقرير",
+            "تقسيم السجلات إلى صفحات",
+            "جدول قابل للترتيب",
+            "قائمة المخزون",
+            "المعاملات",
+            "صفوف التدقيق",
+            "قائمة المستخدمين"
+          ]
+        }
+      },
+      "reason": "SEM-01: source enables rowSortingFeature and rowPaginationFeature only; filtering and export are not built-in.",
+      "support": {
+        "path": "packages/ui/src/components/data-table.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "25e18fbc3ad7a37f3f99c08068c80c3a8f4bf2982e3d78121f6e30d28b545f24"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:markdown-editor",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Write formatted long-form content — a knowledge base article, a lesson, a release note.",
+          "ar": "كتابة محتوى طويل منسّق، مثل مقال في قاعدة المعرفة أو درس أو ملاحظات إصدار."
+        },
+        "terms": {
+          "en": [
+            "rich text editor",
+            "article editor",
+            "documentation",
+            "lesson content",
+            "knowledge base",
+            "compose post",
+            "wysiwyg"
+          ],
+          "ar": [
+            "محرر نصوص",
+            "محرر مقالات",
+            "التوثيق",
+            "محتوى الدرس",
+            "قاعدة المعرفة",
+            "إنشاء منشور"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Edit Markdown source with a formatting toolbar and an optional rendered preview for articles, lessons and documentation.",
+          "ar": "تحرير نص ماركداون باستخدام شريط أدوات التنسيق ومعاينة اختيارية للمحتوى المنسّق، مثل المقالات والدروس والتوثيق."
+        },
+        "terms": {
+          "en": [
+            "Markdown source editor",
+            "article editor",
+            "documentation",
+            "lesson content",
+            "knowledge base",
+            "compose post",
+            "Markdown preview"
+          ],
+          "ar": [
+            "محرر ماركداون",
+            "محرر مقالات",
+            "التوثيق",
+            "محتوى الدرس",
+            "قاعدة المعرفة",
+            "إنشاء منشور"
+          ]
+        }
+      },
+      "reason": "SEM-02: plain Textarea and limited Markdown renderer; not WYSIWYG or full CommonMark.",
+      "support": {
+        "path": "packages/ui/src/components/markdown-editor.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "ffde69233a2385469383e2901ed7a1bad490dcd1c02762491b9673ec31c2515d"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:file-upload",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Take a document, image or assignment from the user's device, with progress and a size limit.",
+          "ar": "استلام مستند أو صورة أو واجب من جهاز المستخدم، مع بيان التقدم وحد الحجم."
+        },
+        "terms": {
+          "en": [
+            "upload",
+            "attach a file",
+            "submit a document",
+            "assignment submission",
+            "attachment",
+            "drag and drop",
+            "evidence upload"
+          ],
+          "ar": [
+            "رفع ملف",
+            "إرفاق ملف",
+            "تسليم مستند",
+            "تسليم الواجب",
+            "مرفق",
+            "سحب وإفلات",
+            "رفع المستندات"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Offer file-selection actions and display application-owned file records, progress and errors. The application owns validation, upload transport and native chooser wiring.",
+          "ar": "توفير إجراءات اختيار الملفات وعرض سجلاتها ونسب التقدم والأخطاء التي يزوّد بها التطبيق. يتولى التطبيق التحقق من الملفات ونقلها وربط منتقي الملفات الأصلي."
+        },
+        "terms": {
+          "en": [
+            "upload",
+            "attach a file",
+            "submit a document",
+            "assignment submission",
+            "attachment",
+            "web file drag and drop",
+            "evidence upload"
+          ],
+          "ar": [
+            "رفع ملف",
+            "إرفاق ملف",
+            "تسليم مستند",
+            "تسليم الواجب",
+            "مرفق",
+            "سحب الملفات وإفلاتها على الويب",
+            "رفع المستندات"
+          ]
+        }
+      },
+      "reason": "SEM-03: React has native input and drop events; native snapshots expose browse callbacks; size validation and transport are host-owned.",
+      "support": {
+        "path": "packages/ui/src/components/file-upload.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "f11937e6c3da360087806679e28228622946f0e1e21b5d5d0987e340d57b154b"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:virtual-list",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Scroll a list of thousands of rows at speed by rendering only what is on screen.",
+          "ar": "تمرير قائمة من آلاف الصفوف بسرعة عبر عرض ما يظهر على الشاشة فقط."
+        },
+        "terms": {
+          "en": [
+            "long list",
+            "thousands of items",
+            "infinite scroll",
+            "product catalogue",
+            "performance list",
+            "large result set",
+            "product listing"
+          ],
+          "ar": [
+            "قائمة طويلة",
+            "آلاف العناصر",
+            "تمرير لا نهائي",
+            "كتالوج المنتجات",
+            "قائمة عالية الأداء",
+            "نتائج كثيرة",
+            "قائمة المنتجات"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Render the visible window of a long, application-supplied list with fixed-height rows and overscan. The application supplies data and any pagination.",
+          "ar": "عرض الجزء الظاهر من قائمة طويلة يزوّد بها التطبيق، بصفوف ثابتة الارتفاع وهامش عرض إضافي. يتولى التطبيق توفير البيانات وتقسيمها إلى صفحات عند الحاجة."
+        },
+        "terms": {
+          "en": [
+            "long list",
+            "thousands of items",
+            "windowed rendering",
+            "product catalogue",
+            "performance list",
+            "large result set",
+            "product listing"
+          ],
+          "ar": [
+            "قائمة طويلة",
+            "آلاف العناصر",
+            "عرض افتراضي للقائمة",
+            "كتالوج المنتجات",
+            "قائمة عالية الأداء",
+            "نتائج كثيرة",
+            "قائمة المنتجات"
+          ]
+        }
+      },
+      "reason": "SEM-04: fixed itemHeight and visible slice, no network pagination or variable-height measurement.",
+      "support": {
+        "path": "packages/ui/src/components/virtual-list.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "23b3bae468f97af037712ef392bb804fd3dd5a43ae997703d75793683623b1f9"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:label",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Name a control so that clicking the words focuses it and a screen reader announces it.",
+          "ar": "تسمية عنصر تحكم بحيث يؤدي النقر على الكلمات إلى تحديده ويعلنه قارئ الشاشة."
+        },
+        "terms": {
+          "en": [
+            "field label",
+            "control name",
+            "accessible name",
+            "caption"
+          ],
+          "ar": [
+            "تسمية الحقل",
+            "اسم العنصر",
+            "الاسم الميسّر",
+            "عنوان الحقل"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Associate visible text with a control and its accessible name; activating a correctly associated label moves focus to the control.",
+          "ar": "ربط تسمية مرئية بعنصر التحكم واسمه الميسّر؛ يؤدي تفعيل التسمية المرتبطة به إلى نقل التركيز إليه."
+        },
+        "terms": {
+          "en": [
+            "field label",
+            "control name",
+            "accessible name",
+            "caption"
+          ],
+          "ar": [
+            "تسمية الحقل",
+            "اسم العنصر",
+            "الاسم الميسّر",
+            "عنوان الحقل"
+          ]
+        }
+      },
+      "reason": "SEM-05: htmlFor/label association; focus differs from selected state, no speech guarantee.",
+      "support": {
+        "path": "packages/ui/src/components/label.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "14bb1ad34cb9a542103e91b90a97fe31074bc8f84f46cc9f652c0954f971c14d"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:hover-card",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Preview a person, a product or a link without making the reader navigate to it.",
+          "ar": "معاينة شخص أو منتج أو رابط دون إلزام القارئ بالانتقال إليه."
+        },
+        "terms": {
+          "en": [
+            "preview on hover",
+            "profile preview",
+            "link preview",
+            "quick look",
+            "tooltip card"
+          ],
+          "ar": [
+            "معاينة عند التمرير",
+            "معاينة الملف الشخصي",
+            "معاينة الرابط",
+            "نظرة سريعة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Preview a person, a product or a link without making the reader navigate to it.",
+          "ar": "معاينة شخص أو منتج أو رابط دون إلزام القارئ بالانتقال إليه."
+        },
+        "terms": {
+          "en": [
+            "preview on hover",
+            "profile preview",
+            "link preview",
+            "quick look",
+            "tooltip card"
+          ],
+          "ar": [
+            "معاينة عند مرور المؤشر",
+            "معاينة الملف الشخصي",
+            "معاينة الرابط",
+            "نظرة سريعة"
+          ]
+        }
+      },
+      "reason": "SEM-06: distinguish pointer hover from scrolling.",
+      "support": {
+        "path": "packages/ui/src/components/hover-card.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "6fcf782fd74644fd82a22d97927b3c2620bee94858c0f39071d3517159cb94d7"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:tooltip",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Name an icon-only control, or explain a term, in a few words on hover and focus.",
+          "ar": "تسمية عنصر أيقوني أو شرح مصطلح بكلمات قليلة عند التمرير أو التركيز."
+        },
+        "terms": {
+          "en": [
+            "hint",
+            "icon label",
+            "explain this",
+            "help text",
+            "what does this mean"
+          ],
+          "ar": [
+            "تلميح",
+            "تسمية الأيقونة",
+            "شرح موجز",
+            "نص مساعدة",
+            "ما معنى هذا"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Provide brief supplementary help on pointer hover or keyboard focus. The trigger still needs its own accessible name.",
+          "ar": "توفير مساعدة موجزة إضافية عند مرور المؤشر أو التركيز بلوحة المفاتيح، مع ضرورة توفير اسم ميسّر مستقل لعنصر التفعيل."
+        },
+        "terms": {
+          "en": [
+            "hint",
+            "icon help",
+            "explain this",
+            "help text",
+            "what does this mean"
+          ],
+          "ar": [
+            "تلميح",
+            "مساعدة الأيقونة",
+            "شرح موجز",
+            "نص مساعدة",
+            "ما معنى هذا"
+          ]
+        }
+      },
+      "reason": "SEM-06/07: supplementary description does not supply the trigger accessible name.",
+      "support": {
+        "path": "packages/ui/src/components/tooltip.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "1f263b1e1c7fabda2dc8b8150dd7851adccbae05bb7b072cd218e67b26cb3e40"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:progress",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Show how far a task or a course has come along a bar, with the value spoken aloud.",
+          "ar": "إظهار مدى تقدم مهمة أو مقرر على شريط، مع النطق بالقيمة."
+        },
+        "terms": {
+          "en": [
+            "progress bar",
+            "course progress",
+            "completion",
+            "upload progress",
+            "percent complete",
+            "steps done",
+            "learner progress",
+            "how far along"
+          ],
+          "ar": [
+            "شريط التقدم",
+            "تقدم المقرر",
+            "نسبة الإكمال",
+            "تقدم الرفع",
+            "النسبة المنجزة",
+            "الخطوات المكتملة",
+            "تقدم الطالب",
+            "مدى التقدم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present task or course completion as a horizontal progress bar, exposing the supplied value to assistive technology.",
+          "ar": "عرض نسبة اكتمال مهمة أو مقرر على شريط تقدم أفقي، مع إتاحة القيمة التي يوفّرها التطبيق للتقنيات المساعدة."
+        },
+        "terms": {
+          "en": [
+            "progress bar",
+            "course progress",
+            "completion",
+            "upload progress",
+            "percent complete",
+            "steps done",
+            "learner progress",
+            "how far along"
+          ],
+          "ar": [
+            "شريط التقدم",
+            "تقدم المقرر",
+            "نسبة الإكمال",
+            "تقدم الرفع",
+            "النسبة المنجزة",
+            "الخطوات المكتملة",
+            "تقدم الطالب",
+            "مدى التقدم"
+          ]
+        }
+      },
+      "reason": "SEM-08: value/max semantics do not guarantee spoken announcements.",
+      "support": {
+        "path": "packages/ui/src/components/progress.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "4da974745a1fa4ca65e7434905de90ed055a9a7271a9733819d3d023c501c250"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:sheet",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Raise a panel from the bottom of a phone screen for a task that needs the full width.",
+          "ar": "رفع لوحة من أسفل شاشة الهاتف لمهمة تحتاج العرض الكامل."
+        },
+        "terms": {
+          "en": [
+            "bottom sheet",
+            "mobile panel",
+            "slide up",
+            "mobile detail",
+            "phone form"
+          ],
+          "ar": [
+            "لوحة سفلية",
+            "لوحة الهاتف",
+            "لوحة منسحبة للأعلى",
+            "تفاصيل على الهاتف"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Open an edge-attached panel for related content or actions. Supported sides follow each platform implementation; the React panel can open from any supported edge.",
+          "ar": "فتح لوحة متصلة بحافة الشاشة لعرض محتوى أو إجراءات مرتبطة. تتبع الحواف المدعومة تنفيذ كل منصة، ويدعم مكوّن React الفتح من الحواف المحددة في واجهته."
+        },
+        "terms": {
+          "en": [
+            "bottom sheet",
+            "mobile panel",
+            "slide up",
+            "mobile detail",
+            "phone form"
+          ],
+          "ar": [
+            "لوحة سفلية",
+            "لوحة الهاتف",
+            "لوحة منسحبة للأعلى",
+            "تفاصيل على الهاتف"
+          ]
+        }
+      },
+      "reason": "SEM-09: React top/bottom/left/right/start/end, not phone-bottom-only.",
+      "support": {
+        "path": "packages/ui/src/components/sheet.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "156a82395a725c0034de65cbabaab58bb8b721211d6ed2acfcf607560fda3524"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:context-menu",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Offer the actions that apply to one row or object where the user right-clicks it.",
+          "ar": "عرض الإجراءات الخاصة بصف أو عنصر واحد عند النقر عليه بالزر الأيمن."
+        },
+        "terms": {
+          "en": [
+            "right click menu",
+            "row actions",
+            "more actions",
+            "quick actions",
+            "per item menu"
+          ],
+          "ar": [
+            "قائمة النقر الأيمن",
+            "إجراءات الصف",
+            "إجراءات إضافية",
+            "إجراءات سريعة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Offer contextual actions for an item, using the platform interaction such as desktop right-click or a supported native gesture.",
+          "ar": "عرض إجراءات سياقية تخص عنصراً، باستخدام التفاعل المدعوم على المنصة، مثل النقر بالزر الأيمن على الحاسوب أو الإيماءة الأصلية المناسبة."
+        },
+        "terms": {
+          "en": [
+            "right click menu",
+            "row actions",
+            "more actions",
+            "quick actions",
+            "per item menu"
+          ],
+          "ar": [
+            "قائمة النقر الأيمن",
+            "إجراءات الصف",
+            "إجراءات إضافية",
+            "إجراءات سريعة"
+          ]
+        }
+      },
+      "reason": "SEM-10: preserve platform conventions without claiming a universal gesture.",
+      "support": {
+        "path": "packages/ui/src/components/context-menu.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "aac3d56e6d0af08d015ecc6dd61d4ed8b02e48360d501e424cc07dc9fcf91583"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:card",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Group one subject's facts and its action into a surface a reader can scan in a list or a grid.",
+          "ar": "تجميع معلومات موضوع واحد مع إجرائه في سطح يستطيع القارئ تفحصه في قائمة أو شبكة."
+        },
+        "terms": {
+          "en": [
+            "product card",
+            "summary panel",
+            "tile",
+            "record card",
+            "dashboard panel"
+          ],
+          "ar": [
+            "بطاقة منتج",
+            "لوحة ملخص",
+            "مربع معلومات",
+            "بطاقة سجل",
+            "لوحة لوحة التحكم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Group one subject's facts and its action into a surface a reader can scan in a list or a grid.",
+          "ar": "تجميع معلومات موضوع واحد مع إجرائه في سطح يستطيع القارئ تفحصه في قائمة أو شبكة."
+        },
+        "terms": {
+          "en": [
+            "product card",
+            "summary panel",
+            "tile",
+            "record card",
+            "dashboard panel"
+          ],
+          "ar": [
+            "بطاقة منتج",
+            "لوحة ملخص",
+            "مربع معلومات",
+            "بطاقة سجل",
+            "لوحة معلومات"
+          ]
+        }
+      },
+      "reason": "SEM-11: repeated Arabic word.",
+      "support": {
+        "path": "packages/ui/src/components/card.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "62e94a19963f410c64f3de004acdc261afc8db7cdc0ce2e3b57ae5d07e8a0fe1"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:footer",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Close a site with the legal, contact and sitemap links a visitor looks for at the bottom.",
+          "ar": "إنهاء الموقع بروابط القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل."
+        },
+        "terms": {
+          "en": [
+            "site footer",
+            "legal links",
+            "privacy policy link",
+            "contact details",
+            "sitemap"
+          ],
+          "ar": [
+            "تذييل الموقع",
+            "روابط قانونية",
+            "سياسة الخصوصية",
+            "بيانات التواصل",
+            "خريطة الموقع"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Close a site with the legal, contact and sitemap links a visitor looks for at the bottom.",
+          "ar": "إنهاء صفحة الموقع بروابط المعلومات القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل."
+        },
+        "terms": {
+          "en": [
+            "site footer",
+            "legal links",
+            "privacy policy link",
+            "contact details",
+            "sitemap"
+          ],
+          "ar": [
+            "تذييل الموقع",
+            "روابط قانونية",
+            "سياسة الخصوصية",
+            "بيانات التواصل",
+            "خريطة الموقع"
+          ]
+        }
+      },
+      "reason": "SEM-12: natural Arabic legal-links phrasing.",
+      "support": {
+        "path": "packages/ui/src/components/footer.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "0efd805472b6ffb3b364d2866528a5abaf573686965c71e8ef88b6ef9953ef1f"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:badge",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Carry one short status or count beside the thing it describes — paid, overdue, 3 new.",
+          "ar": "حمل حالة واحدة قصيرة أو عدد بجانب الشيء الذي تصفه، مثل مدفوع أو متأخر أو ثلاثة جديدة."
+        },
+        "terms": {
+          "en": [
+            "status label",
+            "count",
+            "paid",
+            "pending",
+            "overdue",
+            "new",
+            "tag",
+            "state"
+          ],
+          "ar": [
+            "تسمية الحالة",
+            "العدد",
+            "مدفوع",
+            "قيد الانتظار",
+            "متأخر",
+            "جديد",
+            "وسم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Carry one short status or count beside the thing it describes — paid, overdue, 3 new.",
+          "ar": "عرض حالة موجزة أو عدد بجانب العنصر الذي يصفه، مثل مدفوع أو متأخر أو ثلاثة عناصر جديدة."
+        },
+        "terms": {
+          "en": [
+            "status label",
+            "count",
+            "paid",
+            "pending",
+            "overdue",
+            "new",
+            "tag",
+            "state"
+          ],
+          "ar": [
+            "تسمية الحالة",
+            "العدد",
+            "مدفوع",
+            "قيد الانتظار",
+            "متأخر",
+            "جديد",
+            "وسم"
+          ]
+        }
+      },
+      "reason": "SEM-13: explicit noun in count example.",
+      "support": {
+        "path": "packages/ui/src/components/badge.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "316f639bcfb50c83b2d8b0fd3afcd34cdd9e3ba88f78777dd746175c8150df75"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:amount-display",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Present a money amount with its currency, in the format and direction the locale uses.",
+          "ar": "عرض مبلغ مالي مع عملته، بالصيغة والاتجاه الذي يستخدمه الإعداد المحلي."
+        },
+        "terms": {
+          "en": [
+            "price",
+            "total",
+            "currency",
+            "money",
+            "balance",
+            "amount due",
+            "subtotal",
+            "invoice amount",
+            "salary"
+          ],
+          "ar": [
+            "السعر",
+            "الإجمالي",
+            "العملة",
+            "المبلغ",
+            "الرصيد",
+            "المبلغ المستحق",
+            "المجموع الجزئي",
+            "مبلغ الفاتورة",
+            "الراتب"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present a money amount with its currency, in the format and direction the locale uses.",
+          "ar": "عرض مبلغ مالي مع عملته، بالصيغة والاتجاه الذي يستخدمه الإعداد المحلي."
+        },
+        "terms": {
+          "en": [
+            "price",
+            "total",
+            "currency",
+            "money",
+            "balance",
+            "amount due",
+            "subtotal",
+            "invoice amount",
+            "salary"
+          ],
+          "ar": [
+            "السعر",
+            "الإجمالي",
+            "العملة",
+            "المبلغ",
+            "الرصيد",
+            "المبلغ المستحق",
+            "المجموع الفرعي",
+            "مبلغ الفاتورة",
+            "الراتب"
+          ]
+        }
+      },
+      "reason": "SEM-14: idiomatic subtotal terminology.",
+      "support": {
+        "path": "packages/ui/src/components/amount-display.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "59ca7866ac0215157581720ec3513e5b204d81dfc4475fbbb3a0a5f53e6e700d"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:app-bar",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Carry the current screen's title and its primary action across the top of an application.",
+          "ar": "حمل عنوان الشاشة الحالية وإجراءها الرئيسي في أعلى التطبيق."
+        },
+        "terms": {
+          "en": [
+            "top bar",
+            "header bar",
+            "screen title",
+            "app header",
+            "toolbar",
+            "primary action"
+          ],
+          "ar": [
+            "الشريط العلوي",
+            "شريط الرأس",
+            "عنوان الشاشة",
+            "رأس التطبيق",
+            "شريط الأدوات",
+            "الإجراء الرئيسي"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Carry the current screen's title and its primary action across the top of an application.",
+          "ar": "عرض عنوان الشاشة الحالية وإجراءاتها الرئيسية في أعلى التطبيق."
+        },
+        "terms": {
+          "en": [
+            "top bar",
+            "header bar",
+            "screen title",
+            "app header",
+            "toolbar",
+            "primary action"
+          ],
+          "ar": [
+            "الشريط العلوي",
+            "شريط الرأس",
+            "عنوان الشاشة",
+            "رأس التطبيق",
+            "شريط الأدوات",
+            "الإجراء الرئيسي"
+          ]
+        }
+      },
+      "reason": "SEM-15: natural Arabic purpose rather than literal carry.",
+      "support": {
+        "path": "packages/ui/src/components/app-bar.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "822079d46d5cca5451cb0053181081f2f840576f3488f1c9e56f1c8d8ceefd72"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:image",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Present a picture at the right size for the device, with its alternative text.",
+          "ar": "عرض صورة بالحجم المناسب للجهاز، مع نصها البديل."
+        },
+        "terms": {
+          "en": [
+            "photo",
+            "picture",
+            "product image",
+            "responsive image",
+            "alt text",
+            "illustration",
+            "thumbnail"
+          ],
+          "ar": [
+            "صورة",
+            "صورة منتج",
+            "صورة متوافقة",
+            "النص البديل",
+            "رسم توضيحي",
+            "صورة مصغرة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present a picture at the right size for the device, with its alternative text.",
+          "ar": "عرض صورة بالحجم المناسب للجهاز، مع نصها البديل."
+        },
+        "terms": {
+          "en": [
+            "photo",
+            "picture",
+            "product image",
+            "responsive image",
+            "alt text",
+            "illustration",
+            "thumbnail"
+          ],
+          "ar": [
+            "صورة",
+            "صورة منتج",
+            "صورة متجاوبة",
+            "النص البديل",
+            "رسم توضيحي",
+            "صورة مصغرة"
+          ]
+        }
+      },
+      "reason": "SEM-16: responsive image vocabulary.",
+      "support": {
+        "path": "packages/ui/src/components/image.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "e6726f13f773962d11733b1f1bdda94d53c2b1f0c60e0a1cc20a4f995bf0025a"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:toggle",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Press one control in or out — bold in an editor, a filter on, a layer shown.",
+          "ar": "ضغط عنصر تحكم واحد أو تحريره، مثل التثخين في محرر أو تشغيل تصفية أو إظهار طبقة."
+        },
+        "terms": {
+          "en": [
+            "pressed state",
+            "bold italic",
+            "filter on",
+            "show layer",
+            "pin",
+            "favourite",
+            "mute"
+          ],
+          "ar": [
+            "حالة الضغط",
+            "عريض ومائل",
+            "تشغيل التصفية",
+            "إظهار الطبقة",
+            "تثبيت",
+            "مفضلة",
+            "كتم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Press one control in or out — bold in an editor, a filter on, a layer shown.",
+          "ar": "تفعيل حالة الضغط لعنصر تحكم أو إلغاؤها، مثل التنسيق العريض في محرر أو تفعيل مرشح أو إظهار طبقة."
+        },
+        "terms": {
+          "en": [
+            "pressed state",
+            "bold italic",
+            "filter on",
+            "show layer",
+            "pin",
+            "favourite",
+            "mute"
+          ],
+          "ar": [
+            "حالة الضغط",
+            "عريض ومائل",
+            "تشغيل التصفية",
+            "إظهار الطبقة",
+            "تثبيت",
+            "مفضلة",
+            "كتم"
+          ]
+        }
+      },
+      "reason": "SEM-17: persistent pressed state differs from pointer release.",
+      "support": {
+        "path": "packages/ui/src/components/toggle.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "df07b24fb81dca85751bb31c12e0356db28073cbc1cb93a184f260e409bd6f3f"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:rating",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Collect or show a star score for a product, a service or a session.",
+          "ar": "جمع أو إظهار تقييم بالنجوم لمنتج أو خدمة أو جلسة."
+        },
+        "terms": {
+          "en": [
+            "stars",
+            "review score",
+            "feedback rating",
+            "satisfaction",
+            "customer review",
+            "five stars"
+          ],
+          "ar": [
+            "النجوم",
+            "تقييم المراجعة",
+            "تقييم العميل",
+            "رضا العملاء",
+            "خمس نجوم",
+            "التقييم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Collect or show a star score for a product, a service or a session.",
+          "ar": "جمع أو إظهار تقييم بالنجوم لمنتج أو خدمة أو جلسة."
+        },
+        "terms": {
+          "en": [
+            "stars",
+            "review score",
+            "feedback rating",
+            "satisfaction",
+            "customer review",
+            "five stars"
+          ],
+          "ar": [
+            "النجوم",
+            "درجة التقييم",
+            "تقييم العميل",
+            "رضا العملاء",
+            "خمس نجوم",
+            "التقييم"
+          ]
+        }
+      },
+      "reason": "SEM-18: natural score terminology.",
+      "support": {
+        "path": "packages/ui/src/components/rating.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "39b0e11f92c308bf14ac01599d04275e2095701292b4ec145fe40ebaeb0f9e7f"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:slider",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Set a value inside a known range by feel — a price ceiling, a brightness, a threshold.",
+          "ar": "تعيين قيمة داخل نطاق معروف بالإحساس، مثل سقف السعر أو الإضاءة أو الحد."
+        },
+        "terms": {
+          "en": [
+            "price range",
+            "budget",
+            "brightness",
+            "volume",
+            "threshold",
+            "filter by range",
+            "set a limit"
+          ],
+          "ar": [
+            "نطاق السعر",
+            "الميزانية",
+            "الإضاءة",
+            "مستوى الصوت",
+            "الحد",
+            "تصفية بالنطاق"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Set a value inside a known range by feel — a price ceiling, a brightness, a threshold.",
+          "ar": "ضبط قيمة ضمن نطاق محدد بالسحب أو التفاعل المدعوم، مثل الحد الأعلى للسعر أو مستوى الإضاءة أو الصوت."
+        },
+        "terms": {
+          "en": [
+            "price range",
+            "budget",
+            "brightness",
+            "volume",
+            "threshold",
+            "filter by range",
+            "set a limit"
+          ],
+          "ar": [
+            "نطاق السعر",
+            "الميزانية",
+            "الإضاءة",
+            "مستوى الصوت",
+            "الحد",
+            "تصفية بالنطاق"
+          ]
+        }
+      },
+      "reason": "SEM-19: range adjustment, not a literal by-feel translation.",
+      "support": {
+        "path": "packages/ui/src/components/slider.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "cce105ddc65af63deba4bd3d8f529667d70046a593fd0d0ee63b29450b1c073a"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:json-viewer",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Let a developer or support agent read a nested payload without reformatting it by hand.",
+          "ar": "تمكين المطور أو موظف الدعم من قراءة حِزمة متداخلة دون تنسيقها يدوياً."
+        },
+        "terms": {
+          "en": [
+            "api response",
+            "payload",
+            "debug data",
+            "webhook body",
+            "raw data",
+            "support diagnostics"
+          ],
+          "ar": [
+            "استجابة الواجهة البرمجية",
+            "حِزمة البيانات",
+            "بيانات التشخيص",
+            "البيانات الخام",
+            "تشخيص الدعم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Inspect nested JSON objects and arrays as expandable keys and values, without manually reformatting API response data.",
+          "ar": "استعراض بيانات JSON المتداخلة، بمفاتيح وقيم قابلة للتوسيع والطي، دون إعادة تنسيق استجابة الواجهة البرمجية يدوياً."
+        },
+        "terms": {
+          "en": [
+            "api response",
+            "payload",
+            "debug data",
+            "webhook body",
+            "raw data",
+            "support diagnostics"
+          ],
+          "ar": [
+            "استجابة الواجهة البرمجية",
+            "بيانات JSON",
+            "بيانات التشخيص",
+            "البيانات الخام",
+            "تشخيص الدعم"
+          ]
+        }
+      },
+      "reason": "SEM-20: actual expandable tree over JSON values; precise technical terminology.",
+      "support": {
+        "path": "packages/ui/src/components/json-viewer.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "22908fae1ee1a2dd63849ac5a945e47f2b9ae326d69e1573ff14c966718e766d"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:receipt",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Issue proof of a completed payment — issuer, amount, reference, method, breakdown, download.",
+          "ar": "إصدار إثبات دفعة مكتملة، يشمل الجهة والمبلغ والمرجع وطريقة الدفع والتفصيل والتحميل."
+        },
+        "terms": {
+          "en": [
+            "receipt",
+            "invoice",
+            "proof of payment",
+            "download receipt",
+            "payment confirmation",
+            "tax invoice",
+            "order receipt",
+            "paid",
+            "transaction record",
+            "billing document"
+          ],
+          "ar": [
+            "إيصال",
+            "فاتورة",
+            "إثبات الدفع",
+            "تحميل الإيصال",
+            "تأكيد الدفع",
+            "فاتورة ضريبية",
+            "إيصال الطلب",
+            "مدفوع",
+            "سجل المعاملة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present caller-supplied payment receipt details, including issuer, amount, reference and breakdown. Download, print and share actions require application implementation.",
+          "ar": "عرض تفاصيل إيصال الدفع التي يوفّرها التطبيق، بما فيها الجهة والمبلغ والمرجع والتفاصيل. يتطلب التنزيل والطباعة والمشاركة تنفيذ إجراءاتها في التطبيق."
+        },
+        "terms": {
+          "en": [
+            "receipt",
+            "receipt details",
+            "proof of payment",
+            "download receipt",
+            "payment confirmation",
+            "payment breakdown",
+            "order receipt",
+            "paid",
+            "transaction record",
+            "billing document"
+          ],
+          "ar": [
+            "إيصال",
+            "تفاصيل الإيصال",
+            "إثبات الدفع",
+            "تحميل الإيصال",
+            "تأكيد الدفع",
+            "تفاصيل المبلغ",
+            "إيصال الطلب",
+            "مدفوع",
+            "سجل المعاملة"
+          ]
+        }
+      },
+      "reason": "SEM-21: caller formats amounts and owns output callbacks; no tax or payment authority.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/receipt.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "3ad6d646f5db8930bd3ee88a832d7513a5e6a17a69dba4fa2e38d1ab51ffc9e4"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:profile-form",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Let a user maintain their own name, picture, bio and who can see them.",
+          "ar": "تمكين المستخدم من تعديل اسمه وصورته ونبذته ومن يمكنه رؤيته."
+        },
+        "terms": {
+          "en": [
+            "edit profile",
+            "my account",
+            "personal details",
+            "profile picture",
+            "visibility",
+            "account information",
+            "update details"
+          ],
+          "ar": [
+            "تعديل الملف الشخصي",
+            "حسابي",
+            "البيانات الشخصية",
+            "صورة الملف الشخصي",
+            "مستوى الظهور",
+            "معلومات الحساب",
+            "تحديث البيانات"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Provide a profile-editing interface for name, biography, picture and visibility. The demonstration requires application-owned photo selection and persistence.",
+          "ar": "توفير واجهة لتعديل الاسم والنبذة والصورة ومستوى الظهور في الملف الشخصي. يتطلب المثال ربط اختيار الصورة وحفظ البيانات بإجراءات التطبيق."
+        },
+        "terms": {
+          "en": [
+            "edit profile",
+            "my account",
+            "personal details",
+            "profile picture",
+            "visibility",
+            "account information",
+            "update details"
+          ],
+          "ar": [
+            "تعديل الملف الشخصي",
+            "حسابي",
+            "البيانات الشخصية",
+            "صورة الملف الشخصي",
+            "مستوى الظهور",
+            "معلومات الحساب",
+            "تحديث البيانات"
+          ]
+        }
+      },
+      "reason": "SEM-22: demonstration controls are not wired to persistence or chooser.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/profile-form.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "b8587307175774e009c89c937bdb7ad1818c6d9526ffecad6653fa36f80a6189"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:sign-in",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Let a returning user authenticate by email and password or an identity provider.",
+          "ar": "تمكين المستخدم العائد من الدخول بالبريد وكلمة المرور أو عبر مزود هوية."
+        },
+        "terms": {
+          "en": [
+            "login page",
+            "sign in",
+            "log in",
+            "authentication",
+            "sso",
+            "continue with google",
+            "returning user",
+            "credentials"
+          ],
+          "ar": [
+            "صفحة تسجيل الدخول",
+            "تسجيل الدخول",
+            "المصادقة",
+            "الدخول الموحد",
+            "المتابعة بحساب جوجل",
+            "بيانات الدخول"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Provide a sign-in interface for credentials or an identity provider; the application owns authentication and session handling.",
+          "ar": "توفير واجهة تسجيل الدخول ببيانات الاعتماد أو مزوّد هوية؛ يتولى التطبيق المصادقة وإدارة الجلسات."
+        },
+        "terms": {
+          "en": [
+            "login page",
+            "sign in",
+            "log in",
+            "authentication",
+            "sso",
+            "continue with google",
+            "returning user",
+            "credentials"
+          ],
+          "ar": [
+            "صفحة تسجيل الدخول",
+            "تسجيل الدخول",
+            "المصادقة",
+            "الدخول الموحد",
+            "المتابعة بحساب جوجل",
+            "بيانات الدخول"
+          ]
+        }
+      },
+      "reason": "SEM-23: preserve UI intent, distinguish host-owned backend authority.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/sign-in.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "97c80ee66735b3780d3fd33d84a2489f332c07abc6ea84c99ce07b3d23b3aa55"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:create-account",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Register a new user and tell them what their password is still missing while they type.",
+          "ar": "تسجيل مستخدم جديد وبيان ما ينقص كلمة مروره أثناء الكتابة."
+        },
+        "terms": {
+          "en": [
+            "sign up",
+            "register",
+            "create an account",
+            "new user registration",
+            "password requirements",
+            "join",
+            "enrolment",
+            "patient registration"
+          ],
+          "ar": [
+            "إنشاء حساب",
+            "التسجيل",
+            "حساب جديد",
+            "تسجيل مستخدم جديد",
+            "متطلبات كلمة المرور",
+            "الانضمام",
+            "تسجيل المرضى"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Provide a registration form with password-requirement feedback; the application owns account creation and persistence.",
+          "ar": "توفير نموذج تسجيل يوضح متطلبات كلمة المرور؛ يتولى التطبيق إنشاء الحساب وحفظ بياناته."
+        },
+        "terms": {
+          "en": [
+            "sign up",
+            "register",
+            "create an account",
+            "new user registration",
+            "password requirements",
+            "join",
+            "enrolment",
+            "patient registration"
+          ],
+          "ar": [
+            "إنشاء حساب",
+            "التسجيل",
+            "حساب جديد",
+            "تسجيل مستخدم جديد",
+            "متطلبات كلمة المرور",
+            "الانضمام",
+            "تسجيل المرضى"
+          ]
+        }
+      },
+      "reason": "SEM-23: preserve UI intent, distinguish host-owned backend authority.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/create-account.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "7a61493395676e92c97e57702e13f9d468965047b7fb46dd34efeb6042252dea"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:account-security",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Let a user manage two-factor authentication, recovery codes and the sessions they can end.",
+          "ar": "تمكين المستخدم من إدارة التحقق بخطوتين ورموز الاستعادة والجلسات التي يمكنه إنهاؤها."
+        },
+        "terms": {
+          "en": [
+            "two factor authentication",
+            "security settings",
+            "active sessions",
+            "recovery codes",
+            "sign out everywhere",
+            "2fa setup",
+            "account protection",
+            "device access"
+          ],
+          "ar": [
+            "التحقق بخطوتين",
+            "إعدادات الأمان",
+            "الجلسات النشطة",
+            "رموز الاستعادة",
+            "تسجيل الخروج من كل الأجهزة",
+            "حماية الحساب",
+            "وصول الأجهزة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present security settings and actions for two-factor authentication, recovery codes and sessions; the application owns identity and security services.",
+          "ar": "عرض إعدادات الأمان وإجراءات التحقق بخطوتين ورموز الاستعادة والجلسات؛ يتولى التطبيق خدمات الهوية والأمان."
+        },
+        "terms": {
+          "en": [
+            "two factor authentication",
+            "security settings",
+            "active sessions",
+            "recovery codes",
+            "sign out everywhere",
+            "2fa setup",
+            "account protection",
+            "device access"
+          ],
+          "ar": [
+            "التحقق بخطوتين",
+            "إعدادات الأمان",
+            "الجلسات النشطة",
+            "رموز الاستعادة",
+            "تسجيل الخروج من كل الأجهزة",
+            "حماية الحساب",
+            "وصول الأجهزة"
+          ]
+        }
+      },
+      "reason": "SEM-23: preserve UI intent, distinguish host-owned backend authority.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/account-security.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "bfc87309adf69c85db938f07e19ebf619835c30dfec26e97d976a19b455f6bd4"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "block:team-members",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "List the people with access to an account, their role, and the action to change it.",
+          "ar": "سرد الأشخاص الذين لديهم وصول إلى الحساب ودورهم والإجراء لتغييره."
+        },
+        "terms": {
+          "en": [
+            "team management",
+            "members list",
+            "roles and permissions",
+            "invite a user",
+            "manage access",
+            "staff list",
+            "who has access",
+            "user administration",
+            "change role",
+            "remove member",
+            "collaborators",
+            "manage teammates"
+          ],
+          "ar": [
+            "إدارة الفريق",
+            "قائمة الأعضاء",
+            "الأدوار والصلاحيات",
+            "دعوة مستخدم",
+            "إدارة الوصول",
+            "قائمة الموظفين",
+            "من لديه وصول",
+            "إدارة المستخدمين",
+            "تغيير الدور",
+            "إزالة عضو",
+            "إدارة أعضاء الفريق"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present members, roles and access-management actions; the application owns permissions, invitations and persistence.",
+          "ar": "عرض الأعضاء والأدوار وإجراءات إدارة الوصول؛ يتولى التطبيق الصلاحيات والدعوات وحفظ البيانات."
+        },
+        "terms": {
+          "en": [
+            "team management",
+            "members list",
+            "roles and permissions",
+            "invite a user",
+            "manage access",
+            "staff list",
+            "who has access",
+            "user administration",
+            "change role",
+            "remove member",
+            "collaborators",
+            "manage teammates"
+          ],
+          "ar": [
+            "إدارة الفريق",
+            "قائمة الأعضاء",
+            "الأدوار والصلاحيات",
+            "دعوة مستخدم",
+            "إدارة الوصول",
+            "قائمة الموظفين",
+            "من لديه وصول",
+            "إدارة المستخدمين",
+            "تغيير الدور",
+            "إزالة عضو",
+            "إدارة أعضاء الفريق"
+          ]
+        }
+      },
+      "reason": "SEM-23: preserve UI intent, distinguish host-owned backend authority.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/team-members.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "daa7e138510a655dbaa335688738bd18353402bf6ca6713212e0d1e3661ca6de"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:calendar",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Pick a day from a month a reader can see, for an appointment, a booking or a report range.",
+          "ar": "اختيار يوم من شهر معروض أمام القارئ، لموعد أو حجز أو نطاق تقرير."
+        },
+        "terms": {
+          "en": [
+            "appointment date",
+            "booking date",
+            "month view",
+            "availability",
+            "schedule a day",
+            "pick a date"
+          ],
+          "ar": [
+            "تاريخ الموعد",
+            "تاريخ الحجز",
+            "عرض الشهر",
+            "الأوقات المتاحة",
+            "حجز موعد",
+            "اختيار تاريخ"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Pick a day from a month a reader can see, for an appointment, a booking or a report range.",
+          "ar": "اختيار يوم من شهر معروض أمام القارئ، لموعد أو حجز أو نطاق تقرير."
+        },
+        "terms": {
+          "en": [
+            "appointment date",
+            "booking date",
+            "month view",
+            "availability",
+            "schedule a day",
+            "pick a date"
+          ],
+          "ar": [
+            "تاريخ الموعد",
+            "تاريخ الحجز",
+            "عرض الشهر",
+            "التواريخ المتاحة",
+            "حجز موعد",
+            "اختيار تاريخ"
+          ]
+        }
+      },
+      "reason": "SEM-24: calendar dates differ from time slots; availability supplied by host.",
+      "support": {
+        "path": "packages/ui/src/components/calendar.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "d6be310d62a3157cd3353e83a76902a54c3bc6669473bd1166d0a1ddb2e44a0c"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:radio-group",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Choose exactly one of a few visible, mutually exclusive options — a plan, a role, a visibility.",
+          "ar": "اختيار خيار واحد فقط من عدة خيارات ظاهرة متعارضة، مثل خطة أو دور أو مستوى ظهور."
+        },
+        "terms": {
+          "en": [
+            "choose one",
+            "plan selection",
+            "role",
+            "visibility",
+            "either or",
+            "single choice",
+            "payment method"
+          ],
+          "ar": [
+            "اختيار واحد",
+            "اختيار الخطة",
+            "الدور",
+            "مستوى الظهور",
+            "خيار واحد فقط",
+            "طريقة الدفع"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Choose exactly one of a few visible, mutually exclusive options — a plan, a role, a visibility.",
+          "ar": "اختيار خيار واحد فقط من مجموعة بدائل ظاهرة لا يمكن الجمع بينها، مثل خطة أو دور أو مستوى ظهور."
+        },
+        "terms": {
+          "en": [
+            "choose one",
+            "plan selection",
+            "role",
+            "visibility",
+            "either or",
+            "single choice",
+            "payment method"
+          ],
+          "ar": [
+            "اختيار واحد",
+            "اختيار الخطة",
+            "الدور",
+            "مستوى الظهور",
+            "خيار واحد فقط",
+            "طريقة الدفع"
+          ]
+        }
+      },
+      "reason": "SEM-25: mutually exclusive alternatives rather than conflicting options.",
+      "support": {
+        "path": "packages/ui/src/components/radio-group.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "e6d4659241a6e67bfbf90a48e2abb093155f69f120619b968ee4739c6941f106"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:drawer",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Slide in a panel of detail or filters from the edge, keeping the list behind it in view.",
+          "ar": "إظهار لوحة تفاصيل أو تصفية من الحافة، مع الإبقاء على القائمة خلفها مرئية."
+        },
+        "terms": {
+          "en": [
+            "side panel",
+            "slide out",
+            "filters panel",
+            "detail panel",
+            "off canvas",
+            "edge panel"
+          ],
+          "ar": [
+            "لوحة جانبية",
+            "لوحة منسحبة",
+            "لوحة التصفية",
+            "لوحة التفاصيل",
+            "لوحة من الحافة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Slide in a panel of detail or filters from the edge, keeping the list behind it in view.",
+          "ar": "إظهار لوحة تفاصيل أو تصفية من الحافة، مع الإبقاء على القائمة خلفها مرئية."
+        },
+        "terms": {
+          "en": [
+            "side panel",
+            "slide out",
+            "filters panel",
+            "detail panel",
+            "off canvas",
+            "edge panel"
+          ],
+          "ar": [
+            "لوحة جانبية",
+            "لوحة منزلقة",
+            "لوحة التصفية",
+            "لوحة التفاصيل",
+            "لوحة من الحافة"
+          ]
+        }
+      },
+      "reason": "SEM-26: idiomatic sliding-panel term.",
+      "support": {
+        "path": "packages/ui/src/components/drawer.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "31d7dba0d4ccc48436c16e3766c18893a87acaffb1d672fc9c76449cad3132d2"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:combobox",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Search a long list of known values and pick one, when a plain dropdown would be unusable.",
+          "ar": "البحث في قائمة طويلة من القيم المعروفة واختيار واحدة، حين تصبح القائمة المنسدلة العادية غير عملية."
+        },
+        "terms": {
+          "en": [
+            "searchable dropdown",
+            "autocomplete",
+            "type ahead",
+            "find a value",
+            "long option list"
+          ],
+          "ar": [
+            "قائمة قابلة للبحث",
+            "إكمال تلقائي",
+            "بحث أثناء الكتابة",
+            "قائمة خيارات طويلة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Compose Command and Popover into a searchable single-choice dropdown for a long list of known values; this is a documented recipe, not a separate public export.",
+          "ar": "تركيب Command وPopover لإنشاء قائمة قابلة للبحث واختيار قيمة واحدة من قائمة طويلة؛ هذه وصفة موثّقة وليست مكوّناً مستقلاً مصدّراً."
+        },
+        "terms": {
+          "en": [
+            "searchable dropdown",
+            "autocomplete",
+            "type ahead",
+            "find a value",
+            "long option list"
+          ],
+          "ar": [
+            "قائمة قابلة للبحث",
+            "إكمال تلقائي",
+            "بحث أثناء الكتابة",
+            "قائمة خيارات طويلة"
+          ]
+        }
+      },
+      "reason": "SEM-27: preserve canonical recipe identity and installability boundary.",
+      "support": {
+        "path": "components.manifest.json",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "5b95f5f7ef8cfeef45a3133b172c34e6eb073e0da8d5e7a7be876e863dc5a8f7"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:avatar-group",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Show who is on a team, a thread or a shift, with a count for the rest.",
+          "ar": "إظهار من في الفريق أو المحادثة أو الوردية، مع عدد الباقين."
+        },
+        "terms": {
+          "en": [
+            "team members",
+            "participants",
+            "assignees",
+            "collaborators",
+            "who is here",
+            "shift staff",
+            "attendees"
+          ],
+          "ar": [
+            "أعضاء الفريق",
+            "المشاركون",
+            "المسؤولون",
+            "المتعاونون",
+            "موظفو الوردية",
+            "الحاضرون"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Group avatar presentations for a team or conversation, with an overflow count; use the Avatar companion or the documented platform composition.",
+          "ar": "تجميع الصور الرمزية لأعضاء فريق أو محادثة مع عدد العناصر الإضافية، باستخدام الجزء المرافق لـAvatar أو التركيب الموثّق للمنصة."
+        },
+        "terms": {
+          "en": [
+            "team members",
+            "participants",
+            "assignees",
+            "collaborators",
+            "who is here",
+            "shift staff",
+            "attendees"
+          ],
+          "ar": [
+            "أعضاء الفريق",
+            "المشاركون",
+            "المسؤولون",
+            "المتعاونون",
+            "موظفو الوردية",
+            "الحاضرون"
+          ]
+        }
+      },
+      "reason": "SEM-27: companion/composition is not a separate native export.",
+      "support": {
+        "path": "components.manifest.json",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "5b95f5f7ef8cfeef45a3133b172c34e6eb073e0da8d5e7a7be876e863dc5a8f7"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:password-input",
+      "phase": "semantic",
+      "before": {
+        "purpose": {
+          "en": "Set or enter a password, with the option to reveal it and a readout of what is still missing.",
+          "ar": "تعيين كلمة مرور أو إدخالها، مع إمكانية إظهارها وبيان ما ينقصها."
+        },
+        "terms": {
+          "en": [
+            "password",
+            "sign in",
+            "create account",
+            "password strength",
+            "credentials",
+            "reset password"
+          ],
+          "ar": [
+            "كلمة المرور",
+            "تسجيل الدخول",
+            "إنشاء حساب",
+            "قوة كلمة المرور",
+            "بيانات الدخول",
+            "إعادة تعيين كلمة المرور"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Enter a concealed password and reveal or hide its text with an explicit action. Password-policy validation belongs to the application.",
+          "ar": "إدخال كلمة مرور مخفية وإظهار نصها أو إخفاؤه بإجراء واضح. يتولى التطبيق التحقق من سياسة كلمة المرور."
+        },
+        "terms": {
+          "en": [
+            "password",
+            "sign in",
+            "create account",
+            "password visibility",
+            "credentials",
+            "reset password"
+          ],
+          "ar": [
+            "كلمة المرور",
+            "تسجيل الدخول",
+            "إنشاء حساب",
+            "إظهار كلمة المرور",
+            "بيانات الدخول",
+            "إعادة تعيين كلمة المرور"
+          ]
+        }
+      },
+      "reason": "New source-confirmed defect: PasswordInput is a show/hide InputGroup recipe, not the password-strength or requirements readout advertised by its old purpose.",
+      "support": {
+        "path": "packages/ui/src/components/password-input.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "0a45d2a66b93d059ecf9de63982e6cd7ec92478416aa7da1b28500a1c5625ad0"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:reference-code",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Present a code the user must keep or quote — a booking reference, a promo code, a case number.",
+          "ar": "عرض رمز يجب على المستخدم حفظه أو ذكره، مثل مرجع حجز أو رمز ترويجي أو رقم حالة."
+        },
+        "terms": {
+          "en": [
+            "booking reference",
+            "promo code",
+            "coupon",
+            "discount code",
+            "confirmation number",
+            "case number",
+            "copy this code",
+            "voucher"
+          ],
+          "ar": [
+            "رقم الحجز",
+            "رمز ترويجي",
+            "كوبون",
+            "رمز خصم",
+            "رقم التأكيد",
+            "رقم الحالة",
+            "نسخ الرمز",
+            "قسيمة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present a code the user must keep or quote — a booking reference, a promo code, a case number.",
+          "ar": "عرض رمز يجب على المستخدم حفظه أو ذكره، مثل مرجع حجز أو رمز ترويجي أو رقم حالة."
+        },
+        "terms": {
+          "en": [
+            "booking reference",
+            "promo code",
+            "coupon",
+            "discount code",
+            "confirmation number",
+            "case number",
+            "copy this code",
+            "voucher",
+            "tracking identifier",
+            "application reference",
+            "exact copy"
+          ],
+          "ar": [
+            "رقم الحجز",
+            "رمز ترويجي",
+            "كوبون",
+            "رمز خصم",
+            "رقم التأكيد",
+            "رقم الحالة",
+            "نسخ الرمز",
+            "قسيمة",
+            "رقم متابعة",
+            "مرجع الطلب",
+            "نسخ المعرّف"
+          ]
+        }
+      },
+      "reason": "Exact supplied-value and clipboard contract; identifies a reference, not a tracking backend.",
+      "support": {
+        "path": "packages/ui/src/components/reference-code.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "b55e6ef8a0289eba3de4e1d7acf39d1fbaa7dc2c7894ba8e61d40205eee1c848"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:password-input",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Enter a concealed password and reveal or hide its text with an explicit action. Password-policy validation belongs to the application.",
+          "ar": "إدخال كلمة مرور مخفية وإظهار نصها أو إخفاؤه بإجراء واضح. يتولى التطبيق التحقق من سياسة كلمة المرور."
+        },
+        "terms": {
+          "en": [
+            "password",
+            "sign in",
+            "create account",
+            "password visibility",
+            "credentials",
+            "reset password"
+          ],
+          "ar": [
+            "كلمة المرور",
+            "تسجيل الدخول",
+            "إنشاء حساب",
+            "إظهار كلمة المرور",
+            "بيانات الدخول",
+            "إعادة تعيين كلمة المرور"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Enter a concealed password and reveal or hide its text with an explicit action. Password-policy validation belongs to the application.",
+          "ar": "إدخال كلمة مرور مخفية وإظهار نصها أو إخفاؤه بإجراء واضح. يتولى التطبيق التحقق من سياسة كلمة المرور."
+        },
+        "terms": {
+          "en": [
+            "password",
+            "sign in",
+            "create account",
+            "password visibility",
+            "credentials",
+            "reset password",
+            "reveal password",
+            "concealed text"
+          ],
+          "ar": [
+            "كلمة المرور",
+            "تسجيل الدخول",
+            "إنشاء حساب",
+            "إظهار كلمة المرور",
+            "بيانات الدخول",
+            "إعادة تعيين كلمة المرور",
+            "إخفاء كلمة المرور"
+          ]
+        }
+      },
+      "reason": "Visibility toggle is implemented; no claim of policy validation.",
+      "support": {
+        "path": "packages/ui/src/components/password-input.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "0a45d2a66b93d059ecf9de63982e6cd7ec92478416aa7da1b28500a1c5625ad0"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:field",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Give one input its label, its hint and its error message, tied together for a screen reader.",
+          "ar": "منح حقل إدخال واحد تسميته وتلميحه ورسالة خطئه، مرتبطة معاً لقارئ الشاشة."
+        },
+        "terms": {
+          "en": [
+            "form field",
+            "label and error",
+            "validation message",
+            "required field",
+            "helper text"
+          ],
+          "ar": [
+            "حقل نموذج",
+            "تسمية ورسالة خطأ",
+            "رسالة تحقق",
+            "حقل مطلوب",
+            "نص مساعد"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Give one input its label, its hint and its error message, tied together for a screen reader.",
+          "ar": "منح حقل إدخال واحد تسميته وتلميحه ورسالة خطئه، مرتبطة معاً لقارئ الشاشة."
+        },
+        "terms": {
+          "en": [
+            "form field",
+            "label and error",
+            "validation message",
+            "required field",
+            "helper text"
+          ],
+          "ar": [
+            "حقل نموذج",
+            "تسمية ورسالة خطأ",
+            "رسالة تحقق",
+            "حقل مطلوب",
+            "نص مساعد",
+            "خانة إدخال",
+            "ربط التسمية",
+            "رسالة خطأ التحقق"
+          ]
+        }
+      },
+      "reason": "Field binds control,label,description and optional validation message.",
+      "support": {
+        "path": "packages/ui/src/components/field.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "d67d54b63623c68b1197f3fd33d9a80baefcdc095f9f78ac42e6c9ee830bb7bf"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:input-group",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Attach a unit, a currency, a prefix or an action to an input so the two read as one control.",
+          "ar": "إلحاق وحدة أو عملة أو بادئة أو إجراء بحقل إدخال ليُقرأ الاثنان كعنصر واحد."
+        },
+        "terms": {
+          "en": [
+            "currency input",
+            "amount with unit",
+            "prefix",
+            "suffix",
+            "card number",
+            "payment field",
+            "search with button"
+          ],
+          "ar": [
+            "حقل مبلغ",
+            "مبلغ مع وحدة",
+            "بادئة",
+            "لاحقة",
+            "رقم البطاقة",
+            "حقل الدفع",
+            "بحث مع زر"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Attach a unit, a currency, a prefix or an action to an input so the two read as one control.",
+          "ar": "إلحاق وحدة أو عملة أو بادئة أو إجراء بحقل إدخال ليُقرأ الاثنان كعنصر واحد."
+        },
+        "terms": {
+          "en": [
+            "currency input",
+            "amount with unit",
+            "prefix",
+            "suffix",
+            "card number",
+            "payment field",
+            "search with button"
+          ],
+          "ar": [
+            "حقل مبلغ",
+            "مبلغ مع وحدة",
+            "بادئة",
+            "لاحقة",
+            "رقم البطاقة",
+            "حقل الدفع",
+            "بحث مع زر",
+            "رمز العملة",
+            "مبلغ قابل للتحرير",
+            "إضافة وحدة"
+          ]
+        }
+      },
+      "reason": "InputGroup composes editable input with prefix/suffix/addon; not payment processing.",
+      "support": {
+        "path": "packages/ui/src/components/input-group.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "7d169db307c76577ce79a2f9bbf0375fba1605275dd6edf62f510c8cb498c686"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:date-range-input",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Collect a stay, a reporting period or a leave request as two dates that must agree.",
+          "ar": "جمع مدة إقامة أو فترة تقرير أو طلب إجازة على هيئة تاريخين متوافقين."
+        },
+        "terms": {
+          "en": [
+            "check in check out",
+            "stay dates",
+            "reporting period",
+            "date range",
+            "from and to",
+            "leave request"
+          ],
+          "ar": [
+            "تاريخ الوصول والمغادرة",
+            "مدة الإقامة",
+            "فترة التقرير",
+            "نطاق زمني",
+            "من وإلى",
+            "طلب إجازة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Collect a stay, a reporting period or a leave request as two dates that must agree.",
+          "ar": "جمع مدة إقامة أو فترة تقرير أو طلب إجازة على هيئة تاريخين متوافقين."
+        },
+        "terms": {
+          "en": [
+            "check in check out",
+            "stay dates",
+            "reporting period",
+            "date range",
+            "from and to",
+            "leave request",
+            "arrival date",
+            "departure date"
+          ],
+          "ar": [
+            "تاريخ الوصول والمغادرة",
+            "مدة الإقامة",
+            "فترة التقرير",
+            "نطاق زمني",
+            "من وإلى",
+            "طلب إجازة",
+            "تاريخ بداية",
+            "تاريخ نهاية"
+          ]
+        }
+      },
+      "reason": "Two caller-controlled start/end dates; no booking authority.",
+      "support": {
+        "path": "packages/ui/src/components/date-range-input.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "258887a96f03c6c0a810e4768448a9a54356d88e45e3378472154b1eb86f0005"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:message-bubble",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Carry one message in a conversation, with who sent it and whether it arrived.",
+          "ar": "حمل رسالة واحدة في محادثة، مع بيان مرسلها وما إذا وصلت."
+        },
+        "terms": {
+          "en": [
+            "chat message",
+            "conversation",
+            "support chat",
+            "sent and delivered",
+            "patient messaging",
+            "thread",
+            "direct message"
+          ],
+          "ar": [
+            "رسالة محادثة",
+            "محادثة",
+            "دعم فوري",
+            "تم الإرسال والتسليم",
+            "مراسلة المرضى",
+            "رسالة مباشرة"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Carry one message in a conversation, with who sent it and whether it arrived.",
+          "ar": "حمل رسالة واحدة في محادثة، مع بيان مرسلها وما إذا وصلت."
+        },
+        "terms": {
+          "en": [
+            "chat message",
+            "conversation",
+            "support chat",
+            "sent and delivered",
+            "patient messaging",
+            "thread",
+            "direct message",
+            "incoming message",
+            "outgoing message"
+          ],
+          "ar": [
+            "رسالة محادثة",
+            "محادثة",
+            "دعم فوري",
+            "تم الإرسال والتسليم",
+            "مراسلة المرضى",
+            "رسالة مباشرة",
+            "رسائل المحادثة",
+            "رسالة واردة",
+            "رسالة صادرة"
+          ]
+        }
+      },
+      "reason": "Supplied message direction and delivery status presentation.",
+      "support": {
+        "path": "packages/ui/src/components/message-bubble.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "862ebe84d5ebed2c284946ed7db6941d1d8bddb05bd39e7b230f7461576be83f"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:breadcrumb",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Show where a page sits in a hierarchy and let the reader step back up it.",
+          "ar": "بيان موضع الصفحة في التسلسل الهرمي وتمكين القارئ من الرجوع إلى أعلاه."
+        },
+        "terms": {
+          "en": [
+            "you are here",
+            "path",
+            "hierarchy",
+            "parent page",
+            "navigation trail",
+            "category path"
+          ],
+          "ar": [
+            "أنت هنا",
+            "المسار",
+            "التسلسل الهرمي",
+            "الصفحة الأم",
+            "مسار التنقل",
+            "مسار التصنيف"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Show where a page sits in a hierarchy and let the reader step back up it.",
+          "ar": "بيان موضع الصفحة في التسلسل الهرمي وتمكين القارئ من الرجوع إلى أعلاه."
+        },
+        "terms": {
+          "en": [
+            "you are here",
+            "path",
+            "hierarchy",
+            "parent page",
+            "navigation trail",
+            "category path"
+          ],
+          "ar": [
+            "أنت هنا",
+            "المسار",
+            "التسلسل الهرمي",
+            "الصفحة الأم",
+            "مسار التنقل",
+            "مسار التصنيف",
+            "مسار الصفحات",
+            "الصفحة الحالية",
+            "الصفحات الرئيسية"
+          ]
+        }
+      },
+      "reason": "Hierarchy links and current page, no inferred navigation backend.",
+      "support": {
+        "path": "packages/ui/src/components/breadcrumb.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "a2ff2b83ec83e12d793f1b59572c78cb5c6e8ea6b3eea96a5038f1a2394d1f4f"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:diff-viewer",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Show what changed between two versions of a document, a record or a configuration.",
+          "ar": "إظهار ما تغيّر بين نسختين من مستند أو سجل أو إعداد."
+        },
+        "terms": {
+          "en": [
+            "compare versions",
+            "what changed",
+            "revision history",
+            "before and after",
+            "change review",
+            "audit change"
+          ],
+          "ar": [
+            "مقارنة النسخ",
+            "ما الذي تغير",
+            "سجل المراجعات",
+            "قبل وبعد",
+            "مراجعة التغيير",
+            "تدقيق التغيير"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Show what changed between two versions of a document, a record or a configuration.",
+          "ar": "إظهار ما تغيّر بين نسختين من مستند أو سجل أو إعداد."
+        },
+        "terms": {
+          "en": [
+            "compare versions",
+            "what changed",
+            "revision history",
+            "before and after",
+            "change review",
+            "audit change",
+            "added lines",
+            "removed lines",
+            "text comparison"
+          ],
+          "ar": [
+            "مقارنة النسخ",
+            "ما الذي تغير",
+            "سجل المراجعات",
+            "قبل وبعد",
+            "مراجعة التغيير",
+            "تدقيق التغيير",
+            "الأسطر المضافة",
+            "الأسطر المحذوفة",
+            "مقارنة نصية"
+          ]
+        }
+      },
+      "reason": "Actual line-oriented text diff; no business audit authority.",
+      "support": {
+        "path": "packages/ui/src/components/diff-viewer.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "977863dd03cc01cdc1cbdeac02ba77815a01d55599a903ee779ef05f4cd24b00"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:progress",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Present task or course completion as a horizontal progress bar, exposing the supplied value to assistive technology.",
+          "ar": "عرض نسبة اكتمال مهمة أو مقرر على شريط تقدم أفقي، مع إتاحة القيمة التي يوفّرها التطبيق للتقنيات المساعدة."
+        },
+        "terms": {
+          "en": [
+            "progress bar",
+            "course progress",
+            "completion",
+            "upload progress",
+            "percent complete",
+            "steps done",
+            "learner progress",
+            "how far along"
+          ],
+          "ar": [
+            "شريط التقدم",
+            "تقدم المقرر",
+            "نسبة الإكمال",
+            "تقدم الرفع",
+            "النسبة المنجزة",
+            "الخطوات المكتملة",
+            "تقدم الطالب",
+            "مدى التقدم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Present task or course completion as a horizontal progress bar, exposing the supplied value to assistive technology.",
+          "ar": "عرض نسبة اكتمال مهمة أو مقرر على شريط تقدم أفقي، مع إتاحة القيمة التي يوفّرها التطبيق للتقنيات المساعدة."
+        },
+        "terms": {
+          "en": [
+            "progress bar",
+            "course progress",
+            "completion",
+            "upload progress",
+            "percent complete",
+            "steps done",
+            "learner progress",
+            "how far along",
+            "completion percentage",
+            "horizontal track"
+          ],
+          "ar": [
+            "شريط التقدم",
+            "تقدم المقرر",
+            "نسبة الإكمال",
+            "تقدم الرفع",
+            "النسبة المنجزة",
+            "الخطوات المكتملة",
+            "تقدم الطالب",
+            "مدى التقدم",
+            "نسبة الاكتمال"
+          ]
+        }
+      },
+      "reason": "Horizontal progress semantics, no speech guarantee.",
+      "support": {
+        "path": "packages/ui/src/components/progress.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "4da974745a1fa4ca65e7434905de90ed055a9a7271a9733819d3d023c501c250"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:json-viewer",
+      "phase": "vocabulary",
+      "before": {
+        "purpose": {
+          "en": "Inspect nested JSON objects and arrays as expandable keys and values, without manually reformatting API response data.",
+          "ar": "استعراض بيانات JSON المتداخلة، بمفاتيح وقيم قابلة للتوسيع والطي، دون إعادة تنسيق استجابة الواجهة البرمجية يدوياً."
+        },
+        "terms": {
+          "en": [
+            "api response",
+            "payload",
+            "debug data",
+            "webhook body",
+            "raw data",
+            "support diagnostics"
+          ],
+          "ar": [
+            "استجابة الواجهة البرمجية",
+            "بيانات JSON",
+            "بيانات التشخيص",
+            "البيانات الخام",
+            "تشخيص الدعم"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Inspect nested JSON objects and arrays as expandable keys and values, without manually reformatting API response data.",
+          "ar": "استعراض بيانات JSON المتداخلة، بمفاتيح وقيم قابلة للتوسيع والطي، دون إعادة تنسيق استجابة الواجهة البرمجية يدوياً."
+        },
+        "terms": {
+          "en": [
+            "api response",
+            "payload",
+            "debug data",
+            "webhook body",
+            "raw data",
+            "support diagnostics",
+            "expandable keys",
+            "JSON values"
+          ],
+          "ar": [
+            "استجابة الواجهة البرمجية",
+            "بيانات JSON",
+            "بيانات التشخيص",
+            "البيانات الخام",
+            "تشخيص الدعم",
+            "مفاتيح وقيم",
+            "شجرة JSON",
+            "توسيع البيانات"
+          ]
+        }
+      },
+      "reason": "Actual nested object/array tree.",
+      "support": {
+        "path": "packages/ui/src/components/json-viewer.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "22908fae1ee1a2dd63849ac5a945e47f2b9ae326d69e1573ff14c966718e766d"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "More accurate purpose and bounded task vocabulary; retrieval effects measured separately, not assumed."
+    },
+    {
+      "id": "component:markdown-editor",
+      "phase": "bounded-follow-up",
+      "before": {
+        "purpose": {
+          "en": "Edit Markdown source with a formatting toolbar and an optional rendered preview for articles, lessons and documentation.",
+          "ar": "تحرير نص ماركداون باستخدام شريط أدوات التنسيق ومعاينة اختيارية للمحتوى المنسّق، مثل المقالات والدروس والتوثيق."
+        },
+        "terms": {
+          "en": [
+            "Markdown source editor",
+            "article editor",
+            "documentation",
+            "lesson content",
+            "knowledge base",
+            "compose post",
+            "Markdown preview"
+          ],
+          "ar": [
+            "محرر ماركداون",
+            "محرر مقالات",
+            "التوثيق",
+            "محتوى الدرس",
+            "قاعدة المعرفة",
+            "إنشاء منشور"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Edit Markdown source with a formatting toolbar and an optional rendered preview for articles, lessons and documentation.",
+          "ar": "تحرير نص ماركداون باستخدام شريط أدوات التنسيق ومعاينة اختيارية للمحتوى المنسّق، مثل المقالات والدروس والتوثيق."
+        },
+        "terms": {
+          "en": [
+            "Markdown source editor",
+            "article editor",
+            "documentation",
+            "lesson content",
+            "knowledge base",
+            "compose post",
+            "Markdown preview"
+          ],
+          "ar": [
+            "محرر ماركداون",
+            "محرر مقالات",
+            "التوثيق",
+            "محتوى الدرس",
+            "قاعدة المعرفة",
+            "إنشاء منشور",
+            "معاينة ماركداون"
+          ]
+        }
+      },
+      "reason": "Markdown preview is implemented; include the noun without the conjunction prefix. This is a general technical term, not the frozen query.",
+      "support": {
+        "path": "packages/ui/src/components/markdown-editor.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "ffde69233a2385469383e2901ed7a1bad490dcd1c02762491b9673ec31c2515d"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "Measured using unchanged visible regression benchmarks; no future certification corpus accessed."
+    },
+    {
+      "id": "component:virtual-list",
+      "phase": "bounded-follow-up",
+      "before": {
+        "purpose": {
+          "en": "Render the visible window of a long, application-supplied list with fixed-height rows and overscan. The application supplies data and any pagination.",
+          "ar": "عرض الجزء الظاهر من قائمة طويلة يزوّد بها التطبيق، بصفوف ثابتة الارتفاع وهامش عرض إضافي. يتولى التطبيق توفير البيانات وتقسيمها إلى صفحات عند الحاجة."
+        },
+        "terms": {
+          "en": [
+            "long list",
+            "thousands of items",
+            "windowed rendering",
+            "product catalogue",
+            "performance list",
+            "large result set",
+            "product listing"
+          ],
+          "ar": [
+            "قائمة طويلة",
+            "آلاف العناصر",
+            "عرض افتراضي للقائمة",
+            "كتالوج المنتجات",
+            "قائمة عالية الأداء",
+            "نتائج كثيرة",
+            "قائمة المنتجات"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Render the visible window of a long, application-supplied list with fixed-height rows and overscan. The application supplies data and any pagination.",
+          "ar": "عرض الجزء الظاهر من قائمة طويلة يزوّد بها التطبيق، بصفوف ثابتة الارتفاع وهامش عرض إضافي. يتولى التطبيق توفير البيانات وتقسيمها إلى صفحات عند الحاجة."
+        },
+        "terms": {
+          "en": [
+            "long list",
+            "thousands of items",
+            "windowed rendering",
+            "product catalogue",
+            "performance list",
+            "large result set",
+            "product listing"
+          ],
+          "ar": [
+            "قائمة طويلة",
+            "آلاف العناصر",
+            "عرض افتراضي للقائمة",
+            "كتالوج المنتجات",
+            "قائمة عالية الأداء",
+            "نتائج كثيرة",
+            "قائمة المنتجات",
+            "تمرير الصفوف",
+            "عناصر القائمة"
+          ]
+        }
+      },
+      "reason": "Windowed list scroll and supplied list items remain truthful, distinct from infinite fetching.",
+      "support": {
+        "path": "packages/ui/src/components/virtual-list.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "23b3bae468f97af037712ef392bb804fd3dd5a43ae997703d75793683623b1f9"
+      },
+      "languageAffected": [
+        "ar"
+      ],
+      "expectedImpact": "Measured using unchanged visible regression benchmarks; no future certification corpus accessed."
+    },
+    {
+      "id": "block:table-toolbar",
+      "phase": "bounded-follow-up",
+      "before": {
+        "purpose": {
+          "en": "Put search, filtering and the table's actions above the rows they operate on.",
+          "ar": "وضع البحث والتصفية وإجراءات الجدول فوق الصفوف التي تعمل عليها."
+        },
+        "terms": {
+          "en": [
+            "search and filter a table",
+            "table controls",
+            "filter rows",
+            "search records",
+            "bulk actions",
+            "table header controls",
+            "export button",
+            "find in table",
+            "records toolbar"
+          ],
+          "ar": [
+            "بحث وتصفية الجدول",
+            "أدوات الجدول",
+            "تصفية الصفوف",
+            "البحث في السجلات",
+            "إجراءات جماعية",
+            "أدوات رأس الجدول",
+            "زر التصدير",
+            "شريط أدوات السجلات"
+          ]
+        }
+      },
+      "after": {
+        "purpose": {
+          "en": "Demonstrate a search input, status filter and action button above a records table. The application must wire search, filtering and record actions.",
+          "ar": "عرض مثال لحقل بحث ومرشح حالة وزر إجراء فوق جدول سجلات. يتولى التطبيق ربط البحث والتصفية وإجراءات السجلات."
+        },
+        "terms": {
+          "en": [
+            "search and filter a table",
+            "table controls",
+            "search records",
+            "table header controls",
+            "find in table",
+            "records toolbar"
+          ],
+          "ar": [
+            "بحث وتصفية الجدول",
+            "أدوات الجدول",
+            "البحث في السجلات",
+            "أدوات رأس الجدول",
+            "شريط أدوات السجلات"
+          ]
+        }
+      },
+      "reason": "New source-confirmed boundary: the example maps static INVOICES, has no export or bulk-selection action, and its search/filter controls are not wired to row processing.",
+      "support": {
+        "path": "apps/web/src/examples/blocks/table-toolbar.tsx",
+        "parent": "0aa144cd6c7c4754646b05831c94e32cbd11d175",
+        "sha256": "ab16cdcfbe815f53aa4ddce62da9194bcaa602257a824d70ed1b2b339a30fe32"
+      },
+      "languageAffected": [
+        "en",
+        "ar"
+      ],
+      "expectedImpact": "Measured using unchanged visible regression benchmarks; no future certification corpus accessed."
+    }
+  ]
+}
