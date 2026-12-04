@@ -50,7 +50,7 @@ export function recommend(semanticResult,request,policy){
  const related=semanticResult.results; // preserve exploratory candidates and their order
  const interpretation=interpretCapabilities(request.q,policy.aliases);
  const explicit=Array.isArray(request.requirements)?request.requirements:null;
- const requirements=explicit??(request.confirmInterpretation===true?interpretation.capabilities:[]);
+ const requirements=explicit??[]; // suggestions or a boolean cannot establish a complete capability request
  let refusal=null;
  if(request.contractVersion&&request.contractVersion!==VERSION)refusal='unknown-contract-version';
  if(!requirements.length)refusal='requirements-require-clarification';

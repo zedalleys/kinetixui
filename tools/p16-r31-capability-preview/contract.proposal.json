@@ -34,7 +34,8 @@
     "unknown-contract-refused",
     "exploratory-mode-backward-compatible",
     "raw-engine-and-canonical-metadata-not-replaced",
-    "alternative-preview-strength"
+    "alternative-preview-strength",
+    "confirmed-alias-alone-not-authority"
   ],
   "casebookSHA256": "5ac534fbf063d1e4050ef9b2729c38fcbababd08b0153493fd2688ea3475ee53",
   "historicalContract": "A0-A6 unchanged, known FAIL35/40",

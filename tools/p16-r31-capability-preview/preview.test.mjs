@@ -29,3 +29,5 @@ test('exploratory-mode-backward-compatible',()=>{const r=raw('records table');co
 test('raw-engine-and-canonical-metadata-not-replaced',()=>{assert.equal(corpus.entities.length,262);assert.equal(Object.keys(entries).length,131);assert.equal(VERSION,'p16-r31-capability-preview/v0');});
 
 test('alternative-preview-strength',()=>{const r=call('password strength policy readout',['password-strength-readout']);const x=r.conditional.find(x=>x.key==='block:create-account');assert.ok(x,'USEFUL_ALTERNATIVE_SUPPRESSED');assert.equal(x.direct,false);assert.ok(x.requires.includes('application:password-policy-review'));});
+
+test('confirmed-alias-alone-not-authority',()=>{const r=recommend(raw('records table'),{q:'sorting with unrecognized future behavior',platform:'React',mode:'recommend',confirmInterpretation:true},policy);assert.equal(r.eligible.length,0,'PARTIAL_ALIAS_PROMOTED');assert.equal(r.summary,'clarification-required');});
