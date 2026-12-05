@@ -138,7 +138,9 @@ describe("M5.14 — the three defects the experience review found", () => {
 
     const status = await screen.findByText(/^Cancelled\./);
     expect(status.textContent, "there is no previous result to point at").not.toMatch(/still below/);
-    expect(status.textContent).toMatch(/Nothing was changed/);
+    // Case-insensitive because it sits mid-sentence in the replacement copy. The discriminating
+    // half of this arm is the negative above; this one only holds the reassurance in place.
+    expect(status.textContent).toMatch(/nothing was changed/i);
   });
 
   it("says what went wrong when the capability request rejects with something that is not an Error", async () => {

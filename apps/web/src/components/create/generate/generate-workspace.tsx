@@ -326,7 +326,12 @@ export function GenerateWorkspace() {
         {/* Progress, cancellation, timeout and failure, each said as itself. */}
         <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
           {phase.kind === "running" ? "Generating. The run happens in one request, so there is no per-stage progress until it returns; Cancel stops it." : ""}
-          {phase.kind === "cancelled" ? "Cancelled. Nothing was changed, and the previous result is still below." : ""}
+          {/*
+            What the cancellation can promise depends on whether a run ever produced anything. On a
+            FIRST run there is nothing below, and sending the reader to look for a previous result
+            that was never produced is worse than saying less.
+          */}
+          {phase.kind === "cancelled" ? (outcome ? "Cancelled. Nothing was changed, and the previous result is still below." : "Cancelled. Nothing was generated, and nothing was changed.") : ""}
           {phase.kind === "timed-out" ? "The run passed two minutes and was stopped. Retry, or shorten the description." : ""}
           {phase.kind === "done" ? `Generated: ${phase.status}.` : ""}
         </p>
@@ -390,8 +395,14 @@ export function GenerateWorkspace() {
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-requirements" className="sr-only">Requirements</h2>
               <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
-                {outcome.requirements.map((requirement) => (
-                  <li key={requirement.text} className="rounded-lg border border-border bg-muted/20 p-3">
+                {/*
+                  Keyed by POSITION, not by the text. The same requirement typed twice is a thing
+                  people do, and two rows with one key is a collision React calls unsupported. The
+                  two diagnostics lists below are keyed the same way for the same reason: two
+                  identical findings are two findings.
+                */}
+                {outcome.requirements.map((requirement, index) => (
+                  <li key={`${requirement.text}-${index}`} className="rounded-lg border border-border bg-muted/20 p-3">
                     <p className="text-body-sm text-foreground">{requirement.text}</p>
                     <p className="mt-1 font-mono text-xs text-muted-foreground">
                       {requirement.support === "full" ? "supported" : requirement.support === "partial" ? "partially supported" : "not supported"} — {requirement.reason}
@@ -469,7 +480,7 @@ export function GenerateWorkspace() {
           <h2 id="generate-quality" className="sr-only">Quality</h2>
             {blocking.length > 0 ? (
               <div role="alert" className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
-                {blocking.map((finding) => <p key={`${finding.code}-${finding.message}`}>{finding.code} — {finding.message}</p>)}
+                {blocking.map((finding, index) => <p key={`${finding.code}-${index}`}>{finding.code} — {finding.message}</p>)}
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
@@ -478,7 +489,7 @@ export function GenerateWorkspace() {
             )}
             {advisory.length > 0 ? (
               <ul className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-border bg-muted/20 p-3 font-mono text-xs text-muted-foreground">
-                {advisory.map((finding) => <li key={`${finding.code}-${finding.message}`}>{finding.severity} · {finding.code} — {finding.message}</li>)}
+                {advisory.map((finding, index) => <li key={`${finding.code}-${index}`}>{finding.severity} · {finding.code} — {finding.message}</li>)}
               </ul>
             ) : null}
           </section>
