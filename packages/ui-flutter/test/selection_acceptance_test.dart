@@ -25,6 +25,8 @@ void main(){
    final direction=(destination.left-start.left).sign;
    for(var frame=1;frame<=16;frame++) {
     await tester.pump(const Duration(milliseconds:20));final rect=existing.painted(tester);
+    final fraction=(frame*20/KinetixDuration.base.inMilliseconds).clamp(0.0,1.0);
+    near(rect,Rect.lerp(start,destination,KinetixEasing.emphasized.transform(fraction))!);
     if((rect.left-start.left).abs()>0.01&&(rect.left-destination.left).abs()>0.01)intermediate++;
     expect((rect.left-previous)*direction,greaterThanOrEqualTo(-0.01),reason:'actual trajectory direction');previous=rect.left;
     samples.add({'selection':selected,'milliseconds':frame*20,'x':rect.left,'width':rect.width,'destinationX':destination.left});
