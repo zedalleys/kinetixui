@@ -49,14 +49,17 @@ export function eligibility(result: GenerationResult | undefined): Eligibility {
 }
 
 /**
- * The reason a run failed, in words a reader can act on.
+ * The reason a run failed, in words a reader can act on. Exported because the generation run is not
+ * the only request whose rejection reaches a reader: the workspace's capability request carried the
+ * same `String((error as Error).message)` and the same defect, and a second copy of this reasoning
+ * is a second place for it to come back.
  *
  * This was `String((error as Error).message)`, which is `"undefined"` for anything thrown that is
  * not an Error — a string, a plain object with a `code`, a rejection carrying a response body. The
  * failure reason was destroyed exactly when a retry decision depended on it, and the cast made the
  * typechecker agree that it could not happen.
  */
-function reasonOf(error: unknown): string {
+export function reasonOf(error: unknown): string {
   if (error instanceof Error && error.message) return error.message;
   if (typeof error === "string" && error) return error;
   if (error && typeof error === "object") {

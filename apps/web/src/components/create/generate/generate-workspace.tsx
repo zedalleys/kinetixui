@@ -4,7 +4,7 @@ import * as React from "react";
 import { Button, Input, Label, Switch, Textarea } from "@kinetixui/ui";
 import { Check, Copy, RotateCcw, X } from "lucide-react";
 import { SectionHead } from "@/components/section-head";
-import { createExportSession } from "@/lib/create-export/session";
+import { createExportSession, reasonOf } from "@/lib/create-export/session";
 import type { RunOutcome } from "@/lib/create-export/run";
 import { DocumentView } from "./document-view";
 
@@ -143,7 +143,12 @@ export function GenerateWorkspace() {
         if (!response.ok) setCapabilityError(String(body.message ?? "The local preview is not configured."));
         else setCapability(body as Capability);
       })
-      .catch((error: unknown) => { if (live) setCapabilityError(String((error as Error).message)); });
+      // `String((error as Error).message)` was "undefined" for anything thrown that is not an Error
+      // — and the EMPTY STRING for a rejection carrying a status body, which the paragraph below
+      // treats as no error at all, so a 502 between the browser and the dev server was swallowed
+      // whole. `reasonOf` is the generation run's own helper, so there is one place this reasoning
+      // lives rather than two.
+      .catch((error: unknown) => { if (live) setCapabilityError(reasonOf(error)); });
     return () => { live = false; };
   }, []);
 
