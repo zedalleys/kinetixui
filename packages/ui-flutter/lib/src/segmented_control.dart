@@ -49,37 +49,45 @@ class KinetixSegmentedControlItem extends StatelessWidget {
 
   final String text;
   final bool selected;
-  final VoidCallback onTap;
+
+  /// A null callback disables activation while preserving the selected state.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = KinetixTheme.of(context);
     final paintSelection =
         selected && !KinetixSelectionSurfaceScope.of(context);
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-            horizontal: 12, vertical: 4), // px-3 py-1
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: paintSelection ? c.background : const Color(0x00000000),
-          borderRadius: BorderRadius.circular(8), // radius/md
-          boxShadow: paintSelection
-              ? const [
-                  BoxShadow(
-                      color: Color(0x14000000),
-                      blurRadius: 2,
-                      offset: Offset(0, 1))
-                ]
-              : null,
-        ),
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: AppText.labelMd
-              .copyWith(color: selected ? c.foreground : c.mutedForeground),
+    return Semantics(
+      container: true,
+      button: true,
+      selected: selected,
+      enabled: onTap != null,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+              horizontal: 12, vertical: 4), // px-3 py-1
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: paintSelection ? c.background : const Color(0x00000000),
+            borderRadius: BorderRadius.circular(8), // radius/md
+            boxShadow: paintSelection
+                ? const [
+                    BoxShadow(
+                        color: Color(0x14000000),
+                        blurRadius: 2,
+                        offset: Offset(0, 1))
+                  ]
+                : null,
+          ),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: AppText.labelMd
+                .copyWith(color: selected ? c.foreground : c.mutedForeground),
+          ),
         ),
       ),
     );
