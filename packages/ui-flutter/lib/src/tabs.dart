@@ -6,7 +6,8 @@ import 'theme.dart';
 
 /// Mirrors `packages/ui/src/components/tabs.tsx`. No root — the caller
 /// owns the selected value; `KinetixTabsTrigger` takes `selected` /
-/// `onTap` directly. `h-9` (36) is off the shared spacing scale.
+/// `onTap` directly. The 36 logical-pixel track is a minimum: large text may
+/// grow vertically, and long labels remain reachable in a horizontal viewport.
 class KinetixTabsList extends StatelessWidget {
   const KinetixTabsList({super.key, required this.children});
 
@@ -26,15 +27,18 @@ class KinetixTabsList extends StatelessWidget {
     }
     final sharesSurface = builtIn && selected.length < 2;
     return Container(
-      height: 36,
+      constraints: const BoxConstraints(minHeight: 36),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
           color: c.muted, borderRadius: BorderRadius.circular(12)),
-      child: KinetixSelectionIndicator(
-        selectedIndex:
-            sharesSurface && selected.isNotEmpty ? selected.single : -1,
-        sharesSurface: sharesSurface,
-        children: children,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: KinetixSelectionIndicator(
+          selectedIndex:
+              sharesSurface && selected.isNotEmpty ? selected.single : -1,
+          sharesSurface: sharesSurface,
+          children: children,
+        ),
       ),
     );
   }
