@@ -57,7 +57,10 @@ export function OnboardingGuide({ facts }: { facts: OnboardingFacts }) {
       <Inform variant="warning">
         The versions below are what this tree holds. They are not a statement about npm: a local
         version and a published version are different claims, and the table marks which platforms are
-        published at all.
+        published at all. That is why the install command below pins no version — a tree version that is not
+        published yet would make it fail — so it installs whatever the registry currently carries.
+        Install the packages together, in one command: the Angular package declares a peer range on the
+        tokens package, and pnpm and Yarn only warn when that range is unmet rather than refusing.
       </Inform>
 
       <section className="space-y-4" aria-labelledby="install-heading">
@@ -73,7 +76,7 @@ export function OnboardingGuide({ facts }: { facts: OnboardingFacts }) {
         </SegmentedControl>
         <CodeBlock
           language="bash"
-          code={`${add} ${installable.map((entry) => `${entry.name}@${entry.version}`).join(" ")}`}
+          code={`${add} ${installable.map((entry) => entry.name).join(" ")}`}
         />
         <Table>
           <TableHeader>
