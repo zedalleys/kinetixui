@@ -10,6 +10,8 @@ const labels = [
   'مختلط Mixed enterprise records 2026'
 ];
 void main() {
+  // Optional installed font, never bundled or downloaded by the package.
+  final fontPath = Platform.environment['KINETIX_TEST_FONT'];
   for (final realFont in [false, true]) {
     for (final rtl in [false, true]) {
       for (final scale in [1.0, 2.0]) {
@@ -18,9 +20,8 @@ void main() {
             (tester) async {
           if (realFont) {
             final font = FontLoader('Montserrat')
-              ..addFont(Future.value(ByteData.sublistView(
-                  File('/System/Library/Fonts/SFArabic.ttf')
-                      .readAsBytesSync())));
+              ..addFont(Future.value(
+                  ByteData.sublistView(File(fontPath!).readAsBytesSync())));
             await font.load();
           }
           await tester.binding.setSurfaceSize(const Size(320, 800));
@@ -47,6 +48,17 @@ void main() {
             expect(text.maxLines, isNull);
             expect(text.overflow, isNull);
           }
+          final firstText = tester.widget<Text>(find.text(labels.first));
+          final painter = TextPainter(
+            text: TextSpan(text: labels.first, style: firstText.style),
+            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+            textScaler: TextScaler.linear(scale),
+          )..layout();
+          expect(tester.getSize(find.byType(KinetixTabsList)).height,
+              greaterThanOrEqualTo(painter.height + 16 - 0.1),
+              reason:
+                  'Track must contain full scaled glyph metrics and padding');
+          painter.dispose();
           final scroll = find.byType(Scrollable);
           expect(scroll, findsOneWidget);
           final state = tester.state<ScrollableState>(scroll);
@@ -58,7 +70,7 @@ void main() {
           expect(last.overlaps(viewport), isTrue,
               reason: 'Last full label remains reachable by scrolling');
           expect(tester.takeException(), isNull);
-        });
+        }, skip: realFont && fontPath == null);
       }
     }
   }

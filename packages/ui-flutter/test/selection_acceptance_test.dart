@@ -33,7 +33,7 @@ void main(){
    }
    expect(intermediate,greaterThan(2),reason:'non-vacuous changing runtime samples');near(existing.painted(tester),destination);
   }
-  print('M615_MOTION '+jsonEncode({'family':family,'samples':samples}));
+  debugPrint('M615_MOTION ${jsonEncode({'family':family,'samples':samples})}');
  });
  testWidgets('$family interruption retains current painted position',(tester) async {
   final h=await existing.pumpList(tester,tabs:tabs);h.selected.value=2;await tester.pump();await tester.pump(const Duration(milliseconds:65));

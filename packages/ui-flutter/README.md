@@ -274,3 +274,9 @@ analyze` + `flutter test`, path-filtered to `packages/ui-flutter/**` +
 `tokens/**` + `style-dictionary/**`) is the sole compiler feedback.
 `flutter analyze` here is fatal on `info`-level lints, not just
 errors/warnings.
+
+### Long tab labels and optional font verification
+
+Tabs retain full labels in a horizontally scrollable track. The 36 logical-pixel height is a minimum, so text scaling may increase height. Callers continue to own selected state. This does not add arrow-key navigation or automatic scrolling on parent-driven selection.
+
+The layout suite always tests the default widget font. To also run its four installed-font scenarios, set `KINETIX_TEST_FONT` to an existing compatible local font file. No font is downloaded or redistributed. Optional installed-font cases are reported skipped when the variable is absent; a configured missing or invalid file fails. Native application font acceptance remains a separate consumer test.
