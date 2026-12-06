@@ -1,3 +1,4 @@
+import 'dart:ui' show Tristate;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,18 +27,51 @@ void main() {
                                   onTap: () => selected.value = i),
                           ])))))));
       SemanticsNode node(String text) => tester.getSemantics(find.text(text));
-      expect(node('الأول').hasFlag(SemanticsFlag.isSelected), isTrue);
-      expect(node('الثاني').hasFlag(SemanticsFlag.hasSelectedState), isTrue);
-      expect(node('الثاني').hasFlag(SemanticsFlag.isSelected), isFalse);
-      expect(node('الأول').hasFlag(SemanticsFlag.isButton), isTrue);
+      expect(
+          node('الأول')
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
+          isTrue);
+      expect(
+          node('الثاني').getSemanticsData().flagsCollection.isSelected !=
+              Tristate.none,
+          isTrue);
+      expect(
+          node('الثاني')
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
+          isFalse);
+      expect(node('الأول').getSemanticsData().flagsCollection.isButton, isTrue);
       expect(find.bySemanticsLabel('الأول'), findsOneWidget);
       await tester.tap(find.text('الثاني'));
       await tester.pumpAndSettle();
-      expect(node('الثاني').hasFlag(SemanticsFlag.isSelected), isTrue);
-      expect(node('الأول').hasFlag(SemanticsFlag.isSelected), isFalse);
+      expect(
+          node('الثاني')
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
+          isTrue);
+      expect(
+          node('الأول')
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
+          isFalse);
       selected.value = 0;
       await tester.pumpAndSettle();
-      expect(node('الأول').hasFlag(SemanticsFlag.isSelected), isTrue);
+      expect(
+          node('الأول')
+              .getSemanticsData()
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
+          isTrue);
       expect(tester.takeException(), isNull);
     } finally {
       handle.dispose();
@@ -60,9 +94,12 @@ void main() {
                             selected: true, onTap: null)
                       ]))))));
       final node = tester.getSemantics(find.text('Disabled selected'));
-      expect(node.hasFlag(SemanticsFlag.isSelected), isTrue);
-      expect(node.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
-      expect(node.hasFlag(SemanticsFlag.isEnabled), isFalse);
+      expect(node.getSemanticsData().flagsCollection.isSelected.toBoolOrNull(),
+          isTrue);
+      expect(node.getSemanticsData().flagsCollection.isEnabled != Tristate.none,
+          isTrue);
+      expect(node.getSemanticsData().flagsCollection.isEnabled.toBoolOrNull(),
+          isFalse);
       expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
       expect(tester.takeException(), isNull);
     } finally {
