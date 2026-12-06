@@ -7,9 +7,13 @@
  * over, and says why for everything it refuses.
  *
  * The refusal is the substance here. Measured against `ADAPTERS` in create-studio/registry.ts, the
- * Studio model supports **eight** refs: five components and three layouts. The manifests carry 109
- * components and 22 blocks. So the exportable subset is small, and the v2 model rejects a block
- * outright — "block editing is not supported in M1". A blueprint full of blocks is therefore not a
+ * Studio model supports a small, declared set of refs — components plus three layouts — against 109
+ * catalogue components and 22 blocks. (This sentence said "eight refs: five components and three
+ * layouts" until M5.17 Lane G. That was true when it was written and false from `16a6d1a4` onward,
+ * which is what a hard-coded number in a comment does: `EXPORTABLE_REFS` below is derived from the
+ * registry precisely so the count is never restated, and the count belongs in the two tests that
+ * assert it, where a change reddens something.) So the exportable subset is small, and the v2 model
+ * rejects a block outright — "block editing is not supported in M1". A blueprint full of blocks is therefore not a
  * blueprint that failed to export; it is one this exporter was never able to express, and the
  * difference belongs in a diagnostic rather than in a thrown error or an optimistic partial file.
  */
