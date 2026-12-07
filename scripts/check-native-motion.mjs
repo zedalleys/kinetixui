@@ -152,6 +152,20 @@ for (const p of ledger) {
     }
   }
 
+  // A Dart component may delegate all animation to a helper and contain no animation primitive.
+  // Hold its actual helper import to the existing family too, or dropping that member is invisible.
+  if (p.ext === ".dart") {
+    for (const family of families) {
+      const helperImport = new RegExp(`^\\s*import\\s+['"]${family.helper.replaceAll(".", "\\.")}['"]`, "m");
+      for (const file of files) {
+        if (helpers.includes(file) || family.members.includes(file)) continue;
+        if (helperImport.test(read(`${p.dir}/${file}`) ?? "")) {
+          errors.push(`${name}/${file}: imports ${family.helper} but is missing from the ${family.name} family.`);
+        }
+      }
+    }
+  }
+
   // 6. The ledger must not go stale in either direction: an entry whose file is gone, no longer
   //    animates, or has since been wired up is a dead entry.
   for (const f of Object.keys(gaps)) {

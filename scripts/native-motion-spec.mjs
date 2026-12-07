@@ -152,6 +152,12 @@ export const PLATFORMS = {
         members: ["toggle.dart", "checkbox.dart", "radio_group.dart"],
         test: "packages/ui-flutter/test/selection_motion_test.dart",
       },
+      selectionIndicator: {
+        contractRole: "selection-indicator",
+        helper: "kinetix_selection_indicator.dart",
+        members: ["tabs.dart", "segmented_control.dart"],
+        test: "packages/ui-flutter/test/selection_indicator_test.dart",
+      },
       loop: {
         contractRole: "loop",
         // A loop has no destination to keep, so its reduced form is not a shorter duration but no loop
@@ -221,6 +227,11 @@ export const DIRECTION_TERMS = {
   selectionState: {
     forward: /(?:unchecked|unselected)\s*(?:\u2192|->|to)\s*(?:checked|selected)/i,
     reverse: /\b(?:checked|selected)\s*(?:\u2192|->|to)\s*(?:unchecked|unselected)/i,
+  },
+  // Selection travel is a pair of directions; reduced motion is a separate preference.
+  selectionIndicator: {
+    forward: /\bprevious\s*(?:→|->|to)\s*next\b/i,
+    reverse: /\bnext\s*(?:→|->|to)\s*previous\b/i,
   },
   // A loop has no two directions; it has two MODES, and both must be named. "normal" is the loop
   // running, "reduced" is it stopped with its information intact. Anchored on the mode words so a test
