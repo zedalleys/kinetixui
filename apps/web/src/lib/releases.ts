@@ -159,7 +159,7 @@ export const RELEASES: Release[] = [
       "SwiftUI, Jetpack Compose and Flutter remain source-checkout distributions rather than packages published to their platform registries.",
       "The Storybook category rename that accompanied the component taxonomy work changes story titles only; it is not published package API."
     ],
-    date: "2026-11-16"
+    date: "2026-12-07"
   },
   {
     version: "0.27.0",
