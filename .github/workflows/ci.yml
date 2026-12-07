@@ -173,12 +173,31 @@ jobs:
           # Separate from the line above on purpose: a pipe would hide a failing lister, which
           # `set -e` catches only because that assignment takes the command's own exit status.
           controls=$(printf '%s' "$controls" | tr -s '[:space:]' '\n')
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          # Count the ITERATIONS, not the lines. `tr` above settles whitespace, but `for` also
+          # expands globs, so an id containing `*` is one line and as many words as this directory
+          # has entries: the count printed below would not be the number of controls that ran.
+          # `set -f` turns that expansion off and `set --` performs exactly the split the loop
+          # performs, so $# is the number of bodies about to run.
+          set -f
+          set -- $controls
+          count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
-          for control in $controls; do
+          echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the announcements are counted against the iterations.
+          passed=0
+          for control in "$@"; do
             echo "--- $control"
-            node scripts/check-native-publish-preflight.mjs --negative="$control"
+            out=$(node scripts/check-native-publish-preflight.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       # The npm route's own door. release.yml is `on: push: branches: [main]`, so until the publish
       # job was split out and bound to the `publish-npm` environment, merging the Version PR *was*
@@ -242,12 +261,31 @@ jobs:
           # Separate from the line above on purpose: a pipe would hide a failing lister, which
           # `set -e` catches only because that assignment takes the command's own exit status.
           controls=$(printf '%s' "$controls" | tr -s '[:space:]' '\n')
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          # Count the ITERATIONS, not the lines. `tr` above settles whitespace, but `for` also
+          # expands globs, so an id containing `*` is one line and as many words as this directory
+          # has entries: the count printed below would not be the number of controls that ran.
+          # `set -f` turns that expansion off and `set --` performs exactly the split the loop
+          # performs, so $# is the number of bodies about to run.
+          set -f
+          set -- $controls
+          count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
-          for control in $controls; do
+          echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the announcements are counted against the iterations.
+          passed=0
+          for control in "$@"; do
             echo "--- $control"
-            node scripts/adoption/swiftui-mirror-consumer.mjs --negative="$control"
+            out=$(node scripts/adoption/swiftui-mirror-consumer.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       - name: Typography alias guardrail
         run: pnpm check:typography
