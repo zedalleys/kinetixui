@@ -1,7 +1,12 @@
 """Measure mounted SwiftUI indicator pixels and timeline markers in a simulator recording."""
 import argparse
 from contextlib import closing
+import math
+import os
+import selectors
+import signal
 import subprocess
+import time
 from typing import NamedTuple
 
 
@@ -108,16 +113,91 @@ def read_rows(frame):
     return tuple(yield_rows)
 
 
-def samples(video):
+# Processing-resource limit, not an animation or Sheet acceptance deadline.
+DEFAULT_DECODER_TIMEOUT = 120.0
+
+
+def positive_timeout(value):
+    seconds = float(value)
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise argparse.ArgumentTypeError("decoder timeout must be a finite positive number")
+    return seconds
+
+
+def decoder_remaining(deadline, phase):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise RuntimeError(f"Video decoder deadline exceeded while {phase}")
+    return remaining
+
+
+def read_frame(decoder, readable, deadline):
+    frame = bytearray()
+    while len(frame) < FRAME_SIZE:
+        remaining = decoder_remaining(deadline, "reading a frame")
+        if not readable.select(remaining):
+            raise RuntimeError("Video decoder deadline exceeded while reading a frame")
+        chunk = os.read(decoder.stdout.fileno(), FRAME_SIZE - len(frame))
+        if not chunk:
+            if frame:
+                raise RuntimeError("Video decoder returned a partial frame")
+            return b""
+        frame.extend(chunk)
+    return bytes(frame)
+
+
+def decoder_group_members(group):
+    result = subprocess.run(["ps", "-axo", "pid=,pgid="], capture_output=True, text=True, timeout=2)
+    if result.returncode:
+        raise RuntimeError("Could not inspect owned decoder process group")
+    members = []
+    for line in result.stdout.splitlines():
+        fields = line.split()
+        if len(fields) != 2 or int(fields[1]) != group:
+            continue
+        pid = int(fields[0])
+        try:
+            if os.getsid(pid) != group:
+                raise RuntimeError("Decoder process-group ownership could not be verified")
+            members.append(pid)
+        except ProcessLookupError:
+            continue
+    return members
+
+
+def stop_decoder(decoder):
+    # Do not signal a group which has already disappeared. On some hosts that
+    # yields EPERM rather than ESRCH and could mask the original evidence error.
+    try:
+        members = [decoder.pid] if decoder.poll() is None else decoder_group_members(decoder.pid)
+        if members:
+            try:
+                os.killpg(decoder.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError:
+                if decoder_group_members(decoder.pid):
+                    raise RuntimeError("Permission denied while stopping the owned decoder process group") from None
+        try:
+            decoder.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("Video decoder cleanup exceeded its deadline") from None
+    finally:
+        decoder.stdout.close()
+
+
+def samples(video, *, timeout_seconds=DEFAULT_DECODER_TIMEOUT):
+    timeout_seconds = positive_timeout(timeout_seconds)
     command = [
         "ffmpeg", "-v", "error", "-i", video, "-vf", f"fps={FRAME_RATE},scale={WIDTH}:{HEIGHT}",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1",
     ]
-    with subprocess.Popen(command, stdout=subprocess.PIPE) as decoder:
-        try:
-            while frame := decoder.stdout.read(FRAME_SIZE):
-                if len(frame) != FRAME_SIZE:
-                    raise RuntimeError("Video decoder returned a partial frame")
+    deadline = time.monotonic() + timeout_seconds
+    decoder = subprocess.Popen(command, stdout=subprocess.PIPE, start_new_session=True, bufsize=0)
+    try:
+        with selectors.DefaultSelector() as readable:
+            readable.register(decoder.stdout, selectors.EVENT_READ)
+            while frame := read_frame(decoder, readable, deadline):
                 marker_width = 0
                 for y in range(32, 180, 3):
                     row = frame[y * WIDTH * 3:(y + 1) * WIDTH * 3]
@@ -130,15 +210,14 @@ def samples(video):
                     yield stage, read_rows(frame)
                 else:
                     yield None, ()  # Preserve unreadable frames for timeline validation.
-            if decoder.wait() != 0:
-                raise RuntimeError(f"Video decoder failed (exit {decoder.returncode})")
-        finally:
-            # On evidence rejection, stop decoding before Popen waits. Closing
-            # the generator explicitly also avoids noisy FFmpeg broken pipes.
-            if decoder.poll() is None:
-                decoder.kill()
-            decoder.wait()
-            decoder.stdout.close()
+        try:
+            code = decoder.wait(timeout=decoder_remaining(deadline, "waiting for exit"))
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("Video decoder deadline exceeded while waiting for exit") from None
+        if code != 0:
+            raise RuntimeError(f"Video decoder failed (exit {code})")
+    finally:
+        stop_decoder(decoder)
 
 
 def require(condition, message):
@@ -242,11 +321,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video")
     parser.add_argument("mode", choices=("ltr", "rtl", "reduce"))
+    parser.add_argument("--decoder-timeout-seconds", type=positive_timeout,
+                        default=DEFAULT_DECODER_TIMEOUT,
+                        help="decoder resource budget (default:120s); does not alter motion timing assertions")
     args = parser.parse_args()
     stages = {stage: [] for stage in range(7)}
     previous_stage = 0
     try:
-        with closing(samples(args.video)) as decoded:
+        with closing(samples(args.video, timeout_seconds=args.decoder_timeout_seconds)) as decoded:
             for frame_index, (stage, rows) in enumerate(decoded):
                 if stage is None:
                     if any(stages.values()):

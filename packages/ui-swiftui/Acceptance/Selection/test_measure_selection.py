@@ -305,5 +305,118 @@ class AnalyzerCommandTests(unittest.TestCase):
 
 
 
+
+class DecoderDeadlineTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="kinetix-decoder-deadline-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.pid = self.root / "decoder.pid"
+        self.child_pid = self.root / "child.pid"
+
+    @staticmethod
+    def running(pid):
+        result = subprocess.run(["ps", "-o", "stat=", "-p", str(pid)], capture_output=True, text=True)
+        return bool(result.stdout.strip()) and not result.stdout.strip().startswith("Z")
+
+    def cleanup_group(self):
+        import signal
+        if self.pid.exists():
+            try:
+                os.killpg(int(self.pid.read_text()), signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+    def probe(self, body, *, seconds="0.4", fixture=None):
+        import signal
+        decoder = self.root / "ffmpeg"
+        decoder.write_text(
+            "#!" + sys.executable + "\nimport os,sys,time,subprocess,shutil\nfrom pathlib import Path\n"
+            + "Path(" + repr(str(self.pid)) + ").write_text(str(os.getpid()))\n" + body,
+        )
+        decoder.chmod(0o755)
+        self.addCleanup(self.cleanup_group)
+        args = [sys.executable, "-B", str(Path(measure.__file__)), str(fixture or "synthetic"),
+                "ltr", "--decoder-timeout-seconds", seconds]
+        process = subprocess.Popen(args, env=dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ["PATH"]),
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        try:
+            stdout, stderr = process.communicate(timeout=3)
+        except subprocess.TimeoutExpired:
+            self.cleanup_group()
+            os.killpg(process.pid, signal.SIGKILL)
+            process.communicate(timeout=3)
+            self.fail("decoder deadline was not enforced; the outer watchdog had to stop the analyzer")
+        return subprocess.CompletedProcess(args, process.returncode, stdout, stderr)
+
+    def rejected(self, result, reason):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(reason, result.stderr)
+        self.assertNotIn("PASS mounted selection", result.stdout)
+
+    def test_deadline_rejects_decoder_withholding_frame(self):
+        result = self.probe("time.sleep(20)\n")
+        self.rejected(result, "Video decoder deadline exceeded while reading a frame")
+        self.assertFalse(self.running(int(self.pid.read_text())), "decoder remained running after timeout")
+
+    def test_deadline_rejects_decoder_closing_stdout_before_exit(self):
+        result = self.probe("os.close(1)\ntime.sleep(20)\n")
+        self.rejected(result, "Video decoder deadline exceeded while waiting for exit")
+        self.assertFalse(self.running(int(self.pid.read_text())), "decoder remained running after EOF timeout")
+
+    def test_deadline_rejects_partial_frame_stall(self):
+        result = self.probe("sys.stdout.buffer.write(bytes(32));sys.stdout.buffer.flush();time.sleep(20)\n")
+        self.rejected(result, "Video decoder deadline exceeded while reading a frame")
+
+    def test_partial_frame_remains_distinct_from_timeout(self):
+        result = self.probe("sys.stdout.buffer.write(bytes(32))\n")
+        self.rejected(result, "Video decoder returned a partial frame")
+        self.assertNotIn("deadline exceeded", result.stderr)
+
+    def test_chunked_complete_frame_reaches_semantic_gate(self):
+        result = self.probe("for i in range(0," + str(measure.FRAME_SIZE) + ",8192):\n"
+                            "    sys.stdout.buffer.write(bytes(min(8192," + str(measure.FRAME_SIZE) + "-i)));sys.stdout.buffer.flush()\n",
+                            seconds="1")
+        self.rejected(result, "Missing frames with both selection controls by stage")
+        self.assertNotIn("partial frame", result.stderr)
+        self.assertNotIn("deadline exceeded", result.stderr)
+
+    def test_nonzero_decoder_exit_is_not_timeout(self):
+        result = self.probe("sys.exit(23)\n")
+        self.rejected(result, "Video decoder failed (exit 23)")
+        self.assertNotIn("deadline exceeded", result.stderr)
+
+    def test_descendant_holding_stdout_is_reaped(self):
+        body = ("child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(20)','kinetix-owned-decoder-child'])\n"
+                "Path(" + repr(str(self.child_pid)) + ").write_text(str(child.pid))\nos._exit(0)\n")
+        result = self.probe(body)
+        self.rejected(result, "Video decoder deadline exceeded while reading a frame")
+        self.assertTrue(self.child_pid.exists())
+        import time
+        for _ in range(20):
+            if not self.running(int(self.child_pid.read_text())):
+                break
+            time.sleep(0.025)
+        self.assertFalse(self.running(int(self.child_pid.read_text())),
+                         "decoder descendants remain running after evidence rejection")
+
+    def test_semantic_rejection_reaps_live_decoder(self):
+        fixture = self.root / "valid-then-unmarked.rgb"
+        valid = AnalyzerCommandTests.frame(0, (10, 20), "ltr", None, 0, None, 25, 0, 0)
+        fixture.write_bytes(valid * 2 + bytes(measure.FRAME_SIZE))
+        body = ("source=Path(sys.argv[sys.argv.index('-i')+1])\n"
+                "with source.open('rb')as f:shutil.copyfileobj(f,sys.stdout.buffer)\n"
+                "sys.stdout.buffer.flush();time.sleep(20)\n")
+        result = self.probe(body, seconds="1", fixture=fixture)
+        self.rejected(result, "Missing or invalid timeline marker")
+        self.assertFalse(self.running(int(self.pid.read_text())), "decoder remained running after semantic rejection")
+
+    def test_invalid_decoder_budgets_refused_before_spawn(self):
+        for value in ("0", "-1", "nan", "inf"):
+            with self.subTest(value=value):
+                result = self.probe("time.sleep(20)\n", seconds=value)
+                self.rejected(result, "decoder timeout must be a finite positive number")
+                self.assertFalse(self.pid.exists())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

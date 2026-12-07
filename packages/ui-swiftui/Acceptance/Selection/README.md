@@ -80,3 +80,9 @@ share the capture and fixture, so this is independent of indicator paint, not an
 external oracle for arbitrary host tampering. The CLI preserves geometry and
 ordered travel assertions and exits nonzero on evidence, geometry or motion
 failure. Early rejection terminates and reaps the decoder.
+
+### Decoder resource boundary
+
+The analyzer owns a120-second decoder lifetime budget, configurable with `--decoder-timeout-seconds`. The budget includes streamed processing and terminal exit; selector-driven exact-frame reads refuse a stalled/partial stream and terminal waits cannot block forever. The analyzer creates its own decoder process group and reaps only that group, including descendants retaining stdout, on completion or rejection. Cleanup has a separate five-second wait bound. A job-level watchdog is still required for total host/runner failure.
+
+This changes processing availability only. Existing geometry, stage, direction, retargeting, reduced-motion and convergence assertions remain unchanged. It does not change the separate SwiftUI Sheet four-second focus deadline or trial authorization. Tests use controlled decoder processes, not additional Sheet/VoiceOver trials. The original protected PR remains frozen; this is an isolated repair slice, not permission to integrate the historical stack.
