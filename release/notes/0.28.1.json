@@ -13,12 +13,12 @@
     {
       "kind": "fixed",
       "area": "release",
-      "title": "The chart you install from the registry is the chart in the source",
+      "title": "The chart registry payload is back in sync with its source",
       "body": "`apps/web/public/r/chart.json` is the file the CLI and the registry hand to consumers, and it had been carrying a 35,375-character chart while the source had grown to 81,854 — so anyone installing the chart received a copy from before the axis work, missing all eight of the commits that built it. The cause was that `pnpm gen:registry` regenerates the mirrored source but not the distributed payload, which only the `shadcn build` step of `pnpm build:registry` writes. The payload is regenerated here and is now byte-equal to its source, and a second regeneration pass changes nothing further, so the committed tree is a fixed point rather than merely in step once."
     }
   ],
   "limitations": [
-    "The adaptive policy measures the axis line that Recharts renders. A chart that sets `axisLine={false}` has no such element, so the policy does nothing there and that axis behaves exactly as it does under `\"verbatim\"`. On this site's own charts page that is 39 of 43 horizontal axes and 16 of 22 vertical ones, and it is why the default is unchanged in this release.",
+    "The adaptive policy measures the axis line that Recharts renders. A chart that sets `axisLine={false}` has no such element, so the policy does nothing there and that axis behaves exactly as it does under `\"verbatim\"`. On this site's own charts page, this applies to 39 of 43 horizontal axes and 16 of 22 vertical axes. The adaptive policy remains opt-in.",
     "Under `\"adaptive\"` the plan is computed after the first paint, so a chart that opts in shows its verbatim axis briefly — about 70 milliseconds in our own measurements — before the adapted one replaces it.",
     "The plan is recomputed as part of rendering, and its cost grows faster than the number of labels: in a bench of the planning function alone, a wide axis of 120 long labels took tens of milliseconds per call. A chart that opts in with many long labels should be measured in its own page before it is relied on."
   ],
