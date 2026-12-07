@@ -325,13 +325,21 @@ jobs:
         # nothing at all — the exact way a gate loses its teeth silently.
         run: |
           controls=$(node scripts/check-create-schema.mjs --list-negatives)
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          # Count the ITERATIONS, not the lines. `for` splits on IFS and expands globs, so the two
+          # disagree: a listing of only whitespace is one non-empty line and ZERO words, and an id
+          # containing `*` is one line and as many words as this directory has entries. Either way the
+          # printed count was not the number of controls that ran. `set -f` turns off that expansion and
+          # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
+          set -f
+          set -- $controls
+          count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
-          for control in $controls; do
+          for control in "$@"; do
             echo "--- $control"
             node scripts/check-create-schema.mjs --negative="$control"
           done
+          set +f
 
       # Keyboard documentation is derived from the keyboard tests, so a behaviour that stops being tested
       # stops being documented. This fails if the two have drifted apart.
