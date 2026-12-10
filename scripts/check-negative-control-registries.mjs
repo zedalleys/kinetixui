@@ -45,6 +45,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
+import { probeLoop } from "./lib/control-loop-behaviour.mjs";
+
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const WORKFLOWS = ".github/workflows";
 const SCRIPTS = "scripts";
@@ -66,8 +68,15 @@ const SCRIPTS = "scripts";
  * of sites. One entry, one site.
  */
 const UNGUARDED_LOOP_EXCEPTIONS = [
-  { workflow: "ci.yml", job: "build", step: "Native publish preflight: negative controls", script: "scripts/check-native-publish-preflight.mjs", owner: "#542" },
-  { workflow: "ci.yml", job: "build", step: "SwiftUI mirror publish route: negative controls", script: "scripts/adoption/swiftui-mirror-consumer.mjs", owner: "#542" },
+  // Emptied deliberately. The two entries that stood here grandfathered the native publish
+  // preflight and the SwiftUI mirror route "until #542 merges". Measured on `bba5fbb6`, those two
+  // sites were two of the five that fail open, and the entries were what made this very check exit
+  // 0 over a tree with twenty-one measured fail-open arms: the register was protecting the defect
+  // it was written to track. Nothing is weakened by removing them, because the behaviour contract
+  // below now applies to those two sites exactly as it does to every other.
+  //
+  // An entry may be added again, but only as one entry for one named site with an owner, and
+  // `exceptions-are-live` will delete it the moment that site behaves.
 ];
 
 /**
@@ -96,6 +105,18 @@ const NEGATIVES = {
   "unguarded-loop-appears": {
     breaks: "loop-shape-guarded",
     why: "a bare `for control in $(… --list-negatives)` loop is the #516 shape, and a new one must fail even though two grandfathered sites are listed",
+  },
+  "loop-exposes-a-wildcard": {
+    breaks: "loop-shape-guarded",
+    why: "a loop in the exact spelling #542 used still expands an id containing `*`, so it invokes identifiers nobody listed; the old predicate blessed that spelling by name",
+  },
+  "loop-credits-a-silent-control": {
+    breaks: "loop-shape-guarded",
+    why: "a loop whose announcement tally is deleted credits a control that exits 0 printing nothing, which exit status alone cannot detect",
+  },
+  "valid-alternative-spelling-is-accepted": {
+    accepts: true,
+    why: "a `mapfile` loop that trims each line, counts the names it will iterate, refuses an empty list and tallies the announcements satisfies every arm, so it must PASS — a predicate that rejects it is testing a spelling, which is the defect this remediation exists to remove",
   },
   "warning-only-guard": {
     breaks: "loop-shape-guarded",
@@ -523,57 +544,36 @@ function invocations(run, pattern) {
 const escapeRe = (literal) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
- * A loop is `guarded` only when one chain holds end to end: this script's list is captured into a
- * variable, a count is derived from THAT variable, one statement tests THAT count and exits
- * non-zero, and the loop iterates THAT variable. `bare` is the #516 shape, named explicitly. Any
- * other arrangement is `unrecognised` and reported with the link that broke, because a block this
- * cannot follow is a block nobody should be told is safe.
+ * Is this loop safe? Not "is it written the way #542 wrote it" — that question was the defect.
  *
- * The chain replaces two independent regexes over the whole block, which Codex's exact-head review
- * of `a807ea89` reproduced as a fail-open: a step that captured the list, only WARNED under
- * `[ "$count" -lt 1 ]`, and carried an unrelated `exit 1` elsewhere was classified `guarded` while
- * its empty-list path still exited 0. Two true facts about a block do not make them one statement,
- * and only one statement actually fails closed.
+ * The predicate this replaces required a count by `grep -c .` over `printf`/`echo` and a literal
+ * `for … in $list`. Measured over 200 arms it accepted `main` at twenty-one fail-open arms and
+ * rejected the fully repaired tree at zero, and returned the same finding for a correct loop as
+ * for a deliberately restored #516 one. A spelling cannot tell those apart: the property is what
+ * the loop DOES when a lister or a control misbehaves.
+ *
+ * So the step's own `run:` block is executed, in a disposable directory, against a stub lister and
+ * a stub control whose behaviour the probe chooses, under `bash -e` with no `pipefail` — GitHub's
+ * shell for a `run:` that declares none, which this workflow does not. Thirteen arms cover the
+ * clauses: reject an empty, whitespace-only or truncated listing; reject a control that exits 0
+ * having announced nothing; invoke no identifier nobody listed; propagate a control failure, a
+ * mid-loop failure, a crashed subprocess and a killed one; and accept a normal listing while
+ * running exactly as many controls as were listed.
+ *
+ * Any implementation satisfying those arms passes, in whatever shell its author prefers. Any that
+ * fails one is reported by the clause and the arm that caught it, never by a shell construct, so
+ * the message tells the reader what to fix rather than what to copy.
  */
 function loopShape(run, script) {
-  const lines = run.split("\n").map((l) => l.replace(/#.*$/, ""));
-  const text = lines.join("\n");
-  const self = escapeRe(script);
-
-  if (new RegExp(`for\\s+\\w+\\s+in\\s+\\$\\([^)]*${self}\\s+--list-negatives`).test(text)) return { shape: "bare" };
-
-  const captured = text.match(new RegExp(`^\\s*(\\w+)=\\$\\([^)]*${self}\\s+--list-negatives[^)]*\\)\\s*$`, "m"));
-  if (!captured) return { shape: "unrecognised", why: "the list is neither the `for` word list nor captured into a variable of its own" };
-  const list = captured[1];
-
-  // Codex's review of `83b67510`: accepting any substitution that MENTIONED the list let
-  // `printf '%s\\n' "$controls" | wc -c` count as the guard. On an empty list that returns 1, not 0,
-  // so `-lt 1` is false, the guard does not fire and the loop runs nothing. A count is only a guard
-  // if it is zero on empty, which depends on the operation, so the operation is allowlisted:
-  // `grep -c .` fed by `printf '%s\\n'` or `echo`, with or without `|| true`.
-  const counting = `=\\$\\(\\s*(?:printf\\s+(?:'%s\\\\n'|"%s\\\\n")|echo)\\s+"?\\$(?:\\{${list}\\}|${list})"?\\s*\\|\\s*grep\\s+-c\\s+\\.\\s*(?:\\|\\|\\s*true\\s*)?\\)`;
-  const counted = text.match(new RegExp(`^\\s*(\\w+)${counting}`, "m"));
-  if (!counted) {
-    const mentions = new RegExp(`^\\s*\\w+=\\$\\([^)]*\\$(?:\\{${list}\\}|${list}\\b)`, "m").test(text);
-    return {
-      shape: "unrecognised",
-      why: mentions
-        ? `a count is derived from $${list}, but not by \`grep -c .\` over \`printf\`/\`echo\`, so whether it is zero on an empty list cannot be established here`
-        : `no count is derived from $${list}`,
-    };
-  }
-  const count = counted[1];
-
-  const refuses = lines.some((l) =>
-    new RegExp(`\\$(?:\\{${count}\\}|${count}\\b)`).test(l)
-    && /-lt\s+1|-eq\s+0|-le\s+0|!\s*-gt\s+0/.test(l)
-    && /exit\s+[1-9]/.test(l));
-  if (!refuses) return { shape: "unrecognised", why: `no single statement both tests $${count} for emptiness and exits non-zero` };
-
-  if (!new RegExp(`for\\s+\\w+\\s+in\\s+\\$(?:\\{${list}\\}|${list}\\b)`).test(text)) {
-    return { shape: "unrecognised", why: `the loop does not iterate $${list}, so the guard protects a list the loop does not use` };
-  }
-  return { shape: "guarded" };
+  const probed = probeLoop({ run, script });
+  // Two rules read the same probe, each from the arms that belong to it. `loop-shape-guarded` owns
+  // the arms about refusal — an empty, whitespace-only or truncated listing, a control that exits 0
+  // having announced nothing, an expanded identifier, a failure that must propagate.
+  // `driver-invokes-its-controls` owns the arms about execution: a normal listing must produce one
+  // invocation per listed control. Keeping them apart matters, because a loop that runs nothing and
+  // a loop that fails open are different defects with different repairs.
+  if (!probed.failOpenWhy) return { shape: "guarded", why: "", executionWhy: probed.executionWhy, arms: probed.arms };
+  return { shape: "fail-open", why: probed.failOpenWhy, executionWhy: probed.executionWhy, arms: probed.arms };
 }
 
 function run({ control } = {}) {
@@ -653,6 +653,68 @@ function run({ control } = {}) {
       run: 'CONTROL=missing-import\nnode scripts/check-taxonomy-namespaces.mjs --negative="$CONTROL"\n',
     });
   }
+  if (control === "loop-exposes-a-wildcard") {
+    // #542's spelling, verbatim: `tr -s` settles whitespace and `grep -c .` counts lines, but the
+    // `for` still splits on IFS and expands globs, so an id containing `*` becomes as many words as
+    // the working directory has entries. Measured, not argued: the probe plants three files and
+    // counts what the loop invoked.
+    loops.push({
+      workflow: "a11y-browser.yml", job: "navigation-negative-controls", step: "A loop in the blessed spelling",
+      script: "scripts/check-taxonomy-namespaces.mjs",
+      run: 'controls=$(node scripts/check-taxonomy-namespaces.mjs --list-negatives)\n'
+        + 'controls=$(printf \'%s\' "$controls" | tr -s \'[:space:]\' \'\\n\')\n'
+        + 'count=$(printf \'%s\\n\' "$controls" | grep -c . || true)\n'
+        + 'if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi\n'
+        + 'for control in $controls; do\n'
+        + '  echo "--- $control"\n'
+        + '  node scripts/check-taxonomy-namespaces.mjs --negative="$control"\n'
+        + 'done\n',
+    });
+  }
+  if (control === "loop-credits-a-silent-control") {
+    // Everything the repaired block has except the tally. The count is the iteration count and an
+    // empty list is refused, so every structural link holds; only the announcement check is gone,
+    // and a control that exits 0 in silence passes.
+    loops.push({
+      workflow: "a11y-browser.yml", job: "navigation-negative-controls", step: "A loop with no announcement tally",
+      script: "scripts/check-taxonomy-namespaces.mjs",
+      run: 'controls=$(node scripts/check-taxonomy-namespaces.mjs --list-negatives)\n'
+        + 'set -f\n'
+        + 'set -- $controls\n'
+        + 'count=$#\n'
+        + 'if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi\n'
+        + 'echo "running $count negative control(s)"\n'
+        + 'for control in "$@"; do\n'
+        + '  echo "--- $control"\n'
+        + '  node scripts/check-taxonomy-namespaces.mjs --negative="$control"\n'
+        + 'done\n'
+        + 'set +f\n',
+    });
+  }
+  if (control === "valid-alternative-spelling-is-accepted") {
+    // The inverse of every other control here: this one must produce NO failure. A gate that only
+    // ever proves it can reject cannot show that it accepts the right things, and rejecting a
+    // correct implementation is exactly how the predicate this replaces blocked the repair.
+    loops.push({
+      workflow: "a11y-browser.yml", job: "navigation-negative-controls", step: "A valid alternative spelling",
+      script: "scripts/check-taxonomy-namespaces.mjs",
+      run: 'controls=$(node scripts/check-taxonomy-namespaces.mjs --list-negatives)\n'
+        + 'mapfile -t listed <<< "$controls"\n'
+        + 'names=()\n'
+        + 'for n in "${listed[@]}"; do t=$(printf \'%s\' "$n" | tr -d \'[:space:]\'); [ -n "$t" ] && names+=("$t"); done\n'
+        + 'count=${#names[@]}\n'
+        + 'if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi\n'
+        + 'echo "running $count negative control(s)"\n'
+        + 'passed=0\n'
+        + 'for control in "${names[@]}"; do\n'
+        + '  echo "--- $control"\n'
+        + '  out=$(node scripts/check-taxonomy-namespaces.mjs --negative="$control")\n'
+        + '  printf \'%s\\n\' "$out"\n'
+        + '  case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac\n'
+        + 'done\n'
+        + 'if [ "$passed" -ne "$count" ]; then echo "only $passed of $count controls reported PASS"; exit 1; fi\n',
+    });
+  }
   if (control === "loop-lists-but-never-invokes") {
     loops.push({
       workflow: "a11y-browser.yml", job: "navigation-negative-controls", step: "A loop that logs instead of running",
@@ -703,28 +765,14 @@ function run({ control } = {}) {
   const executes = [];
   for (const loop of loops) {
     const where = `${loop.workflow} job ${loop.job} step "${loop.step}"`;
-    // Derived HERE, from the site's own `run`, not carried in from discovery. Mutation showed why:
-    // while the control injected its own `args: []`, it passed with the body restriction deleted,
-    // because it was asserting its own input instead of exercising the rule.
-    const variable = loopVariable(loop.run, loop.script);
-    const body = variable ? loopBody(loop.run, variable) : null;
-    const args = body === null
-      ? []
-      // Only the loop BODY counts. A call after `done` runs once, on whatever the variable held
-      // last, and is not a driver for the registry.
-      : invocations(body.join("\n"), /(\S+\.mjs)\s+--negative=/g)
-        .filter((c) => c.script === loop.script)
-        .map((c) => c.arg);
-    if (!variable) {
-      fail("driver-invokes-its-controls", `${where} lists ${loop.script}'s controls but binds no loop variable this check can follow`);
-      continue;
-    }
-    if (body === null) {
-      fail("driver-invokes-its-controls", `${where} lists ${loop.script}'s controls into $${variable}, but its \`for\` and \`done\` cannot be paired, so what runs per control cannot be established`);
-      continue;
-    }
-    if (args.some((arg) => consumesVariable(arg, variable))) { executes.push(loop); continue; }
-    fail("driver-invokes-its-controls", `${where} lists ${loop.script}'s controls into $${variable}, but nothing INSIDE the loop invokes ${loop.script} --negative= with $${variable}; a call after \`done\` runs once, on the last name only`);
+    // Measured, not matched. The probe gave the step a listing of known identifiers and recorded
+    // every invocation the step made; one invocation per listed identifier is what execution means.
+    // The chain this replaces — find the `for` variable, pair its `done`, then look for that
+    // variable inside an argument — is a third spelling test, and it reported two valid loops
+    // (a `mapfile` array and a counted `while read`) as invoking nothing at all.
+    const { executionWhy } = loopShape(loop.run, loop.script);
+    if (!executionWhy) { executes.push(loop); continue; }
+    fail("driver-invokes-its-controls", `${where} lists ${loop.script}'s controls but does not run them: ${executionWhy}`);
   }
   for (const m of matrices) {
     if (m.unrecognisedMatrix) {
@@ -809,9 +857,8 @@ function run({ control } = {}) {
   for (const loop of loops) {
     const { shape, why } = loopShape(loop.run, loop.script);
     if (shape === "guarded") continue;
-    if (shape === "bare" && excepted.has(siteKey(loop))) continue;
-    const because = shape === "bare" ? "" : ` — ${why}`;
-    fail("loop-shape-guarded", `${loop.workflow} job ${loop.job} step "${loop.step}" drives ${loop.script} with an unguarded loop${because}; capture the list, derive a count from it, exit non-zero in that same statement when it is short, and iterate the captured list, as #542 does`);
+    if (excepted.has(siteKey(loop))) continue;
+    fail("loop-shape-guarded", `${loop.workflow} job ${loop.job} step "${loop.step}" drives ${loop.script} with a loop that fails open — ${why}. Fix the behaviour, not the spelling: any block that satisfies every arm passes, however it is written`);
   }
 
   // matrix-matches-registry
@@ -863,15 +910,41 @@ function run({ control } = {}) {
 // ── Entry ────────────────────────────────────────────────────────────────────
 
 if (negativeId) {
-  const expected = NEGATIVES[negativeId].breaks;
+  const spec = NEGATIVES[negativeId];
+  // A rejection means nothing unless the unmutated tree is clean: on a tree that already fails,
+  // every control "succeeds" without the mutation doing anything. #673's runner checks this
+  // precondition and this one did not, so a non-zero exit for an unrelated reason read as a
+  // demonstration. rc 3 says DID-NOT-RUN, which is not a violation and must not be reported as one.
+  run();
+  if (failures.length > 0) {
+    console.error(`DID-NOT-RUN: negative control ${negativeId} cannot be judged — the unmutated tree already fails, so a rejection would prove nothing:`);
+    for (const f of failures) console.error(`  [${f.rule}] ${f.message}`);
+    process.exit(3);
+  }
+  failures.length = 0;
+
   run({ control: negativeId });
+
+  // An acceptance control asserts the opposite of the rest: the mutation is a VALID alternative and
+  // the check must stay green over it.
+  if (spec.accepts) {
+    if (failures.length > 0) {
+      console.error(`FAIL: negative control ${negativeId} must be ACCEPTED, and the check rejected it:`);
+      for (const f of failures) console.error(`  [${f.rule}] ${f.message}`);
+      process.exit(1);
+    }
+    console.log(`PASS: negative control ${negativeId} is accepted as expected — ${spec.why}`);
+    process.exit(0);
+  }
+
+  const expected = spec.breaks;
   const broke = failures.filter((f) => f.rule === expected);
   if (broke.length === 0) {
     console.error(`FAIL: negative control ${negativeId} did not break ${expected}.`);
     for (const f of failures) console.error(`  (it broke ${f.rule} instead: ${f.message})`);
     process.exit(1);
   }
-  console.log(`PASS: negative control ${negativeId} breaks ${expected} as expected — ${NEGATIVES[negativeId].why}`);
+  console.log(`PASS: negative control ${negativeId} breaks ${expected} as expected — ${spec.why}`);
   for (const f of broke) console.log(`  ${f.message}`);
   process.exit(0);
 }

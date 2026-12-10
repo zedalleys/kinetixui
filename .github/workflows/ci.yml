@@ -425,15 +425,30 @@ jobs:
         run: pnpm check:negative-control-registries
 
       - name: "Negative-control registries: negative controls"
+        # This driver was written in the shape its own check used to bless, and probed under the
+        # behaviour contract it failed three arms: a whitespace-only listing left it green having
+        # run nothing, an id containing `*` made it invoke four identifiers nobody listed, and a
+        # control that exited 0 printing nothing counted as a pass. A gate cannot hold other
+        # drivers to a contract its own driver breaks, so it carries the same block as the rest.
         run: |
           controls=$(node scripts/check-negative-control-registries.mjs --list-negatives)
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          set -f
+          set -- $controls
+          count=$#
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
-          for control in $controls; do
+          passed=0
+          for control in "$@"; do
             echo "--- $control"
-            node scripts/check-negative-control-registries.mjs --negative="$control"
+            out=$(node scripts/check-negative-control-registries.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       # Keyboard documentation is derived from the keyboard tests, so a behaviour that stops being tested
       # stops being documented. This fails if the two have drifted apart.
