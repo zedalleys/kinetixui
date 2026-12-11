@@ -1,26 +1,38 @@
 import { chromium } from "playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+/**
+ * The repository this run is measuring, resolved from THIS FILE's own location.
+ *
+ * It used to be the absolute path of the container the script was written in. That was not merely
+ * unportable: run from a restored checkout at any other path, the three git commands below reported
+ * the ORIGINAL checkout's HEAD, so the receipt named a tree the run had not measured — and it did so
+ * silently, because a wrong SHA looks exactly like a right one. Resolving from `import.meta.url`
+ * keeps the receipt bound to the files actually under test, wherever they sit, and adds no
+ * dependency and no second absolute path.
+ */
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const git = (args) => execSync(`git ${args}`, { cwd: REPO }).toString().trim();
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:3100";
 const OUT = process.argv[2];
+if (!OUT) {
+  console.error(
+    "verify-playground: an output directory is required.\n" +
+      "  usage: node scripts/fixtures/verify-playground.mjs <output-directory>\n" +
+      `  optional: BASE (default http://127.0.0.1:3100), PLAYWRIGHT_CHROMIUM_PATH\n` +
+      `  measuring repository: ${REPO}`,
+  );
+  process.exit(1);
+}
 mkdirSync(OUT, { recursive: true });
 
-const head = execSync("git rev-parse HEAD", { cwd: "/home/user/kinetixui" })
-  .toString()
-  .trim();
-const tree = execSync("git rev-parse HEAD^{tree}", {
-  cwd: "/home/user/kinetixui",
-})
-  .toString()
-  .trim();
-const dirty = execSync("git status --porcelain", {
-  cwd: "/home/user/kinetixui",
-})
-  .toString()
-  .trim()
-  .split("\n")
-  .filter(Boolean).length;
+const head = git("rev-parse HEAD");
+const tree = git("rev-parse HEAD^{tree}");
+const dirty = git("status --porcelain").split("\n").filter(Boolean).length;
 
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH,
