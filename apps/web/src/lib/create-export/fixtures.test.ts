@@ -16,7 +16,7 @@ import { describe, expect, it } from "vitest";
 import { provenanceOf, topLevelRefs } from "./test-support";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { createServer } from "node:http";
@@ -26,7 +26,7 @@ import { check } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
 import { compile, inMemoryAdapter } from "../../../../../scripts/create-engines/figma-compiler.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
-import { resolveWithin } from "./consumer-harness";
+import { readWithin } from "./consumer-harness";
 import { exportToReact } from "./adapter";
 import { exportableProvider } from "./provider";
 
@@ -68,13 +68,14 @@ function consumerFor(source: string, theme: string, pages: number) {
 async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
   const server = createServer((request, response) => {
-    // The same containment contract as `consumer-harness.ts`, from the same function, so the two
+    // Containment at the read boundary, from the same function as `consumer-harness.ts`, so the two
     // servers cannot drift apart on it.
     const requested = (request.url ?? "/");
-    const file = resolveWithin(directory, requested === "/" ? "/index.html" : requested);
-    if (file === null) { response.writeHead(404).end("not found"); return; }
-    try { response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file)); }
-    catch { response.writeHead(404).end("not found"); }
+    let found: { file: string; body: Buffer } | null = null;
+    try { found = readWithin(directory, requested === "/" ? "/index.html" : requested); }
+    catch { found = null; }
+    if (found === null) { response.writeHead(404).end("not found"); return; }
+    response.writeHead(200, { "content-type": types[extname(found.file)] ?? "application/octet-stream" }).end(found.body);
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   return { origin: `http://127.0.0.1:${(server.address() as { port: number }).port}`, close: () => new Promise<void>((r) => server.close(() => r())) };

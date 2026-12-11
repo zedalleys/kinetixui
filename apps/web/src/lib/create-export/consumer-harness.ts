@@ -140,22 +140,54 @@ export function resolveWithin(root: string, url: string): string | null {
   return target;
 }
 
+/**
+ * Read a file for a request, or refuse — containment enforced at the read itself.
+ *
+ * `resolveWithin` alone was not enough, and the reason is worth keeping. It decided containment in
+ * one function and the caller read the file in another, so the property held at runtime but sat a
+ * function call away from the access it protects. CodeQL went on reporting both servers at their
+ * `readFileSync`, which was fair: nothing at the point of access established anything.
+ *
+ * So the check lives here, on the exact string that is about to be opened, and what is opened is
+ * the REAL path — `realpathSync` first, then the comparison, then the read of that same resolved
+ * value. A symlink cannot be verified and then followed somewhere else, because there is no second
+ * resolution between the check and the open.
+ */
+export function readWithin(root: string, url: string): { file: string; body: Buffer } | null {
+  const base = resolve(root);
+  const target = resolveWithin(base, url);
+  if (target === null) return null;
+  let realBase: string;
+  let file: string;
+  try {
+    realBase = realpathSync(base);
+    file = realpathSync(target);
+  } catch {
+    return null; // The root or the target does not exist. The caller answers 404.
+  }
+  // The guard, at the boundary: `file` is both what was checked and what is read, with nothing in
+  // between. `realBase + sep` and not bare `realBase`, so "/tmp/site-evil" is not a child of
+  // "/tmp/site".
+  if (file !== realBase && !file.startsWith(realBase + sep)) return null;
+  return { file, body: readFileSync(file) };
+}
+
 export async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json" };
   const server = createServer((request, response) => {
     const requested = (request.url ?? "/");
-    const file = resolveWithin(directory, requested === "/" ? "/index.html" : requested);
-    if (file === null) {
+    let found: { file: string; body: Buffer } | null = null;
+    try {
+      found = readWithin(directory, requested === "/" ? "/index.html" : requested);
+    } catch {
+      found = null; // A directory, a permission error: answered as a miss, like anything else.
+    }
+    if (found === null) {
       response.writeHead(404).end("not found");
       return;
     }
-    try {
-      const body = readFileSync(file);
-      response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
-      response.end(body);
-    } catch {
-      response.writeHead(404).end("not found");
-    }
+    response.writeHead(200, { "content-type": types[extname(found.file)] ?? "application/octet-stream" });
+    response.end(found.body);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = (server.address() as { port: number }).port;
