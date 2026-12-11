@@ -7,11 +7,40 @@ discovery need, independently testable, and local only.
 ```
 node scripts/create-discovery/corpus.mjs                     provenance + shape summary
 node scripts/create-discovery/corpus.mjs --write-fixture      refresh the frozen fixture
-node --test scripts/create-discovery/test/run.mjs             29 engine assertions
+node --test scripts/create-discovery/test/run.mjs             30 engine assertions
+node --test scripts/create-discovery/test/purpose.mjs         33 purpose-vocabulary assertions
 node scripts/create-discovery/harness/build.mjs               assemble the dev-only harness
-node scripts/create-discovery/test/browser.mjs                32 rendered assertions in Chromium
-node scripts/create-discovery/test/controls.mjs               12 negative controls
+node scripts/create-discovery/test/browser.mjs                44 rendered assertions in Chromium
+node scripts/create-discovery/test/controls.mjs               40 negative controls
+node scripts/create-discovery/evaluation/evaluate.mjs --mode purpose
+                                                             the 48 frozen queries, purpose mode
 ```
+
+## The counts above are measured, and the recall figure belongs to one mode
+
+Every number in that block was re-run at this commit, because the counts here drifted once already:
+later stages added assertions and control arms without restating the header, so it claimed 29, 32
+and 12 where the suites actually run **30, 44 and 40**.
+
+**`evaluate.mjs` has two modes, and they give different answers on identical data.** Over the 48
+frozen queries:
+
+| invocation | answered | partial | empty | wrong | verdict |
+|---|---|---|---|---|---|
+| `--mode purpose` | **45 of 48** | 3 | 0 | 0 | **PASS** — en 23 / ar 22 |
+| default, `strict` | 20 | 6 | 21 | 1 | FAIL |
+| `--no-vocabulary` | 0 | 0 | 48 | 0 | FAIL |
+
+`strict` requires every query token to land, which is the right rule when a reader names a thing.
+`purpose` requires half, rounded up, which is the rule for a sentence describing a goal — and that is
+what this vocabulary was built for. **So "45 of 48" is a `--mode purpose` figure and should never be
+quoted without its mode**: the default invocation answers 20 on the same corpus and the same text.
+The `--no-vocabulary` arm answers 0 of 48, which is what makes the gain attributable to the
+vocabulary rather than inherited from the engine.
+
+`--mode loose`, or any other unrecognised mode, also answers 0 of 48. That is deliberate, not a
+defect: only `strict` and `purpose` exist, and an unknown mode is reported as an `unknown-mode`
+diagnostic naming the supported pair instead of being silently treated as one of them.
 
 ## What owns what
 
