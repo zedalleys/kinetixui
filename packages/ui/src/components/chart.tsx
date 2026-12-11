@@ -685,7 +685,7 @@ export function planCategoryAxis({
   // Rung 4. Truncate, by grapheme, to the largest cap every painted label fits
   // inside. The cap is found by shortening rather than by dividing, so it holds
   // for real text metrics and not only for the estimate.
-  let cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
+  const cap = Math.max(...shownLabels.map((l) => graphemes(l).length));
   const roomAcross = orientation === "vertical" && roomVertical > 0 ? Math.min(budget, roomVertical) : budget;
   // The cap is found by shortening rather than by dividing, so it holds for real
   // text metrics and not only for the estimate — and it is fitted with the side
