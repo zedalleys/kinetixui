@@ -53,7 +53,7 @@
         },
         {
           "name": "side",
-          "type": "\"start\" | \"top\" | \"bottom\" | \"end\" | \"left\" | \"right\" | null",
+          "type": "\"start\" | \"end\" | \"top\" | \"bottom\" | \"left\" | \"right\" | null",
           "required": false
         }
       ]
