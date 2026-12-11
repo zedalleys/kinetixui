@@ -431,6 +431,30 @@ jobs:
       - name: Test (@kinetixui/iot)
         run: pnpm --filter @kinetixui/iot test
 
+      # The @kinetixui/web suite launches a real Chromium — the create-export consumer tests bundle a
+      # generated application and paint it, which is the only way that chain is verified at all — and
+      # this job installed no browser, so those tests failed here while passing on every machine that
+      # happens to have one. Fifteen failures on #688, all one missing binary. Same approach as
+      # a11y-browser.yml and angular-package.yml: the repository's pinned playwright (1.64.0) as the
+      # cache key, so a version bump cannot be served a stale binary, and `--with-deps` kept on a hit
+      # because its apt packages live in the system rather than in ~/.cache/ms-playwright.
+      #
+      # It sits here on purpose: after `pnpm install --frozen-lockfile` and before the first step that
+      # launches a browser. No continue-on-error and no conditional — if the browser cannot be
+      # installed this job fails, which is the point. The browser tests are not optional.
+      - name: Playwright version, for the cache key
+        id: playwright
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Test (@kinetixui/web - changelog search, URL state, release notes)
         run: pnpm --filter @kinetixui/web test
 
