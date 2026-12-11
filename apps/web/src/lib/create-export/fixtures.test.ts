@@ -26,6 +26,7 @@ import { check } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
 import { compile, inMemoryAdapter } from "../../../../../scripts/create-engines/figma-compiler.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
+import { resolveWithin } from "./consumer-harness";
 import { exportToReact } from "./adapter";
 import { exportableProvider } from "./provider";
 
@@ -67,7 +68,11 @@ function consumerFor(source: string, theme: string, pages: number) {
 async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
   const server = createServer((request, response) => {
-    const file = join(directory, (request.url ?? "/") === "/" ? "index.html" : decodeURIComponent((request.url ?? "/").split("?")[0]));
+    // The same containment contract as `consumer-harness.ts`, from the same function, so the two
+    // servers cannot drift apart on it.
+    const requested = (request.url ?? "/");
+    const file = resolveWithin(directory, requested === "/" ? "/index.html" : requested);
+    if (file === null) { response.writeHead(404).end("not found"); return; }
     try { response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file)); }
     catch { response.writeHead(404).end("not found"); }
   });

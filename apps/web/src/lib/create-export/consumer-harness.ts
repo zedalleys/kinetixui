@@ -14,8 +14,8 @@
  */
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
-import { dirname, extname, join, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import { createServer } from "node:http";
 
 const require = createRequire(import.meta.url);
@@ -102,10 +102,53 @@ export async function bundle(consumer: string, pages: number) {
  * for protocol schemes: chrome, data, http, https" — so a `file://` render proves nothing about a
  * bundle. Serving over http is what makes the render a render.
  */
+/**
+ * Resolve a request path inside `root`, or refuse it.
+ *
+ * `join(root, decodeURIComponent(request.url))` — what both of these test servers did until
+ * M5.19-A3 — hands the caller the filesystem: `/../../etc/passwd` walks straight out, and CodeQL
+ * was right to call it a path expression built from user input. Binding to 127.0.0.1 is not a fix.
+ * It narrows who can ask; it does not change the answer.
+ *
+ * Returns `null` for anything that does not land inside `root`. The caller answers that with the
+ * same 404 it gives a missing file, so a refusal and a miss are indistinguishable from outside and
+ * nothing is disclosed about what exists.
+ */
+export function resolveWithin(root: string, url: string): string | null {
+  const raw = (url || "/").split("?")[0].split("#")[0];
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    return null; // Malformed percent-encoding, e.g. "/%" or "/%zz".
+  }
+  if (decoded.includes("\0")) return null;
+  const base = resolve(root);
+  // The leading "." is what makes an absolute request ("/etc/passwd") relative to the root instead
+  // of replacing it, and `resolve` collapses every ".." before anything touches the filesystem.
+  const target = resolve(base, `.${decoded.startsWith("/") ? "" : "/"}${decoded}`);
+  // `base + sep`, never bare `base`: "/tmp/site-evil" must not pass as a child of "/tmp/site".
+  if (target !== base && !target.startsWith(base + sep)) return null;
+  // A symlink *inside* the root can still point out of it, and `resolve` cannot see that.
+  try {
+    const real = realpathSync(target);
+    const realBase = realpathSync(base);
+    if (real !== realBase && !real.startsWith(realBase + sep)) return null;
+  } catch {
+    // The target does not exist. The caller's read fails and answers 404 on its own.
+  }
+  return target;
+}
+
 export async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json" };
   const server = createServer((request, response) => {
-    const file = join(directory, (request.url ?? "/") === "/" ? "index.html" : decodeURIComponent((request.url ?? "/").split("?")[0]));
+    const requested = (request.url ?? "/");
+    const file = resolveWithin(directory, requested === "/" ? "/index.html" : requested);
+    if (file === null) {
+      response.writeHead(404).end("not found");
+      return;
+    }
     try {
       const body = readFileSync(file);
       response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
