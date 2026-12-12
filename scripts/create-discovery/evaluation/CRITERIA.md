@@ -62,6 +62,18 @@ Track C passes when, over the 48 queries:
    and
 5. the baseline recorded below is strictly worse on every one of those measures.
 
+**Which mode this rule is read in — amended, see the amendment record below.** When this file was
+frozen the engine had exactly one matching behaviour: every query token had to land. That
+behaviour is now called `strict`, and a `purpose` mode requiring half the tokens, rounded up, was
+added seventeen minutes later. The rule above was therefore written against `strict`, and `strict`
+answers 20 of 48 and **fails** it. **The milestone's reported 45 of 48 is a `--mode purpose`
+figure**, and criterion 5's recorded baseline is a `strict` arm, so the attribution comparison
+must be made against the same-mode arm — `--mode purpose --no-vocabulary`, which answers 3 of 48,
+not the 0 of 48 a strict arm gives. **No threshold, query, expected answer or recorded figure is
+changed by naming this.** The rule still says 40; what was missing was which engine behaviour it
+judges. 45 of 48 is the purpose-mode result and is not a measure of general discovery accuracy.
+Full detail, with all four arms: `MODE-AND-THE-PASS-RULE.md`.
+
 Criterion 5 exists because a pass has to be attributable. If the baseline already passed, the
 vocabulary earned nothing.
 
@@ -85,6 +97,20 @@ vocabulary earned nothing.
    synonyms because query 11 asks for it is the failure this whole ordering exists to prevent, and
    the negative control for it is: delete the vocabulary's synonym lists entirely and re-run — if the
    purpose sentences alone carry most of the result, the sentences are doing the work.
+
+## Amendment record
+
+This file is frozen, and rule 3 above forbids relaxing the pass rule. One amendment has been made to
+it since the freeze, recorded here so that the freeze stays auditable rather than quietly broken:
+
+| | |
+|---|---|
+| what | the paragraph under the pass rule naming the mode the rule is read in |
+| why | the rule was frozen at `6dcf017`, 2026-12-02 07:53:40 UTC; `mode` and `purpose` entered `engine.mjs` at `e9aa8ab`, 08:10:02 UTC, so the rule named a mode that did not yet exist, and 45 of 48 was quotable as though it were the default |
+| what did **not** change | every threshold, every query, every `mustInclude` / `mayInclude` list, and `baseline/baseline.json`. Rules 1, 2 and 4 are untouched and rule 3 is not relaxed: the rule still reads ≥ 40 of 48 |
+| authorized by | the repository owner, M5.19-A5 register entry A41, "Business discovery — local documentation corrective child" |
+
+Nothing else in this file may be edited without the same kind of record.
 
 ## Baseline, measured before the vocabulary was written
 

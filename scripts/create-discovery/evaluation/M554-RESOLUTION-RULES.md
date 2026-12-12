@@ -86,7 +86,10 @@ alone. A pass rule that needed them would be a pass rule measuring its own autho
 
 ## Measured outcome
 
-| arm | answered | partial | empty | wrong | pass rule |
+All rows below are `--mode purpose`. The default `strict` mode answers 20 over the same queries,
+so a figure from this table is not comparable with one from a default run.
+
+| arm (all `--mode purpose`) | answered | partial | empty | wrong | pass rule |
 |---|---|---|---|---|---|
 | M5.53 candidate `e0fe356c` | 42 | 6 | 0 | 0 | PASS |
 | + rule 1, the singular fold | 44 | 4 | 0 | 0 | PASS |
@@ -130,6 +133,6 @@ Both pins were written from the catalogue before the vocabulary existed, which i
 can be wrong in this direction. `queries.json`'s own note anticipates this: *"a wrong pin is recorded
 as a criteria defect and this file is NOT edited to match the outcome."*
 
-A pass rule of "≥40 answered" is met at 45 with these three outstanding, so nothing here depends on
+A pass rule of "≥40 answered" is met at 45 in `--mode purpose` with these three outstanding, so nothing here depends on
 resolving them. **Recommendation for the owner:** leave them. They are the part of the instrument that
 proves it is not scoring itself.

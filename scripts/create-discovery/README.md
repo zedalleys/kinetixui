@@ -29,18 +29,25 @@ frozen queries:
 |---|---|---|---|---|---|
 | `--mode purpose` | **45 of 48** | 3 | 0 | 0 | **PASS** — en 23 / ar 22 |
 | default, `strict` | 20 | 6 | 21 | 1 | FAIL |
-| `--no-vocabulary` | 0 | 0 | 48 | 0 | FAIL |
+| `--mode purpose --no-vocabulary` — the same-mode baseline | 3 | 3 | 42 | 0 | FAIL |
+| `--no-vocabulary` (strict, for completeness) | 0 | 0 | 48 | 0 | FAIL |
 
 `strict` requires every query token to land, which is the right rule when a reader names a thing.
 `purpose` requires half, rounded up, which is the rule for a sentence describing a goal — and that is
 what this vocabulary was built for. **So "45 of 48" is a `--mode purpose` figure and should never be
 quoted without its mode**: the default invocation answers 20 on the same corpus and the same text.
-The `--no-vocabulary` arm answers 0 of 48, which is what makes the gain attributable to the
-vocabulary rather than inherited from the engine.
+The attribution baseline is the **same-mode** arm: `--mode purpose --no-vocabulary` answers **3 of
+48**, not 0, because in purpose mode half the tokens can land on an entry's existing name or tags.
+So the gain is 45 against 3, and the Arabic half goes 0 to 22, which is the vocabulary's entirely.
+The 0-of-48 figure belongs to the *strict* no-vocabulary arm; quoting it beside a purpose-mode
+result crosses modes, which is the mistake this whole section exists to prevent.
 
 `--mode loose`, or any other unrecognised mode, also answers 0 of 48. That is deliberate, not a
 defect: only `strict` and `purpose` exist, and an unknown mode is reported as an `unknown-mode`
 diagnostic naming the supported pair instead of being silently treated as one of them.
+
+Which mode the milestone's pass rule itself refers to is recorded in
+[`evaluation/MODE-AND-THE-PASS-RULE.md`](evaluation/MODE-AND-THE-PASS-RULE.md).
 
 ## What owns what
 
