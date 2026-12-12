@@ -246,3 +246,113 @@ describe("ChartContainer · keyboard point inspection is announced", () => {
     expect(announced()).toBe("");
   });
 });
+
+/**
+ * THE ANNOUNCEMENT MUST SAY WHAT THE TOOLTIP SHOWS, added after a Codex review of
+ * #692 (review comment 4895162914).
+ *
+ * The region was built from the raw observation while the painted row went
+ * through the consumer's `formatter`, so the "Number formatting" showcase showed
+ * `$1,200.00` and said `1200`; a formatter converting units would have made the
+ * spoken and the visible measurement disagree outright. The spoken form is now
+ * derived from the formatted content.
+ *
+ * A formatter may legitimately return JSX. There is no reliable text form for an
+ * element here — `String(<span/>)` is `[object Object]`, which is worse than the
+ * number — so that case falls back to the observation's own wording, which is
+ * what the tooltip would have painted without the formatter. That fallback is
+ * asserted, because it is the arm that would be lost first.
+ */
+describe("ChartContainer · the announcement is derived from what the tooltip paints", () => {
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+  function formatted(props: Record<string, unknown>) {
+    return (
+      <ChartContainer config={config} label="Soil moisture and air temperature by day">
+        <BarChart data={readings}>
+          <XAxis dataKey="day" />
+          <ChartTooltip active defaultIndex={0} content={<ChartTooltipContent {...props} />} />
+          <Bar dataKey="moisture" fill="var(--color-moisture)" />
+        </BarChart>
+      </ChartContainer>
+    );
+  }
+
+  it("announces the formatted value, not the raw number", async () => {
+    render(formatted({ formatter: (v: unknown) => usd.format(Number(v)) }));
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("$12.00");
+    expect(announced()).not.toMatch(/Soil moisture: 12$/);
+  });
+
+  it("announces a unit conversion as the reader sees it", async () => {
+    // The arm that shows this is about agreement rather than decoration: a
+    // formatter that changes the NUMBER must change the spoken number too.
+    render(formatted({ formatter: (v: unknown) => `${Number(v) * 10} g/kg` }));
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("120 g/kg");
+    expect(announced()).not.toContain("Soil moisture: 12 ");
+  });
+
+  it("falls back to the observation's own wording when a formatter returns JSX", async () => {
+    render(formatted({ formatter: () => <span>12 mm</span> }));
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Soil moisture: 12");
+    expect(announced()).not.toContain("[object Object]");
+  });
+
+  it("announces the formatted category when a labelFormatter is supplied", async () => {
+    render(formatted({ labelFormatter: (l: unknown) => `Day ${String(l)}` }));
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Day Mon");
+  });
+
+  it("keeps the raw category when a labelFormatter returns JSX", async () => {
+    render(formatted({ labelFormatter: (l: unknown) => <strong>{String(l)}</strong> }));
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Mon");
+    expect(announced()).not.toContain("[object Object]");
+  });
+
+  it("does not hand a missing observation to a formatter", async () => {
+    // The painted row names a missing observation and never calls the formatter.
+    // The spoken row has to agree, or a formatter would be asked to print a gap.
+    const seen: unknown[] = [];
+    render(
+      <ChartContainer config={config} label="Soil moisture and air temperature by day">
+        <BarChart data={readings}>
+          <XAxis dataKey="day" />
+          <ChartTooltip
+            active
+            defaultIndex={2}
+            content={
+              <ChartTooltipContent
+                formatter={((v: unknown) => {
+                  seen.push(v);
+                  return `formatted ${String(v)}`;
+                }) as never}
+              />
+            }
+          />
+          <Bar dataKey="moisture" fill="var(--color-moisture)" />
+        </BarChart>
+      </ChartContainer>,
+    );
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Soil moisture: No data");
+    expect(announced()).not.toContain("formatted");
+    expect(seen).not.toContain(null);
+  });
+});

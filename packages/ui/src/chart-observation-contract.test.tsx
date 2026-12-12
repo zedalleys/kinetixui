@@ -195,7 +195,14 @@ describe("ChartTooltipContent · the contract reaches both the painted and the s
     render(chart(42, { formatter }));
     await settle();
     expect(painted()).toContain("FORMATTED");
-    expect(seen).toEqual([42]);
+    // UPDATED by the #692 review fix, and widened rather than relaxed: the
+    // formatter is now consulted for the SPOKEN form as well as the painted one,
+    // so that a screen reader hears what the tooltip shows. Both consultations
+    // must see the same value — that invariant is what this arm now pins — and a
+    // formatter is therefore expected to be pure. The paired negative arm above
+    // still requires EXACTLY zero calls for a value that is not one.
+    expect(seen.length).toBeGreaterThanOrEqual(2);
+    expect([...new Set(seen)]).toEqual([42]);
   });
 });
 
@@ -228,5 +235,99 @@ describe("ChartTooltipContent · Arabic fixture", () => {
     expect(painted()).toContain("0");
     expect(painted()).not.toContain("لا توجد بيانات");
     expect(painted()).not.toContain("قيمة غير صالحة");
+  });
+});
+
+/**
+ * RANGE-VALUED SERIES, added after a Codex review of #692 (review comment
+ * 4895162904) found that this contract had taken them for malformed data.
+ *
+ * Recharts charts a two-element numeric array as a span, and the charts page
+ * ships four such series — candlestick `wick` / `body` and box-plot `whisker` /
+ * `iqr`. `classifyObservation` answers for ONE observation, so it calls any
+ * array malformed; routing the pair through that answer replaced a real
+ * measurement with "Invalid value" and skipped the consumer's `formatter`
+ * entirely. The pair is now resolved before the single-value path.
+ *
+ * The negative arms are the point of this block: a BROKEN pair must still be
+ * named rather than printed, or the repair would have bought range support by
+ * giving up the contract it sits inside. And `classifyObservation` keeps its
+ * exported meaning — asserted here, because widening that union would break a
+ * consumer's exhaustive switch and is not what this fix did.
+ */
+describe("ChartTooltipContent · a two-ended numeric range is a measurement, not malformed data", () => {
+  it("paints both ends as a span instead of the invalid wording", async () => {
+    render(chart([12, 18]));
+    await settle();
+    expect(painted()).toContain("12–18");
+    expect(painted()).not.toContain("Invalid value");
+    expect(kindOf()).toBe("range");
+  });
+
+  it("hands the range to a consumer formatter, which used to be bypassed", async () => {
+    render(chart([12, 18], { formatter: (v: unknown) => `${(v as number[])[0]}–${(v as number[])[1]} mm` }));
+    await settle();
+    expect(painted()).toContain("12–18 mm");
+    expect(painted()).not.toContain("Invalid value");
+  });
+
+  it("speaks the span as well as painting it", async () => {
+    render(chart([12, 18]));
+    await settle();
+    press();
+    await settle();
+    expect(spoken()).toContain("12–18");
+    expect(spoken()).not.toContain("Invalid value");
+  });
+
+  it("reads numeric-string ends as the numbers Recharts charts them as", async () => {
+    render(chart(["12", "18"]));
+    await settle();
+    expect(painted()).toContain("12–18");
+    expect(kindOf()).toBe("range");
+  });
+
+  it("accepts a zero or a negative end, which are measurements", async () => {
+    render(chart([-4, 0]));
+    await settle();
+    expect(painted()).toContain("-4–0");
+    expect(kindOf()).toBe("range");
+  });
+
+  // NEGATIVE CONTROLS. Each of these is a pair that carries no usable span, and
+  // each must come out named, not printed.
+  it("still names a pair with a missing end as invalid", async () => {
+    render(chart([12, null]));
+    await settle();
+    expect(painted()).toContain("Invalid value");
+    expect(painted()).not.toContain("12");
+    expect(kindOf()).toBe("malformed");
+  });
+
+  it("still names a pair with a non-finite end as invalid", async () => {
+    for (const end of [Number.NaN, Number.POSITIVE_INFINITY]) {
+      const { unmount } = render(chart([12, end]));
+      await settle();
+      expect(painted()).toContain("Invalid value");
+      expect(painted()).not.toContain("NaN");
+      expect(painted()).not.toContain("Infinity");
+      unmount();
+    }
+  });
+
+  it("still names an array that is not a pair as invalid", async () => {
+    for (const value of [[12], [12, 18, 24], []]) {
+      const { unmount } = render(chart(value));
+      await settle();
+      expect(painted()).toContain("Invalid value");
+      unmount();
+    }
+  });
+
+  it("leaves the exported classification exactly as it was", () => {
+    // A range is two observations, not a ninth kind of one. The tooltip resolves
+    // it; the single-value classifier does not pretend to.
+    expect(classifyObservation([12, 18])).toBe("malformed");
+    expect(classifyObservation([])).toBe("malformed");
   });
 });

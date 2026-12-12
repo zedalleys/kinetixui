@@ -100,6 +100,50 @@ const NOT_A_VALUE = new Set<ObservationKind>([
 ]);
 
 /**
+ * A two-element numeric array is a RANGE, and Recharts charts it as one: the
+ * candlestick and box-plot examples on the charts page hand `[low, high]` to a
+ * `Bar` and the chart draws the span. `classifyObservation` answers for ONE
+ * observation, so it calls any array `malformed` — correct for the single-value
+ * contract, and wrong for the pair. The pair then took the not-a-value path, so a
+ * real measurement was replaced by the invalid wording and the consumer's
+ * `formatter` was never consulted (#692 review comment 4895162904).
+ *
+ * A range is therefore resolved BEFORE the single-value path, and only when both
+ * ends are usable numbers. Anything else — a different length, a missing end, a
+ * non-finite end — stays malformed, so a BROKEN pair is still named rather than
+ * printed. `classifyObservation` and `ObservationKind` keep their exact public
+ * meaning: a range is not a ninth kind of one observation, it is two of them, and
+ * widening that exported union would break a consumer's exhaustive switch.
+ */
+const RANGE_DASH = "\u2013"; // en dash: "12–18" reads as a span, not a subtraction
+
+function rangeEnds(value: unknown): [number, number] | null {
+  if (!Array.isArray(value) || value.length !== 2) return null;
+  const [low, high] = value as [unknown, unknown];
+  if (NOT_A_VALUE.has(classifyObservation(low)) || NOT_A_VALUE.has(classifyObservation(high))) return null;
+  return [Number(low), Number(high)];
+}
+
+/**
+ * The SPOKEN form of something the tooltip paints. A consumer's `formatter` is
+ * what the reader SEES, so it is what has to be heard: announcing the raw number
+ * left the "Number formatting" showcase saying `1200` while showing `$1,200.00`,
+ * and a unit-converting formatter would make the spoken and the visible
+ * measurement disagree outright (#692 review comment 4895162914).
+ *
+ * A formatter may legitimately return JSX, which has no reliable text form here —
+ * stringifying an element yields `[object Object]`, which is worse than the
+ * number. So JSX, and an empty string, fall back to an explicit text alternative:
+ * the observation's own wording, which is what the tooltip would have painted
+ * without the formatter.
+ */
+function spokenForm(formatted: React.ReactNode, alternative: string): string {
+  if (typeof formatted === "number" && Number.isFinite(formatted)) return formatted.toLocaleString();
+  if (typeof formatted === "string" && formatted.trim() !== "") return formatted;
+  return alternative;
+}
+
+/**
  * English defaults. The project has no translation layer and deliberately does
  * not grow one here: user-visible strings are overridden through individual
  * optional props, the same convention as `stateMessage` on this component and
@@ -1006,7 +1050,15 @@ function withPlannedAxis(
 function observationText(
   value: unknown,
   labels: { missing: string; invalid: string },
-): { text: string; kind: ObservationKind; isValue: boolean } {
+): { text: string; kind: ObservationKind | "range"; isValue: boolean } {
+  const ends = rangeEnds(value);
+  if (ends) {
+    return {
+      text: `${ends[0].toLocaleString()}${RANGE_DASH}${ends[1].toLocaleString()}`,
+      kind: "range",
+      isValue: true,
+    };
+  }
   const kind = classifyObservation(value);
   if (kind === "missing") return { text: labels.missing, kind, isValue: false };
   if (NOT_A_VALUE.has(kind)) return { text: labels.invalid, kind, isValue: false };
@@ -1655,19 +1707,39 @@ const ChartTooltipContent = React.forwardRef<
     const announcement = React.useMemo(() => {
       const visible = (payload ?? []).filter((item) => includeHidden || item.hide !== true);
       if (!active || !visible.length) return "";
-      const spoken = visible.map((item) => {
+      const spoken = visible.map((item, i) => {
         const key = configKeyFor(
           { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
           config,
           nameKey,
         );
         const itemName = config[key]?.label ?? item.name ?? key;
-        const { text } = observationText(item.value, { missing: missingText, invalid: invalidText });
-        return `${String(itemName)}: ${text}`;
+        const obs = observationText(item.value, { missing: missingText, invalid: invalidText });
+        // The formatter runs for the spoken form on exactly the condition the
+        // painted form uses it (see the row below): a kind carrying no usable
+        // number is NAMED, and a formatter is never handed one to print.
+        const formatted = obs.isValue && formatter ? formatter(item.value, item.name!, item, i, visible) : undefined;
+        return `${String(itemName)}: ${spokenForm(formatted, obs.text)}`;
       });
-      const head = labelValue == null || labelValue === "" ? "" : String(labelValue);
+      const head =
+        labelValue == null || labelValue === ""
+          ? ""
+          : labelFormatter
+            ? spokenForm(labelFormatter(labelValue, visible), String(labelValue))
+            : String(labelValue);
       return head ? `${head}. ${spoken.join(". ")}` : spoken.join(". ");
-    }, [active, payload, includeHidden, labelValue, config, nameKey, missingText, invalidText]);
+    }, [
+      active,
+      payload,
+      includeHidden,
+      labelValue,
+      config,
+      nameKey,
+      missingText,
+      invalidText,
+      formatter,
+      labelFormatter,
+    ]);
 
     React.useEffect(() => {
       announce?.(announcement);
