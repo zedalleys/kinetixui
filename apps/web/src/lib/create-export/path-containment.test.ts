@@ -1,5 +1,5 @@
 /**
- * path-containment.test.ts — the controls for the Create Studio static-file containment.
+ * path-containment.test.ts — the controls for the Create Studio static-file servers' root.
  *
  * Two test-only servers (`consumer-harness.ts` and `fixtures.test.ts`) built their path as
  * `join(root, decodeURIComponent(request.url))`. CodeQL raised it as high "uncontrolled data used in
@@ -7,16 +7,17 @@
  * which narrows who can ask and changes nothing about the answer, so the binding is not treated here
  * as the mitigation.
  *
- * Containment now lives in `readWithin`, at the read itself — the path is resolved, compared, and
- * then that same resolved value is opened, with no second resolution in between. These arms are
- * arranged around that boundary:
+ * Containment was first a helper, then moved to sit immediately before the read. Both were effective
+ * at runtime and neither closed the alert, because a request value still reached a path expression.
+ * So the request no longer reaches one: `buildAllowlist` walks the root and records every regular
+ * file under the URL it answers, and `requestKey` turns a request into a map key by string work
+ * alone. A request SELECTS an entry or misses. These arms are arranged around that:
  *
- *   - served arms drive the real `serve()` over a raw socket, because a helper that is correct in
- *     isolation proves nothing if the handler does not call it;
- *   - boundary arms drive `readWithin` directly, since it is the function that both decides and
- *     reads;
- *   - and one hostility control proves the inputs really do escape under the ORIGINAL algorithm,
- *     as pure path arithmetic — no server, no file read, nothing unsafe executed.
+ *   - served arms drive the real `serve()` over a raw socket, because an allowlist that is correct in
+ *     isolation proves nothing if the handler does not use it;
+ *   - allowlist arms read the map itself, which is the thing that decides what can be opened;
+ *   - and one hostility control proves the inputs really do escape under the ORIGINAL algorithm, as
+ *     pure path arithmetic — no server, no file read, nothing unsafe executed.
  *
  * `fetch` is deliberately not used for the escape arms: it NORMALISES the path before sending, so
  * `/../secret.txt` arrives as `/secret.txt` and the arm tests the client instead of the server. An
@@ -27,7 +28,7 @@ import { connect } from "node:net";
 import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
-import { readWithin, resolveWithin, serve } from "./consumer-harness";
+import { ALLOWLIST_LIMIT, buildAllowlist, requestKey, serve } from "./consumer-harness";
 
 /** A disposable tree: a root with real files, a secret above it, and a sibling sharing the root's name prefix. */
 function fixture() {
@@ -80,7 +81,7 @@ async function rawGet(port: number, path: string) {
 
 const portOf = (origin: string) => Number(new URL(origin).port);
 
-describe("the test servers' static-file root is contained", () => {
+describe("the test servers' static-file root is an allowlist", () => {
   it("serves what is inside the root: the implicit index, an explicit file, a nested path, a query string", async () => {
     const { root } = fixture();
     const site = await serve(root);
@@ -114,40 +115,99 @@ describe("the test servers' static-file root is contained", () => {
     }
   });
 
-  it("refuses every escape at the read boundary itself, where the file is opened", () => {
+  it("refuses an unknown identifier over HTTP, exactly as it refuses a hostile one", async () => {
     const { root } = fixture();
-    for (const [path, probing] of ESCAPES) {
-      expect(readWithin(root, path), `${path} (${probing}) must not be read`).toBeNull();
+    const site = await serve(root);
+    try {
+      for (const path of ["/missing.html", "/nested/missing.js", "/nested"]) {
+        const answer = await rawGet(portOf(site.origin), path);
+        expect(answer.status, `${path} is not an entry`).toBe(404);
+        expect(answer.body.trim()).toBe("not found");
+      }
+    } finally {
+      await site.close();
     }
-    // And the boundary does serve what is legitimately inside the root.
-    const index = readWithin(root, "/index.html");
-    expect(index).not.toBeNull();
-    expect(index?.body.toString()).toContain("served");
   });
 
-  it("treats an absolute request path as relative to the root, never as a filesystem path", () => {
+  it("enumerates only the intended root: exactly the files in it, each by its real path", () => {
     const { root } = fixture();
-    expect(resolveWithin(root, "/etc/passwd")).toBe(join(resolve(root), "etc", "passwd"));
-    expect(resolveWithin(root, "/etc/passwd")).not.toBe("/etc/passwd");
-    // Nothing is there, so the read refuses it too — but for containment, not for absence alone.
-    expect(readWithin(root, "/etc/passwd")).toBeNull();
+    const allowed = buildAllowlist(root);
+    expect([...allowed.keys()].sort()).toEqual(["/index.html", "/nested/deep.js"]);
+    const realRoot = resolve(root);
+    for (const [key, entry] of allowed) {
+      // Every servable path came from the walk, and every one of them is under the root.
+      expect(entry.file.startsWith(realRoot + sep), `${key} -> ${entry.file}`).toBe(true);
+    }
+    expect(allowed.size).toBeLessThanOrEqual(ALLOWLIST_LIMIT);
   });
 
-  it("refuses a symlink that points out of the root, which path resolution alone cannot see", () => {
+  it("gives no hostile or malformed request a key that the allowlist holds", () => {
+    const { root } = fixture();
+    const allowed = buildAllowlist(root);
+    for (const [path, probing] of ESCAPES) {
+      const key = requestKey(path);
+      // Either it decodes to nothing selectable, or it selects nothing. Never a file.
+      if (key !== null) {
+        expect(allowed.has(key), `${path} (${probing}) must select no entry`).toBe(false);
+      }
+    }
+    // Malformed encoding and a NUL byte fail before any lookup, rather than failing a comparison.
+    expect(requestKey("/%")).toBeNull();
+    expect(requestKey("/index.html\0.css")).toBeNull();
+    // And a request contributes a key only: `/` is the index, a query is dropped.
+    expect(requestKey("/")).toBe("/index.html");
+    expect(requestKey("/nested/deep.js?v=2")).toBe("/nested/deep.js");
+  });
+
+  it("treats an absolute-looking request as an identifier, not as a filesystem path", async () => {
+    const { root } = fixture();
+    // The key is the string itself; nothing joins it to a root, so there is no path to point at /etc.
+    expect(requestKey("/etc/passwd")).toBe("/etc/passwd");
+    expect(buildAllowlist(root).has("/etc/passwd")).toBe(false);
+    const site = await serve(root);
+    try {
+      const answer = await rawGet(portOf(site.origin), "/etc/passwd");
+      expect(answer.status).toBe(404);
+      expect(answer.body).not.toContain("root:");
+    } finally {
+      await site.close();
+    }
+  });
+
+  it("never records a symlink that points out of the root, so no request can reach it", async () => {
     const { parent, root } = fixture();
     symlinkSync(join(parent, "secret.txt"), join(root, "escape.txt"));
-    // Lexically "<root>/escape.txt" is inside the root; only the real path knows it is not. The
-    // read boundary resolves first and opens the resolved value, so there is no window between the
-    // check and the open for the link to be followed elsewhere.
-    expect(resolveWithin(root, "/escape.txt")).toBeNull();
-    expect(readWithin(root, "/escape.txt")).toBeNull();
+    symlinkSync(join(parent, "site-evil"), join(root, "evil"));
+    const allowed = buildAllowlist(root);
+    // Lexically "<root>/escape.txt" is inside the root; only the real path knows it is not. The walk
+    // canonicalises each entry, so the escaping link is absent from the map rather than refused at
+    // request time — there is no check for a request to defeat.
+    expect(allowed.has("/escape.txt")).toBe(false);
+    expect(allowed.has("/evil/index.html")).toBe(false);
+    expect([...allowed.keys()].sort()).toEqual(["/index.html", "/nested/deep.js"]);
+    const site = await serve(root);
+    try {
+      for (const path of ["/escape.txt", "/evil/index.html"]) {
+        const answer = await rawGet(portOf(site.origin), path);
+        expect(answer.status, path).toBe(404);
+        expect(answer.body).not.toContain("SECRET");
+      }
+    } finally {
+      await site.close();
+    }
   });
 
-  it("accepts the root itself, and refuses a NUL byte", () => {
+  it("keeps the walk finite and unambiguous when links point back inside the root", () => {
     const { root } = fixture();
-    expect(resolveWithin(root, "/")).toBe(resolve(root));
-    expect(resolveWithin(root, "/index.html\0.css")).toBeNull();
-    expect(readWithin(root, "/index.html\0.css")).toBeNull();
+    symlinkSync(root, join(root, "loop"));              // a cycle
+    symlinkSync(join(root, "index.html"), join(root, "alias.html")); // an in-root alias
+    const allowed = buildAllowlist(root);
+    // The cycle terminates (the visited set is keyed on real paths), and the alias resolves to the
+    // file it points at, so it answers under that file's own key and creates no second entry. A key
+    // two different files would answer is dropped by `buildAllowlist`; in-root links cannot make one,
+    // which is why that branch has no arm of its own here.
+    expect([...allowed.keys()].sort()).toEqual(["/index.html", "/nested/deep.js"]);
+    expect(allowed.size).toBeLessThanOrEqual(ALLOWLIST_LIMIT);
   });
 
   /**

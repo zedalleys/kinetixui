@@ -14,8 +14,9 @@
  */
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
-import { dirname, extname, join, resolve, sep } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import type { Dirent, Stats } from "node:fs";
+import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { createServer } from "node:http";
 
 const require = createRequire(import.meta.url);
@@ -103,91 +104,137 @@ export async function bundle(consumer: string, pages: number) {
  * bundle. Serving over http is what makes the render a render.
  */
 /**
- * Resolve a request path inside `root`, or refuse it.
+ * The static-file allowlist, and why the servers below no longer build a path at all.
  *
- * `join(root, decodeURIComponent(request.url))` — what both of these test servers did until
- * M5.19-A3 — hands the caller the filesystem: `/../../etc/passwd` walks straight out, and CodeQL
- * was right to call it a path expression built from user input. Binding to 127.0.0.1 is not a fix.
- * It narrows who can ask; it does not change the answer.
+ * These two test servers started as `join(root, decodeURIComponent(request.url))`, which handed the
+ * caller the filesystem. Containment checks were added, then moved to sit immediately before the
+ * read; both were effective at runtime, and CodeQL went on reporting the `readFileSync` either way,
+ * because a request value still reached a path expression and the comparison that made it safe was
+ * against a computed prefix the analyser does not model.
  *
- * Returns `null` for anything that does not land inside `root`. The caller answers that with the
- * same 404 it gives a missing file, so a refusal and a miss are indistinguishable from outside and
- * nothing is disclosed about what exists.
+ * So the request no longer determines a path. The root is walked once, every file inside it is
+ * recorded under the URL it answers, and a request can only SELECT an entry that is already there.
+ * The path handed to `readFileSync` comes from `readdirSync`; the request contributes a map key and
+ * nothing else. There is no traversal to reason about, because there is nothing to traverse.
+ *
+ * This is an allowlist, not a sanitiser, and the difference is the point: a sanitiser has to be
+ * right about every hostile input anyone can think of, while an allowlist only has to be right
+ * about the files that exist.
  */
-export function resolveWithin(root: string, url: string): string | null {
-  const raw = (url || "/").split("?")[0].split("#")[0];
+
+/** A bound on the walk, so a pathological tree cannot turn a test server into a memory problem. */
+export const ALLOWLIST_LIMIT = 2000;
+
+export type AllowlistEntry = { file: string };
+
+/**
+ * Walk `root` and record every regular file inside it, keyed by the URL path it answers.
+ *
+ * Canonical containment is checked per entry with `realpathSync`, so a symlink pointing out of the
+ * root is simply never recorded — there is no request that could reach it. Directory symlinks are
+ * followed only within the root, and a visited set keeps a loop finite. A key that two different
+ * files would answer is dropped rather than resolved arbitrarily.
+ */
+export function buildAllowlist(root: string): Map<string, AllowlistEntry> {
+  const entries = new Map<string, AllowlistEntry>();
+  const conflicting = new Set<string>();
+  let realRoot: string;
+  try {
+    realRoot = realpathSync(resolve(root));
+  } catch {
+    return entries; // No root, no entries. Every request then misses.
+  }
+  const inside = (candidate: string) => candidate === realRoot || candidate.startsWith(realRoot + sep);
+  const seen = new Set<string>();
+  const walk = (directory: string) => {
+    if (seen.has(directory) || entries.size >= ALLOWLIST_LIMIT) return;
+    seen.add(directory);
+    let listing: Dirent[];
+    try {
+      listing = readdirSync(directory, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const item of listing) {
+      if (entries.size >= ALLOWLIST_LIMIT) return;
+      let real: string;
+      let stats: Stats;
+      try {
+        real = realpathSync(join(directory, item.name));
+        stats = statSync(real);
+      } catch {
+        continue; // A broken symlink, or something that vanished mid-walk.
+      }
+      if (!inside(real)) continue; // A link out of the root is never recorded.
+      if (stats.isDirectory()) {
+        walk(real);
+        continue;
+      }
+      if (!stats.isFile()) continue; // Sockets, fifos, devices: not served.
+      const key = `/${relative(realRoot, real).split(sep).join("/")}`;
+      const existing = entries.get(key);
+      if (existing !== undefined && existing.file !== real) {
+        // Two different files answering one URL is ambiguous; serve neither.
+        entries.delete(key);
+        conflicting.add(key);
+        continue;
+      }
+      if (conflicting.has(key)) continue;
+      entries.set(key, { file: real });
+    }
+  };
+  walk(realRoot);
+  return entries;
+}
+
+/**
+ * The key a request selects, or `null` if it cannot select anything.
+ *
+ * Only string work happens here: the query and fragment are dropped, the value is decoded once, and
+ * `/` means `/index.html`. No path is joined, resolved or normalised, so nothing here can be made to
+ * point anywhere.
+ */
+export function requestKey(url: string | undefined): string | null {
+  const raw = (url ?? "/").split("?")[0].split("#")[0];
   let decoded: string;
   try {
     decoded = decodeURIComponent(raw);
   } catch {
-    return null; // Malformed percent-encoding, e.g. "/%" or "/%zz".
+    return null; // Malformed percent-encoding selects nothing.
   }
   if (decoded.includes("\0")) return null;
-  const base = resolve(root);
-  // The leading "." is what makes an absolute request ("/etc/passwd") relative to the root instead
-  // of replacing it, and `resolve` collapses every ".." before anything touches the filesystem.
-  const target = resolve(base, `.${decoded.startsWith("/") ? "" : "/"}${decoded}`);
-  // `base + sep`, never bare `base`: "/tmp/site-evil" must not pass as a child of "/tmp/site".
-  if (target !== base && !target.startsWith(base + sep)) return null;
-  // A symlink *inside* the root can still point out of it, and `resolve` cannot see that.
-  try {
-    const real = realpathSync(target);
-    const realBase = realpathSync(base);
-    if (real !== realBase && !real.startsWith(realBase + sep)) return null;
-  } catch {
-    // The target does not exist. The caller's read fails and answers 404 on its own.
-  }
-  return target;
-}
-
-/**
- * Read a file for a request, or refuse — containment enforced at the read itself.
- *
- * `resolveWithin` alone was not enough, and the reason is worth keeping. It decided containment in
- * one function and the caller read the file in another, so the property held at runtime but sat a
- * function call away from the access it protects. CodeQL went on reporting both servers at their
- * `readFileSync`, which was fair: nothing at the point of access established anything.
- *
- * So the check lives here, on the exact string that is about to be opened, and what is opened is
- * the REAL path — `realpathSync` first, then the comparison, then the read of that same resolved
- * value. A symlink cannot be verified and then followed somewhere else, because there is no second
- * resolution between the check and the open.
- */
-export function readWithin(root: string, url: string): { file: string; body: Buffer } | null {
-  const base = resolve(root);
-  const target = resolveWithin(base, url);
-  if (target === null) return null;
-  let realBase: string;
-  let file: string;
-  try {
-    realBase = realpathSync(base);
-    file = realpathSync(target);
-  } catch {
-    return null; // The root or the target does not exist. The caller answers 404.
-  }
-  // The guard, at the boundary: `file` is both what was checked and what is read, with nothing in
-  // between. `realBase + sep` and not bare `realBase`, so "/tmp/site-evil" is not a child of
-  // "/tmp/site".
-  if (file !== realBase && !file.startsWith(realBase + sep)) return null;
-  return { file, body: readFileSync(file) };
+  return decoded === "/" ? "/index.html" : decoded;
 }
 
 export async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".json": "application/json" };
+  // Built on first use, and rebuilt once on a miss, so a file written after the server started is
+  // still served without the request ever contributing to a path.
+  let allowed: Map<string, AllowlistEntry> | null = null;
+  const select = (key: string) => {
+    if (allowed === null) allowed = buildAllowlist(directory);
+    const hit = allowed.get(key);
+    if (hit !== undefined) return hit;
+    allowed = buildAllowlist(directory);
+    return allowed.get(key);
+  };
   const server = createServer((request, response) => {
-    const requested = (request.url ?? "/");
-    let found: { file: string; body: Buffer } | null = null;
-    try {
-      found = readWithin(directory, requested === "/" ? "/index.html" : requested);
-    } catch {
-      found = null; // A directory, a permission error: answered as a miss, like anything else.
-    }
-    if (found === null) {
+    const key = requestKey(request.url);
+    const entry = key === null ? undefined : select(key);
+    if (entry === undefined) {
       response.writeHead(404).end("not found");
       return;
     }
-    response.writeHead(200, { "content-type": types[extname(found.file)] ?? "application/octet-stream" });
-    response.end(found.body);
+    let body: Buffer;
+    try {
+      // `entry.file` came from the walk, never from the request.
+      body = readFileSync(entry.file);
+    } catch {
+      response.writeHead(404).end("not found");
+      return;
+    }
+    response.writeHead(200, { "content-type": types[extname(entry.file)] ?? "application/octet-stream" });
+    response.end(body);
   });
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const port = (server.address() as { port: number }).port;

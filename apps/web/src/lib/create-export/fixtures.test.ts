@@ -16,7 +16,7 @@ import { describe, expect, it } from "vitest";
 import { provenanceOf, topLevelRefs } from "./test-support";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { createServer } from "node:http";
@@ -26,7 +26,8 @@ import { check } from "../../../../../scripts/create-engines/contracts.mjs";
 import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
 import { compile, inMemoryAdapter } from "../../../../../scripts/create-engines/figma-compiler.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
-import { readWithin } from "./consumer-harness";
+import { buildAllowlist, requestKey } from "./consumer-harness";
+import type { AllowlistEntry } from "./consumer-harness";
 import { exportToReact } from "./adapter";
 import { exportableProvider } from "./provider";
 
@@ -67,15 +68,23 @@ function consumerFor(source: string, theme: string, pages: number) {
 
 async function serve(directory: string) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+  let allowed: Map<string, AllowlistEntry> | null = null;
+  const select = (key: string) => {
+    if (allowed === null) allowed = buildAllowlist(directory);
+    const hit = allowed.get(key);
+    if (hit !== undefined) return hit;
+    allowed = buildAllowlist(directory);
+    return allowed.get(key);
+  };
   const server = createServer((request, response) => {
-    // Containment at the read boundary, from the same function as `consumer-harness.ts`, so the two
-    // servers cannot drift apart on it.
-    const requested = (request.url ?? "/");
-    let found: { file: string; body: Buffer } | null = null;
-    try { found = readWithin(directory, requested === "/" ? "/index.html" : requested); }
-    catch { found = null; }
-    if (found === null) { response.writeHead(404).end("not found"); return; }
-    response.writeHead(200, { "content-type": types[extname(found.file)] ?? "application/octet-stream" }).end(found.body);
+    // The same allowlist as `consumer-harness.ts`, from the same function, so the two servers cannot
+    // drift apart: a request selects an entry and never contributes to a path.
+    const key = requestKey(request.url);
+    const entry = key === null ? undefined : select(key);
+    if (entry === undefined) { response.writeHead(404).end("not found"); return; }
+    let body: Buffer;
+    try { body = readFileSync(entry.file); } catch { response.writeHead(404).end("not found"); return; }
+    response.writeHead(200, { "content-type": types[extname(entry.file)] ?? "application/octet-stream" }).end(body);
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   return { origin: `http://127.0.0.1:${(server.address() as { port: number }).port}`, close: () => new Promise<void>((r) => server.close(() => r())) };
