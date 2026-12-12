@@ -1697,49 +1697,50 @@ const ChartTooltipContent = React.forwardRef<
       labelKey && rows.length
         ? (((rows[0]?.payload as Record<string, unknown> | undefined)?.[labelKey] as React.ReactNode) ?? label)
         : label;
-    // The spoken form of the point currently under inspection. It is derived
-    // from the same `rows` the tooltip paints — including the "No data" wording
-    // for a missing observation — so the two can never disagree; a screen
+    // ONE resolution per render, shared by the painted row and the spoken form.
+    //
+    // The formatter is consulted EXACTLY ONCE per visible series and the two
+    // forms are derived from the same result, so they cannot disagree — a screen
     // reader hearing a value the tooltip does not show would be worse than
-    // silence. Publishing happens in an effect, and both run before the
-    // `active` check so that going inactive CLEARS the region rather than
-    // leaving the last point to be read as current.
-    const announcement = React.useMemo(() => {
-      const visible = (payload ?? []).filter((item) => includeHidden || item.hide !== true);
-      if (!active || !visible.length) return "";
-      const spoken = visible.map((item, i) => {
-        const key = configKeyFor(
-          { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
-          config,
-          nameKey,
-        );
-        const itemName = config[key]?.label ?? item.name ?? key;
-        const obs = observationText(item.value, { missing: missingText, invalid: invalidText });
-        // The formatter runs for the spoken form on exactly the condition the
-        // painted form uses it (see the row below): a kind carrying no usable
-        // number is NAMED, and a formatter is never handed one to print.
-        const formatted = obs.isValue && formatter ? formatter(item.value, item.name!, item, i, visible) : undefined;
-        return `${String(itemName)}: ${spokenForm(formatted, obs.text)}`;
-      });
-      const head =
-        labelValue == null || labelValue === ""
-          ? ""
-          : labelFormatter
-            ? spokenForm(labelFormatter(labelValue, visible), String(labelValue))
-            : String(labelValue);
-      return head ? `${head}. ${spoken.join(". ")}` : spoken.join(". ");
-    }, [
-      active,
-      payload,
-      includeHidden,
-      labelValue,
-      config,
-      nameKey,
-      missingText,
-      invalidText,
-      formatter,
-      labelFormatter,
-    ]);
+    // silence. Deriving them from two separate calls was measured to diverge on a
+    // formatter that is not pure: a counting formatter painted `call#2` while the
+    // region said `call#1`, which is the very defect the spoken form exists to
+    // avoid. It also means a consumer formatter carries NO purity requirement
+    // from this component, and is called no more often than it was before the
+    // live region existed.
+    const resolved = rows.map((item, i) => {
+      const key = configKeyFor(
+        { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
+        config,
+        nameKey,
+      );
+      const obs = observationText(item.value, { missing: missingText, invalid: invalidText });
+      // A kind carrying no usable number is NAMED, and a formatter is never
+      // handed one to print — so it is not consulted for one either.
+      const formatted = obs.isValue && formatter ? formatter(item.value, item.name!, item, i, rows) : undefined;
+      return { item, i, key, itemConfig: config[key], itemName: config[key]?.label ?? item.name ?? key, obs, formatted };
+    });
+    // Likewise once for the category: the heading paints it and the announcement
+    // speaks it, from the same call.
+    const hasLabelValue = labelValue != null && labelValue !== "";
+    const formattedLabel = hasLabelValue && labelFormatter ? labelFormatter(labelValue, rows) : undefined;
+    // Publishing happens in an effect, and the text is computed before the
+    // `active` check so that going inactive CLEARS the region rather than leaving
+    // the last point to be read as current.
+    const announcement =
+      !active || !resolved.length
+        ? ""
+        : (() => {
+            const spoken = resolved.map(
+              (row) => `${String(row.itemName)}: ${spokenForm(row.formatted, row.obs.text)}`,
+            );
+            const head = !hasLabelValue
+              ? ""
+              : labelFormatter
+                ? spokenForm(formattedLabel, String(labelValue))
+                : String(labelValue);
+            return head ? `${head}. ${spoken.join(". ")}` : spoken.join(". ");
+          })();
 
     React.useEffect(() => {
       announce?.(announcement);
@@ -1747,8 +1748,8 @@ const ChartTooltipContent = React.forwardRef<
 
     if (!active) return null;
 
-    const hasLabel = !hideLabel && labelValue != null && labelValue !== "";
-    const heading = hasLabel ? (labelFormatter ? labelFormatter(labelValue, rows) : labelValue) : null;
+    const hasLabel = !hideLabel && hasLabelValue;
+    const heading = hasLabel ? (labelFormatter ? formattedLabel : labelValue) : null;
 
     // An ACTIVE category whose observations are ALL missing arrives here with an
     // empty `rows`, and Recharts hides its own wrapper for it
@@ -1769,13 +1770,7 @@ const ChartTooltipContent = React.forwardRef<
       >
         {hasLabel && <div className="font-medium">{heading}</div>}
         <div className="grid gap-1.5">
-          {rows.map((item, i) => {
-            const key = configKeyFor(
-              { dataKey: item.name || item.dataKey, value: item.name, payload: item.payload },
-              config,
-              nameKey,
-            );
-            const itemConfig = config[key];
+          {resolved.map(({ item, i, key, itemConfig, obs, formatted }) => {
             const indicatorColor = (item.payload as Record<string, string>)?.fill || item.color;
             return (
               <div key={key + i} className="flex w-full items-center gap-2">
@@ -1795,27 +1790,15 @@ const ChartTooltipContent = React.forwardRef<
                 )}
                 <div className="flex flex-1 justify-between leading-none">
                   <span className="text-muted-foreground">{itemConfig?.label || item.name}</span>
-                  {(() => {
-                    // One resolver for the painted value and the spoken one, so
-                    // the tooltip and the live region cannot diverge. A kind
-                    // carrying no number is NAMED, never blank and never 0.
-                    const obs = observationText(item.value, { missing: missingText, invalid: invalidText });
-                    if (!obs.isValue) {
-                      return (
-                        <span className="text-muted-foreground" data-observation={obs.kind}>
-                          {obs.text}
-                        </span>
-                      );
-                    }
-                    return (
-                      <span
-                        className="font-mono font-medium tabular-nums text-foreground"
-                        data-observation={obs.kind}
-                      >
-                        {formatter ? formatter(item.value, item.name!, item, i, rows) : obs.text}
-                      </span>
-                    );
-                  })()}
+                  {!obs.isValue ? (
+                    <span className="text-muted-foreground" data-observation={obs.kind}>
+                      {obs.text}
+                    </span>
+                  ) : (
+                    <span className="font-mono font-medium tabular-nums text-foreground" data-observation={obs.kind}>
+                      {formatter ? formatted : obs.text}
+                    </span>
+                  )}
                 </div>
               </div>
             );

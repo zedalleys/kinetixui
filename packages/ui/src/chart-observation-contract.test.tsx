@@ -195,14 +195,35 @@ describe("ChartTooltipContent · the contract reaches both the painted and the s
     render(chart(42, { formatter }));
     await settle();
     expect(painted()).toContain("FORMATTED");
-    // UPDATED by the #692 review fix, and widened rather than relaxed: the
-    // formatter is now consulted for the SPOKEN form as well as the painted one,
-    // so that a screen reader hears what the tooltip shows. Both consultations
-    // must see the same value — that invariant is what this arm now pins — and a
-    // formatter is therefore expected to be pure. The paired negative arm above
-    // still requires EXACTLY zero calls for a value that is not one.
-    expect(seen.length).toBeGreaterThanOrEqual(2);
-    expect([...new Set(seen)]).toEqual([42]);
+    // EXACTLY once per visible series, which is what makes the spoken form free.
+    // An earlier draft of the #692 correction called the formatter a second time
+    // to build the announcement; the painted and the spoken forms are now derived
+    // from ONE result, so this count is back where it was before the live region
+    // existed. The paired negative arm above still requires exactly zero calls
+    // for a value that is not one.
+    expect(seen).toEqual([42]);
+  });
+
+  it("paints and speaks the SAME result even from a formatter that is not pure", async () => {
+    // The arm that proves the single-derivation claim rather than asserting it.
+    // With two calls, a counting formatter painted `call#2` while the region said
+    // `call#1` — measured, not hypothesised — which is the divergence the spoken
+    // form exists to prevent. A consumer formatter therefore carries no purity
+    // requirement from this component.
+    let n = 0;
+    render(chart(42, { formatter: () => `call#${++n}` }));
+    await settle();
+    press();
+    await settle();
+    // The invariant is AGREEMENT, not a total: a render pass legitimately runs
+    // the formatter again, so counting across passes measures React's rendering
+    // rather than this component's contract. What must hold is that the number
+    // the tooltip shows is the number the region speaks. The exactly-once count
+    // per pass is pinned by the arm above, which renders once.
+    const shown = /call#(\d+)/.exec(painted());
+    const said = /call#(\d+)/.exec(spoken());
+    expect(shown?.[1]).toBeDefined();
+    expect(said?.[1]).toBe(shown?.[1]);
   });
 });
 

@@ -324,6 +324,26 @@ describe("ChartContainer · the announcement is derived from what the tooltip pa
     expect(announced()).not.toContain("[object Object]");
   });
 
+  it("consults a labelFormatter once for the heading and the announcement together", async () => {
+    const seen: unknown[] = [];
+    render(
+      formatted({
+        labelFormatter: (l: unknown) => {
+          seen.push(l);
+          return `Day ${String(l)}`;
+        },
+      }),
+    );
+    await settle();
+    pressArrow();
+    await settle();
+    expect(announced()).toContain("Day Mon");
+    // One call for the category, not one per form. Recharts itself invokes the
+    // tooltip content with an index before the category arrives, which is why the
+    // assertion is on the DISTINCT categories seen rather than on the raw length.
+    expect(seen.filter((l) => l === "Mon")).toHaveLength(1);
+  });
+
   it("does not hand a missing observation to a formatter", async () => {
     // The painted row names a missing observation and never calls the formatter.
     // The spoken row has to agree, or a formatter would be asked to print a gap.
