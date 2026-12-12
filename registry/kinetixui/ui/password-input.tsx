@@ -22,6 +22,12 @@ const PasswordInput = React.forwardRef<
           type="button"
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
+          // A disabled field's reveal button must be disabled too. `{...props}` reaches the <input>
+          // only, so without this the password of a disabled field could still be revealed from the
+          // keyboard. `disabled` (rather than aria-disabled) is deliberate: it also takes the button
+          // out of the tab order, which is correct for a control that cannot act. `readOnly` is NOT
+          // included — a read-only field is still readable, so revealing it stays legitimate.
+          disabled={props.disabled}
           onClick={() => setVisible((v) => !v)}
           // The drawn icon stays 16px (the add-on fixes `[&_svg]:size-4`); the BUTTON is what grows, so the
           // target gets bigger and nothing on screen moves. 24px is WCAG 2.2 SC 2.5.8's minimum, and it is
