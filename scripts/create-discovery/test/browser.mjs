@@ -16,7 +16,7 @@ import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { extname } from "node:path";
+import { buildAllowlist, selectEntry } from "./harness-allowlist.mjs";
 
 const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const DIR = `${ROOT}.create-discovery-harness`;
@@ -33,18 +33,24 @@ execFileSync(process.execPath, [`${ROOT}scripts/create-discovery/harness/build.m
  */
 const CORPUS_SIZE = JSON.parse(readFileSync(`${ROOT}scripts/create-discovery/fixtures/corpus.fixture.json`, "utf8")).entities.length;
 
-const TYPES = { ".html": "text/html", ".css": "text/css", ".mjs": "text/javascript", ".json": "application/json" };
+// The server reads only files named by an allowlist enumerated from the built harness, so no request
+// value ever reaches a path expression. See `harness-allowlist.mjs` for why checking the old
+// concatenated path would not have been a repair, and `server-containment.mjs` for the controls.
+const ALLOW = buildAllowlist(DIR);
 const server = createServer((req, res) => {
-  const path = (req.url || "/").split("?")[0];
-  const file = path === "/" ? "/index.html" : path;
+  const entry = selectEntry(ALLOW, req.url);
+  if (!entry) {
+    // The harness ships no favicon; Chromium asks for one anyway, and a 404 would read as a page error.
+    if ((req.url || "").split("?")[0] === "/favicon.ico") res.writeHead(204).end();
+    else res.writeHead(404).end("not found");
+    return;
+  }
   try {
-    const body = readFileSync(`${DIR}${file}`);
-    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
+    const body = readFileSync(entry.file);
+    res.writeHead(200, { "content-type": entry.type });
     res.end(body);
   } catch {
-    // The harness ships no favicon; Chromium asks for one anyway, and a 404 would read as a page error.
-    if (file === "/favicon.ico") res.writeHead(204).end();
-    else res.writeHead(404).end("not found");
+    res.writeHead(404).end("not found");
   }
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));

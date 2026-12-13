@@ -9,6 +9,8 @@ node scripts/create-discovery/corpus.mjs                     provenance + shape 
 node scripts/create-discovery/corpus.mjs --write-fixture      refresh the frozen fixture
 node --test scripts/create-discovery/test/run.mjs             30 engine assertions
 node --test scripts/create-discovery/test/purpose.mjs         33 purpose-vocabulary assertions
+node --test scripts/create-discovery/test/server-containment.mjs
+                                                             9 containment controls on the harness server
 node scripts/create-discovery/harness/build.mjs               assemble the dev-only harness
 node scripts/create-discovery/test/browser.mjs                44 rendered assertions in Chromium
 node scripts/create-discovery/test/controls.mjs               40 negative controls
@@ -99,3 +101,23 @@ rather than reading as declared industry coverage.
 - `publishedOn` reads `verification.json`'s `published` kind, which exists for components and not for blocks,
   so no block reports as published on any platform.
 - Live-region text is not screen-reader speech, and nothing here measures speech.
+
+## The harness server reads an allowlist, never a request-derived path
+`test/browser.mjs` serves the built harness over loopback so the rendered checks have something to
+load. Until this correction it read `` `${DIR}${file}` ``, where `file` came from `req.url` — so a
+request value determined the path a file was read from, and `/../secret` left the harness directory.
+CodeQL's default setup reported it on PR #695 as alert 31, "Uncontrolled data used in path
+expression", at `test/browser.mjs:41`.
+
+The repair is not a check on the concatenated path. `test/harness-allowlist.mjs` enumerates the
+built harness once, resolving each real file under `realpathSync(DIR)`, skipping symlinks and the
+`evidence/` directory, and keyed by the served identifier. A request can then only **select** an
+existing entry: `selectEntry` decodes the target, maps `/` to `/index.html`, and returns either an
+entry the allowlist already holds or `null`. No request value reaches `readFileSync`.
+
+`test/server-containment.mjs` is the control set: 9 arms covering reachability of every built file,
+unknown identifiers, eight traversal spellings, absolute and malformed targets, a sibling directory
+that shares the root's prefix, symlink escape, that no refused request returns protected bytes, a
+conflicting allowlist key, and a regression arm that reconstructs the path the old concatenation
+produced and proves it resolved outside the root. With the pre-correction behaviour restored in a
+disposable tree, 7 of the 9 arms fail; with the correction, 9 of 9 pass.
