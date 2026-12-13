@@ -89,6 +89,22 @@ export async function POST(request: NextRequest) {
   const requestId = "requestId" in body && typeof body.requestId === "string" && /^req_[A-Za-z0-9_-]{4,48}$/.test(body.requestId)
     ? body.requestId
     : `req_local${Date.now().toString(36)}`;
+  // The generation mode the workspace submitted. It used to be discarded and `"partial"` passed in
+  // its place, so turning off "Keep what can be built (partial mode)" did nothing and the strict
+  // refusal path could not be reached from the preview at all. Codex finding 4905631940.
+  //
+  // Absent is the existing default and stays that way: `runGeneration` applies `?? "partial"`, the
+  // preview's documented behaviour. A value that is present but is not one of the two modes is
+  // REFUSED rather than quietly read as partial — silently downgrading an explicit choice is the
+  // defect this corrects, and a request naming a mode this server does not have is not a request it
+  // can honour.
+  let mode: "strict" | "partial" | undefined;
+  if ("mode" in body && body.mode !== undefined) {
+    if (body.mode !== "strict" && body.mode !== "partial") {
+      return response({ code: "INVALID_REQUEST", message: "Generation mode must be \"strict\" or \"partial\"." }, 400);
+    }
+    mode = body.mode;
+  }
 
   try {
     // Imported here rather than at module scope: these are the Node engines, and a route that is
@@ -104,7 +120,7 @@ export async function POST(request: NextRequest) {
 
     const discovery = preferredFor("domain" in body && typeof body.domain === "string" ? body.domain : undefined);
     const outcome = runGeneration(
-      { brief: body.brief.trim(), requirements, requestId, mode: "partial" },
+      { brief: body.brief.trim(), requirements, requestId, ...(mode === undefined ? {} : { mode }) },
       {
         // The three engines are untyped Node ESM modules; every caller in the repository crosses
         // that boundary the same way, and `run.ts` states the shape it needs.

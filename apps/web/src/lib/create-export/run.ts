@@ -65,7 +65,8 @@ export type RunDependencies = {
   classifyRequirements: Parameters<typeof prepareRequest>[0]["classifyRequirements"];
   /** The Figma compiler and its local adapter, injected so this module imports no engine itself. */
   figma?: {
-    compile: (doc: unknown, options: Record<string, unknown>) => { ops?: unknown[]; log?: string[] };
+    /** `figma-compiler.mjs`'s own return: `{ ops, count, pages, adapter }`. There is no `log`. */
+    compile: (doc: unknown, options: Record<string, unknown>) => { ops?: unknown[]; count?: number };
     adapter: () => unknown;
     spacing: () => unknown;
   };
@@ -83,6 +84,24 @@ const nodesOf = (root: unknown): { ref?: string; kind?: string }[] => {
   if (root) walk(root as never);
   return out;
 };
+
+/** The marker a line carries when an operation could not be written down. */
+const UNSERIALISABLE = "unserialisable operation";
+
+/**
+ * One operation as one deterministic line. Keys are sorted so the same document always produces the
+ * same log, which is what makes two logs comparable; a value that cannot be written down (a cycle,
+ * a bigint) is named rather than dropped, so an incomplete log is visible instead of short.
+ */
+function serialiseOperation(op: unknown, index: number): string {
+  try {
+    if (op === null || typeof op !== "object") return JSON.stringify(op) ?? String(op);
+    const entries = Object.entries(op as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b));
+    return JSON.stringify(Object.fromEntries(entries));
+  } catch {
+    return `${UNSERIALISABLE} ${index}`;
+  }
+}
 
 /**
  * Runs the workflow once. It never throws for a refusal: a refusal is a result with the stage that
@@ -190,16 +209,31 @@ export function runGeneration(
     `${pages.length} pages, ${components.reduce((n, c) => n + c.count, 0)} nodes, ${components.length} distinct refs`);
 
   // 6 — the Figma specification, through the local adapter only, when one was supplied.
+  //
+  // The log is SERIALISED FROM `compiled.ops`, which is what the compiler actually returns
+  // (`{ ops, count, pages, adapter }`). It used to read `compiled.log`, a property no compiler has:
+  // the log was therefore empty on every run, the reader saw a positive operation count beside no
+  // operations at all, and the remote-attempt guard below filtered an EMPTY list — it passed by
+  // matching nothing, which is no guard. Codex finding 4905631944.
   let figma: RunOutcome["figma"];
   if (deps.figma) {
     const compiled = deps.figma.compile(document, { adapter: deps.figma.adapter(), spacing: deps.figma.spacing() });
-    const log = (compiled.log ?? []).map(String);
-    figma = { operations: compiled.ops?.length ?? 0, log };
-    // The guard reads the operation LOG rather than the adapter, so "nothing left this process" is
-    // established from what was attempted and not from what a stub happened to accept.
+    const ops = Array.isArray(compiled.ops) ? compiled.ops : [];
+    // One line per operation, keys sorted, so two runs of one document produce the same log and a
+    // diff of two logs is a diff of two specifications. An operation that cannot be serialised is
+    // recorded as unserialisable rather than dropped, and fails the stage below.
+    const log = ops.map((op, index) => serialiseOperation(op, index));
+    const unserialisable = log.filter((line) => line.startsWith(UNSERIALISABLE)).length;
+    figma = { operations: ops.length, log };
+    // The guard reads the operations the compiler produced. It can now fail: an empty log, a
+    // missing line, or a line naming a remote target all fail it, and an `ops` that is not an array
+    // at all lands here as zero operations rather than as a silent pass.
     const remote = log.filter((line) => /https?:|api\.figma/.test(line));
-    add(6, "Figma specification (local adapter)", true, remote.length === 0,
-      `${figma.operations} operations, ${log.length} log lines, ${remote.length} remote attempts`);
+    const counted = typeof compiled.count !== "number" || compiled.count === ops.length;
+    add(6, "Figma specification (local adapter)", true,
+      remote.length === 0 && ops.length > 0 && log.length === ops.length && unserialisable === 0 && counted,
+      `${figma.operations} operations, ${log.length} log lines, ${remote.length} remote attempts` +
+      `${unserialisable > 0 ? `, ${unserialisable} unserialisable` : ""}${counted ? "" : `, count ${compiled.count} disagrees`}`);
   } else {
     add(6, "Figma specification (local adapter)", false, false, "not run: no compiler supplied to this run");
   }
