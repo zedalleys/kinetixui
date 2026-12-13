@@ -179,15 +179,23 @@ jobs:
           # `set -f` turns that expansion off and `set --` performs exactly the split the loop
           # performs, so $# is the number of bodies about to run.
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           # Exit status alone cannot tell a control that passed from one that did nothing: a stub
           # that exits 0 without running leaves the loop green. Each control announces itself with
           # "PASS: negative control <id>", so the announcements are counted against the iterations.
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/check-native-publish-preflight.mjs --negative="$control")
             printf '%s\n' "$out"
@@ -218,8 +226,16 @@ jobs:
           # printed count was not the number of controls that ran. `set -f` turns off that expansion and
           # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           # Exit status alone cannot tell a control that passed from one that did nothing: a stub
@@ -227,7 +243,7 @@ jobs:
           # "PASS: negative control <id>", so the number of announcements is checked against the
           # number of iterations. Silence is now a failure rather than a pass.
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/check-release-approval-gate.mjs --negative="$control")
             printf '%s\n' "$out"
@@ -267,15 +283,23 @@ jobs:
           # `set -f` turns that expansion off and `set --` performs exactly the split the loop
           # performs, so $# is the number of bodies about to run.
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           # Exit status alone cannot tell a control that passed from one that did nothing: a stub
           # that exits 0 without running leaves the loop green. Each control announces itself with
           # "PASS: negative control <id>", so the announcements are counted against the iterations.
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/adoption/swiftui-mirror-consumer.mjs --negative="$control")
             printf '%s\n' "$out"
@@ -350,8 +374,16 @@ jobs:
           # printed count was not the number of controls that ran. `set -f` turns off that expansion and
           # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           # Exit status alone cannot tell a control that passed from one that did nothing: a stub
@@ -359,7 +391,7 @@ jobs:
           # "PASS: negative control <id>", so the number of announcements is checked against the
           # number of iterations. Silence is now a failure rather than a pass.
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/check-taxonomy-namespaces.mjs --negative="$control")
             printf '%s\n' "$out"
@@ -391,8 +423,16 @@ jobs:
           # printed count was not the number of controls that ran. `set -f` turns off that expansion and
           # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           # Exit status alone cannot tell a control that passed from one that did nothing: a stub
@@ -400,7 +440,7 @@ jobs:
           # "PASS: negative control <id>", so the number of announcements is checked against the
           # number of iterations. Silence is now a failure rather than a pass.
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/check-create-schema.mjs --negative="$control")
             printf '%s\n' "$out"
@@ -433,12 +473,20 @@ jobs:
         run: |
           controls=$(node scripts/check-negative-control-registries.mjs --list-negatives)
           set -f
-          set -- $controls
-          count=$#
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
           passed=0
-          for control in "$@"; do
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
             out=$(node scripts/check-negative-control-registries.mjs --negative="$control")
             printf '%s\n' "$out"
