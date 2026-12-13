@@ -349,17 +349,27 @@ function emptyCounts(corpus) {
 }
 
 /**
- * For each facet, the count each option would yield WITH the other facets still applied — the number the
- * reader is about to click. An option already selected reports the current result count for that option.
+ * For each facet, the number of results the reader is about to get by clicking that option — the count of
+ * the selection the click PRODUCES, with every other facet still applied. Because the control toggles, an
+ * option already selected reports the count after it is removed.
+ *
+ * The earlier version counted each option's own population inside a pool that skipped this facet, which is
+ * the count a REPLACING control would produce. The control appends (`harness/app.mjs`) and values inside one
+ * facet combine with OR, so the two disagree the moment anything in the same facet is already selected: on
+ * the committed corpus, with Commerce selected the Finance chip promised 13 and clicking it produced 32.
+ * Codex finding 4905635615. The count must model the control that exists, not a different one.
  */
 export function facetCounts(index, nq) {
   const out = {};
   for (const [name, spec] of Object.entries(FACETS)) {
-    const pool = matchAll(index, nq, { skipFacet: name });
-    out[name] = index.corpus.vocab[spec.vocab].map((option) => ({
-      ...option,
-      count: pool.filter((h) => spec.of(h.entry.entity, index.corpus).includes(option.id)).length,
-    }));
+    const selected = nq.facets[name] ?? [];
+    out[name] = index.corpus.vocab[spec.vocab].map((option) => {
+      // Exactly what the checkbox does: remove it if it is checked, add it if it is not.
+      const next = selected.includes(option.id)
+        ? selected.filter((v) => v !== option.id)
+        : [...selected, option.id];
+      return { ...option, count: matchAll(index, { ...nq, facets: { ...nq.facets, [name]: next } }).length };
+    });
   }
   return out;
 }

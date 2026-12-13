@@ -138,7 +138,17 @@ const ARMS = [
     id: "A1-facet-counts-over-the-corpus",
     gate: "unit",
     why: "The /components defect: a chip's number taken over the whole corpus instead of the current pool.",
-    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "const pool = matchAll(index, nq, { skipFacet: name });", "const pool = matchAll(index, { ...nq, tokens: [], facets: {}, evidenceRule: null });"),
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "      return { ...option, count: matchAll(index, { ...nq, facets: { ...nq.facets, [name]: next } }).length };", "      return { ...option, count: matchAll(index, { ...nq, tokens: [], evidenceRule: null, facets: { [name]: [option.id] } }).length };"),
+  },
+  {
+    // The count correction from #695's review. Reverting it restores the defect Codex found: a count that
+    // models a REPLACING control while the checkbox appends, so with Commerce selected the Finance chip
+    // promised 13 results and clicking it produced 32. Committed as an arm because a control that only
+    // ever ran by hand is one nobody runs again.
+    id: "A1b-facet-counts-model-a-replacing-control",
+    gate: "unit",
+    why: "Codex 4905635615: the pre-correction formula, which disagrees the moment the counted facet already holds a value.",
+    apply: (d) => mutate(d, "scripts/create-discovery/engine.mjs", "      const next = selected.includes(option.id)\n        ? selected.filter((v) => v !== option.id)\n        : [...selected, option.id];\n      return { ...option, count: matchAll(index, { ...nq, facets: { ...nq.facets, [name]: next } }).length };", "      const next = [option.id];\n      return { ...option, count: matchAll(index, nq, { skipFacet: name }).filter((h) => spec.of(h.entry.entity, index.corpus).includes(option.id)).length };"),
   },
   {
     id: "A2-unknown-value-silently-dropped",
@@ -399,6 +409,15 @@ const ARMS = [
     gate: "browser",
     why: "The harness build stops copying the engine the suites import, so the page can pass on behaviour node no longer has. The two-instruments failure, as an arm.",
     apply: (d) => mutate(d, "scripts/create-discovery/harness/build.mjs", 'copyFileSync(`${ROOT}scripts/create-discovery/engine.mjs`, `${OUT}/engine.mjs`);', "// arm C24"),
+  },
+  {
+    // The additive-gate correction from #695's review. Without the outside-bag hash, a candidate keeps
+    // every top-level key, replaces `categoryDefinitions` with `{}`, flips React's published flag to
+    // false — and the gate reports 13/13, exit 0. Committed as an arm so the blind spot cannot reopen.
+    id: "C28-additive-gate-reads-key-names-only",
+    gate: "unit",
+    why: "Codex 4905635621: A4 comparing top-level key NAMES without the values behind them.",
+    apply: (d) => mutate(d, "scripts/create-discovery/vocabulary/check-canonical-compat.mjs", "  add(\"A4\", sameTop === true && sameOuter === true, a4detail);", "  add(\"A4\", sameTop === true, a4detail);"),
   },
 ];
 

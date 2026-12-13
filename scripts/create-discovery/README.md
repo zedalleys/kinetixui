@@ -13,7 +13,7 @@ node --test scripts/create-discovery/test/server-containment.mjs
                                                              9 containment controls on the harness server
 node scripts/create-discovery/harness/build.mjs               assemble the dev-only harness
 node scripts/create-discovery/test/browser.mjs                44 rendered assertions in Chromium
-node scripts/create-discovery/test/controls.mjs               40 negative controls
+node scripts/create-discovery/test/controls.mjs               42 negative controls
 node scripts/create-discovery/evaluation/evaluate.mjs --mode purpose
                                                              the 48 frozen queries, purpose mode
 ```

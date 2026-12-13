@@ -64,15 +64,50 @@ test("clearing every facet returns the whole corpus, and clearing one returns ex
 test("a facet count equals the number of results clicking it would give — for every option of every facet", () => {
   // The defect this asserts away: a count taken over the corpus instead of the current pool. Checked from a
   // narrowed state, because a corpus-total count and a correct count agree when nothing is selected.
-  for (const base of [{}, { facets: { platformFamily: ["web"] } }, { q: "card" }, { facets: { availability: ["implemented"] }, q: "a" }]) {
+  //
+  // CORRECTED, Codex finding 4905635615. This used to build the clicked query as `[name]: [option.id]`,
+  // which REPLACES the facet's values, while the control in `harness/app.mjs` APPENDS and values inside one
+  // facet combine with OR. None of the base states below had a value already selected in the facet being
+  // counted, so the only case that breaks was the only case never exercised: with Commerce selected the
+  // Finance chip promised 13 results and clicking it produced 32. The click is a TOGGLE, so the query it
+  // produces is modelled as one here, and the last two base states select inside the counted facet.
+  const toggled = (selected, id) => (selected.includes(id) ? selected.filter((v) => v !== id) : [...selected, id]);
+  for (const base of [
+    {},
+    { facets: { platformFamily: ["web"] } },
+    { q: "card" },
+    { facets: { availability: ["implemented"] }, q: "a" },
+    { facets: { industry: ["commerce"] } },
+    { facets: { industry: ["commerce"], platformFamily: ["web"] }, q: "a" },
+  ]) {
     const counts = facetCounts(index, normaliseQuery(fixture, base));
     for (const [name] of Object.entries(FACETS)) {
       for (const option of counts[name]) {
-        const clicked = search(fixture, { ...base, facets: { ...(base.facets ?? {}), [name]: [option.id] } }, index);
+        const next = toggled(base.facets?.[name] ?? [], option.id);
+        const clicked = search(fixture, { ...base, facets: { ...(base.facets ?? {}), [name]: next } }, index);
         assert.equal(option.count, clicked.total, `${name}=${option.id} from ${JSON.stringify(base)}`);
       }
     }
   }
+});
+
+test("the count arm above actually exercises the append case it was added for", () => {
+  // Without this, the two new base states could be passing because they change nothing. A count that
+  // models an APPENDING control must exceed the option's own population whenever something else in the
+  // same facet is already selected, so at least one option has to disagree with the old formula. If this
+  // ever stops holding, the corrected arm has gone quiet and is no longer a control.
+  const base = { facets: { industry: ["commerce"] } };
+  const nq = normaliseQuery(fixture, base);
+  const counts = facetCounts(index, nq);
+  const widened = counts.industry.filter((option) => {
+    if (base.facets.industry.includes(option.id)) return false;
+    const alone = search(fixture, { facets: { industry: [option.id] } }, index).total;
+    return option.count > alone;
+  });
+  assert.ok(widened.length > 0, "no option's prospective count widened — the append case is not being tested");
+  // And the selected option itself reports the count after it is removed, which is the whole corpus here.
+  const selected = counts.industry.find((o) => o.id === "commerce");
+  assert.equal(selected.count, search(fixture, { facets: { industry: [] } }, index).total, "unchecking the only value clears the filter");
 });
 
 /* ------------------------------------------------------------------------------------------ zero results */

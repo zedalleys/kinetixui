@@ -1529,6 +1529,7 @@
   "components.manifest.json": {
    "recordCount": 109,
    "bagSha256": "f9170b9c8d18b9ea43df670ed2bded7c39383ae547ebffbd3d72314ba4275b52",
+   "outsideBagSha256": "1b8b7f7a329785d4a0bc88c9da39923c387f4068354f6b799d9403df3b3d836e",
    "topLevelKeys": [
     "$schema",
     "$description",
@@ -1540,6 +1541,7 @@
   "blocks.manifest.json": {
    "recordCount": 22,
    "bagSha256": "b91a57a42e003bc579702fa6835ec978b9df635202ad07b41c0c5136b01cb66b",
+   "outsideBagSha256": "326549645534a3acdfdf7f2d559779a272065f1060e3742a8dde97a534bf2490",
    "topLevelKeys": [
     "$schema",
     "$description",

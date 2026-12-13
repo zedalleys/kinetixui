@@ -230,10 +230,33 @@ export function acceptance({ canonicalPath, baselinePath, asFile = null, allowed
   }
   add("A3", unexpected.size === 0, unexpected.size ? `unrequested field(s): ${[...unexpected].join(", ")}` : `only ${allowedNewFields.join(" and ")} may be added`);
 
-  // A4 — the file's top-level shape is unchanged
+  // A4 — the file OUTSIDE the records bag is unchanged: the key names AND the values behind them.
+  //
+  // Key names alone were not enough, and the gap was not theoretical. A2 and A3 walk the records bag
+  // only, and A6 builds its corpus from the LIVE manifests and imports just the candidate's purpose
+  // metadata, so before this check nothing read the rest of the file at all. Measured on a real
+  // reference delivery: replacing `categoryDefinitions` with `{}` — all eight definitions destroyed —
+  // and flipping `platformDefinitions.React.distribution.published` to false reported **13/13 checks
+  // passed, exit 0**. A destructive change signed off by the gate whose only purpose is to prove the
+  // delivery was additive. Codex finding 4905635621.
   const expectedTop = base.files[baselineFile]?.topLevelKeys;
   const sameTop = expectedTop ? JSON.stringify(Object.keys(j)) === JSON.stringify(expectedTop) : null;
-  add("A4", sameTop === true, expectedTop ? (sameTop ? "top-level keys unchanged" : `now ${Object.keys(j).join(",")}, was ${expectedTop.join(",")}`) : "no baseline for this file");
+  // Reported apart from the key names, because a renamed key and a rewritten value are different
+  // mistakes and a reader fixing one should not be told about the other.
+  const expectedOuter = base.files[baselineFile]?.outsideBagSha256;
+  const sameOuter = expectedOuter ? sha256(outsideBag(j, bagKey)) === expectedOuter : null;
+  // A missing hash FAILS rather than passing with a note. A baseline that cannot answer the question
+  // is exactly the vacuous pass this family of checks exists to prevent: it would read as a success.
+  const a4detail = !expectedTop
+    ? "no baseline for this file"
+    : sameTop !== true
+      ? `top-level keys: now ${Object.keys(j).join(",")}, was ${expectedTop.join(",")}`
+      : sameOuter === null
+        ? "top-level keys unchanged, but this baseline carries no outsideBagSha256, so the values outside the records bag are UNCHECKED — regenerate the baseline"
+        : sameOuter === false
+          ? `top-level keys unchanged, but a value outside the "${bagKey}" bag differs from the baseline`
+          : `top-level keys unchanged, and every value outside the "${bagKey}" bag byte-identical`;
+  add("A4", sameTop === true && sameOuter === true, a4detail);
 
   // A5 — no term is a frozen query string
   const spec = read(`${ROOT}scripts/create-discovery/evaluation/queries.json`);
@@ -306,6 +329,9 @@ export function acceptanceRecall(canonicalPaths) {
 }
 
 const sha256 = (v) => createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex");
+
+/** The canonical file with its records bag removed: categoryDefinitions, platformDefinitions, $schema… */
+export const outsideBag = (j, bagKey) => Object.fromEntries(Object.entries(j).filter(([k]) => k !== bagKey));
 
 if (process.argv[1] && process.argv[1].endsWith("check-canonical-compat.mjs")) {
   const argv = process.argv;

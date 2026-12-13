@@ -13,9 +13,14 @@ import { buildCorpus } from "../corpus.mjs";
 import { indexCorpus, search, capabilityState } from "../engine.mjs";
 import { contentTokens, foldArabic, purposeCoverage, singularCandidates, stripArabicArticle, tokenizeMultilingual, withPurpose } from "../vocabulary/normalise.mjs";
 import { loadPurposeVocabulary } from "../vocabulary/load.mjs";
-import { acceptance, acceptanceRecall, adaptCanonical } from "../vocabulary/check-canonical-compat.mjs";
+import { acceptance, acceptanceRecall, adaptCanonical, outsideBag } from "../vocabulary/check-canonical-compat.mjs";
 import { runEvaluation } from "../evaluation/evaluate.mjs";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+
+const sha256 = (v) => createHash("sha256").update(typeof v === "string" ? v : JSON.stringify(v)).digest("hex");
 
 const SPEC = JSON.parse(readFileSync(new URL("../evaluation/queries.json", import.meta.url), "utf8"));
 
@@ -388,6 +393,83 @@ test("the acceptance checks pass on the canonical files exactly as they stand", 
       assert.equal(rows[id]?.ok, true, `${f}: ${id} must pass unchanged — ${rows[id]?.detail}`);
     }
   }
+});
+
+test("the committed baseline carries a hash of each file OUTSIDE its records bag, and it reproduces", () => {
+  // A hash nobody can regenerate is not evidence. This recomputes both values from the canonical files
+  // as they stand, so the committed baseline is verifiable rather than asserted — and a baseline left
+  // behind by a change to the manifests is caught here rather than by a confusing A4 failure later.
+  const base = JSON.parse(readFileSync(BASELINE, "utf8"));
+  for (const [file, bagKey] of [["components.manifest.json", "components"], ["blocks.manifest.json", "blocks"]]) {
+    const recorded = base.files[file]?.outsideBagSha256;
+    assert.ok(recorded, `${file}: the baseline must carry outsideBagSha256`);
+    const j = JSON.parse(readFileSync(ROOT_URL(file), "utf8"));
+    assert.equal(recorded, sha256(outsideBag(j, bagKey)), `${file}: recorded hash must reproduce from the file on disk`);
+  }
+});
+
+test("a destructive change OUTSIDE the records bag fails A4 — the additive gate's blind spot", () => {
+  // CODEX FINDING 4905635621, reproduced and closed. Before this, A2 and A3 walked the records bag only
+  // and A4 compared top-level KEY NAMES, so a candidate could keep every key, destroy the canonical
+  // metadata behind them and pass: a real reference delivery that replaced `categoryDefinitions` with
+  // `{}` and flipped `platformDefinitions.React.distribution.published` to false reported 13/13, exit 0.
+  // Both shapes are asserted, because a blanked map and a flipped boolean fail differently in principle
+  // and identically here only if the whole region is hashed.
+  const dir = mkdtempSync(join(tmpdir(), "kx-outside-bag-"));
+  const live = JSON.parse(readFileSync(ROOT_URL("components.manifest.json"), "utf8"));
+  const write = (name, mutate) => {
+    const j = JSON.parse(JSON.stringify(live));
+    mutate(j);
+    const at = join(dir, name);
+    writeFileSync(at, JSON.stringify(j, null, 2));
+    return at;
+  };
+  const cases = [
+    ["categories-destroyed.json", (j) => { j.categoryDefinitions = {}; }],
+    ["published-falsified.json", (j) => { j.platformDefinitions.React.distribution.published = false; }],
+    ["schema-rewritten.json", (j) => { j.$description = "something else entirely"; }],
+  ];
+  for (const [name, mutate] of cases) {
+    const rows = byId(acceptance({ canonicalPath: write(name, mutate), baselinePath: BASELINE, asFile: "components.manifest.json" }));
+    assert.equal(rows.A4?.ok, false, `${name}: A4 must reject a value changed outside the records bag`);
+    assert.match(rows.A4.detail, /outside the "components" bag differs/, `${name}: and say which region — ${rows.A4?.detail}`);
+    // The records bag is untouched in every case, so the per-record checks must stay GREEN. A4 carries
+    // this alone; if A2 went red too the diagnosis would point at the wrong half of the file.
+    for (const id of ["A1", "A2", "A3", "A5"]) assert.equal(rows[id]?.ok, true, `${name}: ${id} must stay green — ${rows[id]?.detail}`);
+  }
+  // Positive control, same temp directory: an untouched copy still passes, so the check is not simply
+  // failing on everything written to /tmp.
+  const clean = byId(acceptance({ canonicalPath: write("untouched.json", () => {}), baselinePath: BASELINE, asFile: "components.manifest.json" }));
+  assert.equal(clean.A4?.ok, true, `an unmodified copy must still pass — ${clean.A4?.detail}`);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("a baseline that cannot answer the question fails A4 rather than passing with a note", () => {
+  // The vacuous pass this whole family exists to prevent. A baseline predating the outside-bag hash
+  // would otherwise report success over an UNCHECKED region, which reads exactly like a real pass.
+  const dir = mkdtempSync(join(tmpdir(), "kx-stale-baseline-"));
+  const base = JSON.parse(readFileSync(BASELINE, "utf8"));
+  delete base.files["components.manifest.json"].outsideBagSha256;
+  const at = join(dir, "baseline-without-the-hash.json");
+  writeFileSync(at, JSON.stringify(base, null, 2));
+  const rows = byId(acceptance({ canonicalPath: ROOT_URL("components.manifest.json"), baselinePath: at, asFile: "components.manifest.json" }));
+  assert.equal(rows.A4?.ok, false, "a baseline with no outsideBagSha256 must FAIL A4");
+  assert.match(rows.A4.detail, /UNCHECKED|regenerate the baseline/, `and say so in terms — ${rows.A4?.detail}`);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("a renamed or added top-level key still fails A4, reported apart from the values", () => {
+  // The behaviour that existed before the correction, preserved. A reader fixing a renamed key should
+  // not be told about values, and the two diagnostics must stay distinguishable.
+  const dir = mkdtempSync(join(tmpdir(), "kx-top-keys-"));
+  const j = JSON.parse(readFileSync(ROOT_URL("components.manifest.json"), "utf8"));
+  j.somethingNew = true;
+  const at = join(dir, "extra-top-level-key.json");
+  writeFileSync(at, JSON.stringify(j, null, 2));
+  const rows = byId(acceptance({ canonicalPath: at, baselinePath: BASELINE, asFile: "components.manifest.json" }));
+  assert.equal(rows.A4?.ok, false, "an added top-level key must fail A4");
+  assert.match(rows.A4.detail, /^top-level keys: now /, `and the key-name diagnostic leads — ${rows.A4?.detail}`);
+  rmSync(dir, { recursive: true, force: true });
 });
 
 test("a baseline with no records for the file under test FAILS instead of passing vacuously", () => {
