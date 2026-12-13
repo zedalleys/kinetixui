@@ -45,6 +45,12 @@ export type OnboardingFacts = {
   nativeDirsWithoutPackage: string[];
   catalogueTotal: number;
   tokenRoles: number;
+  /**
+   * The global token stylesheets a consumer has to import, as `@kinetixui/tokens` own export map
+   * declares them. Read rather than written down: a path this page invents is a path that resolves in
+   * the prose and nowhere else, and the preset only REFERENCES the variables these files define.
+   */
+  tokenStylesheets: string[];
 };
 
 const asRecord = (value: unknown): Record<string, unknown> =>
@@ -95,6 +101,14 @@ export async function readOnboardingFacts(): Promise<OnboardingFacts> {
     };
   });
 
+  const tokens = packages.find((entry) => entry.name === "@kinetixui/tokens");
+  // Lexicographic order on the subpath is the documented order: css, css/dark, css/extras,
+  // css/extras/dark — base before its dark companion, and extras after the set they extend.
+  const tokenStylesheets = (tokens?.exports ?? [])
+    .filter((subpath) => /^\.\/css(\/.+)?$/.test(subpath))
+    .sort()
+    .map((subpath) => `${tokens?.name}${subpath.slice(1)}`);
+
   const semantic = asRecord(JSON.parse(await readFile(path.join(ROOT, "tokens/semantic/color.light.json"), "utf8")));
   const countLeaves = (node: Record<string, unknown>): number => {
     let total = 0;
@@ -112,6 +126,7 @@ export async function readOnboardingFacts(): Promise<OnboardingFacts> {
     nativeDirsWithoutPackage: nativeDirsWithoutPackage.sort(),
     catalogueTotal: Object.keys(asRecord(manifest.components)).length,
     tokenRoles: countLeaves(semantic),
+    tokenStylesheets,
   };
 }
 

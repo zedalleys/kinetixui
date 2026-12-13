@@ -23,6 +23,14 @@
  * `playground-catalogue.test.ts` asserts, for every declared prop, that the name occurs in the
  * component's own source — a declaration naming a prop the component does not take fails the suite.
  *
+ * SYMBOLS and TARGETS are declared, because neither can be derived. `symbol` is the exported root the
+ * specimen renders, and it is NOT the label with its spaces removed: "Number input" is `NumberInput`
+ * and "Radio group" is `RadioGroup`, so a printer that de-spaced the label printed `<Numberinput />` —
+ * a tag no import resolves. `target` names the exported symbol a prop is actually set on when that is
+ * not the root: Tabs' `motion` belongs to `TabsList` and Sheet's `side` to `SheetContent`, and a
+ * printer that put them on the root advertised an API the component does not have. The suite asserts
+ * every symbol and target against the built library's own exports.
+ *
  * OMITTED variant props are listed per entry with a reason. The only ones omitted are `cva` keys that
  * exist to paint a state the browser owns (`state: Hover | Focus | Active`) where a control would
  * teach the wrong model, and they are omitted from the *default* selection, not hidden: the stage
@@ -64,6 +72,11 @@ export type PropOrigin = "own" | "passthrough" | "composition";
 export type FlagControl = {
   /** The real prop this sets, or the stage's own name when `origin` is "composition". */
   prop: string;
+  /**
+   * The exported symbol this prop is set on, when that is not the entry's root `symbol`. Omitted means
+   * the root. The printed example places the prop here, because this is where the specimen places it.
+   */
+  target?: string;
   label: string;
   origin: PropOrigin;
   initial?: boolean;
@@ -73,6 +86,11 @@ export type FlagControl = {
 
 export type NumberControl = {
   prop: string;
+  /**
+   * The exported symbol this prop is set on, when that is not the entry's root `symbol`. Omitted means
+   * the root. The printed example places the prop here, because this is where the specimen places it.
+   */
+  target?: string;
   label: string;
   origin: PropOrigin;
   min: number;
@@ -83,6 +101,11 @@ export type NumberControl = {
 
 export type ChoiceControl = {
   prop: string;
+  /**
+   * The exported symbol this prop is set on, when that is not the entry's root `symbol`. Omitted means
+   * the root. The printed example places the prop here, because this is where the specimen places it.
+   */
+  target?: string;
   label: string;
   origin: PropOrigin;
   options: string[];
@@ -94,6 +117,11 @@ export type PlaygroundEntry = {
   /** The registry slug. Verified against `components.manifest.json` by the test suite. */
   slug: string;
   label: string;
+  /**
+   * The exported symbol the specimen renders as its root, and the tag the printed example opens with.
+   * Declared rather than derived from `label`; the suite asserts the library exports it.
+   */
+  symbol: string;
   group: PlaygroundGroup;
   /**
    * The source file whose first `cva` the variant controls come from, when the component has one.
@@ -102,6 +130,11 @@ export type PlaygroundEntry = {
   variantSource?: string;
   /** `cva` keys the control panel collapses behind "painted states", with the reason. */
   paintedStateProps?: string[];
+  /**
+   * The exported symbol the parsed variants are set on, when that is not `symbol`. `sheet`'s `cva`
+   * lives on the Content, so `side` is a `SheetContent` prop and the example must print it there.
+   */
+  variantTarget?: string;
   flags?: FlagControl[];
   numbers?: NumberControl[];
   choices?: ChoiceControl[];
@@ -112,6 +145,7 @@ export type PlaygroundEntry = {
 export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   {
     slug: "button",
+    symbol: "Button",
     label: "Button",
     group: "Actions and controls",
     variantSource: "button",
@@ -121,6 +155,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "toggle",
+    symbol: "Toggle",
     label: "Toggle",
     group: "Actions and controls",
     variantSource: "toggle",
@@ -141,6 +176,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "input",
+    symbol: "Input",
     label: "Input",
     group: "Forms and inputs",
     variantSource: "input",
@@ -153,6 +189,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "textarea",
+    symbol: "Textarea",
     label: "Textarea",
     group: "Forms and inputs",
     variantSource: "textarea",
@@ -162,6 +199,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "number-input",
+    symbol: "NumberInput",
     label: "Number input",
     group: "Forms and inputs",
     flags: [{ prop: "disabled", label: "Disabled", origin: "own" }],
@@ -174,6 +212,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "checkbox",
+    symbol: "Checkbox",
     label: "Checkbox",
     group: "Selection controls",
     choices: [
@@ -191,6 +230,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "switch",
+    symbol: "Switch",
     label: "Switch",
     group: "Selection controls",
     flags: [
@@ -201,6 +241,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "radio-group",
+    symbol: "RadioGroup",
     label: "Radio group",
     group: "Selection controls",
     flags: [{ prop: "disabled", label: "Disabled", origin: "passthrough" }],
@@ -212,6 +253,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "tabs",
+    symbol: "Tabs",
     label: "Tabs",
     group: "Navigation",
     choices: [
@@ -232,6 +274,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
         prop: "motion",
         label: "Indicator motion",
         origin: "own",
+        target: "TabsList",
         options: ["classic", "fluid", "none"],
         initial: "classic",
         note: "Set on TabsList. A reader who asks for less motion still lands on the right tab, without the travel.",
@@ -241,6 +284,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "breadcrumb",
+    symbol: "Breadcrumb",
     label: "Breadcrumb",
     group: "Navigation",
     numbers: [{ prop: "depth", label: "Trail length", origin: "composition", min: 2, max: 6, step: 1, initial: 3 }],
@@ -248,6 +292,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "alert",
+    symbol: "Alert",
     label: "Alert",
     group: "Feedback and status",
     variantSource: "alert",
@@ -256,6 +301,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "badge",
+    symbol: "Badge",
     label: "Badge",
     group: "Feedback and status",
     variantSource: "badge",
@@ -263,6 +309,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "progress",
+    symbol: "Progress",
     label: "Progress",
     group: "Feedback and status",
     numbers: [{ prop: "value", label: "Value", origin: "own", min: 0, max: 100, step: 1, initial: 40 }],
@@ -270,6 +317,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "dialog",
+    symbol: "Dialog",
     label: "Dialog",
     group: "Overlays",
     flags: [{ prop: "showFooter", label: "Footer actions", origin: "composition", initial: true }],
@@ -277,13 +325,16 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
   },
   {
     slug: "sheet",
+    symbol: "Sheet",
     label: "Sheet",
     group: "Overlays",
     variantSource: "sheet",
+    variantTarget: "SheetContent",
     summary: "An edge panel whose `start` and `end` sides follow the reading direction.",
   },
   {
     slug: "metric",
+    symbol: "Metric",
     label: "Metric",
     group: "Data presentation",
     choices: [{ prop: "trend", label: "Trend", origin: "own", options: ["up", "down", "neutral"], initial: "up" }],

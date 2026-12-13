@@ -144,6 +144,18 @@ export function OnboardingGuide({ facts }: { facts: OnboardingFacts }) {
           and the theme is {facts.tokenRoles} semantic CSS variables. Setting those variables is the whole of
           theming: no component reads a hard-coded colour.
         </p>
+        <p className="text-body-md text-muted-foreground">
+          Which is why the stylesheets come first. The preset <em>references</em>{" "}
+          <code className="font-mono">--primary</code>, <code className="font-mono">--background</code> and the rest;
+          it does not define them. Import all {facts.tokenStylesheets.length} into your global stylesheet, in this
+          order, or every component renders with its token values unresolved — and adding{" "}
+          <code className="font-mono">.dark</code> later has no second set to switch to.
+        </p>
+        <CodeBlock
+          language="css"
+          filename="src/app/globals.css"
+          code={facts.tokenStylesheets.map((entry) => `@import "${entry}";`).join("\n")}
+        />
         <CodeBlock
           language="ts"
           filename="tailwind.config.ts"
@@ -222,12 +234,20 @@ export default function Page() {
           <code className="font-mono">KinetixDirectionProvider</code>. The provider is what carries direction into
           portalled overlays, which inherit nothing from the DOM position they were written in.
         </p>
+        <p className="text-body-md text-muted-foreground">
+          Note <code className="font-mono">side=&quot;end&quot;</code>. A Sheet&rsquo;s{" "}
+          <code className="font-mono">left</code> and <code className="font-mono">right</code> sides are physical on
+          purpose and its default is <code className="font-mono">right</code>, so the default opens on the same edge
+          in both directions however the provider is set. <code className="font-mono">start</code> and{" "}
+          <code className="font-mono">end</code> are the direction-relative pair, and they are what makes the
+          demonstration below change edge when you switch it.
+        </p>
         <CodeBlock
           language="tsx"
           code={`<KinetixDirectionProvider dir="rtl">
   <Sheet>
     <SheetTrigger asChild><Button variant="Outline">Open</Button></SheetTrigger>
-    <SheetContent>…</SheetContent>
+    <SheetContent side="end">…</SheetContent>
   </Sheet>
 </KinetixDirectionProvider>`}
         />
@@ -243,12 +263,13 @@ export default function Page() {
                   Open a Sheet in {dir.toUpperCase()}
                 </Button>
               </SheetTrigger>
-              <SheetContent>
+              <SheetContent side="end">
                 <div className="space-y-2 p-2">
                   <p className="font-medium">This panel is portalled.</p>
                   <p className="text-body-sm text-muted-foreground">
-                    It opens on the correct edge because the provider told it the direction, not because of where
-                    the trigger sits in the DOM.
+                    It opens on the inline end — the right edge in LTR, the left in RTL — because{" "}
+                    <code className="font-mono">side=&quot;end&quot;</code> is direction-relative and the provider told
+                    the portal which direction it is in, not because of where the trigger sits in the DOM.
                   </p>
                 </div>
               </SheetContent>
@@ -284,7 +305,8 @@ export default function Page() {
         <DescriptionList>
           <DescriptionListItem term="Read from this tree">
             Package names, versions, peer ranges and entry points; platform maturity and publication; the{" "}
-            {facts.catalogueTotal} catalogue entries; {facts.tokenRoles} semantic token roles.
+            {facts.catalogueTotal} catalogue entries; {facts.tokenRoles} semantic token roles; the{" "}
+            {facts.tokenStylesheets.length} token stylesheet subpaths, read from the tokens package&rsquo;s own export map.
           </DescriptionListItem>
           <DescriptionListItem term="Checked by test">
             Every symbol these snippets import is exported by the built library.
