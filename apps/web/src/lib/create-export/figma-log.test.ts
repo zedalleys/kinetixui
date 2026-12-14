@@ -23,6 +23,7 @@ import { inspect } from "../../../../../scripts/create-engines/quality.mjs";
 import { classifyRequirements } from "../../../../../scripts/create-engines/pipeline.mjs";
 import { compile, inMemoryAdapter, loadSpacing } from "../../../../../scripts/create-engines/figma-compiler.mjs";
 import { validateProps } from "../create-studio/registry";
+import { namesRemoteTarget } from "./figma-operations";
 import { runGeneration, type RunDependencies } from "./run";
 
 const BRIEF = "an agriculture monitoring dashboard for a greenhouse";
@@ -99,8 +100,35 @@ describe("the guard can fail, which is what makes it a guard", () => {
     }
   });
 
-  it("fails when an operation names a remote target — the check the parent could not perform", () => {
+  it("fails when a SUPPORTED operation names a remote target — the check the parent could not perform", () => {
+    // A schema-valid operation whose own `name` field carries the URL: it is logged verbatim, so the
+    // reader can see exactly what was attempted, and it still fails the stage.
+    const url = "https://api.figma.com/v1/files/abc/nodes";
     const outcome = runGeneration({ brief: BRIEF, requestId: "req_figlog07" }, deps(stub({
+      ops: [
+        { op: "createFrame", handle: "fig_1", name: "Home" },
+        { op: "createFrame", handle: "fig_2", name: url },
+      ],
+      count: 2,
+    })));
+    expect(step6(outcome).passed).toBe(false);
+    expect(step6(outcome).detail).toBe("2 operations, 2 log lines, 1 remote attempts");
+    // The offending operation is in the log, read as the operation it is rather than as text. The
+    // host is compared WHOLE, through the production contract itself: a substring check would also
+    // be true of `https://api.figma.com.evil.test`, which is CodeQL alert 32 on the parent's form of
+    // this line (js/incomplete-url-substring-sanitization).
+    const logged = outcome.figma!.log.map((line) => JSON.parse(line) as { name?: string });
+    const offending = logged.filter((op) => typeof op.name === "string" && namesRemoteTarget(op.name));
+    expect(offending).toHaveLength(1);
+    expect(new URL(offending[0]!.name!).hostname).toBe("api.figma.com");
+    // And the test's own subject, stated against the contract rather than against a spelling: a host
+    // that merely CONTAINS ours is a different host, and is caught on the scheme instead.
+    expect(namesRemoteTarget("https://api.figma.com.evil.test/v1/files")).toBe(true);
+    expect(namesRemoteTarget("api.figma.com.evil.test")).toBe(false);
+  });
+
+  it("rejects an UNSUPPORTED operation that names a remote target, and reports both", () => {
+    const outcome = runGeneration({ brief: BRIEF, requestId: "req_figlog10" }, deps(stub({
       ops: [
         { op: "createFrame", handle: "fig_1", name: "Home" },
         { op: "postNode", url: "https://api.figma.com/v1/files/abc/nodes" },
@@ -108,24 +136,27 @@ describe("the guard can fail, which is what makes it a guard", () => {
       count: 2,
     })));
     expect(step6(outcome).passed).toBe(false);
-    expect(step6(outcome).detail).toBe("2 operations, 2 log lines, 1 remote attempts");
-    // And the offending operation is in the log, where a reader can see it.
-    expect(outcome.figma!.log.some((line) => line.includes("api.figma.com"))).toBe(true);
+    // Both facts are on the record: the shape is not one this adapter produces, AND it was a remote
+    // attempt. Detecting the second does not depend on accepting the first.
+    expect(step6(outcome).detail).toBe("2 operations, 2 log lines, 1 remote attempts, 1 rejected");
+    expect(outcome.figma!.log[1]).toBe('rejected operation 1: unsupported operation "postNode"');
   });
 
-  it("names an operation it cannot write down, and fails, rather than dropping it", () => {
+  it("names an operation it cannot accept, and fails, rather than dropping it", () => {
+    // A cycle, which the parent's generic serialiser could only report by throwing. The schema
+    // refuses it earlier and for a plainer reason: `self` is not a field any operation has.
     const circular: Record<string, unknown> = { op: "createFrame" };
     circular.self = circular;
     const outcome = runGeneration({ brief: BRIEF, requestId: "req_figlog08" }, deps(stub({ ops: [circular], count: 1 })));
     expect(outcome.figma!.operations).toBe(1);
-    expect(outcome.figma!.log).toEqual(["unserialisable operation 0"]);
+    expect(outcome.figma!.log).toEqual(['rejected operation 0: createFrame carries an unsupported field "self"']);
     expect(step6(outcome).passed).toBe(false);
-    expect(step6(outcome).detail).toContain("1 unserialisable");
+    expect(step6(outcome).detail).toContain("1 rejected");
   });
 
   it("fails when the compiler's own count disagrees with the operations it returned", () => {
     const outcome = runGeneration({ brief: BRIEF, requestId: "req_figlog09" }, deps(stub({
-      ops: [{ op: "createFrame", handle: "fig_1" }, { op: "appendChild", parent: "fig_1", child: "fig_2" }],
+      ops: [{ op: "createFrame", handle: "fig_1", name: "Home" }, { op: "appendChild", parent: "fig_1", child: "fig_2" }],
       count: 5,
     })));
     expect(step6(outcome).passed).toBe(false);
