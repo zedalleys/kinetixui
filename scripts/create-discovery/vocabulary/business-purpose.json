@@ -1,0 +1,4265 @@
+{
+  "meta": {
+    "owner": "M5.53 Track C (claude/m553-business-discovery)",
+    "additive": true,
+    "canonicalFilesTouched": [],
+    "note": "One short sentence per catalogue entry saying what a product team would use it FOR, plus the domain words a team types instead of the entry's own name. Keyed by the entity keys the corpus already mints. This is NOT canonical metadata: Codex owns components.manifest.json, blocks.manifest.json and docs/business-capabilities.json, and none of them is edited by this track. A purpose line confers no verification, integration, publication or installability; those come from the manifests and verification.json.",
+    "authoring": [
+      "Written per entry, from what the entry is for — never written at a query. The 48-query evaluation was frozen first (evaluation/CRITERIA.md) so that this file could be graded rather than demonstrated.",
+      "Arabic is authored, not transliterated. Where an Arabic singular and plural differ by a broken plural, both forms are listed, because no rule-based stemmer can relate them without inventing words.",
+      "A term is a word a product team would actually type. A word that would match everything (component, element, UI) is not a term.",
+      "Five terms were verbatim copies of a frozen query string and were REMOVED after the first measured run (M5.53): block:filter-panel/en, block:receipt/ar, iot:AlertList/en, iot:SpaceRollup/en and iot:SpaceRollup/ar. A term that reproduces a test query is an answer written into the data, whatever the ordering of commits. A test now asserts no term equals any query string, so the contamination cannot come back."
+    ],
+    "base": "6b1c990e82606edcbd0f782ed4cdc5d26abdaa72",
+    "ancestry": "89a10caed6f0d9df3055fb25ef8a1a9dc084d434"
+  },
+  "entries": {
+    "component:accordion": {
+      "en": {
+        "purpose": "Collapse a long page of questions or policy text into sections a reader opens one at a time.",
+        "terms": [
+          "faq",
+          "frequently asked questions",
+          "help topics",
+          "terms and conditions",
+          "expandable sections"
+        ]
+      },
+      "ar": {
+        "purpose": "طيّ صفحة طويلة من الأسئلة أو النصوص التنظيمية إلى أقسام يفتحها القارئ واحداً تلو الآخر.",
+        "terms": [
+          "الأسئلة الشائعة",
+          "أسئلة متكررة",
+          "مواضيع المساعدة",
+          "الشروط والأحكام",
+          "أقسام قابلة للطي"
+        ]
+      }
+    },
+    "component:aspect-ratio": {
+      "en": {
+        "purpose": "Hold the space an image or video will occupy so the page does not jump while it loads.",
+        "terms": [
+          "image placeholder",
+          "video frame",
+          "thumbnail box",
+          "media slot",
+          "layout shift"
+        ]
+      },
+      "ar": {
+        "purpose": "حفظ المساحة التي ستشغلها الصورة أو الفيديو حتى لا تتحرك الصفحة أثناء التحميل.",
+        "terms": [
+          "إطار صورة",
+          "إطار فيديو",
+          "صورة مصغرة",
+          "حجز مساحة الوسائط",
+          "اهتزاز التصميم"
+        ]
+      }
+    },
+    "component:card": {
+      "en": {
+        "purpose": "Group one subject's facts and its action into a surface a reader can scan in a list or a grid.",
+        "terms": [
+          "product card",
+          "summary panel",
+          "tile",
+          "record card",
+          "dashboard panel"
+        ]
+      },
+      "ar": {
+        "purpose": "تجميع معلومات موضوع واحد مع إجرائه في سطح يستطيع القارئ تفحصه في قائمة أو شبكة.",
+        "terms": [
+          "بطاقة منتج",
+          "لوحة ملخص",
+          "مربع معلومات",
+          "بطاقة سجل",
+          "لوحة لوحة التحكم"
+        ]
+      }
+    },
+    "component:collapsible": {
+      "en": {
+        "purpose": "Hide detail a reader rarely needs behind a single disclosure they control.",
+        "terms": [
+          "show more",
+          "advanced options",
+          "read more",
+          "hidden detail",
+          "expand"
+        ]
+      },
+      "ar": {
+        "purpose": "إخفاء التفاصيل التي يحتاجها القارئ نادراً خلف زر إظهار واحد يتحكم به.",
+        "terms": [
+          "إظهار المزيد",
+          "خيارات متقدمة",
+          "قراءة المزيد",
+          "تفاصيل مخفية",
+          "توسيع"
+        ]
+      }
+    },
+    "component:direction-provider": {
+      "en": {
+        "purpose": "Set the whole interface to right-to-left or left-to-right for an Arabic, Hebrew or Persian audience.",
+        "terms": [
+          "rtl",
+          "right to left",
+          "arabic layout",
+          "localisation",
+          "text direction",
+          "bidirectional"
+        ]
+      },
+      "ar": {
+        "purpose": "ضبط اتجاه الواجهة بالكامل من اليمين إلى اليسار أو العكس لجمهور عربي أو عبري أو فارسي.",
+        "terms": [
+          "من اليمين إلى اليسار",
+          "اتجاه النص",
+          "تعريب الواجهة",
+          "توطين",
+          "اتجاه ثنائي"
+        ]
+      }
+    },
+    "component:footer": {
+      "en": {
+        "purpose": "Close a site with the legal, contact and sitemap links a visitor looks for at the bottom.",
+        "terms": [
+          "site footer",
+          "legal links",
+          "privacy policy link",
+          "contact details",
+          "sitemap"
+        ]
+      },
+      "ar": {
+        "purpose": "إنهاء الموقع بروابط القانونية والتواصل وخريطة الموقع التي يبحث عنها الزائر في الأسفل.",
+        "terms": [
+          "تذييل الموقع",
+          "روابط قانونية",
+          "سياسة الخصوصية",
+          "بيانات التواصل",
+          "خريطة الموقع"
+        ]
+      }
+    },
+    "component:resizable": {
+      "en": {
+        "purpose": "Let a user drag the boundary between two panes, as a code editor or a mail client does.",
+        "terms": [
+          "split pane",
+          "drag divider",
+          "adjustable panel",
+          "side by side",
+          "workspace layout"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من سحب الحد الفاصل بين لوحتين، كما في محرر الأكواد أو برنامج البريد.",
+        "terms": [
+          "لوحة مقسمة",
+          "فاصل قابل للسحب",
+          "لوحة قابلة للتحجيم",
+          "عرض جانبي",
+          "تخطيط مساحة العمل"
+        ]
+      }
+    },
+    "component:scroll-area": {
+      "en": {
+        "purpose": "Scroll a long list inside a fixed box without letting the page itself scroll away.",
+        "terms": [
+          "scrolling list",
+          "fixed height list",
+          "overflow list",
+          "inner scroll",
+          "long list"
+        ]
+      },
+      "ar": {
+        "purpose": "تمرير قائمة طويلة داخل مربع ثابت دون تمرير الصفحة نفسها.",
+        "terms": [
+          "قائمة قابلة للتمرير",
+          "ارتفاع ثابت",
+          "تمرير داخلي",
+          "قائمة طويلة",
+          "فائض المحتوى"
+        ]
+      }
+    },
+    "component:separator": {
+      "en": {
+        "purpose": "Mark where one group of content ends and the next begins, without adding a heading.",
+        "terms": [
+          "divider",
+          "rule",
+          "section break",
+          "visual grouping"
+        ]
+      },
+      "ar": {
+        "purpose": "تحديد موضع انتهاء مجموعة من المحتوى وبداية التالية دون إضافة عنوان.",
+        "terms": [
+          "فاصل",
+          "خط فاصل",
+          "فصل الأقسام",
+          "تجميع بصري"
+        ]
+      }
+    },
+    "component:address-fields": {
+      "en": {
+        "purpose": "Collect a postal address in the order and the field names the chosen country actually uses.",
+        "terms": [
+          "shipping address",
+          "billing address",
+          "delivery address",
+          "postcode",
+          "zip code",
+          "street address",
+          "city",
+          "state"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع عنوان بريدي بالترتيب وبأسماء الحقول التي تستخدمها الدولة المختارة فعلاً.",
+        "terms": [
+          "عنوان الشحن",
+          "عنوان الفاتورة",
+          "عنوان التوصيل",
+          "الرمز البريدي",
+          "اسم الشارع",
+          "المدينة",
+          "المنطقة"
+        ]
+      }
+    },
+    "component:calendar": {
+      "en": {
+        "purpose": "Pick a day from a month a reader can see, for an appointment, a booking or a report range.",
+        "terms": [
+          "appointment date",
+          "booking date",
+          "month view",
+          "availability",
+          "schedule a day",
+          "pick a date"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار يوم من شهر معروض أمام القارئ، لموعد أو حجز أو نطاق تقرير.",
+        "terms": [
+          "تاريخ الموعد",
+          "تاريخ الحجز",
+          "عرض الشهر",
+          "الأوقات المتاحة",
+          "حجز موعد",
+          "اختيار تاريخ"
+        ]
+      }
+    },
+    "component:checkbox": {
+      "en": {
+        "purpose": "Let a user agree to a term or turn on any number of independent options at once.",
+        "terms": [
+          "consent",
+          "agree to terms",
+          "opt in",
+          "select multiple",
+          "tick box",
+          "preferences"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من الموافقة على شرط أو تشغيل أي عدد من الخيارات المستقلة.",
+        "terms": [
+          "الموافقة",
+          "الموافقة على الشروط",
+          "الاشتراك",
+          "اختيار متعدد",
+          "مربع اختيار",
+          "التفضيلات"
+        ]
+      }
+    },
+    "component:color-picker": {
+      "en": {
+        "purpose": "Let a user choose a brand or label colour, including the exact value they already own.",
+        "terms": [
+          "brand colour",
+          "theme colour",
+          "label colour",
+          "hex value",
+          "palette",
+          "customisation"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من اختيار لون العلامة أو التصنيف، بما في ذلك القيمة الدقيقة التي يملكها.",
+        "terms": [
+          "لون العلامة التجارية",
+          "لون السمة",
+          "لون التصنيف",
+          "قيمة اللون",
+          "لوحة ألوان",
+          "تخصيص"
+        ]
+      }
+    },
+    "component:combobox": {
+      "en": {
+        "purpose": "Search a long list of known values and pick one, when a plain dropdown would be unusable.",
+        "terms": [
+          "searchable dropdown",
+          "autocomplete",
+          "type ahead",
+          "find a value",
+          "long option list"
+        ]
+      },
+      "ar": {
+        "purpose": "البحث في قائمة طويلة من القيم المعروفة واختيار واحدة، حين تصبح القائمة المنسدلة العادية غير عملية.",
+        "terms": [
+          "قائمة قابلة للبحث",
+          "إكمال تلقائي",
+          "بحث أثناء الكتابة",
+          "قائمة خيارات طويلة"
+        ]
+      }
+    },
+    "component:country-select": {
+      "en": {
+        "purpose": "Pick a country for shipping, billing, tax or a phone code, with the names a user recognises.",
+        "terms": [
+          "country",
+          "nationality",
+          "region",
+          "shipping country",
+          "dialling code",
+          "tax jurisdiction"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار دولة للشحن أو الفاتورة أو الضريبة أو رمز الهاتف، بالأسماء التي يعرفها المستخدم.",
+        "terms": [
+          "الدولة",
+          "الجنسية",
+          "المنطقة",
+          "دولة الشحن",
+          "رمز الاتصال",
+          "النطاق الضريبي"
+        ]
+      }
+    },
+    "component:date-picker": {
+      "en": {
+        "purpose": "Collect a single date in a form — a birth date, a due date, a start date.",
+        "terms": [
+          "date of birth",
+          "due date",
+          "start date",
+          "expiry date",
+          "deadline",
+          "pick a date"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع تاريخ واحد في نموذج، مثل تاريخ الميلاد أو تاريخ الاستحقاق أو تاريخ البدء.",
+        "terms": [
+          "تاريخ الميلاد",
+          "تاريخ الاستحقاق",
+          "تاريخ البدء",
+          "تاريخ الانتهاء",
+          "الموعد النهائي",
+          "اختيار تاريخ"
+        ]
+      }
+    },
+    "component:date-range-input": {
+      "en": {
+        "purpose": "Collect a stay, a reporting period or a leave request as two dates that must agree.",
+        "terms": [
+          "check in check out",
+          "stay dates",
+          "reporting period",
+          "date range",
+          "from and to",
+          "leave request"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع مدة إقامة أو فترة تقرير أو طلب إجازة على هيئة تاريخين متوافقين.",
+        "terms": [
+          "تاريخ الوصول والمغادرة",
+          "مدة الإقامة",
+          "فترة التقرير",
+          "نطاق زمني",
+          "من وإلى",
+          "طلب إجازة"
+        ]
+      }
+    },
+    "component:field": {
+      "en": {
+        "purpose": "Give one input its label, its hint and its error message, tied together for a screen reader.",
+        "terms": [
+          "form field",
+          "label and error",
+          "validation message",
+          "required field",
+          "helper text"
+        ]
+      },
+      "ar": {
+        "purpose": "منح حقل إدخال واحد تسميته وتلميحه ورسالة خطئه، مرتبطة معاً لقارئ الشاشة.",
+        "terms": [
+          "حقل نموذج",
+          "تسمية ورسالة خطأ",
+          "رسالة تحقق",
+          "حقل مطلوب",
+          "نص مساعد"
+        ]
+      }
+    },
+    "component:file-upload": {
+      "en": {
+        "purpose": "Take a document, image or assignment from the user's device, with progress and a size limit.",
+        "terms": [
+          "upload",
+          "attach a file",
+          "submit a document",
+          "assignment submission",
+          "attachment",
+          "drag and drop",
+          "evidence upload"
+        ]
+      },
+      "ar": {
+        "purpose": "استلام مستند أو صورة أو واجب من جهاز المستخدم، مع بيان التقدم وحد الحجم.",
+        "terms": [
+          "رفع ملف",
+          "إرفاق ملف",
+          "تسليم مستند",
+          "تسليم الواجب",
+          "مرفق",
+          "سحب وإفلات",
+          "رفع المستندات"
+        ]
+      }
+    },
+    "component:form": {
+      "en": {
+        "purpose": "Collect and validate a set of answers, then submit them and report what went wrong where.",
+        "terms": [
+          "intake form",
+          "registration",
+          "application form",
+          "sign up",
+          "checkout form",
+          "survey",
+          "submit details",
+          "patient intake",
+          "enrolment"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع مجموعة من الإجابات والتحقق منها ثم إرسالها وبيان موضع الخطأ.",
+        "terms": [
+          "نموذج استقبال",
+          "تسجيل",
+          "نموذج طلب",
+          "إنشاء حساب",
+          "نموذج الدفع",
+          "استبيان",
+          "إرسال البيانات",
+          "استقبال المريض",
+          "التسجيل في المقرر"
+        ]
+      }
+    },
+    "component:guest-picker": {
+      "en": {
+        "purpose": "Count the travellers or attendees a booking is for, by category and within a capacity.",
+        "terms": [
+          "number of guests",
+          "adults and children",
+          "occupancy",
+          "party size",
+          "attendees",
+          "room capacity"
+        ]
+      },
+      "ar": {
+        "purpose": "تحديد عدد المسافرين أو الحاضرين في الحجز، بحسب الفئة وضمن السعة المتاحة.",
+        "terms": [
+          "عدد الضيوف",
+          "البالغون والأطفال",
+          "عدد الأشخاص",
+          "سعة الغرفة",
+          "الحاضرون"
+        ]
+      }
+    },
+    "component:input": {
+      "en": {
+        "purpose": "Take one line of text — a name, an email, a reference, a search term.",
+        "terms": [
+          "text box",
+          "name",
+          "email address",
+          "reference number",
+          "search box",
+          "single line"
+        ]
+      },
+      "ar": {
+        "purpose": "استلام سطر واحد من النص، مثل اسم أو بريد إلكتروني أو رقم مرجعي أو كلمة بحث.",
+        "terms": [
+          "مربع نص",
+          "الاسم",
+          "البريد الإلكتروني",
+          "الرقم المرجعي",
+          "مربع البحث",
+          "سطر واحد"
+        ]
+      }
+    },
+    "component:input-group": {
+      "en": {
+        "purpose": "Attach a unit, a currency, a prefix or an action to an input so the two read as one control.",
+        "terms": [
+          "currency input",
+          "amount with unit",
+          "prefix",
+          "suffix",
+          "card number",
+          "payment field",
+          "search with button"
+        ]
+      },
+      "ar": {
+        "purpose": "إلحاق وحدة أو عملة أو بادئة أو إجراء بحقل إدخال ليُقرأ الاثنان كعنصر واحد.",
+        "terms": [
+          "حقل مبلغ",
+          "مبلغ مع وحدة",
+          "بادئة",
+          "لاحقة",
+          "رقم البطاقة",
+          "حقل الدفع",
+          "بحث مع زر"
+        ]
+      }
+    },
+    "component:input-otp": {
+      "en": {
+        "purpose": "Collect the short code a user was sent by SMS, email or an authenticator app.",
+        "terms": [
+          "one time password",
+          "verification code",
+          "two factor",
+          "sms code",
+          "confirm your identity",
+          "2fa"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع الرمز القصير المُرسل إلى المستخدم عبر رسالة نصية أو بريد أو تطبيق مصادقة.",
+        "terms": [
+          "رمز لمرة واحدة",
+          "رمز التحقق",
+          "التحقق بخطوتين",
+          "رمز الرسالة النصية",
+          "تأكيد الهوية"
+        ]
+      }
+    },
+    "component:label": {
+      "en": {
+        "purpose": "Name a control so that clicking the words focuses it and a screen reader announces it.",
+        "terms": [
+          "field label",
+          "control name",
+          "accessible name",
+          "caption"
+        ]
+      },
+      "ar": {
+        "purpose": "تسمية عنصر تحكم بحيث يؤدي النقر على الكلمات إلى تحديده ويعلنه قارئ الشاشة.",
+        "terms": [
+          "تسمية الحقل",
+          "اسم العنصر",
+          "الاسم الميسّر",
+          "عنوان الحقل"
+        ]
+      }
+    },
+    "component:markdown-editor": {
+      "en": {
+        "purpose": "Write formatted long-form content — a knowledge base article, a lesson, a release note.",
+        "terms": [
+          "rich text editor",
+          "article editor",
+          "documentation",
+          "lesson content",
+          "knowledge base",
+          "compose post",
+          "wysiwyg"
+        ]
+      },
+      "ar": {
+        "purpose": "كتابة محتوى طويل منسّق، مثل مقال في قاعدة المعرفة أو درس أو ملاحظات إصدار.",
+        "terms": [
+          "محرر نصوص",
+          "محرر مقالات",
+          "التوثيق",
+          "محتوى الدرس",
+          "قاعدة المعرفة",
+          "إنشاء منشور"
+        ]
+      }
+    },
+    "component:multi-select": {
+      "en": {
+        "purpose": "Assign several values at once — tags, permissions, recipients, categories.",
+        "terms": [
+          "tags",
+          "permissions",
+          "roles",
+          "recipients",
+          "categories",
+          "assign multiple",
+          "labels"
+        ]
+      },
+      "ar": {
+        "purpose": "إسناد عدة قيم في وقت واحد، مثل الوسوم أو الصلاحيات أو المستلمين أو التصنيفات.",
+        "terms": [
+          "الوسوم",
+          "الصلاحيات",
+          "الأدوار",
+          "المستلمون",
+          "التصنيفات",
+          "إسناد متعدد"
+        ]
+      }
+    },
+    "component:native-select": {
+      "en": {
+        "purpose": "Choose one value from a short list using the device's own picker, which mobile users know.",
+        "terms": [
+          "dropdown",
+          "choose one",
+          "short list",
+          "native picker",
+          "mobile select"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار قيمة واحدة من قائمة قصيرة باستخدام أداة اختيار الجهاز نفسه المعروفة لمستخدمي الهاتف.",
+        "terms": [
+          "قائمة منسدلة",
+          "اختيار واحد",
+          "قائمة قصيرة",
+          "أداة اختيار الجهاز"
+        ]
+      }
+    },
+    "component:number-input": {
+      "en": {
+        "purpose": "Take a quantity, a price, an age or a threshold, with the step the domain expects.",
+        "terms": [
+          "quantity",
+          "price",
+          "age",
+          "threshold",
+          "amount",
+          "stock level",
+          "dosage",
+          "how many"
+        ]
+      },
+      "ar": {
+        "purpose": "استلام كمية أو سعر أو عمر أو حد، بالخطوة التي يتوقعها المجال.",
+        "terms": [
+          "الكمية",
+          "السعر",
+          "العمر",
+          "الحد",
+          "المبلغ",
+          "مستوى المخزون",
+          "الجرعة",
+          "العدد"
+        ]
+      }
+    },
+    "component:password-input": {
+      "en": {
+        "purpose": "Set or enter a password, with the option to reveal it and a readout of what is still missing.",
+        "terms": [
+          "password",
+          "sign in",
+          "create account",
+          "password strength",
+          "credentials",
+          "reset password"
+        ]
+      },
+      "ar": {
+        "purpose": "تعيين كلمة مرور أو إدخالها، مع إمكانية إظهارها وبيان ما ينقصها.",
+        "terms": [
+          "كلمة المرور",
+          "تسجيل الدخول",
+          "إنشاء حساب",
+          "قوة كلمة المرور",
+          "بيانات الدخول",
+          "إعادة تعيين كلمة المرور"
+        ]
+      }
+    },
+    "component:phone-input": {
+      "en": {
+        "purpose": "Collect a phone number with its country code, in the format that country writes.",
+        "terms": [
+          "mobile number",
+          "phone number",
+          "contact number",
+          "dialling code",
+          "whatsapp number",
+          "sms contact"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع رقم هاتف مع رمز دولته، بالصيغة التي تكتبها تلك الدولة.",
+        "terms": [
+          "رقم الجوال",
+          "رقم الهاتف",
+          "رقم التواصل",
+          "رمز الدولة",
+          "رقم واتساب"
+        ]
+      }
+    },
+    "component:radio-group": {
+      "en": {
+        "purpose": "Choose exactly one of a few visible, mutually exclusive options — a plan, a role, a visibility.",
+        "terms": [
+          "choose one",
+          "plan selection",
+          "role",
+          "visibility",
+          "either or",
+          "single choice",
+          "payment method"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار خيار واحد فقط من عدة خيارات ظاهرة متعارضة، مثل خطة أو دور أو مستوى ظهور.",
+        "terms": [
+          "اختيار واحد",
+          "اختيار الخطة",
+          "الدور",
+          "مستوى الظهور",
+          "خيار واحد فقط",
+          "طريقة الدفع"
+        ]
+      }
+    },
+    "component:rating": {
+      "en": {
+        "purpose": "Collect or show a star score for a product, a service or a session.",
+        "terms": [
+          "stars",
+          "review score",
+          "feedback rating",
+          "satisfaction",
+          "customer review",
+          "five stars"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع أو إظهار تقييم بالنجوم لمنتج أو خدمة أو جلسة.",
+        "terms": [
+          "النجوم",
+          "تقييم المراجعة",
+          "تقييم العميل",
+          "رضا العملاء",
+          "خمس نجوم",
+          "التقييم"
+        ]
+      }
+    },
+    "component:select": {
+      "en": {
+        "purpose": "Choose one value from a styled list that can carry grouping, icons and descriptions.",
+        "terms": [
+          "dropdown",
+          "choose one",
+          "filter by",
+          "status select",
+          "grouped options",
+          "picker"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار قيمة واحدة من قائمة منسقة تحتمل التجميع والأيقونات والأوصاف.",
+        "terms": [
+          "قائمة منسدلة",
+          "اختيار واحد",
+          "تصفية حسب",
+          "اختيار الحالة",
+          "خيارات مجمعة"
+        ]
+      }
+    },
+    "component:slider": {
+      "en": {
+        "purpose": "Set a value inside a known range by feel — a price ceiling, a brightness, a threshold.",
+        "terms": [
+          "price range",
+          "budget",
+          "brightness",
+          "volume",
+          "threshold",
+          "filter by range",
+          "set a limit"
+        ]
+      },
+      "ar": {
+        "purpose": "تعيين قيمة داخل نطاق معروف بالإحساس، مثل سقف السعر أو الإضاءة أو الحد.",
+        "terms": [
+          "نطاق السعر",
+          "الميزانية",
+          "الإضاءة",
+          "مستوى الصوت",
+          "الحد",
+          "تصفية بالنطاق"
+        ]
+      }
+    },
+    "component:switch": {
+      "en": {
+        "purpose": "Turn one setting on or off, where the change takes effect immediately.",
+        "terms": [
+          "toggle setting",
+          "enable",
+          "disable",
+          "on off",
+          "preference",
+          "notifications on",
+          "feature toggle"
+        ]
+      },
+      "ar": {
+        "purpose": "تشغيل إعداد واحد أو إيقافه، حيث يسري التغيير فوراً.",
+        "terms": [
+          "مفتاح الإعداد",
+          "تمكين",
+          "تعطيل",
+          "تشغيل وإيقاف",
+          "تفضيل",
+          "تشغيل التنبيهات"
+        ]
+      }
+    },
+    "component:textarea": {
+      "en": {
+        "purpose": "Take several lines of free text — a note, a comment, a description, a reason.",
+        "terms": [
+          "comment",
+          "note",
+          "description",
+          "message",
+          "reason",
+          "feedback",
+          "clinical note",
+          "multi line"
+        ]
+      },
+      "ar": {
+        "purpose": "استلام عدة أسطر من النص الحر، مثل ملاحظة أو تعليق أو وصف أو سبب.",
+        "terms": [
+          "تعليق",
+          "ملاحظة",
+          "وصف",
+          "رسالة",
+          "السبب",
+          "ملاحظات",
+          "ملاحظة طبية",
+          "عدة أسطر"
+        ]
+      }
+    },
+    "component:time-slot-picker": {
+      "en": {
+        "purpose": "Pick an available time from a day's slots, as an appointment, consultation or class booking does.",
+        "terms": [
+          "appointment slot",
+          "available times",
+          "book a time",
+          "consultation booking",
+          "class booking",
+          "reserve a slot",
+          "clinic schedule",
+          "time availability"
+        ]
+      },
+      "ar": {
+        "purpose": "اختيار وقت متاح من فترات اليوم، كما يفعل حجز موعد أو استشارة أو حصة دراسية.",
+        "terms": [
+          "موعد متاح",
+          "الأوقات المتاحة",
+          "حجز موعد",
+          "حجز استشارة",
+          "حجز حصة",
+          "الفترات المتاحة",
+          "جدول العيادة",
+          "حجز وقت"
+        ]
+      }
+    },
+    "component:alert": {
+      "en": {
+        "purpose": "Tell a reader something about the page they are on — a warning, a result, a caution.",
+        "terms": [
+          "warning",
+          "error message",
+          "notice",
+          "caution",
+          "important",
+          "inline message",
+          "reminder"
+        ]
+      },
+      "ar": {
+        "purpose": "إبلاغ القارئ بشيء يتعلق بالصفحة التي يطالعها، مثل تحذير أو نتيجة أو تنبيه.",
+        "terms": [
+          "تحذير",
+          "رسالة خطأ",
+          "إشعار",
+          "تنبيه",
+          "مهم",
+          "رسالة داخل الصفحة",
+          "تذكير"
+        ]
+      }
+    },
+    "component:badge": {
+      "en": {
+        "purpose": "Carry one short status or count beside the thing it describes — paid, overdue, 3 new.",
+        "terms": [
+          "status label",
+          "count",
+          "paid",
+          "pending",
+          "overdue",
+          "new",
+          "tag",
+          "state"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل حالة واحدة قصيرة أو عدد بجانب الشيء الذي تصفه، مثل مدفوع أو متأخر أو ثلاثة جديدة.",
+        "terms": [
+          "تسمية الحالة",
+          "العدد",
+          "مدفوع",
+          "قيد الانتظار",
+          "متأخر",
+          "جديد",
+          "وسم"
+        ]
+      }
+    },
+    "component:banner": {
+      "en": {
+        "purpose": "Announce something that affects the whole product — maintenance, an outage, a new policy.",
+        "terms": [
+          "site wide notice",
+          "maintenance",
+          "outage",
+          "announcement",
+          "policy change",
+          "system message"
+        ]
+      },
+      "ar": {
+        "purpose": "الإعلان عن أمر يؤثر على المنتج بالكامل، مثل صيانة أو انقطاع أو سياسة جديدة.",
+        "terms": [
+          "إشعار عام",
+          "صيانة",
+          "انقطاع الخدمة",
+          "إعلان",
+          "تغيير السياسة",
+          "رسالة النظام"
+        ]
+      }
+    },
+    "component:circular-progress": {
+      "en": {
+        "purpose": "Show how far through a quota, a goal or a score a reader is, in a small round gauge.",
+        "terms": [
+          "completion",
+          "quota used",
+          "goal progress",
+          "score",
+          "percentage",
+          "storage used",
+          "attendance"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار مدى تقدم القارئ في حصة أو هدف أو درجة، في مقياس دائري صغير.",
+        "terms": [
+          "نسبة الإكمال",
+          "الحصة المستخدمة",
+          "تقدم الهدف",
+          "الدرجة",
+          "النسبة المئوية",
+          "المساحة المستخدمة",
+          "نسبة الحضور"
+        ]
+      }
+    },
+    "component:empty": {
+      "en": {
+        "purpose": "Say why a list is empty and what to do next, instead of showing a blank area.",
+        "terms": [
+          "no results",
+          "nothing here yet",
+          "first run",
+          "no data",
+          "empty list",
+          "get started"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان سبب خلو القائمة وما يمكن فعله بعد ذلك، بدل عرض مساحة فارغة.",
+        "terms": [
+          "لا توجد نتائج",
+          "لا يوجد شيء بعد",
+          "لا توجد بيانات",
+          "قائمة فارغة",
+          "البداية"
+        ]
+      }
+    },
+    "component:inform": {
+      "en": {
+        "purpose": "Announce a change to assistive technology when the change is not where the focus is.",
+        "terms": [
+          "screen reader announcement",
+          "live region",
+          "accessibility announcement",
+          "status update",
+          "aria live"
+        ]
+      },
+      "ar": {
+        "purpose": "إعلان تغيير للتقنيات المساعدة حين يقع التغيير بعيداً عن موضع التركيز.",
+        "terms": [
+          "إعلان لقارئ الشاشة",
+          "منطقة حية",
+          "إعلان إمكانية الوصول",
+          "تحديث الحالة"
+        ]
+      }
+    },
+    "component:notification-center": {
+      "en": {
+        "purpose": "Collect the alerts, reminders and messages a user has not dealt with into one place they open.",
+        "terms": [
+          "notifications",
+          "reminders",
+          "appointment reminder",
+          "inbox",
+          "unread alerts",
+          "activity feed",
+          "bell",
+          "alerts list"
+        ]
+      },
+      "ar": {
+        "purpose": "تجميع التنبيهات والتذكيرات والرسائل التي لم يعالجها المستخدم في مكان واحد يفتحه.",
+        "terms": [
+          "التنبيهات",
+          "التذكيرات",
+          "تذكير بالموعد",
+          "صندوق الإشعارات",
+          "تنبيهات غير مقروءة",
+          "قائمة التنبيهات",
+          "الجرس"
+        ]
+      }
+    },
+    "component:progress": {
+      "en": {
+        "purpose": "Show how far a task or a course has come along a bar, with the value spoken aloud.",
+        "terms": [
+          "progress bar",
+          "course progress",
+          "completion",
+          "upload progress",
+          "percent complete",
+          "steps done",
+          "learner progress",
+          "how far along"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار مدى تقدم مهمة أو مقرر على شريط، مع النطق بالقيمة.",
+        "terms": [
+          "شريط التقدم",
+          "تقدم المقرر",
+          "نسبة الإكمال",
+          "تقدم الرفع",
+          "النسبة المنجزة",
+          "الخطوات المكتملة",
+          "تقدم الطالب",
+          "مدى التقدم"
+        ]
+      }
+    },
+    "component:result-state": {
+      "en": {
+        "purpose": "Close a flow by saying what happened — booked, paid, rejected — and what the user can do now.",
+        "terms": [
+          "success page",
+          "confirmation",
+          "booking confirmed",
+          "payment failed",
+          "thank you",
+          "outcome",
+          "order placed"
+        ]
+      },
+      "ar": {
+        "purpose": "إنهاء العملية ببيان ما حدث، مثل تم الحجز أو تم الدفع أو مرفوض، وما يمكن للمستخدم فعله.",
+        "terms": [
+          "صفحة النجاح",
+          "التأكيد",
+          "تم تأكيد الحجز",
+          "فشل الدفع",
+          "شكراً لك",
+          "النتيجة",
+          "تم إنشاء الطلب"
+        ]
+      }
+    },
+    "component:skeleton": {
+      "en": {
+        "purpose": "Hold the shape of content that is still loading so the page does not reflow when it arrives.",
+        "terms": [
+          "loading placeholder",
+          "shimmer",
+          "content loading",
+          "pending state",
+          "page loading"
+        ]
+      },
+      "ar": {
+        "purpose": "حفظ شكل المحتوى الذي ما زال يُحمّل حتى لا تتغير الصفحة عند وصوله.",
+        "terms": [
+          "عنصر تحميل مؤقت",
+          "جار التحميل",
+          "حالة الانتظار",
+          "تحميل الصفحة"
+        ]
+      }
+    },
+    "component:sonner": {
+      "en": {
+        "purpose": "Confirm a small action that just succeeded or failed, briefly, without taking the page over.",
+        "terms": [
+          "toast",
+          "saved",
+          "copied",
+          "snackbar",
+          "brief confirmation",
+          "undo",
+          "action feedback"
+        ]
+      },
+      "ar": {
+        "purpose": "تأكيد إجراء صغير نجح أو فشل للتو، بإيجاز، دون الاستحواذ على الصفحة.",
+        "terms": [
+          "إشعار سريع",
+          "تم الحفظ",
+          "تم النسخ",
+          "تأكيد مؤقت",
+          "تراجع",
+          "استجابة الإجراء"
+        ]
+      }
+    },
+    "component:spinner": {
+      "en": {
+        "purpose": "Say that work is in progress when there is no measurable amount of it to show.",
+        "terms": [
+          "loading",
+          "please wait",
+          "busy",
+          "in progress",
+          "indeterminate"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان أن العمل جار حين لا يوجد مقدار قابل للقياس لعرضه.",
+        "terms": [
+          "جار التحميل",
+          "يرجى الانتظار",
+          "قيد المعالجة",
+          "جار التنفيذ"
+        ]
+      }
+    },
+    "component:tour": {
+      "en": {
+        "purpose": "Walk a new user through where things are, one highlighted step at a time.",
+        "terms": [
+          "onboarding",
+          "product tour",
+          "walkthrough",
+          "first time user",
+          "guided steps",
+          "feature introduction",
+          "training"
+        ]
+      },
+      "ar": {
+        "purpose": "إرشاد المستخدم الجديد إلى مواضع الأشياء، خطوة واحدة مميزة في كل مرة.",
+        "terms": [
+          "التهيئة الأولى",
+          "جولة تعريفية",
+          "شرح تفاعلي",
+          "المستخدم الجديد",
+          "خطوات موجهة",
+          "التعريف بالميزات",
+          "تدريب"
+        ]
+      }
+    },
+    "component:alert-dialog": {
+      "en": {
+        "purpose": "Make a user confirm something that cannot be undone before it happens.",
+        "terms": [
+          "confirm delete",
+          "are you sure",
+          "destructive action",
+          "confirmation dialog",
+          "irreversible",
+          "cancel subscription"
+        ]
+      },
+      "ar": {
+        "purpose": "إلزام المستخدم بتأكيد أمر لا يمكن التراجع عنه قبل حدوثه.",
+        "terms": [
+          "تأكيد الحذف",
+          "هل أنت متأكد",
+          "إجراء غير قابل للتراجع",
+          "نافذة تأكيد",
+          "إلغاء الاشتراك"
+        ]
+      }
+    },
+    "component:context-menu": {
+      "en": {
+        "purpose": "Offer the actions that apply to one row or object where the user right-clicks it.",
+        "terms": [
+          "right click menu",
+          "row actions",
+          "more actions",
+          "quick actions",
+          "per item menu"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض الإجراءات الخاصة بصف أو عنصر واحد عند النقر عليه بالزر الأيمن.",
+        "terms": [
+          "قائمة النقر الأيمن",
+          "إجراءات الصف",
+          "إجراءات إضافية",
+          "إجراءات سريعة"
+        ]
+      }
+    },
+    "component:dialog": {
+      "en": {
+        "purpose": "Hold a short task — an invite, an edit, a detail view — over the page without leaving it.",
+        "terms": [
+          "modal",
+          "popup window",
+          "invite dialog",
+          "edit in place",
+          "quick form",
+          "detail view",
+          "overlay form"
+        ]
+      },
+      "ar": {
+        "purpose": "احتواء مهمة قصيرة مثل دعوة أو تعديل أو عرض تفاصيل فوق الصفحة دون مغادرتها.",
+        "terms": [
+          "نافذة منبثقة",
+          "نافذة حوارية",
+          "نافذة دعوة",
+          "تعديل سريع",
+          "نموذج سريع",
+          "عرض التفاصيل"
+        ]
+      }
+    },
+    "component:drawer": {
+      "en": {
+        "purpose": "Slide in a panel of detail or filters from the edge, keeping the list behind it in view.",
+        "terms": [
+          "side panel",
+          "slide out",
+          "filters panel",
+          "detail panel",
+          "off canvas",
+          "edge panel"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار لوحة تفاصيل أو تصفية من الحافة، مع الإبقاء على القائمة خلفها مرئية.",
+        "terms": [
+          "لوحة جانبية",
+          "لوحة منسحبة",
+          "لوحة التصفية",
+          "لوحة التفاصيل",
+          "لوحة من الحافة"
+        ]
+      }
+    },
+    "component:dropdown-menu": {
+      "en": {
+        "purpose": "Group the actions available from one button, including the account and overflow menus.",
+        "terms": [
+          "account menu",
+          "more options",
+          "actions menu",
+          "kebab menu",
+          "overflow",
+          "user menu",
+          "settings menu"
+        ]
+      },
+      "ar": {
+        "purpose": "تجميع الإجراءات المتاحة من زر واحد، بما في ذلك قوائم الحساب والإجراءات الإضافية.",
+        "terms": [
+          "قائمة الحساب",
+          "خيارات أكثر",
+          "قائمة الإجراءات",
+          "قائمة المستخدم",
+          "قائمة الإعدادات"
+        ]
+      }
+    },
+    "component:hover-card": {
+      "en": {
+        "purpose": "Preview a person, a product or a link without making the reader navigate to it.",
+        "terms": [
+          "preview on hover",
+          "profile preview",
+          "link preview",
+          "quick look",
+          "tooltip card"
+        ]
+      },
+      "ar": {
+        "purpose": "معاينة شخص أو منتج أو رابط دون إلزام القارئ بالانتقال إليه.",
+        "terms": [
+          "معاينة عند التمرير",
+          "معاينة الملف الشخصي",
+          "معاينة الرابط",
+          "نظرة سريعة"
+        ]
+      }
+    },
+    "component:modal": {
+      "en": {
+        "purpose": "Interrupt the page for one task the user must finish or dismiss before carrying on.",
+        "terms": [
+          "blocking dialog",
+          "popup",
+          "must complete",
+          "interrupt",
+          "focused task",
+          "overlay"
+        ]
+      },
+      "ar": {
+        "purpose": "مقاطعة الصفحة لمهمة واحدة يجب على المستخدم إتمامها أو إغلاقها قبل المتابعة.",
+        "terms": [
+          "نافذة حاجزة",
+          "نافذة منبثقة",
+          "مهمة إلزامية",
+          "مقاطعة",
+          "مهمة مركزة"
+        ]
+      }
+    },
+    "component:popover": {
+      "en": {
+        "purpose": "Attach a small amount of interactive detail to the control that opened it.",
+        "terms": [
+          "small panel",
+          "inline detail",
+          "attached panel",
+          "quick edit",
+          "anchored popup"
+        ]
+      },
+      "ar": {
+        "purpose": "إلحاق قدر صغير من التفاصيل التفاعلية بالعنصر الذي فتحها.",
+        "terms": [
+          "لوحة صغيرة",
+          "تفاصيل ملحقة",
+          "لوحة مرتبطة",
+          "تعديل سريع"
+        ]
+      }
+    },
+    "component:sheet": {
+      "en": {
+        "purpose": "Raise a panel from the bottom of a phone screen for a task that needs the full width.",
+        "terms": [
+          "bottom sheet",
+          "mobile panel",
+          "slide up",
+          "mobile detail",
+          "phone form"
+        ]
+      },
+      "ar": {
+        "purpose": "رفع لوحة من أسفل شاشة الهاتف لمهمة تحتاج العرض الكامل.",
+        "terms": [
+          "لوحة سفلية",
+          "لوحة الهاتف",
+          "لوحة منسحبة للأعلى",
+          "تفاصيل على الهاتف"
+        ]
+      }
+    },
+    "component:tooltip": {
+      "en": {
+        "purpose": "Name an icon-only control, or explain a term, in a few words on hover and focus.",
+        "terms": [
+          "hint",
+          "icon label",
+          "explain this",
+          "help text",
+          "what does this mean"
+        ]
+      },
+      "ar": {
+        "purpose": "تسمية عنصر أيقوني أو شرح مصطلح بكلمات قليلة عند التمرير أو التركيز.",
+        "terms": [
+          "تلميح",
+          "تسمية الأيقونة",
+          "شرح موجز",
+          "نص مساعدة",
+          "ما معنى هذا"
+        ]
+      }
+    },
+    "component:amount-display": {
+      "en": {
+        "purpose": "Present a money amount with its currency, in the format and direction the locale uses.",
+        "terms": [
+          "price",
+          "total",
+          "currency",
+          "money",
+          "balance",
+          "amount due",
+          "subtotal",
+          "invoice amount",
+          "salary"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض مبلغ مالي مع عملته، بالصيغة والاتجاه الذي يستخدمه الإعداد المحلي.",
+        "terms": [
+          "السعر",
+          "الإجمالي",
+          "العملة",
+          "المبلغ",
+          "الرصيد",
+          "المبلغ المستحق",
+          "المجموع الجزئي",
+          "مبلغ الفاتورة",
+          "الراتب"
+        ]
+      }
+    },
+    "component:avatar": {
+      "en": {
+        "purpose": "Stand for one person or organisation by picture, with initials when there is none.",
+        "terms": [
+          "profile picture",
+          "user photo",
+          "initials",
+          "person",
+          "account image",
+          "patient photo"
+        ]
+      },
+      "ar": {
+        "purpose": "تمثيل شخص أو جهة واحدة بصورة، مع الأحرف الأولى عند غيابها.",
+        "terms": [
+          "صورة الملف الشخصي",
+          "صورة المستخدم",
+          "الأحرف الأولى",
+          "الشخص",
+          "صورة الحساب"
+        ]
+      }
+    },
+    "component:avatar-group": {
+      "en": {
+        "purpose": "Show who is on a team, a thread or a shift, with a count for the rest.",
+        "terms": [
+          "team members",
+          "participants",
+          "assignees",
+          "collaborators",
+          "who is here",
+          "shift staff",
+          "attendees"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار من في الفريق أو المحادثة أو الوردية، مع عدد الباقين.",
+        "terms": [
+          "أعضاء الفريق",
+          "المشاركون",
+          "المسؤولون",
+          "المتعاونون",
+          "موظفو الوردية",
+          "الحاضرون"
+        ]
+      }
+    },
+    "component:chart": {
+      "en": {
+        "purpose": "Plot a trend or a comparison over time or category — revenue, enrolment, yield, readings.",
+        "terms": [
+          "graph",
+          "trend",
+          "revenue over time",
+          "analytics",
+          "bar chart",
+          "line chart",
+          "comparison",
+          "yield",
+          "sales trend",
+          "enrolment"
+        ]
+      },
+      "ar": {
+        "purpose": "رسم اتجاه أو مقارنة عبر الزمن أو الفئات، مثل الإيرادات أو التسجيل أو المحصول أو القراءات.",
+        "terms": [
+          "رسم بياني",
+          "اتجاه",
+          "الإيرادات عبر الزمن",
+          "تحليلات",
+          "مخطط أعمدة",
+          "مخطط خطي",
+          "مقارنة",
+          "المحصول",
+          "اتجاه المبيعات"
+        ]
+      }
+    },
+    "component:code-block": {
+      "en": {
+        "purpose": "Show a snippet a developer will copy, with its language and a copy action.",
+        "terms": [
+          "code sample",
+          "snippet",
+          "copy code",
+          "api example",
+          "developer docs",
+          "install command"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار مقطع برمجي سينسخه المطور، مع لغته وإجراء النسخ.",
+        "terms": [
+          "مثال برمجي",
+          "مقطع كود",
+          "نسخ الكود",
+          "مثال واجهة برمجية",
+          "توثيق المطورين",
+          "أمر التثبيت"
+        ]
+      }
+    },
+    "component:data-grid": {
+      "en": {
+        "purpose": "Work a large table in place — edit cells, freeze columns, scroll thousands of rows.",
+        "terms": [
+          "editable table",
+          "spreadsheet",
+          "large dataset",
+          "frozen columns",
+          "cell editing",
+          "bulk edit",
+          "inventory grid"
+        ]
+      },
+      "ar": {
+        "purpose": "التعامل مع جدول كبير في مكانه، بتعديل الخلايا وتثبيت الأعمدة وتمرير آلاف الصفوف.",
+        "terms": [
+          "جدول قابل للتعديل",
+          "جدول بيانات",
+          "بيانات ضخمة",
+          "أعمدة مثبتة",
+          "تعديل الخلايا",
+          "تعديل جماعي",
+          "شبكة المخزون"
+        ]
+      }
+    },
+    "component:data-table": {
+      "en": {
+        "purpose": "List records a user sorts, filters, pages and exports — orders, students, patients, assets.",
+        "terms": [
+          "records table",
+          "orders list",
+          "student grades",
+          "gradebook",
+          "patient list",
+          "report",
+          "export data",
+          "sortable table",
+          "inventory list",
+          "transactions",
+          "audit rows",
+          "user list"
+        ]
+      },
+      "ar": {
+        "purpose": "سرد سجلات يرتبها المستخدم ويصفيها ويتنقل بينها ويصدرها، مثل الطلبات أو الطلاب أو المرضى أو الأصول.",
+        "terms": [
+          "جدول السجلات",
+          "قائمة الطلبات",
+          "درجات الطلاب",
+          "سجل الدرجات",
+          "قائمة المرضى",
+          "تقرير",
+          "تصدير البيانات",
+          "جدول قابل للترتيب",
+          "قائمة المخزون",
+          "المعاملات",
+          "صفوف التدقيق",
+          "قائمة المستخدمين"
+        ]
+      }
+    },
+    "component:description-list": {
+      "en": {
+        "purpose": "Lay out a record's fields as label and value pairs — a patient summary, an order's details, a profile.",
+        "terms": [
+          "record summary",
+          "patient summary",
+          "key value pairs",
+          "details panel",
+          "order details",
+          "profile fields",
+          "specifications",
+          "case summary",
+          "field list"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض حقول سجل على هيئة أزواج من التسمية والقيمة، مثل ملخص المريض أو تفاصيل الطلب أو الملف الشخصي.",
+        "terms": [
+          "ملخص السجل",
+          "ملخص المريض",
+          "أزواج تسمية وقيمة",
+          "لوحة التفاصيل",
+          "تفاصيل الطلب",
+          "حقول الملف الشخصي",
+          "المواصفات",
+          "ملخص الحالة",
+          "بيانات المريض"
+        ]
+      }
+    },
+    "component:diff-viewer": {
+      "en": {
+        "purpose": "Show what changed between two versions of a document, a record or a configuration.",
+        "terms": [
+          "compare versions",
+          "what changed",
+          "revision history",
+          "before and after",
+          "change review",
+          "audit change"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار ما تغيّر بين نسختين من مستند أو سجل أو إعداد.",
+        "terms": [
+          "مقارنة النسخ",
+          "ما الذي تغير",
+          "سجل المراجعات",
+          "قبل وبعد",
+          "مراجعة التغيير",
+          "تدقيق التغيير"
+        ]
+      }
+    },
+    "component:json-viewer": {
+      "en": {
+        "purpose": "Let a developer or support agent read a nested payload without reformatting it by hand.",
+        "terms": [
+          "api response",
+          "payload",
+          "debug data",
+          "webhook body",
+          "raw data",
+          "support diagnostics"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المطور أو موظف الدعم من قراءة حِزمة متداخلة دون تنسيقها يدوياً.",
+        "terms": [
+          "استجابة الواجهة البرمجية",
+          "حِزمة البيانات",
+          "بيانات التشخيص",
+          "البيانات الخام",
+          "تشخيص الدعم"
+        ]
+      }
+    },
+    "component:kanban-board": {
+      "en": {
+        "purpose": "Move work between stages by dragging it — tickets, applications, referrals, leads.",
+        "terms": [
+          "board",
+          "pipeline",
+          "stages",
+          "tickets",
+          "workflow stages",
+          "drag between columns",
+          "applications pipeline",
+          "lead stages",
+          "referral tracking"
+        ]
+      },
+      "ar": {
+        "purpose": "نقل العمل بين المراحل بالسحب، مثل التذاكر أو الطلبات أو الإحالات أو العملاء المحتملين.",
+        "terms": [
+          "لوحة المهام",
+          "خط المراحل",
+          "المراحل",
+          "التذاكر",
+          "مراحل سير العمل",
+          "سحب بين الأعمدة",
+          "متابعة الطلبات",
+          "متابعة الإحالات"
+        ]
+      }
+    },
+    "component:kbd": {
+      "en": {
+        "purpose": "Name a keyboard shortcut in documentation, a menu or a command palette.",
+        "terms": [
+          "keyboard shortcut",
+          "hotkey",
+          "key combination",
+          "shortcut hint"
+        ]
+      },
+      "ar": {
+        "purpose": "ذكر اختصار لوحة المفاتيح في التوثيق أو القائمة أو لوحة الأوامر.",
+        "terms": [
+          "اختصار لوحة المفاتيح",
+          "مفتاح سريع",
+          "تركيبة مفاتيح",
+          "تلميح الاختصار"
+        ]
+      }
+    },
+    "component:list": {
+      "en": {
+        "purpose": "Present rows of one kind of thing with their secondary detail and a per-row action.",
+        "terms": [
+          "item list",
+          "rows",
+          "feed",
+          "activity list",
+          "settings rows",
+          "search results",
+          "message list",
+          "task list"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض صفوف من نوع واحد مع تفاصيلها الثانوية وإجراء لكل صف.",
+        "terms": [
+          "قائمة العناصر",
+          "الصفوف",
+          "قائمة النشاط",
+          "صفوف الإعدادات",
+          "نتائج البحث",
+          "قائمة الرسائل",
+          "قائمة المهام"
+        ]
+      }
+    },
+    "component:message-bubble": {
+      "en": {
+        "purpose": "Carry one message in a conversation, with who sent it and whether it arrived.",
+        "terms": [
+          "chat message",
+          "conversation",
+          "support chat",
+          "sent and delivered",
+          "patient messaging",
+          "thread",
+          "direct message"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل رسالة واحدة في محادثة، مع بيان مرسلها وما إذا وصلت.",
+        "terms": [
+          "رسالة محادثة",
+          "محادثة",
+          "دعم فوري",
+          "تم الإرسال والتسليم",
+          "مراسلة المرضى",
+          "رسالة مباشرة"
+        ]
+      }
+    },
+    "component:metric": {
+      "en": {
+        "purpose": "State one number that matters now, with its label and its movement since last period.",
+        "terms": [
+          "kpi",
+          "stat",
+          "dashboard number",
+          "total today",
+          "change since",
+          "headline figure",
+          "sensor reading",
+          "occupancy rate",
+          "revenue today",
+          "active users"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان رقم واحد مهم الآن، مع تسميته وحركته عن الفترة السابقة.",
+        "terms": [
+          "مؤشر أداء",
+          "إحصاء",
+          "رقم لوحة التحكم",
+          "إجمالي اليوم",
+          "التغير عن",
+          "الرقم الرئيسي",
+          "قراءة المستشعر",
+          "نسبة الإشغال",
+          "إيرادات اليوم",
+          "المستخدمون النشطون"
+        ]
+      }
+    },
+    "component:pass-card": {
+      "en": {
+        "purpose": "Present a ticket, boarding pass or entry permit the holder shows at a gate.",
+        "terms": [
+          "ticket",
+          "boarding pass",
+          "entry pass",
+          "qr code pass",
+          "event ticket",
+          "permit",
+          "travel document"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض تذكرة أو بطاقة صعود أو تصريح دخول يقدمها الحامل عند البوابة.",
+        "terms": [
+          "تذكرة",
+          "بطاقة صعود",
+          "تصريح دخول",
+          "تذكرة حدث",
+          "تصريح",
+          "وثيقة سفر"
+        ]
+      }
+    },
+    "component:price-breakdown": {
+      "en": {
+        "purpose": "Explain a total line by line — items, fees, tax, discount — so the final figure is defensible.",
+        "terms": [
+          "cart totals",
+          "subtotal and tax",
+          "fees",
+          "vat",
+          "discount applied",
+          "order total",
+          "invoice breakdown",
+          "what am i paying for",
+          "shipping cost",
+          "basket total"
+        ]
+      },
+      "ar": {
+        "purpose": "شرح الإجمالي بنداً بنداً من العناصر والرسوم والضريبة والخصم حتى يكون الرقم النهائي مفهوماً.",
+        "terms": [
+          "إجمالي السلة",
+          "المجموع والضريبة",
+          "الرسوم",
+          "ضريبة القيمة المضافة",
+          "الخصم المطبق",
+          "إجمالي الطلب",
+          "تفصيل الفاتورة",
+          "تكلفة الشحن",
+          "إجمالي عربة الشراء",
+          "سلة الشراء"
+        ]
+      }
+    },
+    "component:reference-code": {
+      "en": {
+        "purpose": "Present a code the user must keep or quote — a booking reference, a promo code, a case number.",
+        "terms": [
+          "booking reference",
+          "promo code",
+          "coupon",
+          "discount code",
+          "confirmation number",
+          "case number",
+          "copy this code",
+          "voucher"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض رمز يجب على المستخدم حفظه أو ذكره، مثل مرجع حجز أو رمز ترويجي أو رقم حالة.",
+        "terms": [
+          "رقم الحجز",
+          "رمز ترويجي",
+          "كوبون",
+          "رمز خصم",
+          "رقم التأكيد",
+          "رقم الحالة",
+          "نسخ الرمز",
+          "قسيمة"
+        ]
+      }
+    },
+    "component:table": {
+      "en": {
+        "purpose": "Lay out tabular facts a reader only reads, without sorting or paging machinery.",
+        "terms": [
+          "static table",
+          "comparison table",
+          "specifications",
+          "schedule table",
+          "price list",
+          "read only table"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض معلومات جدولية للقراءة فقط، دون أدوات ترتيب أو تصفح.",
+        "terms": [
+          "جدول ثابت",
+          "جدول مقارنة",
+          "المواصفات",
+          "جدول المواعيد",
+          "قائمة الأسعار",
+          "جدول للقراءة"
+        ]
+      }
+    },
+    "component:tag": {
+      "en": {
+        "purpose": "Show a label a user applied and can remove — a filter in force, a topic, a skill.",
+        "terms": [
+          "chip",
+          "removable filter",
+          "topic",
+          "label",
+          "applied filters",
+          "keywords",
+          "skills",
+          "categories"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار وسم طبّقه المستخدم ويمكنه إزالته، مثل تصفية مطبقة أو موضوع أو مهارة.",
+        "terms": [
+          "وسم",
+          "تصفية قابلة للإزالة",
+          "موضوع",
+          "تسمية",
+          "التصفيات المطبقة",
+          "كلمات مفتاحية",
+          "المهارات",
+          "التصنيفات"
+        ]
+      }
+    },
+    "component:timeline": {
+      "en": {
+        "purpose": "Order events by when they happened — an audit trail, a case history, a day's schedule, a delivery.",
+        "terms": [
+          "activity history",
+          "audit log",
+          "audit trail",
+          "case history",
+          "event history",
+          "daily schedule",
+          "order tracking",
+          "what happened when",
+          "patient history",
+          "clinician schedule",
+          "visit history",
+          "chronology"
+        ]
+      },
+      "ar": {
+        "purpose": "ترتيب الأحداث بحسب وقت وقوعها، مثل سجل التدقيق أو تاريخ الحالة أو جدول اليوم أو تتبع التسليم.",
+        "terms": [
+          "سجل النشاط",
+          "سجل التدقيق",
+          "مسار التدقيق",
+          "تاريخ الحالة",
+          "سجل الأحداث",
+          "جدول اليوم",
+          "تتبع الطلب",
+          "تسلسل زمني",
+          "تاريخ المريض",
+          "جدول الطبيب",
+          "سجل الزيارات"
+        ]
+      }
+    },
+    "component:virtual-list": {
+      "en": {
+        "purpose": "Scroll a list of thousands of rows at speed by rendering only what is on screen.",
+        "terms": [
+          "long list",
+          "thousands of items",
+          "infinite scroll",
+          "product catalogue",
+          "performance list",
+          "large result set",
+          "product listing"
+        ]
+      },
+      "ar": {
+        "purpose": "تمرير قائمة من آلاف الصفوف بسرعة عبر عرض ما يظهر على الشاشة فقط.",
+        "terms": [
+          "قائمة طويلة",
+          "آلاف العناصر",
+          "تمرير لا نهائي",
+          "كتالوج المنتجات",
+          "قائمة عالية الأداء",
+          "نتائج كثيرة",
+          "قائمة المنتجات"
+        ]
+      }
+    },
+    "component:app-bar": {
+      "en": {
+        "purpose": "Carry the current screen's title and its primary action across the top of an application.",
+        "terms": [
+          "top bar",
+          "header bar",
+          "screen title",
+          "app header",
+          "toolbar",
+          "primary action"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل عنوان الشاشة الحالية وإجراءها الرئيسي في أعلى التطبيق.",
+        "terms": [
+          "الشريط العلوي",
+          "شريط الرأس",
+          "عنوان الشاشة",
+          "رأس التطبيق",
+          "شريط الأدوات",
+          "الإجراء الرئيسي"
+        ]
+      }
+    },
+    "component:breadcrumb": {
+      "en": {
+        "purpose": "Show where a page sits in a hierarchy and let the reader step back up it.",
+        "terms": [
+          "you are here",
+          "path",
+          "hierarchy",
+          "parent page",
+          "navigation trail",
+          "category path"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان موضع الصفحة في التسلسل الهرمي وتمكين القارئ من الرجوع إلى أعلاه.",
+        "terms": [
+          "أنت هنا",
+          "المسار",
+          "التسلسل الهرمي",
+          "الصفحة الأم",
+          "مسار التنقل",
+          "مسار التصنيف"
+        ]
+      }
+    },
+    "component:menubar": {
+      "en": {
+        "purpose": "Give a desktop-style application its File, Edit and View menus along one row.",
+        "terms": [
+          "application menu",
+          "file edit view",
+          "desktop menus",
+          "editor menu",
+          "top menu row"
+        ]
+      },
+      "ar": {
+        "purpose": "منح التطبيق المكتبي قوائمه مثل ملف وتحرير وعرض في صف واحد.",
+        "terms": [
+          "قائمة التطبيق",
+          "قوائم مكتبية",
+          "قائمة المحرر",
+          "صف القوائم العلوي"
+        ]
+      }
+    },
+    "component:navigation-bar": {
+      "en": {
+        "purpose": "Carry a site's main sections and its sign-in across the top of every page.",
+        "terms": [
+          "site navigation",
+          "main menu",
+          "top navigation",
+          "header links",
+          "nav bar",
+          "primary navigation"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل أقسام الموقع الرئيسية وتسجيل الدخول في أعلى كل صفحة.",
+        "terms": [
+          "تنقل الموقع",
+          "القائمة الرئيسية",
+          "شريط التنقل العلوي",
+          "روابط الرأس",
+          "التنقل الرئيسي"
+        ]
+      }
+    },
+    "component:navigation-menu": {
+      "en": {
+        "purpose": "Open a panel of grouped destinations from a top-level nav item, as a large site needs.",
+        "terms": [
+          "mega menu",
+          "grouped links",
+          "product menu",
+          "site sections",
+          "dropdown navigation",
+          "category menu",
+          "course menu"
+        ]
+      },
+      "ar": {
+        "purpose": "فتح لوحة من الوجهات المجمعة من عنصر تنقل رئيسي، كما تحتاج المواقع الكبيرة.",
+        "terms": [
+          "قائمة موسعة",
+          "روابط مجمعة",
+          "قائمة المنتجات",
+          "أقسام الموقع",
+          "تنقل منسدل",
+          "قائمة التصنيفات",
+          "قائمة المقررات"
+        ]
+      }
+    },
+    "component:page-header": {
+      "en": {
+        "purpose": "Open a page with its title, its context and the actions that apply to the whole page.",
+        "terms": [
+          "page title",
+          "section heading",
+          "page actions",
+          "screen header",
+          "title and subtitle"
+        ]
+      },
+      "ar": {
+        "purpose": "افتتاح الصفحة بعنوانها وسياقها والإجراءات التي تنطبق عليها بالكامل.",
+        "terms": [
+          "عنوان الصفحة",
+          "عنوان القسم",
+          "إجراءات الصفحة",
+          "رأس الشاشة",
+          "العنوان والعنوان الفرعي"
+        ]
+      }
+    },
+    "component:pagination": {
+      "en": {
+        "purpose": "Move through a result set page by page and say which page the reader is on.",
+        "terms": [
+          "next page",
+          "page numbers",
+          "results pages",
+          "page 1 of 10",
+          "browse results",
+          "paging"
+        ]
+      },
+      "ar": {
+        "purpose": "التنقل بين صفحات النتائج وبيان الصفحة التي يطالعها القارئ.",
+        "terms": [
+          "الصفحة التالية",
+          "أرقام الصفحات",
+          "صفحات النتائج",
+          "تصفح النتائج",
+          "ترقيم الصفحات"
+        ]
+      }
+    },
+    "component:sidebar": {
+      "en": {
+        "purpose": "Hold an application's persistent navigation down one side, collapsible on small screens.",
+        "terms": [
+          "side navigation",
+          "left menu",
+          "app navigation",
+          "course navigation",
+          "lesson menu",
+          "admin navigation",
+          "collapsible menu",
+          "dashboard menu",
+          "module navigation"
+        ]
+      },
+      "ar": {
+        "purpose": "احتواء تنقل التطبيق الدائم على أحد الجانبين، قابلاً للطي على الشاشات الصغيرة.",
+        "terms": [
+          "التنقل الجانبي",
+          "القائمة الجانبية",
+          "تنقل التطبيق",
+          "تنقل المقرر",
+          "قائمة الدروس",
+          "تنقل الإدارة",
+          "قائمة قابلة للطي",
+          "قائمة لوحة التحكم",
+          "تنقل الوحدات"
+        ]
+      }
+    },
+    "component:stepper": {
+      "en": {
+        "purpose": "Break a long process into numbered steps and say which one the user is on.",
+        "terms": [
+          "wizard",
+          "multi step form",
+          "checkout steps",
+          "onboarding steps",
+          "application stages",
+          "step 2 of 4",
+          "pairing steps",
+          "progress steps"
+        ]
+      },
+      "ar": {
+        "purpose": "تقسيم عملية طويلة إلى خطوات مرقمة وبيان الخطوة الحالية للمستخدم.",
+        "terms": [
+          "معالج خطوات",
+          "نموذج متعدد الخطوات",
+          "خطوات الدفع",
+          "خطوات التهيئة",
+          "مراحل الطلب",
+          "الخطوة الثانية من أربع",
+          "خطوات الإقران"
+        ]
+      }
+    },
+    "component:tab-bar": {
+      "en": {
+        "purpose": "Carry a phone application's top-level destinations along the bottom of the screen.",
+        "terms": [
+          "bottom navigation",
+          "mobile tabs",
+          "app tabs",
+          "phone navigation",
+          "bottom bar"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل الوجهات الرئيسية لتطبيق الهاتف في أسفل الشاشة.",
+        "terms": [
+          "التنقل السفلي",
+          "تبويبات الهاتف",
+          "تبويبات التطبيق",
+          "الشريط السفلي"
+        ]
+      }
+    },
+    "component:table-of-contents": {
+      "en": {
+        "purpose": "List the headings of a long document or lesson and track where the reader is in it.",
+        "terms": [
+          "on this page",
+          "article outline",
+          "lesson outline",
+          "chapter list",
+          "document sections",
+          "jump to section",
+          "course contents",
+          "syllabus",
+          "module list"
+        ]
+      },
+      "ar": {
+        "purpose": "سرد عناوين مستند أو درس طويل وتتبع موضع القارئ فيه.",
+        "terms": [
+          "في هذه الصفحة",
+          "مخطط المقال",
+          "مخطط الدرس",
+          "قائمة الفصول",
+          "أقسام المستند",
+          "الانتقال إلى قسم",
+          "محتويات المقرر",
+          "المنهج",
+          "قائمة الوحدات",
+          "دروس المقرر"
+        ]
+      }
+    },
+    "component:tabs": {
+      "en": {
+        "purpose": "Switch between views of the same subject without leaving the page.",
+        "terms": [
+          "switch views",
+          "panels",
+          "overview and details",
+          "sections",
+          "dashboard tabs",
+          "patient tabs",
+          "settings tabs"
+        ]
+      },
+      "ar": {
+        "purpose": "التبديل بين عروض الموضوع نفسه دون مغادرة الصفحة.",
+        "terms": [
+          "تبديل العروض",
+          "تبويبات",
+          "نظرة عامة وتفاصيل",
+          "أقسام",
+          "تبويبات لوحة التحكم",
+          "تبويبات الإعدادات"
+        ]
+      }
+    },
+    "component:tree-view": {
+      "en": {
+        "purpose": "Navigate nested structure a level at a time — folders, an org chart, zones within a site.",
+        "terms": [
+          "folder tree",
+          "nested list",
+          "hierarchy browser",
+          "org structure",
+          "file explorer",
+          "zones and rooms",
+          "category tree",
+          "site structure"
+        ]
+      },
+      "ar": {
+        "purpose": "التنقل في بنية متداخلة مستوى بمستوى، مثل المجلدات أو الهيكل التنظيمي أو مناطق الموقع.",
+        "terms": [
+          "شجرة المجلدات",
+          "قائمة متداخلة",
+          "متصفح التسلسل",
+          "الهيكل التنظيمي",
+          "مستكشف الملفات",
+          "المناطق والغرف",
+          "شجرة التصنيفات"
+        ]
+      }
+    },
+    "component:audio-player": {
+      "en": {
+        "purpose": "Play a recording a user needs to hear through — a lesson, a dictation, a call.",
+        "terms": [
+          "play audio",
+          "recording",
+          "podcast",
+          "lesson audio",
+          "voice note",
+          "dictation",
+          "call recording",
+          "pronunciation"
+        ]
+      },
+      "ar": {
+        "purpose": "تشغيل تسجيل يحتاج المستخدم للاستماع إليه، مثل درس أو إملاء أو مكالمة.",
+        "terms": [
+          "تشغيل الصوت",
+          "تسجيل",
+          "بودكاست",
+          "صوت الدرس",
+          "ملاحظة صوتية",
+          "تسجيل مكالمة",
+          "النطق"
+        ]
+      }
+    },
+    "component:carousel": {
+      "en": {
+        "purpose": "Step through a set of images or cards in a space too small to show them all.",
+        "terms": [
+          "image gallery",
+          "product photos",
+          "slider",
+          "featured items",
+          "swipe through",
+          "slideshow",
+          "testimonials carousel"
+        ]
+      },
+      "ar": {
+        "purpose": "التنقل بين مجموعة من الصور أو البطاقات في مساحة أصغر من أن تعرضها كلها.",
+        "terms": [
+          "معرض صور",
+          "صور المنتج",
+          "شريط متحرك",
+          "عناصر مميزة",
+          "تمرير بالسحب",
+          "عرض شرائح"
+        ]
+      }
+    },
+    "component:comparison-slider": {
+      "en": {
+        "purpose": "Compare two images at the same place by dragging a divider across them.",
+        "terms": [
+          "before and after",
+          "image compare",
+          "treatment result",
+          "crop growth",
+          "side by side photo",
+          "progress photo"
+        ]
+      },
+      "ar": {
+        "purpose": "مقارنة صورتين في الموضع نفسه بسحب فاصل عبرهما.",
+        "terms": [
+          "قبل وبعد",
+          "مقارنة الصور",
+          "نتيجة العلاج",
+          "نمو المحصول",
+          "صورة متقابلة",
+          "صورة التقدم"
+        ]
+      }
+    },
+    "component:image": {
+      "en": {
+        "purpose": "Present a picture at the right size for the device, with its alternative text.",
+        "terms": [
+          "photo",
+          "picture",
+          "product image",
+          "responsive image",
+          "alt text",
+          "illustration",
+          "thumbnail"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض صورة بالحجم المناسب للجهاز، مع نصها البديل.",
+        "terms": [
+          "صورة",
+          "صورة منتج",
+          "صورة متوافقة",
+          "النص البديل",
+          "رسم توضيحي",
+          "صورة مصغرة"
+        ]
+      }
+    },
+    "component:marquee": {
+      "en": {
+        "purpose": "Scroll a strip of logos or short notices continuously across a marketing surface.",
+        "terms": [
+          "logo strip",
+          "trusted by",
+          "ticker",
+          "scrolling notices",
+          "partner logos",
+          "announcement strip"
+        ]
+      },
+      "ar": {
+        "purpose": "تمرير شريط من الشعارات أو الإشعارات القصيرة باستمرار على سطح تسويقي.",
+        "terms": [
+          "شريط الشعارات",
+          "موثوق من",
+          "شريط متحرك",
+          "إشعارات متمررة",
+          "شعارات الشركاء"
+        ]
+      }
+    },
+    "component:quote": {
+      "en": {
+        "purpose": "Set off something someone said, with attribution — a testimonial, a pull quote.",
+        "terms": [
+          "testimonial",
+          "customer quote",
+          "pull quote",
+          "citation",
+          "what customers say",
+          "endorsement"
+        ]
+      },
+      "ar": {
+        "purpose": "إبراز ما قاله شخص ما، مع نسبته إليه، مثل شهادة عميل أو اقتباس بارز.",
+        "terms": [
+          "شهادة عميل",
+          "اقتباس",
+          "اقتباس بارز",
+          "آراء العملاء",
+          "توصية"
+        ]
+      }
+    },
+    "component:button": {
+      "en": {
+        "purpose": "Commit the user to an action — submit, pay, confirm, export, download.",
+        "terms": [
+          "submit",
+          "save",
+          "pay now",
+          "confirm",
+          "download",
+          "export",
+          "call to action",
+          "primary action",
+          "continue"
+        ]
+      },
+      "ar": {
+        "purpose": "تنفيذ إجراء المستخدم، مثل إرسال أو دفع أو تأكيد أو تصدير أو تحميل.",
+        "terms": [
+          "إرسال",
+          "حفظ",
+          "ادفع الآن",
+          "تأكيد",
+          "تحميل",
+          "تصدير",
+          "دعوة لاتخاذ إجراء",
+          "الإجراء الرئيسي",
+          "متابعة"
+        ]
+      }
+    },
+    "component:button-group": {
+      "en": {
+        "purpose": "Keep related actions together so a user reads them as one set of choices.",
+        "terms": [
+          "action set",
+          "grouped buttons",
+          "related actions",
+          "split action",
+          "toolbar actions"
+        ]
+      },
+      "ar": {
+        "purpose": "الإبقاء على الإجراءات المرتبطة مجتمعة ليقرأها المستخدم كمجموعة خيارات واحدة.",
+        "terms": [
+          "مجموعة إجراءات",
+          "أزرار مجمعة",
+          "إجراءات مرتبطة",
+          "إجراءات شريط الأدوات"
+        ]
+      }
+    },
+    "component:command": {
+      "en": {
+        "purpose": "Let a user reach any action or record by typing, from a keyboard-opened palette.",
+        "terms": [
+          "command palette",
+          "search everything",
+          "quick search",
+          "keyboard search",
+          "find a record",
+          "global search",
+          "jump to",
+          "spotlight",
+          "search and filter"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من الوصول إلى أي إجراء أو سجل بالكتابة، من لوحة تُفتح بلوحة المفاتيح.",
+        "terms": [
+          "لوحة الأوامر",
+          "بحث شامل",
+          "بحث سريع",
+          "بحث بلوحة المفاتيح",
+          "إيجاد سجل",
+          "بحث عام",
+          "الانتقال إلى",
+          "بحث وتصفية"
+        ]
+      }
+    },
+    "component:fab": {
+      "en": {
+        "purpose": "Keep the one action a screen is for within thumb reach on a phone.",
+        "terms": [
+          "floating action",
+          "add new",
+          "compose",
+          "primary mobile action",
+          "quick add",
+          "new record"
+        ]
+      },
+      "ar": {
+        "purpose": "إبقاء الإجراء الرئيسي للشاشة في متناول الإبهام على الهاتف.",
+        "terms": [
+          "زر إجراء عائم",
+          "إضافة جديد",
+          "إنشاء",
+          "الإجراء الرئيسي على الهاتف",
+          "إضافة سريعة",
+          "سجل جديد"
+        ]
+      }
+    },
+    "component:segmented-control": {
+      "en": {
+        "purpose": "Switch between a few views of one data set — a period, a unit, a chart mode.",
+        "terms": [
+          "day week month",
+          "view switch",
+          "unit toggle",
+          "period selector",
+          "chart mode",
+          "list or grid",
+          "celsius fahrenheit"
+        ]
+      },
+      "ar": {
+        "purpose": "التبديل بين عدة عروض لمجموعة بيانات واحدة، مثل فترة أو وحدة أو نمط مخطط.",
+        "terms": [
+          "يوم أسبوع شهر",
+          "تبديل العرض",
+          "تبديل الوحدة",
+          "محدد الفترة",
+          "نمط المخطط",
+          "قائمة أو شبكة"
+        ]
+      }
+    },
+    "component:toggle": {
+      "en": {
+        "purpose": "Press one control in or out — bold in an editor, a filter on, a layer shown.",
+        "terms": [
+          "pressed state",
+          "bold italic",
+          "filter on",
+          "show layer",
+          "pin",
+          "favourite",
+          "mute"
+        ]
+      },
+      "ar": {
+        "purpose": "ضغط عنصر تحكم واحد أو تحريره، مثل التثخين في محرر أو تشغيل تصفية أو إظهار طبقة.",
+        "terms": [
+          "حالة الضغط",
+          "عريض ومائل",
+          "تشغيل التصفية",
+          "إظهار الطبقة",
+          "تثبيت",
+          "مفضلة",
+          "كتم"
+        ]
+      }
+    },
+    "component:toggle-group": {
+      "en": {
+        "purpose": "Offer a row of press-in options where one or several can be on at once.",
+        "terms": [
+          "formatting marks",
+          "alignment",
+          "view options",
+          "multiple toggles",
+          "editor toolbar",
+          "text style"
+        ]
+      },
+      "ar": {
+        "purpose": "تقديم صف من الخيارات القابلة للضغط حيث يمكن تشغيل واحد أو عدة منها.",
+        "terms": [
+          "علامات التنسيق",
+          "المحاذاة",
+          "خيارات العرض",
+          "مفاتيح متعددة",
+          "شريط أدوات المحرر",
+          "نمط النص"
+        ]
+      }
+    },
+    "block:sign-in": {
+      "en": {
+        "purpose": "Let a returning user authenticate by email and password or an identity provider.",
+        "terms": [
+          "login page",
+          "sign in",
+          "log in",
+          "authentication",
+          "sso",
+          "continue with google",
+          "returning user",
+          "credentials"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم العائد من الدخول بالبريد وكلمة المرور أو عبر مزود هوية.",
+        "terms": [
+          "صفحة تسجيل الدخول",
+          "تسجيل الدخول",
+          "المصادقة",
+          "الدخول الموحد",
+          "المتابعة بحساب جوجل",
+          "بيانات الدخول"
+        ]
+      }
+    },
+    "block:stat-cards": {
+      "en": {
+        "purpose": "Open a dashboard with the four or five numbers its audience checks first.",
+        "terms": [
+          "dashboard header",
+          "kpi row",
+          "key metrics",
+          "summary numbers",
+          "overview stats",
+          "at a glance",
+          "today's numbers",
+          "scorecard"
+        ]
+      },
+      "ar": {
+        "purpose": "افتتاح لوحة تحكم بالأرقام الأربعة أو الخمسة التي يتحقق منها جمهورها أولاً.",
+        "terms": [
+          "رأس لوحة التحكم",
+          "صف المؤشرات",
+          "المقاييس الرئيسية",
+          "أرقام الملخص",
+          "إحصاءات عامة",
+          "نظرة سريعة",
+          "أرقام اليوم"
+        ]
+      }
+    },
+    "block:pricing-tier": {
+      "en": {
+        "purpose": "Present one plan with what it includes and the action to choose it.",
+        "terms": [
+          "pricing plan",
+          "subscription tier",
+          "plans and pricing",
+          "feature list",
+          "choose a plan",
+          "monthly price",
+          "packages"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض خطة واحدة مع ما تشمله والإجراء لاختيارها.",
+        "terms": [
+          "خطة الأسعار",
+          "مستوى الاشتراك",
+          "الخطط والأسعار",
+          "قائمة الميزات",
+          "اختيار خطة",
+          "السعر الشهري",
+          "الباقات"
+        ]
+      }
+    },
+    "block:cta-banner": {
+      "en": {
+        "purpose": "Ask a visitor to take the one step a marketing page exists for.",
+        "terms": [
+          "call to action",
+          "sign up banner",
+          "get started",
+          "book a demo",
+          "conversion banner",
+          "contact us",
+          "start free trial"
+        ]
+      },
+      "ar": {
+        "purpose": "دعوة الزائر لاتخاذ الخطوة الواحدة التي وُجدت صفحة التسويق من أجلها.",
+        "terms": [
+          "دعوة لاتخاذ إجراء",
+          "لافتة التسجيل",
+          "ابدأ الآن",
+          "احجز عرضاً توضيحياً",
+          "تواصل معنا",
+          "ابدأ تجربة مجانية"
+        ]
+      }
+    },
+    "block:table-toolbar": {
+      "en": {
+        "purpose": "Put search, filtering and the table's actions above the rows they operate on.",
+        "terms": [
+          "search and filter a table",
+          "table controls",
+          "filter rows",
+          "search records",
+          "bulk actions",
+          "table header controls",
+          "export button",
+          "find in table",
+          "records toolbar"
+        ]
+      },
+      "ar": {
+        "purpose": "وضع البحث والتصفية وإجراءات الجدول فوق الصفوف التي تعمل عليها.",
+        "terms": [
+          "بحث وتصفية الجدول",
+          "أدوات الجدول",
+          "تصفية الصفوف",
+          "البحث في السجلات",
+          "إجراءات جماعية",
+          "أدوات رأس الجدول",
+          "زر التصدير",
+          "شريط أدوات السجلات"
+        ]
+      }
+    },
+    "block:settings-list": {
+      "en": {
+        "purpose": "Lay out a screen of preferences, each a labelled row with its own switch.",
+        "terms": [
+          "settings page",
+          "preferences",
+          "account settings",
+          "notification settings",
+          "toggles list",
+          "options screen",
+          "privacy settings",
+          "configuration"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض شاشة من التفضيلات، كل منها صف معنون بمفتاحه الخاص.",
+        "terms": [
+          "صفحة الإعدادات",
+          "التفضيلات",
+          "إعدادات الحساب",
+          "إعدادات التنبيهات",
+          "قائمة المفاتيح",
+          "شاشة الخيارات",
+          "إعدادات الخصوصية",
+          "مفاتيح الإعدادات"
+        ]
+      }
+    },
+    "block:team-members": {
+      "en": {
+        "purpose": "List the people with access to an account, their role, and the action to change it.",
+        "terms": [
+          "team management",
+          "members list",
+          "roles and permissions",
+          "invite a user",
+          "manage access",
+          "staff list",
+          "who has access",
+          "user administration",
+          "change role",
+          "remove member",
+          "collaborators",
+          "manage teammates"
+        ]
+      },
+      "ar": {
+        "purpose": "سرد الأشخاص الذين لديهم وصول إلى الحساب ودورهم والإجراء لتغييره.",
+        "terms": [
+          "إدارة الفريق",
+          "قائمة الأعضاء",
+          "الأدوار والصلاحيات",
+          "دعوة مستخدم",
+          "إدارة الوصول",
+          "قائمة الموظفين",
+          "من لديه وصول",
+          "إدارة المستخدمين",
+          "تغيير الدور",
+          "إزالة عضو",
+          "إدارة أعضاء الفريق"
+        ]
+      }
+    },
+    "block:comment-box": {
+      "en": {
+        "purpose": "Let a user add a comment to a thread, with their identity shown and a submit action.",
+        "terms": [
+          "add a comment",
+          "reply",
+          "discussion",
+          "post a note",
+          "feedback box",
+          "leave a comment",
+          "thread reply"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من إضافة تعليق إلى محادثة، مع إظهار هويته وإجراء الإرسال.",
+        "terms": [
+          "إضافة تعليق",
+          "رد",
+          "مناقشة",
+          "نشر ملاحظة",
+          "مربع الملاحظات",
+          "اترك تعليقاً"
+        ]
+      }
+    },
+    "block:empty-state": {
+      "en": {
+        "purpose": "Turn a screen with no data yet into an invitation to create the first one.",
+        "terms": [
+          "no items yet",
+          "first record",
+          "nothing to show",
+          "zero state",
+          "blank slate",
+          "create your first",
+          "get started"
+        ]
+      },
+      "ar": {
+        "purpose": "تحويل شاشة بلا بيانات إلى دعوة لإنشاء أول عنصر.",
+        "terms": [
+          "لا توجد عناصر بعد",
+          "أول سجل",
+          "لا يوجد ما يُعرض",
+          "حالة فارغة",
+          "أنشئ أول عنصر",
+          "البداية"
+        ]
+      }
+    },
+    "block:alert-stack": {
+      "en": {
+        "purpose": "Show several messages of different severity together without one drowning the others.",
+        "terms": [
+          "multiple warnings",
+          "validation summary",
+          "errors and successes",
+          "message list",
+          "notices",
+          "severity levels",
+          "form errors"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار عدة رسائل بدرجات خطورة مختلفة معاً دون أن تطغى إحداها على الأخرى.",
+        "terms": [
+          "تحذيرات متعددة",
+          "ملخص التحقق",
+          "أخطاء ونجاحات",
+          "قائمة الرسائل",
+          "إشعارات",
+          "درجات الخطورة",
+          "أخطاء النموذج"
+        ]
+      }
+    },
+    "block:testimonial": {
+      "en": {
+        "purpose": "Carry one customer's words with their name and role, as social proof on a page.",
+        "terms": [
+          "customer quote",
+          "social proof",
+          "review",
+          "case study quote",
+          "what clients say",
+          "endorsement",
+          "success story"
+        ]
+      },
+      "ar": {
+        "purpose": "حمل كلمات عميل واحد مع اسمه ومنصبه، كدليل اجتماعي على الصفحة.",
+        "terms": [
+          "شهادة عميل",
+          "دليل اجتماعي",
+          "مراجعة",
+          "اقتباس دراسة حالة",
+          "آراء العملاء",
+          "قصة نجاح"
+        ]
+      }
+    },
+    "block:create-account": {
+      "en": {
+        "purpose": "Register a new user and tell them what their password is still missing while they type.",
+        "terms": [
+          "sign up",
+          "register",
+          "create an account",
+          "new user registration",
+          "password requirements",
+          "join",
+          "enrolment",
+          "patient registration"
+        ]
+      },
+      "ar": {
+        "purpose": "تسجيل مستخدم جديد وبيان ما ينقص كلمة مروره أثناء الكتابة.",
+        "terms": [
+          "إنشاء حساب",
+          "التسجيل",
+          "حساب جديد",
+          "تسجيل مستخدم جديد",
+          "متطلبات كلمة المرور",
+          "الانضمام",
+          "تسجيل المرضى"
+        ]
+      }
+    },
+    "block:profile-form": {
+      "en": {
+        "purpose": "Let a user maintain their own name, picture, bio and who can see them.",
+        "terms": [
+          "edit profile",
+          "my account",
+          "personal details",
+          "profile picture",
+          "visibility",
+          "account information",
+          "update details"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من تعديل اسمه وصورته ونبذته ومن يمكنه رؤيته.",
+        "terms": [
+          "تعديل الملف الشخصي",
+          "حسابي",
+          "البيانات الشخصية",
+          "صورة الملف الشخصي",
+          "مستوى الظهور",
+          "معلومات الحساب",
+          "تحديث البيانات"
+        ]
+      }
+    },
+    "block:account-security": {
+      "en": {
+        "purpose": "Let a user manage two-factor authentication, recovery codes and the sessions they can end.",
+        "terms": [
+          "two factor authentication",
+          "security settings",
+          "active sessions",
+          "recovery codes",
+          "sign out everywhere",
+          "2fa setup",
+          "account protection",
+          "device access"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين المستخدم من إدارة التحقق بخطوتين ورموز الاستعادة والجلسات التي يمكنه إنهاؤها.",
+        "terms": [
+          "التحقق بخطوتين",
+          "إعدادات الأمان",
+          "الجلسات النشطة",
+          "رموز الاستعادة",
+          "تسجيل الخروج من كل الأجهزة",
+          "حماية الحساب",
+          "وصول الأجهزة"
+        ]
+      }
+    },
+    "block:onboarding-checklist": {
+      "en": {
+        "purpose": "Show a new account the setup steps it has left, counted in steps rather than a percentage.",
+        "terms": [
+          "setup steps",
+          "getting started checklist",
+          "activation",
+          "complete your profile",
+          "steps remaining",
+          "onboarding progress",
+          "first week tasks",
+          "course checklist"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار خطوات الإعداد المتبقية لحساب جديد، معدودة بالخطوات لا بالنسبة المئوية.",
+        "terms": [
+          "خطوات الإعداد",
+          "قائمة البدء",
+          "التنشيط",
+          "أكمل ملفك الشخصي",
+          "الخطوات المتبقية",
+          "تقدم التهيئة",
+          "قائمة مهام المقرر"
+        ]
+      }
+    },
+    "block:editor-toolbar": {
+      "en": {
+        "purpose": "Give a content editor its mode, its formatting marks and their keyboard shortcuts.",
+        "terms": [
+          "formatting toolbar",
+          "rich text controls",
+          "bold italic underline",
+          "editor controls",
+          "writing tools",
+          "markdown toolbar"
+        ]
+      },
+      "ar": {
+        "purpose": "منح محرر المحتوى نمطه وعلامات تنسيقه واختصارات لوحة المفاتيح لها.",
+        "terms": [
+          "شريط التنسيق",
+          "أدوات النص المنسق",
+          "عريض مائل مسطر",
+          "أدوات المحرر",
+          "أدوات الكتابة"
+        ]
+      }
+    },
+    "block:filter-panel": {
+      "en": {
+        "purpose": "Narrow a catalogue by price, category and attributes, showing which filters are in force.",
+        "terms": [
+          "product filters",
+          "refine results",
+          "filter by price",
+          "facets",
+          "category filter",
+          "applied filters",
+          "narrow search",
+          "browse catalogue",
+          "shop by",
+          "search filters"
+        ]
+      },
+      "ar": {
+        "purpose": "تضييق كتالوج بحسب السعر والتصنيف والسمات، مع إظهار التصفيات المطبقة.",
+        "terms": [
+          "تصفية المنتجات",
+          "تحسين النتائج",
+          "تصفية حسب السعر",
+          "عوامل التصفية",
+          "تصفية التصنيف",
+          "التصفيات المطبقة",
+          "تضييق البحث",
+          "تصفح الكتالوج",
+          "قائمة المنتجات",
+          "التسوق حسب"
+        ]
+      }
+    },
+    "block:dashboard-tabs": {
+      "en": {
+        "purpose": "Split a dashboard's metrics across tabs, holding the chart's space before it loads.",
+        "terms": [
+          "dashboard views",
+          "metric tabs",
+          "analytics tabs",
+          "report sections",
+          "switch dashboard view",
+          "chart panels"
+        ]
+      },
+      "ar": {
+        "purpose": "تقسيم مقاييس لوحة التحكم على تبويبات، مع حفظ مساحة المخطط قبل تحميله.",
+        "terms": [
+          "عروض لوحة التحكم",
+          "تبويبات المقاييس",
+          "تبويبات التحليلات",
+          "أقسام التقرير",
+          "تبديل عرض اللوحة"
+        ]
+      }
+    },
+    "block:loading-state": {
+      "en": {
+        "purpose": "Hold a page's shape while it loads and tell assistive technology that it is loading.",
+        "terms": [
+          "page loading",
+          "skeleton screen",
+          "loading placeholder",
+          "pending page",
+          "while data loads",
+          "accessible loading"
+        ]
+      },
+      "ar": {
+        "purpose": "حفظ شكل الصفحة أثناء تحميلها وإبلاغ التقنيات المساعدة بأنها قيد التحميل.",
+        "terms": [
+          "تحميل الصفحة",
+          "شاشة هيكلية",
+          "عنصر تحميل مؤقت",
+          "أثناء تحميل البيانات",
+          "تحميل ميسّر"
+        ]
+      }
+    },
+    "block:order-summary": {
+      "en": {
+        "purpose": "Show a basket's line items with their quantities, a promo code field, and the totals.",
+        "terms": [
+          "shopping cart",
+          "cart totals",
+          "basket",
+          "checkout summary",
+          "line items",
+          "promo code",
+          "discount code",
+          "coupon",
+          "quantity stepper",
+          "order total",
+          "subtotal and tax",
+          "review your order",
+          "shopping basket"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار بنود السلة بكمياتها وحقل الرمز الترويجي والإجماليات.",
+        "terms": [
+          "سلة الشراء",
+          "إجمالي السلة",
+          "عربة التسوق",
+          "ملخص الدفع",
+          "بنود الطلب",
+          "رمز ترويجي",
+          "رمز الخصم",
+          "كوبون",
+          "إجمالي الطلب",
+          "المجموع والضريبة",
+          "مراجعة الطلب",
+          "سلة المشتريات"
+        ]
+      }
+    },
+    "block:boarding-pass": {
+      "en": {
+        "purpose": "Present a travel document's fields with its tear line and the reference it was confirmed under.",
+        "terms": [
+          "boarding pass",
+          "flight ticket",
+          "travel document",
+          "gate and seat",
+          "check in confirmation",
+          "trip details",
+          "e ticket"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض حقول وثيقة سفر مع خط القطع والمرجع الذي تم التأكيد به.",
+        "terms": [
+          "بطاقة الصعود",
+          "تذكرة الطيران",
+          "وثيقة سفر",
+          "البوابة والمقعد",
+          "تأكيد تسجيل الوصول",
+          "تفاصيل الرحلة",
+          "تذكرة إلكترونية"
+        ]
+      }
+    },
+    "block:receipt": {
+      "en": {
+        "purpose": "Issue proof of a completed payment — issuer, amount, reference, method, breakdown, download.",
+        "terms": [
+          "receipt",
+          "invoice",
+          "proof of payment",
+          "download receipt",
+          "payment confirmation",
+          "tax invoice",
+          "order receipt",
+          "paid",
+          "transaction record",
+          "billing document"
+        ]
+      },
+      "ar": {
+        "purpose": "إصدار إثبات دفعة مكتملة، يشمل الجهة والمبلغ والمرجع وطريقة الدفع والتفصيل والتحميل.",
+        "terms": [
+          "إيصال",
+          "فاتورة",
+          "إثبات الدفع",
+          "تحميل الإيصال",
+          "تأكيد الدفع",
+          "فاتورة ضريبية",
+          "إيصال الطلب",
+          "مدفوع",
+          "سجل المعاملة"
+        ]
+      }
+    },
+    "iot:ActivityTimeline": {
+      "en": {
+        "purpose": "Order what a connected device or fleet did by when, so an operator can see what led to now.",
+        "terms": [
+          "device activity history",
+          "event log",
+          "what happened",
+          "fleet activity",
+          "audit of commands",
+          "incident history",
+          "chronology"
+        ]
+      },
+      "ar": {
+        "purpose": "ترتيب ما فعله جهاز متصل أو أسطول بحسب الوقت، ليرى المشغل ما أدى إلى الحالة الحالية.",
+        "terms": [
+          "سجل نشاط الجهاز",
+          "سجل الأحداث",
+          "ما الذي حدث",
+          "نشاط الأسطول",
+          "تدقيق الأوامر",
+          "سجل الحوادث",
+          "تسلسل زمني"
+        ]
+      }
+    },
+    "iot:AlertCard": {
+      "en": {
+        "purpose": "Raise one device condition that needs attention, with its severity and what to do about it.",
+        "terms": [
+          "device alert",
+          "alarm",
+          "fault",
+          "threshold breached",
+          "needs attention",
+          "warning card",
+          "sensor alarm",
+          "critical condition"
+        ]
+      },
+      "ar": {
+        "purpose": "إبراز حالة جهاز واحدة تحتاج انتباهاً، مع درجة خطورتها وما يجب فعله بشأنها.",
+        "terms": [
+          "تنبيه جهاز",
+          "إنذار",
+          "خلل",
+          "تجاوز الحد",
+          "يحتاج انتباهاً",
+          "بطاقة تحذير",
+          "إنذار مستشعر",
+          "حالة حرجة"
+        ]
+      }
+    },
+    "iot:AlertList": {
+      "en": {
+        "purpose": "List the open alarms across a fleet in priority order, so the worst is dealt with first.",
+        "terms": [
+          "alarms list",
+          "open alerts",
+          "fault list",
+          "threshold alarms",
+          "alerts by severity",
+          "what is wrong",
+          "active incidents",
+          "monitoring alerts"
+        ]
+      },
+      "ar": {
+        "purpose": "سرد الإنذارات المفتوحة في الأسطول بترتيب الأولوية، ليُعالج الأسوأ أولاً.",
+        "terms": [
+          "قائمة الإنذارات",
+          "التنبيهات المفتوحة",
+          "قائمة الأخطاء",
+          "إنذارات الحدود",
+          "التنبيهات حسب الخطورة",
+          "إنذار عند تجاوز القراءة الحد",
+          "الحوادث النشطة",
+          "تنبيهات المراقبة"
+        ]
+      }
+    },
+    "iot:CameraDeviceCard": {
+      "en": {
+        "purpose": "Present a camera's last still and its state without ever implying a live stream it does not have.",
+        "terms": [
+          "camera",
+          "last snapshot",
+          "cctv",
+          "security camera",
+          "field camera",
+          "crop camera",
+          "video device",
+          "still image"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض آخر صورة للكاميرا وحالتها دون الإيحاء ببث حي غير موجود.",
+        "terms": [
+          "كاميرا",
+          "آخر صورة",
+          "كاميرا مراقبة",
+          "كاميرا الحقل",
+          "جهاز فيديو",
+          "صورة ثابتة"
+        ]
+      }
+    },
+    "iot:CommandFeedback": {
+      "en": {
+        "purpose": "Tell the operator what became of the command they just sent, in words rather than a spinner.",
+        "terms": [
+          "command result",
+          "did it work",
+          "command failed",
+          "acknowledgement",
+          "control feedback",
+          "request outcome"
+        ]
+      },
+      "ar": {
+        "purpose": "إبلاغ المشغل بما حدث للأمر الذي أرسله للتو، بالكلمات لا بمؤشر دوران.",
+        "terms": [
+          "نتيجة الأمر",
+          "هل نُفذ",
+          "فشل الأمر",
+          "الإقرار بالاستلام",
+          "استجابة التحكم",
+          "نتيجة الطلب"
+        ]
+      }
+    },
+    "iot:CommandLifecycle": {
+      "en": {
+        "purpose": "Follow one command from requested to confirmed or failed, keeping request and reality apart.",
+        "terms": [
+          "command status over time",
+          "requested then confirmed",
+          "pending command",
+          "command timed out",
+          "remote control outcome",
+          "did the device agree",
+          "command stages",
+          "turn on remotely"
+        ]
+      },
+      "ar": {
+        "purpose": "متابعة أمر واحد من الطلب إلى التأكيد أو الفشل، مع التمييز بين الطلب والواقع.",
+        "terms": [
+          "حالة الأمر عبر الوقت",
+          "مطلوب ثم مؤكد",
+          "أمر قيد الانتظار",
+          "انتهت مهلة الأمر",
+          "نتيجة التحكم عن بعد",
+          "هل وافق الجهاز",
+          "مراحل الأمر",
+          "تشغيل عن بعد"
+        ]
+      }
+    },
+    "iot:CommandStatus": {
+      "en": {
+        "purpose": "State where one command stands right now, as a glyph and a word rather than a colour alone.",
+        "terms": [
+          "pending",
+          "confirmed",
+          "failed command",
+          "in flight",
+          "command state",
+          "control status"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان موضع أمر واحد الآن، برمز وكلمة لا بلون وحده.",
+        "terms": [
+          "قيد الانتظار",
+          "مؤكد",
+          "أمر فاشل",
+          "قيد التنفيذ",
+          "حالة الأمر",
+          "حالة التحكم"
+        ]
+      }
+    },
+    "iot:ConnectionHealth": {
+      "en": {
+        "purpose": "Show whether a device is reachable and how well, so a stale reading is not read as a current one.",
+        "terms": [
+          "online offline",
+          "signal strength",
+          "connectivity",
+          "unreachable",
+          "link quality",
+          "last seen",
+          "is it connected",
+          "network health"
+        ]
+      },
+      "ar": {
+        "purpose": "إظهار ما إذا كان الجهاز قابلاً للوصول وبأي جودة، حتى لا تُقرأ قراءة قديمة كأنها حالية.",
+        "terms": [
+          "متصل أو غير متصل",
+          "قوة الإشارة",
+          "الاتصال",
+          "غير قابل للوصول",
+          "جودة الاتصال",
+          "آخر ظهور",
+          "هل الجهاز متصل",
+          "صحة الشبكة"
+        ]
+      }
+    },
+    "iot:DeviceActivity": {
+      "en": {
+        "purpose": "Say what a single device has been doing lately, at the level of its own events.",
+        "terms": [
+          "device log",
+          "recent events",
+          "device history",
+          "per device activity",
+          "what this device did"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان ما كان يفعله جهاز واحد مؤخراً، على مستوى أحداثه الخاصة.",
+        "terms": [
+          "سجل الجهاز",
+          "الأحداث الأخيرة",
+          "تاريخ الجهاز",
+          "نشاط الجهاز",
+          "ما فعله هذا الجهاز"
+        ]
+      }
+    },
+    "iot:DeviceBattery": {
+      "en": {
+        "purpose": "Report a battery-powered device's charge and whether it needs attention before it stops reporting.",
+        "terms": [
+          "battery level",
+          "low battery",
+          "charge remaining",
+          "replace battery",
+          "power reserve",
+          "sensor battery"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان شحن جهاز يعمل بالبطارية وما إذا كان يحتاج انتباهاً قبل أن يتوقف عن الإرسال.",
+        "terms": [
+          "مستوى البطارية",
+          "بطارية منخفضة",
+          "الشحن المتبقي",
+          "استبدال البطارية",
+          "بطارية المستشعر"
+        ]
+      }
+    },
+    "iot:DeviceCard": {
+      "en": {
+        "purpose": "Present one device's identity, state and primary control as the unit an operator works with.",
+        "terms": [
+          "device tile",
+          "equipment card",
+          "asset card",
+          "sensor card",
+          "machine status",
+          "device summary",
+          "one device"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض هوية جهاز واحد وحالته وعنصر تحكمه الرئيسي كوحدة يعمل عليها المشغل.",
+        "terms": [
+          "بطاقة جهاز",
+          "بطاقة معدة",
+          "بطاقة أصل",
+          "بطاقة مستشعر",
+          "حالة الآلة",
+          "ملخص الجهاز"
+        ]
+      }
+    },
+    "iot:DeviceColorControl": {
+      "en": {
+        "purpose": "Set a device's colour or colour temperature, showing the requested value apart from the confirmed one.",
+        "terms": [
+          "colour control",
+          "light colour",
+          "colour temperature",
+          "set hue",
+          "lighting",
+          "warm or cool light"
+        ]
+      },
+      "ar": {
+        "purpose": "ضبط لون الجهاز أو درجة حرارة اللون، مع فصل القيمة المطلوبة عن المؤكدة.",
+        "terms": [
+          "تحكم اللون",
+          "لون الإضاءة",
+          "درجة حرارة اللون",
+          "ضبط اللون",
+          "الإضاءة",
+          "ضوء دافئ أو بارد"
+        ]
+      }
+    },
+    "iot:DeviceConnection": {
+      "en": {
+        "purpose": "State a device's link in one line — connected, offline, reconnecting — with when that was true.",
+        "terms": [
+          "connection state",
+          "offline",
+          "reconnecting",
+          "link status",
+          "device reachable",
+          "connectivity badge"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان اتصال الجهاز في سطر واحد، متصل أو غير متصل أو يعيد الاتصال، مع وقت صحة ذلك.",
+        "terms": [
+          "حالة الاتصال",
+          "غير متصل",
+          "إعادة الاتصال",
+          "حالة الرابط",
+          "الجهاز قابل للوصول"
+        ]
+      }
+    },
+    "iot:DeviceControlCard": {
+      "en": {
+        "purpose": "Hold a device's controls together with its state, so operating it and reading it are one surface.",
+        "terms": [
+          "control panel",
+          "operate a device",
+          "device controls",
+          "equipment control",
+          "remote control card",
+          "actuator panel",
+          "turn device on",
+          "valve control",
+          "pump control"
+        ]
+      },
+      "ar": {
+        "purpose": "جمع عناصر تحكم الجهاز مع حالته، ليكون تشغيله وقراءته سطحاً واحداً.",
+        "terms": [
+          "لوحة تحكم",
+          "تشغيل جهاز",
+          "عناصر تحكم الجهاز",
+          "تحكم المعدات",
+          "بطاقة تحكم عن بعد",
+          "تشغيل الجهاز",
+          "تحكم الصمام",
+          "تحكم المضخة"
+        ]
+      }
+    },
+    "iot:DeviceGroupCard": {
+      "en": {
+        "purpose": "Treat a set of devices as one — a room, a zone, a line, a field block — with their shared state.",
+        "terms": [
+          "device group",
+          "zone",
+          "room",
+          "cluster",
+          "production line",
+          "field block",
+          "group control",
+          "all devices in a zone",
+          "area overview"
+        ]
+      },
+      "ar": {
+        "purpose": "التعامل مع مجموعة أجهزة كوحدة واحدة، مثل غرفة أو منطقة أو خط إنتاج أو قطعة حقل، بحالتها المشتركة.",
+        "terms": [
+          "مجموعة أجهزة",
+          "منطقة",
+          "غرفة",
+          "خط إنتاج",
+          "قطعة حقل",
+          "تحكم جماعي",
+          "كل الأجهزة في منطقة",
+          "نظرة على المنطقة"
+        ]
+      }
+    },
+    "iot:DeviceLevelControl": {
+      "en": {
+        "purpose": "Set a device to a level within its range — brightness, speed, flow, volume — without lying about it.",
+        "terms": [
+          "level control",
+          "brightness",
+          "fan speed",
+          "flow rate",
+          "dimmer",
+          "set percentage",
+          "pump speed",
+          "irrigation rate"
+        ]
+      },
+      "ar": {
+        "purpose": "ضبط الجهاز على مستوى داخل نطاقه، مثل الإضاءة أو السرعة أو التدفق أو الصوت، دون تضليل.",
+        "terms": [
+          "تحكم المستوى",
+          "الإضاءة",
+          "سرعة المروحة",
+          "معدل التدفق",
+          "خافت الإضاءة",
+          "ضبط النسبة",
+          "سرعة المضخة",
+          "معدل الري"
+        ]
+      }
+    },
+    "iot:DeviceListItem": {
+      "en": {
+        "purpose": "Give one row of a long device list its identity, state and reach, dense enough for a fleet.",
+        "terms": [
+          "device row",
+          "fleet list",
+          "equipment list",
+          "asset row",
+          "all devices",
+          "device inventory",
+          "sensor list"
+        ]
+      },
+      "ar": {
+        "purpose": "منح صف واحد في قائمة أجهزة طويلة هويته وحالته واتصاله، بكثافة تناسب الأسطول.",
+        "terms": [
+          "صف جهاز",
+          "قائمة الأسطول",
+          "قائمة المعدات",
+          "صف أصل",
+          "كل الأجهزة",
+          "جرد الأجهزة",
+          "قائمة المستشعرات"
+        ]
+      }
+    },
+    "iot:DeviceLockControl": {
+      "en": {
+        "purpose": "Lock or unlock a device where getting it wrong matters, never showing a request as a confirmation.",
+        "terms": [
+          "lock",
+          "unlock",
+          "access control",
+          "door lock",
+          "secure a device",
+          "gate control",
+          "interlock"
+        ]
+      },
+      "ar": {
+        "purpose": "قفل جهاز أو فتحه حيث يكون الخطأ مؤثراً، دون إظهار الطلب كأنه تأكيد.",
+        "terms": [
+          "قفل",
+          "فتح",
+          "التحكم بالوصول",
+          "قفل الباب",
+          "تأمين الجهاز",
+          "تحكم البوابة"
+        ]
+      }
+    },
+    "iot:DeviceMediaControl": {
+      "en": {
+        "purpose": "Operate playback on a connected media device — play, pause, seek, volume.",
+        "terms": [
+          "media control",
+          "play pause",
+          "volume",
+          "seek",
+          "speaker",
+          "announcement playback",
+          "audio device"
+        ]
+      },
+      "ar": {
+        "purpose": "تشغيل الوسائط على جهاز متصل، من تشغيل وإيقاف وتقديم وصوت.",
+        "terms": [
+          "تحكم الوسائط",
+          "تشغيل وإيقاف",
+          "مستوى الصوت",
+          "التقديم",
+          "مكبر صوت",
+          "تشغيل الإعلانات"
+        ]
+      }
+    },
+    "iot:DeviceModeControl": {
+      "en": {
+        "purpose": "Switch a device between its named modes — heat, cool, auto, eco, manual — one at a time.",
+        "terms": [
+          "mode",
+          "heating or cooling",
+          "auto mode",
+          "eco mode",
+          "manual mode",
+          "operating mode",
+          "preset"
+        ]
+      },
+      "ar": {
+        "purpose": "تبديل الجهاز بين أنماطه المسماة، مثل تدفئة أو تبريد أو تلقائي أو اقتصادي أو يدوي.",
+        "terms": [
+          "النمط",
+          "تدفئة أو تبريد",
+          "النمط التلقائي",
+          "النمط الاقتصادي",
+          "النمط اليدوي",
+          "نمط التشغيل"
+        ]
+      }
+    },
+    "iot:DevicePowerControl": {
+      "en": {
+        "purpose": "Turn a device on or off remotely, and keep the request visibly apart from the device's confirmation.",
+        "terms": [
+          "turn on",
+          "turn off",
+          "power switch",
+          "remote power",
+          "switch equipment on",
+          "start a pump",
+          "open a valve",
+          "activate remotely",
+          "on off control",
+          "irrigation valve"
+        ]
+      },
+      "ar": {
+        "purpose": "تشغيل جهاز أو إيقافه عن بعد، مع فصل الطلب بوضوح عن تأكيد الجهاز.",
+        "terms": [
+          "تشغيل",
+          "إيقاف",
+          "مفتاح الطاقة",
+          "طاقة عن بعد",
+          "تشغيل المعدات",
+          "تشغيل مضخة",
+          "فتح صمام",
+          "تشغيل عن بعد",
+          "تحكم التشغيل والإيقاف",
+          "صمام الري"
+        ]
+      }
+    },
+    "iot:DeviceSetpointControl": {
+      "en": {
+        "purpose": "Ask a device to hold a target — a temperature, a humidity, a pressure — and show what it reports.",
+        "terms": [
+          "setpoint",
+          "target temperature",
+          "thermostat",
+          "humidity target",
+          "pressure target",
+          "set a target",
+          "climate control",
+          "greenhouse temperature"
+        ]
+      },
+      "ar": {
+        "purpose": "مطالبة الجهاز بالحفاظ على قيمة مستهدفة، مثل حرارة أو رطوبة أو ضغط، وإظهار ما يبلّغ عنه.",
+        "terms": [
+          "القيمة المستهدفة",
+          "الحرارة المستهدفة",
+          "منظم الحرارة",
+          "الرطوبة المستهدفة",
+          "الضغط المستهدف",
+          "ضبط هدف",
+          "التحكم المناخي",
+          "حرارة البيت المحمي"
+        ]
+      }
+    },
+    "iot:DeviceStateSummary": {
+      "en": {
+        "purpose": "Say in one line what a device is doing and whether that is trustworthy right now.",
+        "terms": [
+          "device state",
+          "current status",
+          "is it working",
+          "summary of state",
+          "device condition",
+          "health at a glance"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان ما يفعله الجهاز في سطر واحد وما إذا كان ذلك موثوقاً الآن.",
+        "terms": [
+          "حالة الجهاز",
+          "الحالة الحالية",
+          "هل يعمل",
+          "ملخص الحالة",
+          "وضع الجهاز",
+          "نظرة سريعة على الصحة"
+        ]
+      }
+    },
+    "iot:EnergySummary": {
+      "en": {
+        "purpose": "Report what a device or site consumed or produced over a period, with the cost where there is one.",
+        "terms": [
+          "energy use",
+          "consumption",
+          "kwh",
+          "power usage",
+          "electricity cost",
+          "solar generation",
+          "energy report",
+          "running cost"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان ما استهلكه أو أنتجه جهاز أو موقع خلال فترة، مع التكلفة إن وُجدت.",
+        "terms": [
+          "استهلاك الطاقة",
+          "الاستهلاك",
+          "كيلوواط ساعة",
+          "استخدام الطاقة",
+          "تكلفة الكهرباء",
+          "توليد شمسي",
+          "تقرير الطاقة",
+          "تكلفة التشغيل"
+        ]
+      }
+    },
+    "iot:FirmwareStatus": {
+      "en": {
+        "purpose": "Say which firmware a device runs, whether an update is waiting, and whether it is mid-update.",
+        "terms": [
+          "firmware version",
+          "update available",
+          "updating",
+          "software version",
+          "patch level",
+          "device update",
+          "ota"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان إصدار البرنامج الثابت الذي يعمل عليه الجهاز، وهل يوجد تحديث منتظر، وهل هو قيد التحديث.",
+        "terms": [
+          "إصدار البرنامج الثابت",
+          "يوجد تحديث",
+          "قيد التحديث",
+          "إصدار البرنامج",
+          "تحديث الجهاز"
+        ]
+      }
+    },
+    "iot:LastSync": {
+      "en": {
+        "purpose": "Say when a device last reported, so a reader can judge whether what they see is still true.",
+        "terms": [
+          "last updated",
+          "last seen",
+          "data freshness",
+          "stale reading",
+          "last report",
+          "how old is this",
+          "reported at"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان آخر وقت أبلغ فيه الجهاز، ليحكم القارئ إن كان ما يراه ما زال صحيحاً.",
+        "terms": [
+          "آخر تحديث",
+          "آخر ظهور",
+          "حداثة البيانات",
+          "قراءة قديمة",
+          "آخر تقرير",
+          "كم عمر هذه البيانات"
+        ]
+      }
+    },
+    "iot:PairingFailure": {
+      "en": {
+        "purpose": "Explain why adding a device did not work and what the installer can try next.",
+        "terms": [
+          "pairing failed",
+          "cannot connect device",
+          "setup error",
+          "onboarding failure",
+          "troubleshoot pairing",
+          "add device failed"
+        ]
+      },
+      "ar": {
+        "purpose": "شرح سبب فشل إضافة جهاز وما يمكن للفني تجربته بعد ذلك.",
+        "terms": [
+          "فشل الإقران",
+          "تعذر الاتصال بالجهاز",
+          "خطأ في الإعداد",
+          "فشل التهيئة",
+          "استكشاف أخطاء الإقران"
+        ]
+      }
+    },
+    "iot:PairingMethodPicker": {
+      "en": {
+        "purpose": "Let an installer choose how to add a device — scan a code, enter a serial, discover on the network.",
+        "terms": [
+          "add a device",
+          "pairing method",
+          "scan qr code",
+          "enter serial number",
+          "discover devices",
+          "install a sensor",
+          "commissioning"
+        ]
+      },
+      "ar": {
+        "purpose": "تمكين الفني من اختيار طريقة إضافة جهاز، بمسح رمز أو إدخال رقم تسلسلي أو الاكتشاف على الشبكة.",
+        "terms": [
+          "إضافة جهاز",
+          "طريقة الإقران",
+          "مسح رمز الاستجابة السريعة",
+          "إدخال الرقم التسلسلي",
+          "اكتشاف الأجهزة",
+          "تركيب مستشعر"
+        ]
+      }
+    },
+    "iot:PairingStepper": {
+      "en": {
+        "purpose": "Walk an installer through adding a device one step at a time, including the waiting.",
+        "terms": [
+          "device setup steps",
+          "installation wizard",
+          "pairing steps",
+          "commissioning flow",
+          "onboard a device",
+          "step by step install"
+        ]
+      },
+      "ar": {
+        "purpose": "إرشاد الفني خلال إضافة جهاز خطوة بخطوة، بما في ذلك فترات الانتظار.",
+        "terms": [
+          "خطوات إعداد الجهاز",
+          "معالج التركيب",
+          "خطوات الإقران",
+          "تهيئة جهاز",
+          "تركيب خطوة بخطوة"
+        ]
+      }
+    },
+    "iot:RoutineCard": {
+      "en": {
+        "purpose": "Present an automation — its trigger, what it does, and whether it is enabled — as one reviewable rule.",
+        "terms": [
+          "automation",
+          "rule",
+          "schedule",
+          "if this then that",
+          "trigger and action",
+          "irrigation schedule",
+          "automated routine",
+          "scene"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض أتمتة واحدة بمشغلها وما تفعله وهل هي مفعّلة، كقاعدة قابلة للمراجعة.",
+        "terms": [
+          "أتمتة",
+          "قاعدة",
+          "جدولة",
+          "إذا حدث هذا فافعل ذاك",
+          "المشغل والإجراء",
+          "جدول الري",
+          "روتين تلقائي"
+        ]
+      }
+    },
+    "iot:SpaceBreadcrumb": {
+      "en": {
+        "purpose": "Show where in a site's hierarchy the reader is — site, zone, room — and let them climb back.",
+        "terms": [
+          "zone path",
+          "site hierarchy",
+          "where am i",
+          "area navigation",
+          "farm to field to block",
+          "building to floor to room",
+          "location path"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان موضع القارئ في تسلسل الموقع، من موقع إلى منطقة إلى غرفة، وتمكينه من الرجوع.",
+        "terms": [
+          "مسار المنطقة",
+          "تسلسل الموقع",
+          "أين أنا",
+          "تنقل المناطق",
+          "من المزرعة إلى الحقل إلى القطعة",
+          "مسار الموقع"
+        ]
+      }
+    },
+    "iot:SpaceRollup": {
+      "en": {
+        "purpose": "Summarise a zone or site from the devices inside it, so an operator sees an area before a device.",
+        "terms": [
+          "zone overview",
+          "site summary",
+          "area health",
+          "how is this zone doing",
+          "aggregate by location",
+          "building summary",
+          "fleet by area",
+          "zone status",
+          "overview of zones"
+        ]
+      },
+      "ar": {
+        "purpose": "تلخيص منطقة أو موقع من الأجهزة داخله، ليرى المشغل المنطقة قبل الجهاز.",
+        "terms": [
+          "نظرة عامة على المنطقة",
+          "ملخص الموقع",
+          "صحة المنطقة",
+          "كيف حال هذه المنطقة",
+          "تجميع حسب الموقع",
+          "ملخص المبنى",
+          "حالة المنطقة",
+          "مناطق الحقل"
+        ]
+      }
+    },
+    "iot:TelemetryCard": {
+      "en": {
+        "purpose": "Present one measured quantity with its unit, its trust and when it was taken.",
+        "terms": [
+          "sensor reading",
+          "measurement",
+          "telemetry",
+          "current value",
+          "reading with unit",
+          "soil moisture",
+          "temperature reading",
+          "water level"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض كمية مقيسة واحدة مع وحدتها وموثوقيتها ووقت أخذها.",
+        "terms": [
+          "قراءة المستشعر",
+          "قياس",
+          "بيانات القياس",
+          "القيمة الحالية",
+          "قراءة مع وحدة",
+          "رطوبة التربة",
+          "قراءة الحرارة",
+          "مستوى المياه"
+        ]
+      }
+    },
+    "iot:TelemetryGrid": {
+      "en": {
+        "purpose": "Lay out all the readings a device or zone reports side by side, as a monitoring screen does.",
+        "terms": [
+          "sensor readings",
+          "monitoring dashboard",
+          "all measurements",
+          "telemetry panel",
+          "readings from field devices",
+          "sensor grid",
+          "live values",
+          "device monitoring",
+          "measurement overview",
+          "field sensors"
+        ]
+      },
+      "ar": {
+        "purpose": "عرض كل القراءات التي يبلّغ عنها جهاز أو منطقة جنباً إلى جنب، كما تفعل شاشة المراقبة.",
+        "terms": [
+          "قراءات المستشعرات",
+          "لوحة المراقبة",
+          "كل القياسات",
+          "لوحة بيانات القياس",
+          "قراءات أجهزة الحقل",
+          "شبكة المستشعرات",
+          "القيم الحالية",
+          "مراقبة الأجهزة",
+          "مستشعرات الحقل"
+        ]
+      }
+    },
+    "iot:TelemetryMetric": {
+      "en": {
+        "purpose": "State one reading as the headline number of a monitoring view, with whether it can be trusted.",
+        "terms": [
+          "key reading",
+          "headline measurement",
+          "sensor metric",
+          "primary value",
+          "reading with status",
+          "measured value",
+          "is this reading good",
+          "sensor readings"
+        ]
+      },
+      "ar": {
+        "purpose": "بيان قراءة واحدة كالرقم الرئيسي لشاشة مراقبة، مع إمكانية الثقة بها.",
+        "terms": [
+          "القراءة الرئيسية",
+          "القياس الرئيسي",
+          "مقياس المستشعر",
+          "القيمة الأساسية",
+          "قراءة مع حالتها",
+          "القيمة المقيسة",
+          "قراءات المستشعرات"
+        ]
+      }
+    },
+    "iot:TelemetryTrend": {
+      "en": {
+        "purpose": "Plot how a reading moved over time against the thresholds it has to stay within.",
+        "terms": [
+          "reading over time",
+          "sensor trend",
+          "threshold chart",
+          "history of a measurement",
+          "within limits",
+          "moisture trend",
+          "temperature history",
+          "crossed the limit"
+        ]
+      },
+      "ar": {
+        "purpose": "رسم حركة قراءة عبر الوقت مقابل الحدود التي يجب أن تبقى داخلها.",
+        "terms": [
+          "القراءة عبر الوقت",
+          "اتجاه المستشعر",
+          "مخطط الحدود",
+          "تاريخ القياس",
+          "داخل الحدود",
+          "اتجاه الرطوبة",
+          "تاريخ الحرارة",
+          "تجاوز الحد"
+        ]
+      }
+    }
+  }
+}
