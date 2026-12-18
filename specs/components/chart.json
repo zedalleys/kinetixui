@@ -42,6 +42,12 @@
           "type": "{ columns: React.ReactNode[]; rows: React.ReactNode[][]; }",
           "required": false,
           "description": "Visually-hidden `<table>` rendered after the chart so a screen reader can read the underlying numbers. Pair with a concise `label`."
+        },
+        {
+          "name": "axisLabels",
+          "type": "\"adaptive\" | \"verbatim\"",
+          "required": false,
+          "description": "How a category axis presents labels that do not fit. The DEFAULT HERE IS `\"verbatim\"`: Recharts' own behaviour, unchanged, so no existing chart changes appearance unless its consumer asks. The owner …"
         }
       ]
     },
@@ -76,6 +82,18 @@
           "name": "labelKey",
           "type": "string",
           "required": false
+        },
+        {
+          "name": "missingLabel",
+          "type": "string",
+          "required": false,
+          "description": "Wording for an observation that was never taken (null / undefined). Defaults to \"No data\". The package has no translation layer, so this follows the same convention as `stateMessage` here and `emptyM…"
+        },
+        {
+          "name": "invalidLabel",
+          "type": "string",
+          "required": false,
+          "description": "Wording for a value that carries no usable number — NaN, positive or negative Infinity, or something that is not a number at all. Defaults to \"Invalid value\"; in Arabic, \"قيمة غير صالحة\". It is delib…"
         }
       ]
     },
