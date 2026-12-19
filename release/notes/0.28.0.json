@@ -83,6 +83,13 @@
       "title": "Progress announces the value it paints",
       "body": "Progress destructured `value` out of its props and never passed it to the underlying primitive. The bar painted its fill from that value directly, but the primitive stayed indeterminate and emitted no `aria-valuenow`, so a determinate bar showed progress to a sighted reader while telling a screen-reader user there was none. The value and the maximum now reach the primitive, the painted fraction is computed from `value / max` instead of from `value` alone — so a bar with a maximum other than 100 paints the right fraction rather than nothing — and a non-finite maximum is withheld so it cannot be announced as an infinite range. The public props are unchanged.",
       "href": "/docs/components/progress"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "A focused CodeBlock file tab paints a focus ring",
+      "body": "CodeBlock's header file buttons carried outline-none with nothing in its place. They are keyboard tab stops, one per file and one for the single-file header, and focusing one painted nothing: measured on the shipped docs route in Chromium 158, with real Tab presses and the focused button compared against itself unfocused, 0 of 4,278 pixels changed. They now carry the same focus ring Tabs triggers use, inset because the CodeBlock root clips its header, and a ring on all four sides reads differently from the 2px bottom border that marks the open file, so focus stays distinguishable from which file is showing even though both draw from the accent. The repaired button changes 436 pixels when it is the open file and 596 when it is not, in light and dark. The copy button's own indicator is unchanged, and Enter and Space still switch files; those always worked, only the indicator was missing. No API change.",
+      "href": "/docs/components/code-block"
     }
   ],
   "limitations": [
@@ -105,6 +112,7 @@
       "version": "0.28.0",
       "changesets": [
         "carousel-arrow-keys-yield",
+        "code-block-file-tab-focus-ring",
         "field-describedby-and-live-region",
         "image-demo-local-artwork",
         "progress-announces-its-value",
