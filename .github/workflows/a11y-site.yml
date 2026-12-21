@@ -23,6 +23,11 @@ on:
       - "apps/docs/.storybook/main.ts"
       - "scripts/seo-browser.mjs"
       - "scripts/theme-isolation.mjs"
+      # The header focus-ring gate and its negative controls are both this one script, and the
+      # neighbouring browser gates list their own scripts here for the same reason: a change to the
+      # assertions or to the controls has to re-run the gate, or the only thing exercising the
+      # header's real Tab order stops running for exactly the change that could break it.
+      - "scripts/header-focus-ring.mjs"
       - "scripts/iot-state-spatial.mjs"
       - "scripts/platform-ticker.mjs"
       - "scripts/platform-preference-browser.mjs"
@@ -71,6 +76,11 @@ on:
       - "apps/docs/.storybook/main.ts"
       - "scripts/seo-browser.mjs"
       - "scripts/theme-isolation.mjs"
+      # The header focus-ring gate and its negative controls are both this one script, and the
+      # neighbouring browser gates list their own scripts here for the same reason: a change to the
+      # assertions or to the controls has to re-run the gate, or the only thing exercising the
+      # header's real Tab order stops running for exactly the change that could break it.
+      - "scripts/header-focus-ring.mjs"
       - "scripts/iot-state-spatial.mjs"
       - "scripts/platform-ticker.mjs"
       - "scripts/platform-preference-browser.mjs"
