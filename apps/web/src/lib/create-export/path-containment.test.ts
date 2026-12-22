@@ -25,7 +25,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { connect } from "node:net";
-import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { ALLOWLIST_LIMIT, buildAllowlist, requestKey, serve } from "./consumer-harness";
@@ -133,7 +133,11 @@ describe("the test servers' static-file root is an allowlist", () => {
     const { root } = fixture();
     const allowed = buildAllowlist(root);
     expect([...allowed.keys()].sort()).toEqual(["/index.html", "/nested/deep.js"]);
-    const realRoot = resolve(root);
+    // The same resolution `buildAllowlist` performs (`consumer-harness.ts`: `realpathSync(resolve(root))`),
+    // because every `entry.file` is a real path. `resolve` alone compares a real path against a possibly
+    // symlinked one: on darwin `mkdtempSync(tmpdir())` returns `/var/folders/\u2026`, and `/var` is a symlink
+    // to `private/var`, so the prefix never matched and the case failed on macOS for that reason alone.
+    const realRoot = realpathSync(resolve(root));
     for (const [key, entry] of allowed) {
       // Every servable path came from the walk, and every one of them is under the root.
       expect(entry.file.startsWith(realRoot + sep), `${key} -> ${entry.file}`).toBe(true);
