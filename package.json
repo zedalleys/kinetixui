@@ -168,6 +168,8 @@
     "check:web-dogfooding": "node --test scripts/check-web-dogfooding.test.mjs && node scripts/check-web-dogfooding.mjs",
     "check:blocks-runtime": "node scripts/blocks-runtime-browser.mjs --base http://127.0.0.1:3000",
     "check:release-note": "node scripts/release/check-release-note.mjs",
+    "check:release-token": "node scripts/release/check-version-pr-token.mjs",
+    "check:release-token-controls": "node scripts/release/check-version-pr-token.mjs --controls",
     "check:release-note-coverage": "node scripts/check-release-note-coverage.mjs",
     "check:release-note-sync": "node scripts/check-release-note-sync.mjs",
     "check:release-notes": "pnpm check:release-note && pnpm check:release-note-coverage && pnpm check:release-note-sync"

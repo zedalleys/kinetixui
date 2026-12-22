@@ -155,6 +155,21 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Before changesets/action gets the token, prove the token can do the job's one job.
+      # `secrets.RELEASE_PAT || secrets.GITHUB_TOKEN` below is a string-truthiness choice: it covers
+      # an ABSENT RELEASE_PAT and not an invalid one, so an expired PAT is still selected and the
+      # failure surfaces as a 401 from inside a third-party action. Measured once already, and it
+      # went unread for 32 days. This step reads the same selection rule, authenticates against the
+      # API, and refuses before anything is attempted. Every call it makes is a GET.
+      - name: The Version PR token authenticates and can open a pull request
+        env:
+          RELEASE_PAT: ${{ secrets.RELEASE_PAT }}
+          ACTIONS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm check:release-token
+
+      - name: Version PR token preflight negative controls
+        run: pnpm check:release-token-controls
+
       - name: Create or update the Version PR
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
