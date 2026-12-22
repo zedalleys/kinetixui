@@ -1,0 +1,60 @@
+$ node scripts/marketing-stats.mjs
+
+KinetixUI — verified numbers (MIT)
+
+There is no single product version. Each cohort releases on its own line:
+  @kinetixui/tokens      0.28.0     cohort core
+  @kinetixui/ui          0.28.0     cohort core
+  @kinetixui/cli         0.28.0     cohort core
+  @kinetixui/angular     0.26.3     cohort angular
+  @kinetixui/iot         0.6.0      cohort iot
+
+Components: 109 catalogue entries
+  108 components + 1 documented recipe (combobox) — the manifest says these are not components, so "109 components" overstates by 1
+  lifecycle: 97 stable, 12 beta, 0 deprecated  (is the API settled — not the same question as verification below)
+  React            109 / 109  (web)
+  Angular           80 / 109  (web)  [package preview]
+  SwiftUI           90 / 109  (native)
+  Jetpack Compose   90 / 109  (native)
+  Flutter           90 / 109  (native)
+
+Package maturity vs. catalogue verification (never the same sentence):
+  React            package stable        verification beta         published
+  Angular          package preview       verification preview      published
+  SwiftUI          package stable        verification experimental NOT PUBLISHED
+  Jetpack Compose  package stable        verification experimental NOT PUBLISHED
+  Flutter          package stable        verification experimental NOT PUBLISHED
+
+Installable today versus source you compile — NOT the same as maturity above:
+  React            installable  via npm
+  Angular          installable  via npm
+  SwiftUI          SOURCE ONLY   via Swift Package Manager  — never show an install command for this
+  Jetpack Compose  SOURCE ONLY   via Maven Central  — never show an install command for this
+  Flutter          SOURCE ONLY   via pub.dev  — never show an install command for this
+
+Evidence, as fractions of each platform's implementations — a partial count is not a tick:
+  React            build 109/109  interaction 49/109  accessibility 109/109  rtl 38/109  largeText 39/109  reducedMotion 8/109  visual 0/109  published 109/109
+  Angular          build 80/80  interaction 80/80  accessibility 80/80  rtl 47/80  largeText 53/80  reducedMotion 23/80  visual 0/80  published 80/80
+  SwiftUI          build 90/90  interaction 0/90  accessibility 0/90  rtl 0/90  largeText 0/90  reducedMotion 7/90  visual 0/90  published 0/90
+  Jetpack Compose  build 90/90  interaction 9/90  accessibility 10/90  rtl 1/90  largeText 0/90  reducedMotion 7/90  visual 0/90  published 0/90
+  Flutter          build 90/90  interaction 7/90  accessibility 7/90  rtl 58/90  largeText 58/90  reducedMotion 8/90  visual 0/90  published 0/90
+
+90 of 109 on all 4 complete-catalogue platforms (React, SwiftUI, Compose, Flutter)
+19 documented exceptions
+
+Blocks: 22
+  React             22 / 22
+  Angular           22 / 22
+  SwiftUI           22 / 22
+  Compose           22 / 22
+  Flutter           22 / 22
+
+On the npm registry now (asked, not assumed):
+  @kinetixui/tokens      0.28.0
+  @kinetixui/ui          0.28.0
+  @kinetixui/cli         0.28.0
+  @kinetixui/angular     0.26.3
+  @kinetixui/iot         0.6.0
+
+Any number not printed above needs a source before it goes in a post.
+

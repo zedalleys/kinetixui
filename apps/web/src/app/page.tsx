@@ -21,7 +21,13 @@ import { ctaAttrs } from "@/lib/analytics-surfaces";
 import { IOT_MATURITY_LABEL } from "@/lib/iot";
 import { PLATFORMS, PLATFORM_DEFINITIONS } from "@/lib/platform-parity";
 import { componentCount, componentTotal, recipes } from "@/lib/platform-support";
-import { installableSentence, platformSentence, sourceOnlySentence } from "@/lib/platform-prose";
+import {
+  installableSentence,
+  nativeSentence,
+  platformSentence,
+  sourceOnlySentence,
+  webSentence,
+} from "@/lib/platform-prose";
 import {
   catalogPlatformCount,
   componentPlatformCount,
@@ -101,10 +107,6 @@ const FEATURES = [
  * evidence. Everything those visuals say is read from the repository at build time (`lib/systems-in-motion.ts`).
  * Every chapter follows the site theme; the header's toggle is the only theme control on the page.
  */
-
-/** "Five", from the platform count — a word in the headline, but never a typed one. */
-const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
 
 /** The flagship recipe's copies, by manifest platform: the generated registry's keys, not a typed list. */
 const RECIPE_PLATFORM: Record<string, string> = { react: "React", swiftui: "SwiftUI", compose: "Compose", flutter: "Flutter" };
@@ -191,23 +193,39 @@ export default function HomePage() {
             {/* `data-hero-copy`: what the hero's decoration must stay off below `lg-rem`, which check:home-systems asserts */}
             <div data-hero-copy className="kx-brand-hero-copy relative z-10 max-w-3xl [container-type:inline-size]">
               {/*
-                The headline names the architecture rather than counting platforms: one shared language, and an
-                implementation per platform written in that platform's idiom (CLAIMS.md A2, A3). The number is
-                the manifest's platform count, spelled out. The page title and share card keep
-                `siteConfig.tagline` — One design language. N platforms. Claims you can check. — whose last
-                sentence now heads the evidence chapter, where it is demonstrated rather than asserted.
+                The headline leads with the problem, not the architecture and not a platform count.
+
+                It replaces "One design language. <N> native implementations." (the count was `countWord(componentPlatformCount)`),
+                which was wrong on a fact this repository already publishes: `platformDefinitions[].family` is
+                `"web"` for React and Angular, and `marketing-stats.mjs` prints `(web)` beside both. The count
+                was derived; the word "native" next to it was typed, so the most public sentence in the project
+                described two web libraries as native for every value of the count. The architecture is still
+                said — in the lead paragraph, which carries the derived platform sentence — and the count still
+                appears in `siteConfig.tagline`, where it is a count of platforms rather than of native ones.
+
+                The Kinetic Weave accent stays on the closing phrase: `kx-underline` sets `white-space: nowrap`,
+                so it can only ever wrap a phrase, never a whole headline. `marketing-claims.test.ts` now flattens
+                the hero's markup before asserting the tagline's prose is what the hero renders, which is what
+                lets the accent live inside the sentence instead of forcing the sentence to be one text node.
               */}
               <h1 className="kx-hero-title min-w-0 font-display font-bold leading-[1.05] tracking-[-0.035em] sm:leading-[1.02]">
-                One design language.{" "}
-                <br className="hidden sm:block" />
-                <span className="kx-underline text-primary">{countWord(componentPlatformCount)} native</span>{" "}
-                implementations.
+                Stop your web and native apps{" "}
+                <span className="kx-underline text-primary">drifting apart.</span>
               </h1>
 
-              {/* One supporting paragraph, and only one: what this is and why it matters. The mechanism opens chapter 03. */}
-              <p className="mt-6 max-w-xl text-muted-foreground md:text-lg">
-                Shared tokens, native components, and platform differences documented instead of hidden — for teams
-                whose web and native apps drift apart the moment they are maintained separately.
+              {/*
+                One supporting paragraph, and only one: the hero's mobile fold is a measured constraint
+                (`homepage-truth.test.tsx`), so the approved supporting headline and supporting description
+                ship as two sentences in one paragraph rather than two stacked blocks.
+
+                `data-hero-platforms` is on this paragraph because this paragraph is now where the platforms
+                are named in static text at every width — one sentence instead of the headline plus a separate
+                derived list that repeated it.
+              */}
+              <p data-hero-platforms className="mt-6 max-w-xl text-muted-foreground md:text-lg">
+                A shared design foundation for {platformSentence}. Keep design decisions consistent across
+                platforms through shared design tokens, platform-specific implementations and verifiable
+                component coverage.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3 [&>*]:max-w-full">
@@ -218,18 +236,39 @@ export default function HomePage() {
                 </Button>
                 <Button asChild size="lg" variant="Outline" className="whitespace-normal">
                   <Link href="/docs/platforms" {...ctaAttrs("homepage_hero", "platform_coverage")}>
-                    See what each platform covers
+                    View platform coverage
                   </Link>
                 </Button>
               </div>
 
               {/*
-                The platform names, in static text, at every width — derived, with Angular's maturity carried.
-                The map beside this names them too, but as a control; this is the sentence.
+                The core value proposition, and the availability taxonomy under it.
+
+                Three axes, three derived strings, none of them collapsed: family (web/native), maturity
+                (Angular's "preview" travels with its name) and distribution (what installs, what you compile).
+                Preview is in the same type size as everything else here — CLAIMS.md C2 says both halves of the
+                Angular claim always travel together, and small print is how one half gets dropped.
               */}
-              <p data-hero-platforms className="mt-5 max-w-xl text-sm text-muted-foreground">
-                {componentPlatformCount} implementations: {platformSentence}.
+              <p className="mt-6 max-w-xl font-display text-base font-semibold text-foreground sm:text-lg">
+                Shared design tokens. Platform-specific implementations. Verifiable coverage.
               </p>
+              <dl className="mt-4 max-w-xl border-t border-border text-sm">
+                {(
+                  [
+                    ["Web", webSentence],
+                    ["Native", nativeSentence],
+                    ["Distribution", `${installableSentence} from npm; ${sourceOnlySentence} are source you compile`],
+                  ] as const
+                ).map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="grid grid-cols-1 gap-1 border-b border-border py-3 sm-rem:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] sm-rem:gap-4"
+                  >
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
+                    <dd className="min-w-0 leading-relaxed text-muted-foreground">{v}</dd>
+                  </div>
+                ))}
+              </dl>
 
               <div className="mt-7 w-full max-w-xl">
                 <HeroCommand />

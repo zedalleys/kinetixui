@@ -23,6 +23,18 @@ import { siteConfig } from "./site";
 const root = "../..";
 const read = (p: string) => readFileSync(`${root}/${p}`, "utf8");
 const homepage = readFileSync("src/app/page.tsx", "utf8");
+/**
+ * The homepage's rendered words: comments stripped, JSX tags removed, `{" "}` turned back into the space it
+ * is, whitespace collapsed. Used by the tagline rules below, which are about what a visitor reads.
+ */
+const flattenCopy = (src: string) =>
+  src
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/^\s*\/\/.*$/gm, " ")
+    .replace(/\{" "\}/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ");
+const heroText = flattenCopy(homepage);
 const readme = read("README.md");
 const defs = manifest.platformDefinitions as Record<
   string,
@@ -457,8 +469,32 @@ describe("global metadata cannot drift back to retired positioning", () => {
   it("is the sentence the homepage hero actually renders", () => {
     for (const fragment of siteConfig.tagline.split(/\s*\d+\s*platforms\.\s*/)) {
       const phrase = fragment.trim();
-      if (phrase) expect(COPY.homepage, `the hero no longer renders "${phrase}"`).toContain(phrase);
+      if (phrase) expect(heroText, `the hero no longer renders "${phrase}"`).toContain(phrase);
     }
+  });
+
+  /*
+   * `heroText` is the homepage with its comments and its markup removed, and both removals earn their place.
+   *
+   * Comments: the page file explains the positioning it retired, quoting it. A phrase rule cannot tell a
+   * claim from its obituary, so without the strip this assertion could be satisfied by a comment about a
+   * headline that is no longer on the page — the same trap `derives the social card's platform strip` had
+   * to be rescued from.
+   *
+   * Markup: the headline carries the Kinetic Weave accent on its closing phrase, and `kx-underline` sets
+   * `white-space: nowrap`, so the accent can only ever wrap part of a sentence. Matching raw source forced
+   * the headline to be a single text node — a layout constraint enforced by a copy guard.
+   */
+  it("reads the hero's rendered words, not its comments", () => {
+    expect(heroText, "the flatten should recover the headline across its accent span").toContain(
+      "Stop your web and native apps drifting apart.",
+    );
+    expect(homepage, "the file should still explain the headline it retired").toContain(
+      "native implementations",
+    );
+    expect(heroText, "comments are not copy; the retired headline must not satisfy the rule above").not.toContain(
+      "One design language.",
+    );
   });
 
   it("is read from siteConfig by every metadata consumer, never re-typed", () => {

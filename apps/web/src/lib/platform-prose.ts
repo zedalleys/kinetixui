@@ -95,3 +95,38 @@ export const availabilitySentence: string = unpublishedPlatforms.length
 export const availabilityClause: string = unpublishedPlatforms.length
   ? `${installableSentence} on a package registry; ${sourceOnlySentence} as source you compile`
   : `all on a package registry`;
+
+/* ------------------------------------------------------------- family, which is not maturity either */
+
+/**
+ * Web versus native, derived — the third axis, and the one the homepage headline got wrong.
+ *
+ * The failure this exists for: the hero read "One design language. Five native implementations." for every
+ * value of `PLATFORMS.length`, because the count was derived and the word "native" was typed beside it. The
+ * manifest has always disagreed — `platformDefinitions[].family` is `"web"` for React and Angular and
+ * `"native"` for SwiftUI, Compose and Flutter, and `marketing-stats.mjs` prints `(web)` and `(native)` from
+ * that same field. So the most public sentence in the project called two web libraries native, and the guard
+ * that was supposed to catch it only banned the *previous* count ("four native implementations").
+ *
+ * `platformSentence` carries maturity, `availabilitySentence` carries distribution, and these carry family.
+ * Three axes, three derived sentences, never collapsed into one word. CLAIMS.md B4 and A3.
+ */
+const webFamily = PLATFORMS.filter((p) => PLATFORM_DEFINITIONS[p].family === "web");
+const nativeFamily = PLATFORMS.filter((p) => PLATFORM_DEFINITIONS[p].family === "native");
+
+/** "React and Angular (preview)" — the web implementations, maturity carried. */
+export const webSentence: string = list(webFamily.map(withMaturity));
+
+/** "SwiftUI, Jetpack Compose and Flutter" — the native implementations. */
+export const nativeSentence: string = list(nativeFamily.map(label));
+
+/** How many implementations are native. Never typed beside the total: they are different numbers. */
+export const NATIVE_IMPLEMENTATION_COUNT = nativeFamily.length;
+
+/**
+ * "two on the web and three native" — the split as a clause, spelled out, for prose that needs to say the
+ * headline count is not a count of native implementations.
+ */
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const word = (n: number) => WORDS[n] ?? String(n);
+export const familyClause: string = `${word(webFamily.length)} on the web and ${word(nativeFamily.length)} native`;

@@ -1,0 +1,306 @@
+{
+  "base": "http://localhost:3077",
+  "label": "before",
+  "at": "2026-12-22T19:17:21.905Z",
+  "viewports": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 800,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 31.68,
+      "h1Rect": {
+        "top": 135,
+        "bottom": 268.0625,
+        "width": 288
+      },
+      "primaryTop": 468.0625,
+      "secondaryTop": 524.0625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 320,
+      "clientW": 320,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 800,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 34,
+      "h1Rect": {
+        "top": 97,
+        "bottom": 204.0625,
+        "width": 358
+      },
+      "primaryTop": 380.0625,
+      "secondaryTop": 436.0625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 153,
+        "bottom": 336.5625,
+        "width": 720
+      },
+      "primaryTop": 477.5625,
+      "secondaryTop": 476.5625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 185,
+        "bottom": 368.5625,
+        "width": 622.953125
+      },
+      "primaryTop": 509.5625,
+      "secondaryTop": 508.5625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 800,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 31.68,
+      "h1Rect": {
+        "top": 135,
+        "bottom": 268.0625,
+        "width": 288
+      },
+      "primaryTop": 468.0625,
+      "secondaryTop": 524.0625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 320,
+      "clientW": 320,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 800,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 34,
+      "h1Rect": {
+        "top": 97,
+        "bottom": 204.0625,
+        "width": 358
+      },
+      "primaryTop": 380.0625,
+      "secondaryTop": 436.0625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 153,
+        "bottom": 336.5625,
+        "width": 720
+      },
+      "primaryTop": 477.5625,
+      "secondaryTop": 476.5625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "h1Text": "One design language. Five native implementations.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 185,
+        "bottom": 368.5625,
+        "width": 622.953125
+      },
+      "primaryTop": 509.5625,
+      "secondaryTop": 508.5625,
+      "leadText": "5 implementations: React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview.",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflowX": 0
+    }
+  ],
+  "rtl": {
+    "dir": "rtl",
+    "overflowX": 0
+  },
+  "reducedMotion": {
+    "prefersReduce": true,
+    "h1Opacity": "1",
+    "leadOpacity": "1"
+  },
+  "keyboard": [
+    {
+      "tag": "A",
+      "text": "Skip to content",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "KinetixUI",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Search…⌘K",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "2",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Select theme",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "01Docs",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "02Components",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "03Blocks",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "04Charts",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "05Infographic",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "06Themes",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "07Create",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "08IoT",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "Explore components",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "See what each platform covers",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "Installation",
+      "outlineWidth": "1px",
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(0, 95, 204)",
+      "boxShadow": "none"
+    }
+  ]
+}

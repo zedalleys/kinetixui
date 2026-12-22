@@ -1,0 +1,7 @@
+Your web and native apps drift apart the moment they are maintained separately.
+
+Not carelessness. No mechanism noticed.
+
+KinetixUI shares one token source, implements components per platform, and fails CI when a coverage claim outruns its source.
+
+https://kinetixui.com/docs/platforms
