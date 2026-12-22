@@ -27,6 +27,8 @@
     "check:label-association": "node scripts/check-label-association.mjs",
     "check:role-coherence": "node scripts/check-role-coherence.mjs",
     "check:token-contract": "node scripts/check-token-contract.mjs",
+    "check:ci-check-identity": "node scripts/check-ci-check-identity.mjs",
+    "check:ci-check-identity-controls": "node scripts/ci-check-identity-negative-controls.mjs",
     "check:motion-tokens": "node scripts/check-motion-tokens.mjs",
     "check:motion-identity-controls": "node scripts/motion-identity-negative-controls.mjs",
     "check:motion-ledger-controls": "node scripts/motion-ledger-negative-controls.mjs",

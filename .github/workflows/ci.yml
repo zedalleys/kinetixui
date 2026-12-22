@@ -35,6 +35,21 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # This job IS the required check on main, and a required check is matched by name alone. Four
+      # workflows used to declare a job called `build`, so on a pull request that touched only
+      # packages/ui-compose/** the specialised Compose job posted a check run named `build` and the required
+      # context was satisfied by a job that is not this one. The native jobs are now compose-build,
+      # flutter-build and swiftui-build, and this gate keeps it that way: it proves every required context
+      # in .github/required-checks.json resolves to exactly one declared job, that the job cannot be
+      # skipped or path-filtered out of existence, and that it still runs the steps that make it
+      # substantive. It runs here, early, because a gate that guards this job's identity should not sit
+      # behind forty minutes of that job's work.
+      - name: A required check names one job, and that job runs
+        run: pnpm check:ci-check-identity
+
+      - name: Check-identity negative controls (the original `build` collision really fails)
+        run: pnpm check:ci-check-identity-controls
+
       # Runs BEFORE every generator in this job, and that ordering is the whole point. `Generated files in
       # sync` below regenerates and then diffs, which catches a mirror whose CONTENT drifted but is blind to
       # one that is missing from the commit: `git diff` says nothing about untracked files, so a mirror that

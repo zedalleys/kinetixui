@@ -1,0 +1,36 @@
+{
+  "$comment": [
+    "The recorded admission policy for this repository's protected branch, and the only place that says",
+    "which workflow and job a required status check is allowed to come from. It exists because a required",
+    "context is matched by NAME alone: four workflows declared a job called `build`, so a pull request that",
+    "touched only packages/ui-compose/** could satisfy the required `build` with a specialised native job",
+    "while the primary CI build never spoke for that commit. scripts/check-ci-check-identity.mjs reads this",
+    "file and proves, offline, that each required context resolves to exactly one declared job, that the job",
+    "cannot be skipped or path-filtered out of existence, and that it really runs the steps named here.",
+    "",
+    "This file records the policy; it cannot read GitHub. Keeping it in step with live branch protection is",
+    "an owner operation, and docs/ci/admission-policy.md says how to check that."
+  ],
+  "repository": "zedalleys/kinetixui",
+  "protectedBranch": "main",
+  "appId": 15368,
+  "required": [
+    {
+      "context": "build",
+      "workflow": ".github/workflows/ci.yml",
+      "job": "build",
+      "substantiveSteps": [
+        "Install",
+        "Build tokens",
+        "Lint",
+        "Build site",
+        "Typecheck (all workspaces)"
+      ]
+    }
+  ],
+  "knownDuplicateJobNames": {
+    "consumer-negative-controls": "Declared by native-compose.yml, native-flutter.yml and native-swiftui.yml. Not a required context, and apps/web/src/lib/consumer-gates.test.ts addresses the three blocks by this name, so renaming them is a separate change with its own evidence. Recorded debt: a check run named consumer-negative-controls cannot be attributed to a platform by name alone, so cite it by run id and job id.",
+    "axe": "Declared by a11y-browser.yml and a11y-site.yml. Not a required context. Same citation caveat.",
+    "publish": "Declared by publish-compose.yml, publish-flutter.yml, publish-swiftui.yml and release.yml. Not a required context: the three native ones are workflow_dispatch only and release.yml's publish runs on push to main behind the publish-npm environment approval. Recorded debt: cite a publish check run by run id and job id, never by name."
+  }
+}

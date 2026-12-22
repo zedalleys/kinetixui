@@ -29,7 +29,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  compose-build:
     runs-on: ubuntu-latest
     defaults:
       run:

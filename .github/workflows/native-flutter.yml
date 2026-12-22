@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  flutter-build:
     runs-on: ubuntu-latest
     defaults:
       run:
