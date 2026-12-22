@@ -211,7 +211,7 @@ export function BioluminescentCanvas({
           in the markup. <noscript> is the one mechanism that renders exactly
           then, and only then, with no class to toggle and nothing to get wrong. */}
       <noscript>
-        <div className="kx-bio-fallback" />
+        <div aria-hidden="true" className="kx-bio-fallback" />
       </noscript>
     </div>
   );

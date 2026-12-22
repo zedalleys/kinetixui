@@ -154,11 +154,20 @@
 }
 
 /*
- * The static wash. Rendered only when there is no canvas to paint — scripting
- * off (a <noscript> block) or a 2D context the browser refused — so it never
- * doubles the aura the renderer draws. It is the same radial it would have
- * drawn, struck in CSS, which is what keeps the hero a composition rather than
- * an empty column when the drawing cannot happen.
+ * The static stand-in. Rendered only when there is no canvas to paint —
+ * scripting off (a <noscript> block) or a 2D context the browser refused — so
+ * it never doubles the aura the renderer draws.
+ *
+ * Two layers, and the order matters. Underneath is the same radial wash the
+ * renderer would have drawn, struck in CSS. On top, for the hero only, is a
+ * poster: a real frame of the real jellyfish, rendered out of the shipped
+ * renderer by `scripts/gen-bio-poster.mjs`. The wash alone was better than a
+ * hole, but it was not the illustration — the page's one piece of visual
+ * identity went missing for exactly the readers least able to get it back. If
+ * the poster ever fails to load, the wash is still there underneath.
+ *
+ * The poster is deliberately not applied to the footer's field: a jellyfish at
+ * the bottom of every page is not what that canvas draws.
  */
 .kx-bio-fallback {
   position: absolute;
@@ -170,6 +179,29 @@
     hsl(var(--kx-bio-aura-mid) / 0) 100%
   );
   pointer-events: none;
+}
+
+.kx-bio-stage .kx-bio-fallback {
+  background-image: url("/hero/bioluminescent-poster-light.webp"),
+    radial-gradient(
+      ellipse 52% 48% at 50% 40%,
+      hsl(var(--kx-bio-aura-core) / 0.26) 0%,
+      hsl(var(--kx-bio-aura-mid) / 0.1) 48%,
+      hsl(var(--kx-bio-aura-mid) / 0) 100%
+    );
+  background-size: contain, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.dark .kx-bio-stage .kx-bio-fallback {
+  background-image: url("/hero/bioluminescent-poster-dark.webp"),
+    radial-gradient(
+      ellipse 52% 48% at 50% 40%,
+      hsl(var(--kx-bio-aura-core) / 0.26) 0%,
+      hsl(var(--kx-bio-aura-mid) / 0.1) 48%,
+      hsl(var(--kx-bio-aura-mid) / 0) 100%
+    );
 }
 
 /*

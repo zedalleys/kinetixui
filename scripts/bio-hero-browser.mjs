@@ -182,6 +182,10 @@ try {
     ['desktop-light', 1440, false, false, false, false, false],
     ['mobile', 390, true, false, false, false, false],
     ['mobile-light-rtl', 390, false, true, false, false, false],
+    // 430 is the widest of the current large phones; it is the width at which
+    // the hero's box is still the mobile one but the copy column has stopped
+    // being the constraint, so it is where a bad clamp shows up first.
+    ['mobile-430', 430, true, false, false, false, false],
     ['narrow-reduced', 320, false, false, true, false, false],
     ['tablet-forced', 768, false, false, false, true, false],
     ['desktop-text-200', 1024, true, false, false, false, true],
@@ -405,10 +409,120 @@ try {
 
     await page.mouse.move(0, 0);
     await page.waitForTimeout(120);
-    if (['desktop', 'desktop-light', 'mobile'].includes(name)) {
+    if (['desktop', 'desktop-light', 'mobile', 'mobile-430'].includes(name)) {
       await figure.screenshot({ path: `${output}/${name}-figure.png`, animations: 'disabled' });
     }
     results.push({ name, width, axe: forced ? 'not run — see the note above' : 'wcag2a/2aa/21aa', violations, errors });
+    await context.close();
+  }
+
+  /*
+   * ── Scripting off ────────────────────────────────────────────────────────
+   *
+   * A separate context, because `javaScriptEnabled` is a context property and
+   * because this is a genuinely different page: React never mounts, so the
+   * hero is whatever the server sent. What it must not be is an empty column.
+   *
+   * The assertions are deliberately about the POSTER and not merely about the
+   * element: a `.kx-bio-fallback` div with no background would pass a presence
+   * check while showing the reader nothing, which is the exact failure this
+   * path exists to prevent. So the computed background is read, the poster's
+   * URL is pulled out of it, and that URL is fetched and required to be an
+   * image the server actually serves.
+   */
+  for (const [name, dark] of [
+    ['no-js', true],
+    ['no-js-light', false],
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 940 },
+      colorScheme: dark ? 'dark' : 'light',
+      javaScriptEnabled: false,
+    });
+    const page = await context.newPage();
+    /*
+     * The no-JS path cannot be mutated with `page.evaluate`, so its negative
+     * control is planted in the response instead: the stylesheet is served
+     * with the poster's `url()` removed, leaving a stand-in that is present,
+     * positioned and aria-hidden — and shows the reader nothing. That is the
+     * precise failure these assertions exist to catch, so it is the one worth
+     * proving they can catch.
+     */
+    const stripPoster = process.env.KX_BIO_NC === 'poster-not-shown';
+    await page.route('**/*', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.origin !== new URL(base).origin) return route.abort();
+      if (!stripPoster || !url.pathname.endsWith('.css')) return route.continue();
+      const response = await route.fetch();
+      // The minifier drops the quotes, so both forms have to go.
+      const css = (await response.text()).replace(/url\(\s*["']?[^)'"]*poster[^)'"]*["']?\s*\),?/g, '');
+      return route.fulfill({ response, body: css });
+    });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(base, { waitUntil: 'load' });
+
+    assert.equal(await page.locator('h1').count(), 1, `${name}: the hero still has exactly one heading`);
+    // The canvas element IS in the server-rendered markup — it has to be, or
+    // there would be nothing for React to hydrate — and with scripting off it
+    // simply never gets painted. What matters is that the reader does not see
+    // that empty box, so the stand-in must paint over it: it is the later
+    // sibling, and it is positioned.
+    const coversCanvas = await page.evaluate(() => {
+      const stage = document.querySelector('.kx-bio-stage');
+      const canvas = stage?.querySelector('canvas');
+      const stand = stage?.querySelector('.kx-bio-fallback');
+      if (!canvas || !stand) return false;
+      return (
+        canvas.compareDocumentPosition(stand) === Node.DOCUMENT_POSITION_FOLLOWING &&
+        getComputedStyle(stand).position === 'absolute'
+      );
+    });
+    assert.ok(coversCanvas, `${name}: the stand-in does not paint over the unpainted canvas`);
+
+    const fallback = page.locator('.kx-bio-stage .kx-bio-fallback');
+    assert.equal(await fallback.count(), 1, `${name}: the hero has no stand-in with scripting off`);
+    assert.equal(
+      await fallback.getAttribute('aria-hidden'),
+      'true',
+      `${name}: the stand-in is hidden from assistive technology`,
+    );
+
+    const background = await fallback.evaluate((el) => getComputedStyle(el).backgroundImage);
+    const poster = /url\("([^"]*poster[^"]*)"\)/.exec(background)?.[1];
+    assert.ok(poster, `${name}: the stand-in carries no poster — background was ${background}`);
+    /*
+     * The poster must match the theme the page ACTUALLY rendered in, which is
+     * not the same as the theme the context asked for.
+     *
+     * Measured here on 2026-12-22: with scripting off the site renders light
+     * whatever `prefers-color-scheme` says, because next-themes sets the `dark`
+     * class from a script. That is the theming system's behaviour and not this
+     * hero's, so it is recorded as an out-of-scope finding rather than worked
+     * around here — and asserting against the context's requested scheme would
+     * have made this gate fail for someone else's reason.
+     */
+    const renderedDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
+    assert.ok(
+      poster.includes(renderedDark ? 'poster-dark' : 'poster-light'),
+      `${name}: the stand-in shows the ${renderedDark ? 'light' : 'dark'} poster on a ${renderedDark ? 'dark' : 'light'} page (${poster})`,
+    );
+
+    const response = await page.request.get(poster);
+    assert.equal(response.status(), 200, `${name}: the poster is not served (${poster})`);
+    assert.ok(
+      (response.headers()['content-type'] ?? '').startsWith('image/'),
+      `${name}: the poster is not an image (${response.headers()['content-type']})`,
+    );
+    assert.ok(
+      (await response.body()).length > 4096,
+      `${name}: the poster is too small to be the illustration`,
+    );
+
+    const box = await page.locator('.kx-hero-figure').boundingBox();
+    assert.ok(box && box.height > 160, `${name}: the hero's box collapsed with scripting off`);
+
+    results.push({ name, width: 1440, axe: 'not run — scripting off', violations: [], errors });
     await context.close();
   }
 } finally {

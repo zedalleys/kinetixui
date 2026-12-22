@@ -24,6 +24,12 @@
  *                            headline beside it.
  *   two-controls             a second pause appears, and the reader has two
  *                            controls claiming to govern the same motion.
+ *   poster-not-shown         with scripting off the stand-in is present,
+ *                            positioned and aria-hidden, and shows nothing:
+ *                            the hero is an empty column for the readers least
+ *                            able to get it back. Planted in the response
+ *                            rather than the page, because that path has no
+ *                            scripting to plant anything with.
  *
  * Nothing is committed in a mutated state: every plant is injected into the
  * running page by the gate itself, at run time, under KX_BIO_NC. The repository
@@ -40,6 +46,7 @@ const CONTROLS = [
   'canvas-takes-focus',
   'canvas-is-announced',
   'two-controls',
+  'poster-not-shown',
 ];
 
 const run = (env) =>
