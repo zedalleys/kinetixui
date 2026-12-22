@@ -50,6 +50,26 @@ import { type BioPalette, readPalette, renderCurrents, renderHero } from "@/lib/
 type Scene = "hero" | "currents";
 
 const DPR_CAP = 1.75;
+/*
+ * The paint interval, in milliseconds.
+ *
+ * Measured on the production build at 1440x940: the hero loop costs ~1420ms of
+ * main-thread task time over six seconds — about 23% of one core — while the
+ * same page with the hero paused costs ~135ms, which is LESS than the polygon
+ * hero it replaces (~290ms). So the whole of the delta is the loop, and the
+ * whole of the loop is overdraw: five radial blooms alone are 60% of it, and
+ * the scene fills more than a canvas-worth of alpha-blended pixels per frame.
+ *
+ * Caching the blooms as bitmaps was tried and rejected — it made the loop ~16%
+ * SLOWER, because the cost is the composite and not the gradient, and a scaled
+ * `drawImage` of a large alpha bitmap resamples as well as composites.
+ *
+ * What is left is painting less often. The scene's fastest motion is a bell
+ * contraction with a 4.8-second period, so 40ms between frames is far inside
+ * what this artwork resolves; time still advances every frame, so nothing
+ * about the animation's timing changes, only how often it is drawn.
+ */
+const FRAME_MS = 40;
 /** A phone's extra samples buy nothing in a gradient drawing and cost fill rate quadratically. */
 const DPR_CAP_NARROW = 1.5;
 const NARROW = 480;
@@ -183,11 +203,17 @@ export function BioluminescentCanvas({
     if (!running) return;
     let frame = 0;
     let last = 0;
+    let drawn = 0;
     const step = (now: number) => {
+      frame = requestAnimationFrame(step);
       if (last) elapsed.current += Math.min(40, now - last) / 1000;
       last = now;
+      // Time advances every frame; a frame is PAINTED at FRAME_MS. See the
+      // note on FRAME_MS: this scene's cost is overdraw, and the only lever
+      // that moves it without touching the artwork is painting less often.
+      if (now - drawn < FRAME_MS) return;
+      drawn = now;
       paint();
-      frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);

@@ -110,3 +110,71 @@ tokens as a precaution; the measurement does not support that change, so R04's
 own values are used. `scripts/` holds no gate for this — it is a one-off
 measurement, recorded here so the next person does not re-litigate it from
 appearance alone.
+
+## What the hero costs
+
+Measured on one machine in one session, against two production builds —
+this candidate and a matched build of `7087e991`, the main this branch is
+based on — with `scripts/bio-hero-performance.mjs`. Numbers from different
+machines are not comparable and should not be put beside these.
+
+At 1440×940, DPR 1, over a six-second window of main-thread task time:
+
+| | task | script | layout | recalc |
+| --- | --- | --- | --- | --- |
+| baseline `7087e991` (polygon hero) | ~290 ms | ~18 ms | ~14.6 ms | ~87 ms |
+| this hero, running, before the paint cap | ~1550 ms | ~182 ms | ~4.3 ms | ~26 ms |
+| this hero, **paused** | ~135 ms | ~18 ms | ~6.0 ms | ~26 ms |
+| this hero, running, **with the paint cap** | ~623 ms | ~80 ms | ~4.4 ms | ~26 ms |
+
+Three things follow, and only the third is about the canvas being slow.
+
+**The page is cheaper than the one it replaces, except for the loop.** Paused,
+this hero costs 135 ms where the polygon mesh cost 290 ms — less than half —
+and it does less layout and a third of the style recalculation. The polygon
+hero was an SVG mesh in the document; this is one element.
+
+**The whole of the delta is the loop, and the whole of the loop is overdraw.**
+Hiding the footer's field changed nothing measurable (1561 ms against 1540 ms,
+inside the run-to-run spread), which is the static design doing its job.
+Replacing `bloom()` with a no-op took the loop from ~1550 ms to ~700 ms: the
+five radial glows are about 60% of the cost of the animation.
+
+**Caching the blooms was tried and rejected.** Pre-rendering each one into an
+offscreen bitmap and blitting it made the loop ~16% *slower* — ~1800 ms —
+because the expense is the alpha composite and not the gradient, and a scaled
+`drawImage` of a large alpha bitmap resamples as well as composites. The
+hypothesis was wrong and the change was reverted rather than kept for looking
+like an optimisation.
+
+**What worked was painting less often.** `FRAME_MS = 40` in
+`bioluminescent-canvas.tsx`: time still advances every animation frame, so the
+animation's timing is unchanged, but the scene is drawn at most every 40 ms.
+That takes the loop from ~1420 ms to ~490 ms per six seconds — roughly 23% of
+one core down to 8% — on an artwork whose fastest motion is a 4.8-second bell
+contraction, where the largest per-frame change at 40 ms is well under a pixel.
+A 12-second recording at desktop and mobile sizes sampled 60 of 60 distinct
+frames with no blanking.
+
+Other measurements at the same head:
+
+- **Frame intervals.** 360 samples, p50/p95/max 16.7–16.8 ms, nothing over
+  33 ms, at DPR 1 and DPR 3, at 1440 and at 390. This proves no dropped frames
+  and nothing about headroom; `cpuOver6s` above is the headroom number.
+- **Long tasks.** None, on either build.
+- **Layout stability.** CLS 0. The hero's box has an explicit height at every
+  width, so the canvas never reserves space it then changes.
+- **LCP.** 68–80 ms against the baseline's 84–104 ms.
+- **Memory.** 18.4 MB after load against the baseline's 13.6 MB, and unchanged
+  after six round trips to `/components` and back, with exactly one hero canvas
+  left at the end — so the loop and its observers are being torn down.
+- **Device-pixel-ratio cap.** At DPR 3 the hero's backing store is 1391 px for
+  a 795 px box (1.75×) and 528 px for a 352 px box (1.5×, the narrow cap).
+- **Bundle.** The homepage route's own JS falls from 17 kB to 11.5 kB and first
+  load from 493 kB to 492 kB: the renderer is smaller than the mesh it
+  replaces. The two posters are static assets at ~120 KB each, fetched only on
+  the path where no canvas is drawn.
+
+**What none of this proves.** One machine, one browser engine, no thermal or
+battery conditions, no low-power device, no real network. It is a desktop
+Chromium measurement and should be described as one.
