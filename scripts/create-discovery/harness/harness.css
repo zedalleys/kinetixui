@@ -1,0 +1,118 @@
+/* The harness page's own layout only. Every control, card, badge and input on the page is painted by
+   kinetixui.css (the @kinetixui/angular class contract) over the canonical token sheets — nothing here
+   restyles a component, and nothing here defines a colour, radius, shadow or type size of its own. */
+
+body {
+  margin: 0;
+  padding: var(--space-6, 1.5rem);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-family-sans);
+  font-size: var(--text-body-md);
+  line-height: 1.5;
+}
+h1 { font-size: var(--text-heading-lg); margin: 0; }
+h2 { font-size: var(--text-heading-sm); margin: 0; }
+h3 { font-size: var(--text-body-lg); margin: 0; }
+code { font-family: var(--font-family-mono); font-size: 0.9em; }
+
+/* The skip link is the first tab stop and must become visible when it takes focus. */
+/* Two controls on this page are the harness's own, because @kinetixui/angular publishes no class for them:
+   the skip link (no `.kx-skip-link` exists) and the facet checkbox (`.kx-checkbox` paints a button with
+   `aria-checked`, not a native input). Both are painted from the same tokens — including `--shadow-focus`,
+   so the focus ring the gate measures is the product's ring and not a user-agent outline. */
+.hint { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
+
+.chip-box { accent-color: hsl(var(--action)); inline-size: 1rem; block-size: 1rem; flex: none; }
+.chip-box:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.chip-box:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--space-6, 1.5rem);
+  inset-block-start: -3rem;
+  z-index: 10;
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-md);
+  transition: inset-block-start 150ms ease;
+}
+.skip:focus-visible { inset-block-start: var(--space-2, 0.5rem); outline: none; box-shadow: var(--shadow-focus); }
+@media (prefers-reduced-motion: reduce) { /* Two controls on this page are the harness's own, because @kinetixui/angular publishes no class for them:
+   the skip link (no `.kx-skip-link` exists) and the facet checkbox (`.kx-checkbox` paints a button with
+   `aria-checked`, not a native input). Both are painted from the same tokens — including `--shadow-focus`,
+   so the focus ring the gate measures is the product's ring and not a user-agent outline. */
+.hint { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
+
+.chip-box { accent-color: hsl(var(--action)); inline-size: 1rem; block-size: 1rem; flex: none; }
+.chip-box:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+.chip-box:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+.skip { transition: none; } }
+
+.page-head { display: flex; flex-direction: column; gap: var(--space-4, 1rem); margin-block-end: var(--space-6, 1.5rem); }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3, 0.75rem); }
+.kx-alert.kx-alert--info { display: grid; gap: var(--space-1, 0.25rem); }
+
+main { display: grid; gap: var(--space-6, 1.5rem); align-items: start; min-width: 0; }
+main > * { min-width: 0; }
+@media (min-width: 60rem) { main { grid-template-columns: 20rem minmax(0, 1fr); } }
+
+.controls { display: grid; gap: var(--space-4, 1rem); min-width: 0; }
+.controls > *, fieldset.facet, .unavailable, .unavailable dd, .unavailable dt { min-width: 0; overflow-wrap: anywhere; }
+.search-field { display: grid; gap: var(--space-1, 0.25rem); }
+.facet-actions { display: flex; align-items: center; gap: var(--space-2, 0.5rem); flex-wrap: wrap; }
+.facets { display: grid; gap: var(--space-4, 1rem); }
+
+fieldset.facet { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-2, 0.5rem); }
+fieldset.facet > legend { padding: 0; font-weight: 600; font-size: var(--text-body-sm); }
+.facet-options { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); min-width: 0; }
+/* A chip can get narrower than its label. With the label as a non-wrapping inline-flex, one long option
+   ("IoT & connected operations") set a min-content floor of 417px and the filters column overflowed by
+   107px at 200% text — at 100% it fit, so nothing showed until the text scaled. Kept for the chip's own
+   sake, though the later results-column fix makes it non-load-bearing on its own (measured above). */
+.facet-option { display: flex; align-items: center; gap: var(--space-2, 0.5rem); min-width: 0; max-width: 100%; }
+/* The count is part of the option's accessible name, so it is never a decoration a screen reader skips. */
+.facet-option label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1, 0.25rem); min-width: 0; }
+.facet-option label > span:first-child { overflow-wrap: anywhere; }
+.facet-option[data-empty="true"] label { color: hsl(var(--muted-foreground)); }
+
+.unavailable dl { display: grid; gap: var(--space-3, 0.75rem); margin: 0; }
+.unavailable dt { font-weight: 600; }
+.unavailable dd { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
+
+/* The 200%-text defect, and which declaration actually cures it — ATTRIBUTED BY MUTATION, 2026-12-01, not
+   by reading the code. At 390px with a 32px root font the page scrolled 94px sideways: a card's own content
+   (a platform line, a slug) set a min-content floor, the card inherited it and the grid column inherited
+   that. Four single-declaration arms, each re-measured at 390px/200%:
+
+     remove `overflow-wrap: anywhere` below ....... 69px  ← load-bearing
+     remove the `min-width: 0` chain below .......... 0px  ← redundant on its own
+     remove both ................................... 94px  ← the original defect, in full
+     revert the chip label to inline-flex .......... 0px  ← subsumed by the two above
+
+   So the cure is the wrapping, and `min-width: 0` is a second guard that only shows up once the wrapping is
+   gone. Both are kept — the pair is what covers the whole 94px — but the credit belongs to the wrapping, and
+   the first fix attempted here (the chip label) moved the number without being the cause. */
+.results { min-width: 0; display: grid; gap: var(--space-4, 1rem); }
+.results > *, .result-list > li, .result > *, .result .kx-card-content, .result .kx-card-header { min-width: 0; }
+.results, .result { overflow-wrap: anywhere; }
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 0.75rem); flex-wrap: wrap; }
+.result-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3, 0.75rem); }
+.result .kx-card-header { display: grid; gap: var(--space-1, 0.25rem); }
+.result-title-row { display: flex; align-items: center; gap: var(--space-2, 0.5rem); flex-wrap: wrap; }
+.result-meta { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); margin: 0; padding: 0; list-style: none; }
+.note { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
+.why { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); }
+.platforms { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); margin: 0; padding: 0; list-style: none; }
+.platforms li { font-size: var(--text-body-sm); min-width: 0; }
+.platforms .absent { color: hsl(var(--muted-foreground)); text-decoration: line-through; }
+#recovery .kx-card-content { display: grid; gap: var(--space-2, 0.5rem); }
+.recovery-list { display: flex; flex-wrap: wrap; gap: var(--space-2, 0.5rem); margin: 0; padding: 0; list-style: none; }
+
+/* The words a purpose query matched nothing for. Quieter than `.why` because it qualifies a result
+   rather than justifying it, but not hidden: it is the only place the reader sees how loose the search
+   was on their behalf. Same tokens as `.why`, which is immediately above it in the DOM. */
+.unmatched { margin: 0; color: hsl(var(--muted-foreground)); font-size: var(--text-body-sm); font-style: italic; }

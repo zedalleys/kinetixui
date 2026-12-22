@@ -34,3 +34,6 @@ marketing/content/drafts/release-*.md
 
 # Local browser captures; durable direction and design records remain tracked.
 .impeccable/review/
+
+# scripts/create-discovery/harness/build.mjs output — a local page, rebuilt on demand, never committed.
+.create-discovery-harness/

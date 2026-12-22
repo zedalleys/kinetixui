@@ -1,0 +1,33 @@
+{
+  "$description": "Fixture for the field-major metadata shape `M5.55-CODEX-METADATA-REQUEST.json` asks for. Not a canonical artifact; nothing generates or consumes it but purpose.mjs.",
+  "blocks": {
+    "sign-in": {
+      "title": "Sign in",
+      "description": "Card + inputs + a primary and a provider button.",
+      "purpose": {
+        "en": "let a returning user sign in",
+        "ar": "تمكين مستخدم عائد من تسجيل الدخول"
+      },
+      "terms": {
+        "en": [
+          "login",
+          "sign in"
+        ],
+        "ar": [
+          "تسجيل الدخول"
+        ]
+      }
+    },
+    "malformed": {
+      "title": "Malformed on purpose",
+      "purpose": {
+        "en": {
+          "text": "an object where a string belongs"
+        }
+      },
+      "terms": {
+        "en": "a string where an array belongs"
+      }
+    }
+  }
+}

@@ -1,0 +1,748 @@
+{
+  "label": "baseline-no-vocabulary",
+  "mode": "default",
+  "rows": [
+    {
+      "id": "h1",
+      "lang": "en",
+      "app": "healthcare-appointments",
+      "query": "book an appointment slot",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:time-slot-picker",
+        "component:calendar"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h1",
+      "lang": "ar",
+      "app": "healthcare-appointments",
+      "query": "حجز موعد في وقت متاح",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:time-slot-picker",
+        "component:calendar"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h2",
+      "lang": "en",
+      "app": "healthcare-appointments",
+      "query": "patient record summary",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:description-list"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h2",
+      "lang": "ar",
+      "app": "healthcare-appointments",
+      "query": "ملخص بيانات المريض",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:description-list"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h3",
+      "lang": "en",
+      "app": "healthcare-appointments",
+      "query": "appointment reminder alerts",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:notification-center",
+        "component:alert"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h3",
+      "lang": "ar",
+      "app": "healthcare-appointments",
+      "query": "تنبيهات تذكير بالمواعيد",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:notification-center",
+        "component:alert"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h4",
+      "lang": "en",
+      "app": "healthcare-appointments",
+      "query": "patient intake form",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:form",
+        "component:field"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h4",
+      "lang": "ar",
+      "app": "healthcare-appointments",
+      "query": "نموذج استقبال مريض جديد",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:form",
+        "component:field"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h5",
+      "lang": "en",
+      "app": "healthcare-appointments",
+      "query": "clinician daily schedule",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:timeline"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "h5",
+      "lang": "ar",
+      "app": "healthcare-appointments",
+      "query": "جدول عمل الطبيب اليومي",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:timeline"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c1",
+      "lang": "en",
+      "app": "ecommerce-storefront",
+      "query": "product list with filters",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:filter-panel"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c1",
+      "lang": "ar",
+      "app": "ecommerce-storefront",
+      "query": "عرض قائمة المنتجات مع عوامل التصفية",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:filter-panel"
+      ],
+      "missing": [],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c2",
+      "lang": "en",
+      "app": "ecommerce-storefront",
+      "query": "shopping cart totals",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:order-summary",
+        "component:price-breakdown"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c2",
+      "lang": "ar",
+      "app": "ecommerce-storefront",
+      "query": "إجمالي سلة الشراء",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:order-summary"
+      ],
+      "missing": [
+        "component:price-breakdown"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c3",
+      "lang": "en",
+      "app": "ecommerce-storefront",
+      "query": "checkout payment form",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:form",
+        "component:input-group"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c3",
+      "lang": "ar",
+      "app": "ecommerce-storefront",
+      "query": "نموذج الدفع عند إتمام الشراء",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:form",
+        "component:input-group"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c4",
+      "lang": "en",
+      "app": "ecommerce-storefront",
+      "query": "discount promo code",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:order-summary"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c4",
+      "lang": "ar",
+      "app": "ecommerce-storefront",
+      "query": "كود خصم ترويجي",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:order-summary"
+      ],
+      "missing": [],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c5",
+      "lang": "en",
+      "app": "ecommerce-storefront",
+      "query": "order receipt to download",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:receipt"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "c5",
+      "lang": "ar",
+      "app": "ecommerce-storefront",
+      "query": "إيصال الطلب للتحميل",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:receipt"
+      ],
+      "missing": [],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e1",
+      "lang": "en",
+      "app": "education-dashboard",
+      "query": "gradebook of student scores",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:data-table"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e1",
+      "lang": "ar",
+      "app": "education-dashboard",
+      "query": "سجل درجات الطلاب",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:data-table"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e2",
+      "lang": "en",
+      "app": "education-dashboard",
+      "query": "course progress for a learner",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:progress"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e2",
+      "lang": "ar",
+      "app": "education-dashboard",
+      "query": "تقدم الطالب في المقرر",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:progress"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e3",
+      "lang": "en",
+      "app": "education-dashboard",
+      "query": "assignment file submission",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:file-upload"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e3",
+      "lang": "ar",
+      "app": "education-dashboard",
+      "query": "تسليم ملف الواجب",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:file-upload"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e4",
+      "lang": "en",
+      "app": "education-dashboard",
+      "query": "lesson navigation sidebar",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:sidebar",
+        "component:table-of-contents"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "e4",
+      "lang": "ar",
+      "app": "education-dashboard",
+      "query": "شريط تنقل دروس المقرر",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:sidebar",
+        "component:table-of-contents"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a1",
+      "lang": "en",
+      "app": "agriculture-monitoring",
+      "query": "sensor readings from field devices",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "iot:TelemetryGrid",
+        "iot:TelemetryMetric"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a1",
+      "lang": "ar",
+      "app": "agriculture-monitoring",
+      "query": "قراءات المستشعرات في الحقل",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "iot:TelemetryGrid",
+        "iot:TelemetryMetric"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a2",
+      "lang": "en",
+      "app": "agriculture-monitoring",
+      "query": "turn an irrigation valve on remotely",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "iot:DevicePowerControl"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a2",
+      "lang": "ar",
+      "app": "agriculture-monitoring",
+      "query": "تشغيل صمام الري عن بعد",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "iot:DevicePowerControl"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a3",
+      "lang": "en",
+      "app": "agriculture-monitoring",
+      "query": "field zone overview",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "iot:SpaceRollup"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a3",
+      "lang": "ar",
+      "app": "agriculture-monitoring",
+      "query": "نظرة عامة على مناطق الحقل",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "iot:SpaceRollup"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a4",
+      "lang": "en",
+      "app": "agriculture-monitoring",
+      "query": "alarm when a reading crosses a threshold",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "iot:AlertList"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "a4",
+      "lang": "ar",
+      "app": "agriculture-monitoring",
+      "query": "إنذار عند تجاوز القراءة الحد المسموح",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "iot:AlertList"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s1",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "user roles and permissions",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:team-members"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s1",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "أدوار المستخدمين والصلاحيات",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "block:team-members"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s2",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "audit log of recent activity",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:timeline"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s2",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "سجل النشاط الأخير للتدقيق",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:timeline"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s3",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "account settings toggles",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:settings-list"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s3",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "مفاتيح إعدادات الحساب",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:settings-list"
+      ],
+      "missing": [],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s4",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "invite and manage teammates",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:team-members"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s4",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "دعوة أعضاء الفريق وإدارتهم",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "block:team-members"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s5",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "export a report",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "component:data-table"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s5",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "تصدير تقرير",
+      "verdict": "wrong",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [],
+      "missing": [
+        "component:data-table"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s6",
+      "lang": "en",
+      "app": "enterprise-admin",
+      "query": "search and filter a records table",
+      "verdict": "empty",
+      "total": 0,
+      "top": null,
+      "found": [],
+      "missing": [
+        "block:table-toolbar"
+      ],
+      "unmatchedTokens": []
+    },
+    {
+      "id": "s6",
+      "lang": "ar",
+      "app": "enterprise-admin",
+      "query": "بحث وتصفية جدول السجلات",
+      "verdict": "partial",
+      "total": 226,
+      "top": "block:account-security",
+      "found": [
+        "block:table-toolbar"
+      ],
+      "missing": [],
+      "unmatchedTokens": []
+    }
+  ],
+  "overall": {
+    "answered": 0,
+    "partial": 6,
+    "empty": 24,
+    "wrong": 18
+  },
+  "en": {
+    "answered": 0,
+    "partial": 0,
+    "empty": 24,
+    "wrong": 0
+  },
+  "ar": {
+    "answered": 0,
+    "partial": 6,
+    "empty": 0,
+    "wrong": 18
+  },
+  "pass": {
+    "answeredAtLeast40": false,
+    "noEmpty": false,
+    "noWrong": false,
+    "parityWithin2": true
+  },
+  "passes": false,
+  "provenance": {
+    "generator": "scripts/create-discovery/corpus.mjs",
+    "sources": {
+      "components": {
+        "path": "components.manifest.json",
+        "sha256": "c140fec730a7e6b642dc9764928b90f30b297abb6d878c116fbb6e81b26c0862"
+      },
+      "blocks": {
+        "path": "blocks.manifest.json",
+        "sha256": "d7c98d38f87fa8c2f57e79b6c4c9b1960aa66a5f9b44e1c9e7fc799e39b60152"
+      },
+      "blockParity": {
+        "path": "block-parity.json",
+        "sha256": "9d98688b248fd656f4588c7f045656107ebb51a67a413c3735d76e4c6bd49df0"
+      },
+      "discovery": {
+        "path": "discovery-index.json",
+        "sha256": "bfc336844c1ecb6ffbd3195505bc005a0fcb85f82947aa595217adfc191d6d33"
+      },
+      "verification": {
+        "path": "verification.json",
+        "sha256": "afd3f43633c25d744911f83d0fe500f696e7b6815c4d31f7bc435ffc2f999000"
+      },
+      "capabilities": {
+        "path": "docs/business-capabilities.json",
+        "sha256": "4d41719f1a7570b96bb95a2aac734506d2b9398bd462d5bfb4e61ef9d6d77982"
+      }
+    }
+  },
+  "base": "6b1c990e82606edcbd0f782ed4cdc5d26abdaa72"
+}

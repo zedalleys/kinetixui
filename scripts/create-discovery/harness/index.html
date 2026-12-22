@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>KinetixUI — industry discovery harness (development only)</title>
+    <link rel="stylesheet" href="./globals.css" />
+    <link rel="stylesheet" href="./globals.dark.css" />
+    <link rel="stylesheet" href="./extras.css" />
+    <link rel="stylesheet" href="./extras.dark.css" />
+    <link rel="stylesheet" href="./kinetixui.css" />
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <a class="skip" href="#results">Skip to results</a>
+    <header class="page-head">
+      <div class="head-row">
+        <h1>Find components by business purpose</h1>
+        <div class="kx-button-group kx-button-group--horizontal" role="group" aria-label="Harness display">
+          <button class="kx-btn kx-btn--outline kx-btn--sm" type="button" id="toggle-theme" aria-pressed="false">Dark</button>
+          <button class="kx-btn kx-btn--outline kx-btn--sm" type="button" id="toggle-dir" aria-pressed="false">RTL</button>
+        </div>
+      </div>
+      <p class="kx-alert kx-alert--info" role="note">
+        <span class="kx-alert-title">Development harness · local only</span>
+        <span class="kx-alert-description">
+          Not a product route and not part of the website build. Results come from the frozen corpus adapter over
+          KinetixUI's canonical catalogue artifacts. The page is painted by <code>@kinetixui/angular</code>'s shipped
+          class contract and the canonical token sheets; it does not instantiate Angular or React components, so
+          nothing here is evidence about a component's framework implementation.
+        </span>
+      </p>
+    </header>
+
+    <main>
+      <form class="controls" id="controls" role="search" aria-label="Discovery search">
+        <div class="kx-field search-field">
+          <label class="kx-label" for="q">Search by purpose, name or industry</label>
+          <input class="kx-input" type="search" id="q" name="q" autocomplete="off" spellcheck="false"
+                 aria-describedby="q-hint" placeholder="receipt, device pairing, appointment…" />
+          <p class="hint" id="q-hint">Describe what you are building, in English or Arabic. At least half your words must match, and each result names the ones it did not.</p>
+        </div>
+        <div class="facet-actions">
+          <button class="kx-btn kx-btn--secondary kx-btn--sm" type="button" id="clear-all">Clear all filters</button>
+          <output class="kx-badge kx-badge--secondary" id="active-count" aria-live="polite">No filters</output>
+        </div>
+        <div id="facets" class="facets"></div>
+        <section class="kx-card unavailable" aria-labelledby="unavailable-title">
+          <div class="kx-card-header">
+            <h2 class="kx-card-title" id="unavailable-title">Filters this catalogue cannot offer</h2>
+            <p class="kx-card-description">Asked for often; no canonical artifact defines them. Approximating one would invent coverage.</p>
+          </div>
+          <div class="kx-card-content"><dl id="unavailable-list"></dl></div>
+        </section>
+      </form>
+
+      <section id="results" class="results" aria-labelledby="results-title" tabindex="-1">
+        <div class="results-head">
+          <h2 id="results-title">Results</h2>
+          <p class="kx-badge kx-badge--outline" id="result-count" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div id="diagnostics"></div>
+        <div id="recovery"></div>
+        <ul class="result-list" id="result-list"></ul>
+      </section>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
