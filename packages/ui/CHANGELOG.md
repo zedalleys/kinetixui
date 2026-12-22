@@ -1,5 +1,14 @@
 # @kinetixui/ui
 
+## 0.28.1
+
+### Patch Changes
+
+- 4d53b21: Chart: a category axis can thin, wrap and truncate labels that do not fit, under an
+  opt-in `axisLabels="adaptive"`. The default is unchanged, so no existing chart
+  changes appearance unless its consumer asks for it.
+- @kinetixui/tokens@0.28.1
+
 ## 0.28.0
 
 ### Minor Changes
