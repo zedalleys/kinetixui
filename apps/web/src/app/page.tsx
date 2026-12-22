@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Boxes, Palette, Smartphone, Zap } from "lucide-react";
 import { Button } from "@kinetixui/ui";
-import { HeroPolygon } from "@/components/hero-polygon";
+import { HeroBioluminescent } from "@/components/hero-bioluminescent";
 import { HeroCommand } from "@/components/hero-command";
 import { PlatformTicker } from "@/components/platform-ticker";
 import { Reveal } from "@/components/reveal";
@@ -263,7 +263,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <HeroPolygon />
+            <HeroBioluminescent />
           </div>
         </div>
 

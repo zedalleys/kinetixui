@@ -87,6 +87,8 @@
     "check:docs-trees": "node scripts/docs-tree-browser.mjs --base http://127.0.0.1:3000",
     "check:platform-preference": "node scripts/platform-preference-browser.mjs --base http://127.0.0.1:3000",
     "check:home-systems": "node scripts/home-systems-browser.mjs --base http://127.0.0.1:3000",
+    "check:bio-hero": "node scripts/bio-hero-browser.mjs",
+    "check:bio-hero-negative-controls": "node scripts/bio-hero-negative-controls.mjs",
     "check:rebrand-hero": "node scripts/rebrand-browser.mjs",
     "check:rebrand-hero-negative-controls": "node scripts/rebrand-hero-negative-controls.mjs",
     "measure:hero-commits": "node scripts/measure-hero-commits.mjs",

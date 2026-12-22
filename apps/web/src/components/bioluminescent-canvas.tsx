@@ -1,0 +1,258 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { type BioPalette, readPalette, renderCurrents, renderHero } from "@/lib/bioluminescent";
+
+/**
+ * The canvas that carries a bioluminescent scene, and the lifecycle that owns it.
+ *
+ * `lib/bioluminescent.ts` decides what a frame looks like; this decides when
+ * one is drawn, which is the half that can leak. A decorative canvas is the
+ * easiest thing on a page to leave running in a background tab, to keep
+ * painting after its route has gone, or to animate at a reader who asked for no
+ * motion — so the suspension conditions are written once here, as one derived
+ * boolean, rather than as five scattered early-returns.
+ *
+ * Motion runs only when ALL of these hold:
+ *   - the canvas intersects the viewport
+ *   - the document is visible
+ *   - `prefers-reduced-motion` is not `reduce`
+ *   - `forced-colors` is not `active`
+ *   - the reader has not pressed the hero's pause
+ * The state is mirrored to `data-running` on the host so a browser gate can
+ * read the component's own claim and check it against the pixels, rather than
+ * taking either on trust.
+ *
+ * Suspension is not blanking. Whenever the scene is suspended but still
+ * *visible*, one static frame is drawn at the elapsed time it had reached — so
+ * a reduced-motion reader, or one who pressed pause, sees the whole
+ * illustration standing still rather than an empty box. The two cases where
+ * nothing is drawn are the two where nothing can be seen anyway: a hidden
+ * document, and forced colors, where the stylesheet hides the canvas outright
+ * because a forced palette cannot render translucent depth.
+ *
+ * Elapsed time is accumulated, not read from the clock: `elapsed` only advances
+ * while a frame is actually being drawn, and each step is clamped to 40ms. A
+ * tab that was hidden for an hour therefore resumes where it stopped instead of
+ * jumping an hour of animation in one frame.
+ *
+ * Only the hero animates. The footer's field is a `still` scene: R04 settled it
+ * that way, and it is the right call for a decoration that appears on every
+ * route — it is drawn on mount, on resize and on a theme change, and never
+ * requests a frame. `still` scenes are not merely paused: there is no loop to
+ * start, which is why `renderCurrents` takes no time argument at all.
+ *
+ * The device-pixel-ratio cap is 1.75 (1.5 under 480px, following R04). Above it the extra samples are not
+ * visible in a soft, gradient-heavy drawing, and the fill cost is quadratic:
+ * a 3x phone would be painting 2.9 times the pixels for nothing.
+ */
+
+type Scene = "hero" | "currents";
+
+const DPR_CAP = 1.75;
+/** A phone's extra samples buy nothing in a gradient drawing and cost fill rate quadratically. */
+const DPR_CAP_NARROW = 1.5;
+const NARROW = 480;
+
+/** Which scenes advance with time. The footer's does not. */
+const ANIMATED: Record<Scene, boolean> = { hero: true, currents: false };
+
+/** Matches a media query reactively, false until mounted so SSR and the first client render agree. */
+function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(false);
+  useEffect(() => {
+    if (typeof matchMedia !== "function") return;
+    const media = matchMedia(query);
+    const sync = () => setMatches(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [query]);
+  return matches;
+}
+
+export function BioluminescentCanvas({
+  scene,
+  className,
+  paused = false,
+}: {
+  scene: Scene;
+  className?: string;
+  /** Only meaningful for an animated scene; a still one is already stopped. */
+  paused?: boolean;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const palette = useRef<BioPalette | null>(null);
+  const size = useRef<[number, number]>([0, 0]);
+  const elapsed = useRef(0);
+
+  const [onScreen, setOnScreen] = useState(false);
+  const [documentVisible, setDocumentVisible] = useState(true);
+  /**
+   * A 2D context the browser would not give us — a blocked canvas, an exhausted
+   * GPU process, a privacy extension. The scene then falls back to the same
+   * static wash a reader with scripting off gets, instead of a hole in the
+   * layout where the artwork should be.
+   */
+  const [unsupported, setUnsupported] = useState(false);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const forced = useMediaQuery("(forced-colors: active)");
+
+  const suppressed = !ANIMATED[scene] || reduced || forced || paused;
+  const running = onScreen && documentVisible && !suppressed;
+  /** Visible but not moving: draw the scene once, standing still. */
+  const still = onScreen && documentVisible && suppressed && !forced;
+
+  /** Paint one frame at `elapsed`. Shared by the loop, the resize and the theme change. */
+  const paint = useCallback(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const ctx = element.getContext("2d");
+    if (!ctx) {
+      setUnsupported(true);
+      return;
+    }
+    const [w, h] = size.current;
+    if (!w || !h) return;
+    const resolved = palette.current ?? readPalette(host.current);
+    if (scene === "hero") renderHero(ctx, elapsed.current, w, h, resolved);
+    else renderCurrents(ctx, w, h, resolved);
+  }, [scene]);
+
+  /** Re-measure the backing store for the element's CSS box and the current DPR, then repaint. */
+  const measure = useCallback(() => {
+    const element = canvas.current;
+    if (!element) return;
+    const rect = element.getBoundingClientRect();
+    const cap = rect.width < NARROW ? DPR_CAP_NARROW : DPR_CAP;
+    const ratio = Math.min(typeof devicePixelRatio === "number" ? devicePixelRatio : 1, cap);
+    element.width = Math.max(1, Math.round(rect.width * ratio));
+    element.height = Math.max(1, Math.round(rect.height * ratio));
+    // setTransform rather than scale: this runs again on every resize, and
+    // scale() would compound.
+    element.getContext("2d")?.setTransform(ratio, 0, 0, ratio, 0, 0);
+    size.current = [rect.width, rect.height];
+    paint();
+  }, [paint]);
+
+  // Palette, size and the observers that feed them. Deliberately one effect:
+  // the palette must be read before the first paint, and measure() paints.
+  useEffect(() => {
+    palette.current = readPalette(host.current);
+    measure();
+
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => measure());
+    if (canvas.current) resize?.observe(canvas.current);
+
+    const intersect =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    if (canvas.current) intersect?.observe(canvas.current);
+    // No IntersectionObserver: assume on screen rather than never animating.
+    if (!intersect) setOnScreen(true);
+
+    const visibility = () => setDocumentVisible(!document.hidden);
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+
+    // next-themes swaps a class on <html>; the tokens the palette is built from
+    // change with it, so the resolved colours have to be read again. A class
+    // change is not a style recalculation this component would otherwise hear
+    // about, which is why it is observed rather than inferred.
+    const theme =
+      typeof MutationObserver === "undefined"
+        ? null
+        : new MutationObserver(() => {
+            palette.current = readPalette(host.current);
+            paint();
+          });
+    theme?.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+
+    return () => {
+      resize?.disconnect();
+      intersect?.disconnect();
+      theme?.disconnect();
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [measure, paint]);
+
+  // The loop. One rAF chain, started and cancelled by `running` alone.
+  useEffect(() => {
+    if (!running) return;
+    let frame = 0;
+    let last = 0;
+    const step = (now: number) => {
+      if (last) elapsed.current += Math.min(40, now - last) / 1000;
+      last = now;
+      paint();
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [running, paint]);
+
+  // The still frame. Separate from the loop so that arriving at stillness —
+  // by pausing, by a preference change, by scrolling back into view — always
+  // leaves a complete picture rather than whatever the last loop frame was.
+  // This is also what draws the footer's field, which never has a loop.
+  useEffect(() => {
+    if (still) paint();
+  }, [still, paint]);
+
+  return (
+    <div ref={host} className={className} data-scene={scene} data-running={running && !unsupported}>
+      {/* Decoration: hidden from assistive technology, no tab stop, and no
+          pointer target — a drag or a touch here scrolls the page. */}
+      <canvas ref={canvas} aria-hidden="true" className="kx-bio-canvas" hidden={unsupported} />
+      {unsupported ? <div aria-hidden="true" className="kx-bio-fallback" /> : null}
+      {/* Scripting off: the element never mounts, so the static wash has to be
+          in the markup. <noscript> is the one mechanism that renders exactly
+          then, and only then, with no class to toggle and nothing to get wrong. */}
+      <noscript>
+        <div className="kx-bio-fallback" />
+      </noscript>
+    </div>
+  );
+}
+
+/**
+ * The hero's pause.
+ *
+ * It is a real `<button>` with `aria-pressed`, so it is reachable by Tab,
+ * operable by Space and Enter, and its state is announced. Under reduced motion
+ * or forced colors there is nothing for it to stop — the scene is already
+ * still — so it is not rendered at all rather than rendered inert: a disabled
+ * control that can never be enabled is noise in the tab order.
+ *
+ * It is presentational on purpose. There is exactly one moving scene on the
+ * site, so the state it toggles belongs to that scene's own host, not to a
+ * module-level store that two components would have to negotiate over.
+ */
+export function SceneMotionControl({
+  paused,
+  onToggle,
+  className,
+}: {
+  paused: boolean;
+  onToggle: () => void;
+  className?: string;
+}) {
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const forced = useMediaQuery("(forced-colors: active)");
+
+  if (reduced || forced) return null;
+
+  return (
+    <button
+      type="button"
+      data-scene-motion-control
+      aria-pressed={paused}
+      onClick={onToggle}
+      className={`kx-bio-motion ${className ?? ""}`}
+    >
+      {paused ? "Play motion" : "Pause motion"}
+    </button>
+  );
+}

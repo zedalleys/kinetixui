@@ -1,0 +1,322 @@
+/*
+ * The bioluminescent scene's palette, geometry and suppression rules.
+ *
+ * Two canvases share this file: the homepage hero's jellyfish and the footer's
+ * current field. The drawing itself is `lib/bioluminescent.ts`; what lives here
+ * is everything a stylesheet should own and a renderer should not — the colour,
+ * the box the scene is given, and the three media conditions under which the
+ * scene must stop or disappear.
+ *
+ * ── Why the palette is here and not in the renderer ──────────────────────────
+ *
+ * The approved R04 reference writes every colour as a literal, twice: once for
+ * dark and once for light, selected at paint time by a `dark ? a : b` branch in
+ * the drawing code. Ported as-is that would have given the site a second,
+ * private colour system that no theme beyond the two could serve, and that a
+ * reader of the renderer could not re-tint without editing the drawing.
+ *
+ * So the renderer reads these custom properties off its host element and knows
+ * nothing about which theme is current. Each is a bare HSL triplet — the form
+ * every KinetixUI primitive already ships in — and the renderer composes
+ * `hsl(<triplet> / <alpha>)` at use.
+ *
+ * ── Why most of them are literals, and what that does and does not mean ──────
+ *
+ * Every R04 colour was converted to Lab and matched against the full set of
+ * ramp steps the tokens ship. Fourteen of the eighty-eight land on a step
+ * within ΔE76 ≤ 4 — close enough that the artwork is genuinely asking for that
+ * token — and those are written as `var(--…)`. The other seventy-four do not:
+ * the ramps are a UI palette, built for text, surfaces and states, and an
+ * illustration lit from inside wants tints between their steps.
+ *
+ * Minting primitives to hold them would be the wrong fix twice over. It would
+ * put seventy-four decorative values into the design system that no component
+ * may use, and it would claim a token's contract — reviewed, documented,
+ * available to consumers — for a number that exists to make one drawing look
+ * right. These are a SCENE palette: themeable in one place, re-tintable without
+ * touching the renderer, and deliberately not tokens.
+ *
+ * R04 applies the same alphas in both themes, so unlike the earlier R02 port
+ * there is no per-theme ink scalar. The one value that genuinely differs is the
+ * rim bloom's opacity, below as `--kx-bio-glow-alpha`.
+ */
+
+.kx-bio-stage,
+.kx-bio-currents {
+  /* ── Light ─────────────────────────────────────────────────────────────── */
+  /* On a near-white page a wide glow is a smudge, not light. */
+  --kx-bio-glow-alpha: 0.24;
+
+  --kx-bio-aura-core: 235 65% 63%;
+  --kx-bio-aura-mid: 226 66% 63%;
+  --kx-bio-aura2-core: 198 65% 49%;
+  --kx-bio-aura2-mid: 199 67% 53%;
+  --kx-bio-mote: 216 42% 49%;
+  --kx-bio-strand-violet: var(--violet-600);
+  --kx-bio-strand-blue: 218 52% 47%;
+  --kx-bio-strand-cyan: 194 71% 37%;
+  --kx-bio-arm-hi: var(--violet-600);
+  --kx-bio-arm-mid: 251 55% 58%;
+  --kx-bio-arm-lo: 207 59% 45%;
+  --kx-bio-arm-edge: 216 44% 48%;
+  --kx-bio-under0: 253 64% 66%;
+  --kx-bio-under1: 224 39% 55%;
+  --kx-bio-under2: 207 63% 57%;
+  --kx-bio-glass0: var(--azure-100);
+  --kx-bio-glass1: 217 85% 72%;
+  --kx-bio-glass2: 243 63% 68%;
+  --kx-bio-glass3: 250 60% 66%;
+  --kx-bio-glass4: 198 63% 57%;
+  --kx-bio-core0a: var(--neutral-0);
+  --kx-bio-core0b: var(--azure-200);
+  --kx-bio-core1a: 258 70% 68%;
+  --kx-bio-core1b: 246 59% 68%;
+  --kx-bio-core2a: 196 69% 58%;
+  --kx-bio-core2b: 214 49% 60%;
+  --kx-bio-canal: 217 45% 54%;
+  --kx-bio-organ: 263 42% 54%;
+  --kx-bio-speck: 214 47% 46%;
+  --kx-bio-rim: 214 54% 56%;
+  --kx-bio-hi-a: var(--blue-0);
+  --kx-bio-hi-b: 216 73% 78%;
+  --kx-bio-ring0: 215 60% 56%;
+  --kx-bio-ring1: 199 59% 55%;
+  --kx-bio-ring2: var(--violet-600);
+  --kx-bio-ring3: 210 51% 49%;
+  --kx-bio-glow: 217 71% 62%;
+  --kx-bio-bead: 210 54% 51%;
+  --kx-bio-wash-a: 218 67% 63%;
+  --kx-bio-wash-b: 251 55% 64%;
+  --kx-bio-wash2-a: 233 53% 64%;
+  --kx-bio-wash2-b: 207 55% 59%;
+  --kx-bio-current-a: 227 38% 54%;
+  --kx-bio-current-b: 204 50% 48%;
+}
+
+.dark .kx-bio-stage,
+.dark .kx-bio-currents {
+  /* ── Dark ──────────────────────────────────────────────────────────────── */
+  --kx-bio-glow-alpha: 0.74;
+
+  --kx-bio-aura-core: 240 66% 57%;
+  --kx-bio-aura-mid: 231 53% 44%;
+  --kx-bio-aura2-core: 192 84% 47%;
+  --kx-bio-aura2-mid: 209 78% 40%;
+  --kx-bio-mote: 199 100% 80%;
+  --kx-bio-strand-violet: 264 100% 79%;
+  --kx-bio-strand-blue: 213 100% 72%;
+  --kx-bio-strand-cyan: 188 92% 70%;
+  --kx-bio-arm-hi: 251 100% 90%;
+  --kx-bio-arm-mid: 245 90% 73%;
+  --kx-bio-arm-lo: 202 79% 63%;
+  --kx-bio-arm-edge: 204 100% 85%;
+  --kx-bio-under0: 252 65% 61%;
+  --kx-bio-under1: 234 48% 40%;
+  --kx-bio-under2: 193 90% 72%;
+  --kx-bio-glass0: var(--azure-50);
+  --kx-bio-glass1: var(--azure-300);
+  --kx-bio-glass2: 236 74% 64%;
+  --kx-bio-glass3: 247 55% 58%;
+  --kx-bio-glass4: 187 91% 69%;
+  --kx-bio-core0a: var(--cyan-100);
+  --kx-bio-core0b: 207 100% 80%;
+  --kx-bio-core1a: 254 90% 66%;
+  --kx-bio-core1b: 238 85% 65%;
+  --kx-bio-core2a: 184 93% 63%;
+  --kx-bio-core2b: var(--azure-400);
+  --kx-bio-canal: 207 100% 87%;
+  --kx-bio-organ: 268 100% 80%;
+  --kx-bio-speck: 202 100% 92%;
+  --kx-bio-rim: 203 100% 84%;
+  --kx-bio-hi-a: var(--cyan-100);
+  --kx-bio-hi-b: 206 100% 84%;
+  --kx-bio-ring0: var(--azure-400);
+  --kx-bio-ring1: 186 100% 90%;
+  --kx-bio-ring2: 258 100% 77%;
+  --kx-bio-ring3: 202 84% 70%;
+  --kx-bio-glow: 198 100% 72%;
+  --kx-bio-bead: var(--cyan-100);
+  --kx-bio-wash-a: 217 65% 50%;
+  --kx-bio-wash-b: 251 51% 50%;
+  --kx-bio-wash2-a: 241 50% 51%;
+  --kx-bio-wash2-b: 209 64% 40%;
+  --kx-bio-current-a: 234 84% 72%;
+  --kx-bio-current-b: 197 85% 66%;
+}
+
+.kx-bio-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  /* Decoration: it takes no pointer event, so a drag or a touch here scrolls
+     the page rather than doing nothing. */
+  pointer-events: none;
+}
+
+/*
+ * The static wash. Rendered only when there is no canvas to paint — scripting
+ * off (a <noscript> block) or a 2D context the browser refused — so it never
+ * doubles the aura the renderer draws. It is the same radial it would have
+ * drawn, struck in CSS, which is what keeps the hero a composition rather than
+ * an empty column when the drawing cannot happen.
+ */
+.kx-bio-fallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 40%,
+    hsl(var(--kx-bio-aura-core) / 0.26) 0%,
+    hsl(var(--kx-bio-aura-mid) / 0.1) 48%,
+    hsl(var(--kx-bio-aura-mid) / 0) 100%
+  );
+  pointer-events: none;
+}
+
+/*
+ * ── The hero's box ───────────────────────────────────────────────────────────
+ *
+ * These constants are the polygon hero's, carried over without a change of
+ * value. They were measured, and the long record of what they are protecting is
+ * in `brand-hero.css` under `.kx-hero-polygon`: a height budget taken from the
+ * first view rather than set by the artwork's own aspect ratio, and a bleed
+ * that eats exactly the container's gutter so the picture ends in its own fade
+ * rather than at the viewport's edge.
+ *
+ * None of that is about which illustration fills the box, which is why the
+ * numbers did not need to be re-derived for this one. What IS different: the
+ * canvas has no intrinsic aspect ratio, so the box needs an explicit height at
+ * every width, not only above the two-column switch.
+ */
+.kx-hero-figure {
+  position: relative;
+  min-width: 0;
+  align-self: center;
+  block-size: clamp(18rem, 62vw, 26rem);
+}
+
+.kx-bio-stage {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 64rem) {
+  .kx-hero-figure {
+    block-size: clamp(20rem, 100svh - 22rem, 34rem);
+    margin-inline-end: calc(-1 * (50vw - min(50vw, 48rem)));
+    margin-block: -4rem;
+  }
+}
+@media (min-width: 90rem) {
+  .kx-hero-figure {
+    margin-inline-start: -4.5rem;
+  }
+}
+@media (max-width: 63.999rem) {
+  .kx-hero-figure {
+    inline-size: min(100%, 30rem);
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 29.999rem) {
+  .kx-hero-figure {
+    inline-size: min(100%, 22rem);
+    block-size: clamp(15rem, 68vw, 20rem);
+    margin-bottom: 0.5rem;
+  }
+}
+
+/*
+ * ── The footer's current field ───────────────────────────────────────────────
+ *
+ * It closes the page in the same water the hero opens it in, and it must not
+ * become a second hero: no body, no animal, and no motion — two washes and
+ * forty-two still strata, drawn once per size and theme.
+ * Behind the content at `z-index: -1` within the footer's own stacking context,
+ * and masked to fade in from the top so the panel above it is not cut off by a
+ * line where the canvas begins.
+ */
+.kx-bio-currents {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 26%);
+}
+
+/*
+ * ── The hero's pause ─────────────────────────────────────────────────────────
+ *
+ * Styled from the same tokens as every other quiet control on the site. It is
+ * the hero's own, overlaid on the figure, because the hero holds the only
+ * motion on the site: the footer's field is drawn once and never advances, so
+ * there is nothing elsewhere for a control to stop.
+ */
+.kx-bio-motion {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-sm, 0.375rem);
+  background: hsl(var(--background) / 0.82);
+  backdrop-filter: blur(6px);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.8125rem;
+  line-height: 1;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.kx-bio-motion:hover {
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--foreground) / 0.3);
+}
+.kx-bio-motion:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/*
+ * ── Suppression ──────────────────────────────────────────────────────────────
+ *
+ * The renderer stops under each of these on its own — the component's
+ * `data-running` goes false and no frame is requested. These rules are the
+ * second half of the same contract, for the parts a renderer cannot express.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing here animates in CSS, so there is no keyframe to cancel. The scene
+     still draws: the component paints one static frame, which is a whole
+     illustration standing still rather than a blank box. The declaration is
+     kept so the intent is visible at the point a future layer might be added. */
+  .kx-bio-stage *,
+  .kx-bio-currents * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  /*
+   * A forced palette cannot render translucent depth: every one of these
+   * gradients would resolve to a flat system colour, and the jellyfish would
+   * become a grey blob over the headline. So the scenes are removed outright
+   * and the hero's box collapses, rather than holding space for a drawing that
+   * is no longer there. The pause goes with them — it is not rendered at all in
+   * this mode, because there is nothing left to pause.
+   */
+  .kx-bio-canvas,
+  .kx-bio-fallback,
+  .kx-bio-currents {
+    display: none;
+  }
+  .kx-hero-figure {
+    block-size: 0;
+    min-block-size: 0;
+    margin-block: 0;
+  }
+}
