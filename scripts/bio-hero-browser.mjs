@@ -40,7 +40,7 @@ import { chromium } from 'playwright';
 
 const require = createRequire(import.meta.url);
 const base = process.env.KX_BIO_BASE || 'http://127.0.0.1:3000';
-const output = 'artifacts/bio-hero';
+const output = process.env.KX_BIO_OUT || 'artifacts/bio-hero';
 await mkdir(output, { recursive: true });
 
 /**
@@ -160,7 +160,16 @@ const readCanvas = (page, selector) =>
     const ctx = canvas.getContext('2d');
     const { width, height } = canvas;
     if (!width || !height) return { ink: 0, hash: 0 };
+    // M6.36 reproduced initial readback instability within one synchronous task,
+    // without a rendering opportunity. Its backend cause remains unproven.
+    // Calibrate the observation surface, retaining byte-exact cross-window
+    // motion checks and rejecting continued synchronous readback instability.
+    ctx.getImageData(0, 0, width, height);
+    const calibration = ctx.getImageData(0, 0, width, height).data;
     const { data } = ctx.getImageData(0, 0, width, height);
+    for (let i = 0; i < data.length; i++) {
+      if (calibration[i] !== data[i]) throw new Error('CANVAS_READBACK_UNSTABLE');
+    }
     let ink = 0;
     let hash = 0;
     // Every 97th pixel: a prime stride, so the sample cannot align with any
@@ -173,7 +182,10 @@ const readCanvas = (page, selector) =>
     return { ink, hash };
   });
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(
+  process.env.KX_BIO_EXECUTABLE ? { executablePath: process.env.KX_BIO_EXECUTABLE } :
+    process.env.KX_BIO_CHANNEL ? { channel: process.env.KX_BIO_CHANNEL } : {},
+);
 const results = [];
 
 try {
