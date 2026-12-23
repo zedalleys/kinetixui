@@ -64,15 +64,21 @@ No number below is typed from memory. Run `pnpm marketing:stats` before quoting 
 
 ### E. Homepage hero
 
-> **One design language. Five platforms. Claims you can check.**
+> **Stop your web and native apps drifting apart.**
 
-Current homepage hero: *"Copy a component, own the code"* — see §6 for the comparison and recommendation.
+Approved 2026-12-22, replacing *"One design language. Five native implementations."* — which called all five
+implementations native when the manifest records React and Angular as `family: "web"`. The supporting headline
+and description are §F. The retired line is kept in §6 with the reason it was retired.
 
 ### F. Homepage supporting message
 
-> One DTCG token source generates every platform's native output. Components are implemented natively per
-> platform. Every platform claim is verified against source in CI — including the three that turned out to be
-> wrong.
+> A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep
+> design decisions consistent across platforms through shared design tokens, platform-specific implementations
+> and verifiable component coverage.
+
+Never write the platform list by hand on the website: it is derived from the manifest by `platformSentence` in
+`apps/web/src/lib/platform-prose.ts`, and `webSentence` / `nativeSentence` say which of them are web and which
+are native. "Implemented per platform", never "implemented natively per platform": two of the five are web.
 
 ### G. Primary CTA
 
@@ -131,7 +137,7 @@ IoT release independently.
 ### L. Social bio
 
 > One design language across React, Angular, SwiftUI, Compose and Flutter. Token source generated, components
-> native per platform, coverage verified in CI. MIT.
+> written per platform in that platform's idiom, coverage verified in CI. MIT.
 
 ### M. Product Hunt style description
 
@@ -270,7 +276,7 @@ important one in our messaging and we never blur it.
 
 **What happens when platforms differ?**
 It is recorded rather than hidden. `platformNote` in the manifest states why a component is absent on a
-platform, and the generated coverage data publishes the gap. Currently 8 documented exceptions.
+platform, and the generated coverage data publishes the gap. Currently 19 documented exceptions (`marketing:stats`, 2026-12-22).
 
 **Is Angular supported?**
 Yes, in preview, and it is installable from npm today — a deliberate subset of the catalogue in its own
@@ -347,7 +353,7 @@ these are recommendations with reasons.
 
 | Surface | Current | Proposed | Justification | Recommend |
 | --- | --- | --- | --- | --- |
-| **Homepage hero** | "Copy a component, own the code" | "One design language. Five platforms. Claims you can check." | The current line is a *shadcn* value proposition, and it is the one thing we are not differentiated on. It sells the mechanism of our least differentiated audience path while the cross-platform and verification position — the actual reason to exist — appears nowhere above the fold | **Change**, and keep "own the code" as a supporting line where the CLI is introduced |
+| **Homepage hero** | "One design language. Five native implementations." (shipped; before that, "Copy a component, own the code") | "Stop your web and native apps drifting apart." (approved 2026-12-22; §E) | The shipped line was false: it called five implementations native when three are. Counting platforms also answers a question nobody asked first — a visitor needs the problem before the architecture. The new line names the problem; the platform list, with Angular's preview state, moves to the supporting headline where it is derived from the manifest | **Changed** 2026-12-22. "Own the code" stays as a supporting line where the CLI is introduced |
 | **Homepage subhead** | Token/platform sentence naming four platforms with Angular in preview | §F wording | Adds the verification clause, which is the position. Keeps the tokens-vs-components split explicit | **Change** |
 | **GitHub description** | "Multi-platform design system: one token contract, with React, SwiftUI, Jetpack Compose and Flutter components." | §I wording | Omits Angular entirely, and omits verification. A hard-coded platform enumeration also drifts — prefer durable wording | **Change** |
 | **README intro** | Token-contract-first framing | §J wording | Already close. The addition is "not transpiled" made explicit rather than implied | **Light edit** |

@@ -1,0 +1,7 @@
+Our own homepage said "Five native implementations."
+
+Two of the five are web libraries. The manifest says so. The test meant to catch it banned only the previous number.
+
+Headline fixed. Test now reads the manifest.
+
+https://kinetixui.com/docs/platforms

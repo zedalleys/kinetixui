@@ -2,7 +2,7 @@ import uiPkg from "@kinetixui/ui/package.json";
 import { CATEGORY_ORDER as TAXONOMY_ORDER, categoryOf as categoryOfSlug } from "./component-taxonomy";
 import { IOT_MATURITY } from "./iot";
 import { PLATFORMS, PLATFORM_DEFINITIONS, type Platform } from "./platform-parity";
-import { availabilityClause } from "./platform-prose";
+import { availabilityClause, platformSentence } from "./platform-prose";
 
 /**
  * A platform's maturity as a nav tag, read from `platformDefinitions` in components.manifest.json. Stable
@@ -25,7 +25,7 @@ export const siteConfig = {
   //
   // The count is DERIVED, never typed. This string is painted into the OG image at 72px and into every
   // `<title>`, so a hard-coded number here would be a wrong number on a surface nobody re-reads.
-  tagline: `One design language. ${PLATFORMS.length} platforms. Claims you can check.`,
+  tagline: `Stop your web and native apps drifting apart. ${PLATFORMS.length} platforms. Claims you can check.`,
   // Derived, not typed: this is the OpenGraph and search snippet, and it named four platforms for weeks
   // after Angular shipped. It also used to say one source becomes "tokens and components", which implies the
   // component code is generated too — it is not, and the homepage stopped saying so in #199.
@@ -34,7 +34,7 @@ export const siteConfig = {
   // `platformSentence` is derived from maturity alone, and every native port is "stable" on that axis while
   // being on no package registry. A search snippet is a surface someone acts on, so it has to say which of
   // the five they can install — see platform-prose.ts.
-  description: `KinetixUI compiles one DTCG token source into every platform's own token output. Components are native per platform: ${availabilityClause}.`,
+  description: `Stop your web and native apps drifting apart. One DTCG token source generates every platform's own token output; components are implemented per platform in that platform's idiom — ${platformSentence} (${availabilityClause}).`,
   url: "https://kinetixui.com",
   repo: "https://github.com/zedalleys/kinetixui",
   figma: "https://www.figma.com/design/GQXTKKJAPbawd4wcuE77Pf/KinetixUI?node-id=3877-10388",

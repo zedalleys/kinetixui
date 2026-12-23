@@ -59,6 +59,24 @@ source is named instead.
 
 ---
 
+### A4 — Web and native are different claims
+
+- **Status:** APPROVED
+- **Evidence:** `components.manifest.json` → `platformDefinitions[].family`: React and Angular are `"web"`,
+  SwiftUI, Jetpack Compose and Flutter are `"native"`. `marketing:stats` prints `(web)` beside the first two.
+  The website derives the split from the manifest in `apps/web/src/lib/platform-prose.ts`
+  (`webSentence`, `nativeSentence`, `NATIVE_IMPLEMENTATION_COUNT`).
+- **Approved wording:** "Two of the five are web (React, Angular); three are native (SwiftUI, Jetpack Compose,
+  Flutter)." Components are "implemented per platform in that platform's own idiom".
+- **Forbidden interpretation:** calling all five implementations native — "five native implementations",
+  "components are implemented natively per platform". Added 2026-12-22 after exactly that headline shipped to
+  production and the homepage guard failed to catch it: the guard banned the string "four native
+  implementations", the previous count, so raising the count silenced it.
+- **Review trigger:** a platform is added, or any platform's `family` changes. Never hand-type the native
+  count beside the platform total; read `NATIVE_IMPLEMENTATION_COUNT`.
+
+---
+
 ## B. Coverage and verification
 
 ### B1 — Cross-platform coverage is verified against source

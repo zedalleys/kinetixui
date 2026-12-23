@@ -17,7 +17,7 @@ import type { Metadata } from "next";
 import { blockTotal, platformsWithBlocks } from "./blocks";
 import { IOT_MATURITY } from "./iot";
 import { PLATFORMS, PLATFORM_DEFINITIONS, type Platform } from "./platform-parity";
-import { list } from "./platform-prose";
+import { list, platformSentence } from "./platform-prose";
 import { pageMetadata, type PageSeo } from "./seo";
 import { siteConfig } from "./site";
 
@@ -65,7 +65,11 @@ export const ROUTE_SEO = {
     title: `${siteConfig.name} — Cross-platform design system infrastructure`,
     absoluteTitle: true,
     type: "website",
-    description: `A design system for teams shipping on more than one platform: one DTCG token source generates native tokens for ${longAll}, components are implemented natively per platform, and every platform claim is checked against real source in CI.`,
+    // Leads with the problem, per the approved positioning. The platform list is `platformSentence`, not
+    // `longAll`: a flat list is derived but drops Angular's maturity, and this string is the search snippet.
+    // "implemented per platform in that platform's idiom" replaces "implemented natively per platform",
+    // which read as a native claim over all five — two of which the manifest classifies as web.
+    description: `Stop your web and native apps drifting apart: one DTCG token source generates every platform's own token output, components are implemented per platform in that platform's idiom — ${platformSentence} — and every platform claim is checked against real source in CI.`,
     // The share card keeps the hero line; search gets the category.
     social: { title: `${siteConfig.name} — ${siteConfig.tagline}` },
   },
