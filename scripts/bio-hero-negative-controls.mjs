@@ -24,6 +24,11 @@
  *                            headline beside it.
  *   two-controls             a second pause appears, and the reader has two
  *                            controls claiming to govern the same motion.
+ *   dead-pause-with-no-js    the <noscript> rule is stripped from the HTML, so the pause
+ *                            returns as a live-looking button for a reader who has no
+ *                            scripting to press it with — a tab stop announcing a state
+ *                            nothing can change. Planted in the response, like the poster
+ *                            control below, because that path has no scripting to plant with.
  *   poster-not-shown         with scripting off the stand-in is present,
  *                            positioned and aria-hidden, and shows nothing:
  *                            the hero is an empty column for the readers least
@@ -47,6 +52,7 @@ const CONTROLS = [
   'canvas-is-announced',
   'two-controls',
   'poster-not-shown',
+  'dead-pause-with-no-js',
 ];
 
 const run = (env) =>

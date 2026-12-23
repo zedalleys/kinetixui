@@ -449,14 +449,28 @@ try {
      * proving they can catch.
      */
     const stripPoster = process.env.KX_BIO_NC === 'poster-not-shown';
+    /*
+     * The second response-level control: the <noscript> block is removed from the document, which is
+     * exactly the state this path was in until 2026-12-23 — a live-looking pause for a reader who
+     * has no scripting to press it with. Planted in the HTML for the same reason the poster control
+     * is planted in the CSS: there is no script here to plant anything with.
+     */
+    const keepDeadControl = process.env.KX_BIO_NC === 'dead-pause-with-no-js';
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== new URL(base).origin) return route.abort();
-      if (!stripPoster || !url.pathname.endsWith('.css')) return route.continue();
-      const response = await route.fetch();
-      // The minifier drops the quotes, so both forms have to go.
-      const css = (await response.text()).replace(/url\(\s*["']?[^)'"]*poster[^)'"]*["']?\s*\),?/g, '');
-      return route.fulfill({ response, body: css });
+      if (stripPoster && url.pathname.endsWith('.css')) {
+        const response = await route.fetch();
+        // The minifier drops the quotes, so both forms have to go.
+        const css = (await response.text()).replace(/url\(\s*["']?[^)'"]*poster[^)'"]*["']?\s*\),?/g, '');
+        return route.fulfill({ response, body: css });
+      }
+      if (keepDeadControl && (url.pathname === '/' || url.pathname === '')) {
+        const response = await route.fetch();
+        const html = (await response.text()).replace(/<noscript>\s*<style>\.kx-bio-motion\{display:none\}<\/style>\s*<\/noscript>/g, '');
+        return route.fulfill({ response, body: html });
+      }
+      return route.continue();
     });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
@@ -479,6 +493,21 @@ try {
       );
     });
     assert.ok(coversCanvas, `${name}: the stand-in does not paint over the unpainted canvas`);
+
+    /*
+     * No scene, so no pause. The control is server-rendered like everything else, so with scripting
+     * off it arrives as a real button with `aria-pressed="false"` and no handler behind it — a tab
+     * stop announcing a state nothing can change. It is withdrawn by a <noscript> style rule, which
+     * is present exactly when the button is dead.
+     *
+     * Asserted as "not displayed" rather than "not in the DOM": the element IS in the markup for the
+     * same reason the canvas is, and what matters is that no reader meets it.
+     */
+    assert.equal(
+      await page.locator('[data-scene-motion-control]').isVisible().catch(() => false),
+      false,
+      `${name}: a pause is offered with scripting off, where there is no motion and no handler`,
+    );
 
     const fallback = page.locator('.kx-bio-stage .kx-bio-fallback');
     assert.equal(await fallback.count(), 1, `${name}: the hero has no stand-in with scripting off`);

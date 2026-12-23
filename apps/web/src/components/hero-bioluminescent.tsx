@@ -29,6 +29,25 @@ export function HeroBioluminescent() {
 
   return (
     <div className="kx-hero-figure">
+      {/*
+       * Scripting off: the control is server-rendered like everything else, so it arrives in the
+       * markup as a real button with `aria-pressed="false"` — and nothing to press. There is no
+       * scene to pause (the canvas never mounts; the poster stands in), and no handler to run, so it
+       * is a tab stop that announces a state it cannot change.
+       *
+       * This is the same rule the control already follows under reduced motion, forced colors and —
+       * since this session — a refused Canvas context: a control that can never do anything is noise
+       * in the tab order. The difference is that those three are decided in JavaScript, and this one
+       * cannot be, because the decision is "JavaScript did not run".
+       *
+       * <noscript> renders exactly then and only then, and a <style> inside it applies, so the rule
+       * below is present precisely when the button is dead and absent whenever it works. No class to
+       * toggle, nothing to get wrong, and no flash for readers who do have scripting.
+       */}
+      <noscript>
+        {/* eslint-disable-next-line react/no-danger */}
+        <style dangerouslySetInnerHTML={{ __html: ".kx-bio-motion{display:none}" }} />
+      </noscript>
       <BioluminescentCanvas
         scene="hero"
         className="kx-bio-stage"
