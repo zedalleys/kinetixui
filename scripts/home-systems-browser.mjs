@@ -758,58 +758,158 @@ async function worstTextContrast(page, selector) {
   return worst;
 }
 
+/*
+ * RETIRED 2026-12-23, and replaced below: the polygon hero's glow checks.
+ *
+ * They asked, at 320/390/768/1024/1440: is the glow mostly over the artwork (>25%), mostly off
+ * the copy column (0% at one column, <10% at two), and anchored to the top of the artwork rather
+ * than the bottom? Recorded measurements from that era, kept because they are the composition the
+ * owner approved: the copy column's edge sat inside the glow's box at 2.6% at 1024 and 0% at 1440.
+ *
+ * They were written against `.kx-polygon-aura` and `.kx-hero-polygon`. R04 has neither: the light
+ * is painted inside the canvas, so there is no element whose box can be read. The checks did not
+ * weaken, they lost their subject — they failed with "hero, glow, copy column and system map are
+ * all on the page" at all five widths, in a gate CI runs at a11y-site.yml:281.
+ *
+ * The question they protected is the one that still matters, and it is the product rule that
+ * decoration must not compete with the primary call to action. So it is asked again below, of R04,
+ * and asked harder: where the polygon version read a DOM box and trusted it to be where the light
+ * was, this one samples the canvas's own pixels and finds where the light actually is.
+ */
 for (const width of [320, 390, 768, 1024, 1440]) {
-  await check(`hero glow at ${width}px: off the copy, behind the polygon`, async () => {
+  await check(`hero light at ${width}px: on the artwork, off the copy`, async () => {
     const { page, context } = await open({ width });
+    await page.locator('.kx-bio-stage').scrollIntoViewIfNeeded();
+    /*
+     * Wait for the canvas to carry light, not for `data-running`.
+     *
+     * This gate opens every context with `reducedMotion: 'reduce'`, where R04 draws the scene once
+     * and stands still on purpose: `data-running` is false and stays false, so waiting on it timed
+     * out at all five widths and accused a page that was drawing correctly. Reduced motion is also
+     * the right setting to ask this question under — decoration must stay off the type whether or
+     * not it animates.
+     *
+     * Lit pixels are the precondition the sampling actually needs, and an unpainted canvas is
+     * uniformly transparent, so it would otherwise satisfy "no light on the copy" by having no
+     * light at all.
+     */
+    await page.waitForFunction(
+      () => {
+        const c = document.querySelector('.kx-bio-stage canvas');
+        if (!c?.width) return false;
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 20) return true;
+        return false;
+      },
+      null,
+      { timeout: 8000 },
+    );
+    await page.waitForTimeout(200);
+    /*
+     * Planted defects, so the instrument is shown to fail. Each is the failure the assertions
+     * below exist to catch, and each is applied after the scene has painted, so the plant is the
+     * only thing that changes.
+     *
+     *   light-on-the-copy   the stage is moved over the copy column, which is the composition
+     *                       rule inverted: decoration competing with the primary call to action.
+     *   unlit-canvas        the canvas is cleared, which is how a sampling check passes for the
+     *                       wrong reason — no light on the type because there is no light.
+     *   artwork-in-the-type the stage is pulled up past the copy's end at one column.
+     */
+    const plant = process.env.KX_HOME_NC;
+    if (plant) {
+      await page.evaluate((which) => {
+        const stage = document.querySelector('.kx-bio-stage');
+        const copy = document.querySelector('[data-hero-copy]');
+        if (which === 'unlit-canvas') {
+          const c = stage.querySelector('canvas');
+          c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        } else if (which === 'light-on-the-copy') {
+          const c = copy.getBoundingClientRect();
+          Object.assign(stage.style, {
+            position: 'fixed', left: `${c.left}px`, top: `${c.top}px`,
+            width: `${c.width}px`, height: `${c.height}px`, zIndex: '99',
+          });
+        } else if (which === 'artwork-in-the-type') {
+          Object.assign(stage.style, { position: 'fixed', top: '0px', left: '0px' });
+        }
+      }, plant);
+      await page.waitForTimeout(150);
+    }
     const f = await page.evaluate(
       ({ copySel }) => {
-        const hero = document.querySelector('section.kx-chapter');
-        const glow = hero?.querySelector('.kx-polygon-aura');
+        const stage = document.querySelector('.kx-bio-stage');
+        const canvas = stage?.querySelector('canvas');
         const copy = document.querySelector(copySel);
-        const map = hero?.querySelector('.kx-hero-polygon');
-        if (!hero || !glow || !copy || !map) return null;
+        if (!stage || !canvas || !copy) return null;
         const box = (el) => el.getBoundingClientRect();
         const share = (a, b) => {
           const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
           const h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
           return (100 * w * h) / (b.width * b.height);
         };
-        const g = box(glow);
-        // the branch comes from the layout that is actually on screen, not from a width this script holds a
-        // copy of: if `lg-rem` moves in the config, or the glow's own breakpoint drifts away from the grid's,
-        // this still asks the question that matters — where the map is, is the glow over it?
+        const ctx = canvas.getContext('2d');
+        const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        // Weight by alpha as well as luminance: the scene is drawn on transparency, so a bright
+        // pixel at alpha 8 is not light the reader sees, and a centroid that ignored alpha would
+        // drift toward the faintest plankton rather than the bell.
+        let sum = 0, sx = 0, sy = 0, peak = 0, lit = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          const a = px[i + 3] / 255;
+          if (a < 0.08) continue;
+          const l = a * (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+          if (l < 0.06) continue;
+          const p = (i / 4) | 0;
+          sum += l; sx += (p % canvas.width) * l; sy += ((p / canvas.width) | 0) * l;
+          if (l > peak) peak = l;
+          lit++;
+        }
+        if (!sum) return { unlit: true, stage: box(stage), copy: box(copy) };
+        // Canvas pixels are device pixels; map the centroid back to CSS space before comparing
+        // it with boxes that are in CSS pixels.
+        const b = box(canvas);
+        const cx = b.left + (sx / sum) * (b.width / canvas.width);
+        const cy = b.top + (sy / sum) * (b.height / canvas.height);
         const grid = copy.parentElement;
         const columns = getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length;
+        const c = box(copy), st = box(stage);
         return {
-          columns,
-          onCopy: share(g, box(copy)),
-          onMap: share(g, box(map)),
-          mapTop: box(map).top,
-          mapHeight: box(map).height,
-          copyBottom: box(copy).bottom,
-          glowTop: g.top,
+          columns, cx, cy, peak, litShare: (100 * lit) / (canvas.width * canvas.height),
+          inStage: cx >= st.left && cx <= st.right && cy >= st.top && cy <= st.bottom,
+          inCopy: cx >= c.left && cx <= c.right && cy >= c.top && cy <= c.bottom,
+          stageOnCopy: share(st, c),
+          stageTop: st.top, copyBottom: c.bottom,
         };
       },
       { copySel: COPY },
     );
-    assert.ok(f, 'hero, glow, copy column and system map are all on the page');
+    assert.ok(f, 'hero stage, canvas and copy column are all on the page');
+    // Instrument first: a conclusion drawn from an unpainted canvas is worth nothing.
+    assert.ok(!f.unlit, 'the canvas carries no lit pixels at all — the scene did not paint');
+    assert.ok(f.peak > 0.15, `the brightest pixel is only ${f.peak.toFixed(3)} — the scene is barely drawn`);
+    /*
+     * Visible, and bounded. Measured 2026-12-23 across 320/390/768/1024/1440 in both themes:
+     * lit share 10.4%–17.1%, peak 0.777–0.933, and light tracks dark within 0.6 points. The lower
+     * bound catches a scene that has faded to nothing; the upper bound is what carries over from
+     * the retired `hero glow: the circular light spot is visible and bounded` — decoration that
+     * washed half the stage would satisfy an unqualified test and still fail a reader.
+     */
+    assert.ok(f.litShare > 5, `only ${f.litShare.toFixed(1)}% of the canvas is lit`);
+    assert.ok(f.litShare < 45, `${f.litShare.toFixed(1)}% of the canvas is lit — the decoration washes the stage`);
     assert.ok(f.columns === 1 || f.columns === 2, `the hero grid resolved to ${f.columns} columns`);
+    // Where the light is: inside the artwork, never on the type.
+    assert.ok(f.inStage, 'the centre of the light falls outside the artwork stage');
+    assert.ok(!f.inCopy, 'the centre of the light falls inside the copy column');
     if (f.columns === 1) {
-      // one column: the map is under the copy, so the glow belongs to the map and must not reach the type
-      assert.ok(f.mapTop > f.copyBottom, `the map starts at ${Math.round(f.mapTop)}px, above the copy's end`);
-      assert.equal(Math.round(f.onCopy), 0, `the glow covers ${f.onCopy.toFixed(1)}% of the copy column`);
-      assert.ok(f.onMap > 25, `the glow covers only ${f.onMap.toFixed(1)}% of the map`);
+      // One column: the artwork is below the copy and must not reach back up into the type.
+      assert.ok(
+        f.stageTop >= f.copyBottom,
+        `the artwork starts at ${Math.round(f.stageTop)}px, above the copy's end at ${Math.round(f.copyBottom)}px`,
+      );
     } else {
-      // two columns: the map is beside the copy and the glow sits under it, as the approved composition has it.
-      // The copy column's own edge is inside the glow's box here — 2.6% of it at 1024, 0% at 1440 — so this
-      // asks for a bound rather than for nothing, which is what an unqualified `onMap` test would be: a glow
-      // covering the whole hero would satisfy that and fail a reader.
-      assert.ok(f.onMap > 25, `the glow covers only ${f.onMap.toFixed(1)}% of the map`);
-      assert.ok(f.onCopy < 10, `the glow covers ${f.onCopy.toFixed(1)}% of the copy column`);
-      // and it comes down from above the map, as the top anchor puts it. Without this a glow still anchored
-      // to the bottom here — the one-column treatment left on past the grid's switch — reads as 80% of the
-      // map and passes, which is the composition the owner approved in reverse.
-      assert.ok(f.glowTop - f.mapTop <= f.mapHeight * .15, 'the glow belongs behind the upper polygon');
+      // Two columns: the artwork sits beside the copy. A bound, not nothing — artwork spread across
+      // the whole hero would satisfy an unqualified test and fail a reader.
+      assert.ok(f.stageOnCopy < 10, `the artwork covers ${f.stageOnCopy.toFixed(1)}% of the copy column`);
     }
     await context.close();
   });
@@ -939,48 +1039,21 @@ for (const { width, height, fold } of FIRST_VIEW) {
   }
 }
 
-await check('hero glow: the circular light spot is visible and bounded', async () => {
-  const { page, context } = await open({ width: 1440 });
-  const box = await page.evaluate(() => {
-    const glow = document.querySelector('section.kx-chapter .kx-polygon-aura');
-    if (!glow) return null;
-    const r = glow.getBoundingClientRect();
-    return {
-      x: Math.max(0, Math.round(r.left)),
-      y: Math.max(0, Math.round(r.top)),
-      width: Math.min(window.innerWidth, Math.round(r.right)) - Math.max(0, Math.round(r.left)),
-      height: Math.min(window.innerHeight, Math.round(r.bottom)) - Math.max(0, Math.round(r.top)),
-    };
-  });
-  assert.ok(box && box.width > 1 && box.height > 1, 'the glow has a box inside the viewport at 1440px');
-  // the same pixels with the gradient and without it: the difference is the decoration's whole contribution,
-  // whatever it happens to be sitting on, so this does not depend on the map's layout staying put
-  const pixels = async () => {
-    const shot = (await page.screenshot({ clip: box })).toString('base64');
-    return page.evaluate(async (data) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${data}`;
-      await img.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      return [...ctx.getImageData(0, 0, canvas.width, canvas.height).data];
-    }, shot);
-  };
-  const lit = await pixels();
-  await page.addStyleTag({ content: '.kx-polygon-aura { display: none !important }' });
-  await page.waitForTimeout(100);
-  const unlit = await pixels();
-  let tint = 0;
-  for (let i = 0; i < lit.length; i += 4) {
-    for (let c = 0; c < 3; c += 1) tint = Math.max(tint, Math.abs(lit[i + c] - unlit[i + c]));
-  }
-  assert.ok(tint >= MIN_TINT, `the light spot shifts a channel by only ${tint}, under the visibility floor ${MIN_TINT}`);
-  assert.ok(tint <= MAX_TINT, `the glow shifts a channel by ${tint}, over ${MAX_TINT}`);
-  await context.close();
-});
+/*
+ * RETIRED 2026-12-23: `hero glow: the circular light spot is visible and bounded`.
+ *
+ * It read `.kx-polygon-aura`'s box at 1440, screenshotted those pixels with the gradient and
+ * without it, and asked that the difference be visible but not overwhelming — the decoration's
+ * whole contribution, whatever it sat on.
+ *
+ * R04 paints its light inside the canvas, so there is no aura element and no box to clip to: the
+ * check failed on "the glow has a box inside the viewport at 1440px" at every run. It lost its
+ * subject rather than its value.
+ *
+ * Its question is carried into `hero light at Npx` above, as the pair of bounds on lit share:
+ * visible (>5%) and bounded (<45%), against a measured 10.4%–17.1%. That asks it of the pixels
+ * the scene actually draws, at five widths instead of one, rather than of a wrapper's rectangle.
+ */
 
 await browser.close();
 if (failures.length) {
