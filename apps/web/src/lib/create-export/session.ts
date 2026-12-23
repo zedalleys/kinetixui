@@ -46,6 +46,17 @@ export function eligibility(result: GenerationResult | undefined): Eligibility {
     case "operational-failure":
       return { eligible: false, reason: "the run failed; retry is the recovery, not export", acknowledgementRequired: false };
   }
+  // The switch above is exhaustive over `GenerationStatus`, so the typechecker agreed this line
+  // could not be reached — and with no `default` the function fell off the end and returned
+  // `undefined` while its signature said `Eligibility`. Any caller reading `.eligible` on a result
+  // whose status is not one of the six threw a TypeError at the exact point a shippability decision
+  // was being made. A status the exporter does not recognise is not a status it can vouch for, so
+  // the honest answer is no.
+  return {
+    eligible: false,
+    reason: `the result carries a status this exporter does not recognise (${JSON.stringify((result as { status?: unknown }).status)})`,
+    acknowledgementRequired: false,
+  };
 }
 
 /**
@@ -88,11 +99,59 @@ export class ExportSession {
    */
   #highestSettled = 0;
   #latest: Settled | undefined;
+  /**
+   * The selection side of the model, kept apart from the history side above. `#latest` answers
+   * "what was promoted at settlement time", which in ascending completion order is every run in
+   * turn; these three answer "what may be handed to the user right now", which is a different
+   * question and used to have no answer at all. EXPORT-SESSION-CONTRACT.md Rules 1 and 4-6.
+   */
+  #latestRequested = 0;
+  #currentExport: Settled | undefined;
+  #lastSuccessful: Settled | undefined;
+  #failure: Settled | undefined;
+  readonly #pending = new Set<number>();
   readonly history: Settled[] = [];
 
-  /** The newest settled result, which a late one never replaces. */
+  /**
+   * The newest settled result under the settlement-time rule. Kept for the callers that already
+   * read it. It does NOT answer "is this the current export": after a newer request fails or while
+   * one is in flight it still returns the older success, which is why `currentExport` exists.
+   */
   latest(): Settled | undefined {
     return this.#latest;
+  }
+
+  /** The highest sequence ever submitted. Monotonic. */
+  latestRequested(): number {
+    return this.#latestRequested;
+  }
+
+  /** The sequences submitted and not yet settled, ascending. */
+  pending(): number[] {
+    return [...this.#pending].sort((a, b) => a - b);
+  }
+
+  /**
+   * The settled, eligible result of `latestRequested`, and only of that sequence. Undefined while
+   * the newest request is pending, and undefined once it has failed, been cancelled, timed out or
+   * settled with a status `eligibility` refuses.
+   */
+  currentExport(): Settled | undefined {
+    return this.#currentExport;
+  }
+
+  /**
+   * The highest-sequence settlement that produced an eligible result, whatever has happened since.
+   * This is what the user still has in front of them; it must be presented as *last successful*
+   * and never as current unless `currentExport()` returns the same settlement.
+   */
+  lastSuccessful(): Settled | undefined {
+    return this.#lastSuccessful;
+  }
+
+  /** The newest request's settlement when that settlement was not an eligible result. */
+  failure(): Settled | undefined {
+    return this.#failure;
   }
 
   /**
@@ -106,11 +165,43 @@ export class ExportSession {
     return { superseded };
   }
 
+  /**
+   * Applies one settlement to the selection side. Called from every path that settles, including
+   * the already-aborted early return, so a request cannot leave `pending` without being answered.
+   *
+   * Eligibility is asked here rather than assumed from the disposition: a run can resolve with
+   * `invalid-output` or `provider-refused`, which `#settleOrder` promotes to `latest` because it
+   * finished newest, and which must not become an export. EXPORT-SESSION-CONTRACT.md U5.
+   */
+  #settleSelection(settled: Settled): void {
+    this.#pending.delete(settled.sequence);
+    // Rule 2: an older completion sets nothing. It is already in history as superseded.
+    if (settled.sequence !== this.#latestRequested) return;
+    if (settled.disposition === "latest" && eligibility(settled.result).eligible) {
+      this.#currentExport = settled;
+      this.#lastSuccessful = settled;
+      this.#failure = undefined;
+      return;
+    }
+    // Rule 4: the newest request did not produce something shippable, so there is no current
+    // export. `#lastSuccessful` is deliberately left alone — a failed new request is not a reason
+    // to take the user's existing application away, only a reason to stop calling it current.
+    this.#currentExport = undefined;
+    this.#failure = settled;
+  }
+
   async submit(
     run: (context: { signal: AbortSignal; sequence: number }) => GenerationResult | Promise<GenerationResult>,
     options: { signal?: AbortSignal; timeoutMs?: number } = {},
   ): Promise<Settled> {
     const sequence = this.#next++;
+    // Rule 6: submitting re-opens the question, on the keystroke rather than on the response. The
+    // user goes from "this is your application" to "this was your last one, a newer request is in
+    // flight" immediately, because that is what is true immediately.
+    this.#latestRequested = sequence;
+    this.#currentExport = undefined;
+    this.#failure = undefined;
+    this.#pending.add(sequence);
 
     // An `abort` listener does NOT fire for a signal that is already aborted — the event was
     // dispatched before this call existed. So a request cancelled between the user's keystroke and
@@ -120,6 +211,7 @@ export class ExportSession {
     if (options.signal?.aborted) {
       const settled: Settled = { sequence, disposition: "cancelled" };
       this.#settleOrder(sequence);
+      this.#settleSelection(settled);
       this.history.push(settled);
       return settled;
     }
@@ -165,6 +257,7 @@ export class ExportSession {
     // it succeeded, it is still the application the user has in front of them; a subsequent failed
     // request is a failed request, not a reason to take their work away.
     if (settled.disposition === "latest") this.#latest = settled;
+    this.#settleSelection(settled);
     this.history.push(settled);
     return settled;
   }
