@@ -206,7 +206,22 @@ describe("hero hierarchy: action before architecture", () => {
     // Short enough to read before deciding, long enough to say something.
     const words = (between[0]!.textContent ?? "").trim().split(/\s+/).length;
     expect(words, "the hero's supporting paragraph has grown back into an essay").toBeLessThanOrEqual(45);
-    expect(words).toBeGreaterThanOrEqual(20);
+    /*
+     * The floor is derived from the sentence it is guarding, not typed.
+     *
+     * It read `toBeGreaterThanOrEqual(20)`, which was written when this paragraph carried two
+     * sentences and the second one repeated the supporting line beneath it word for word. M5.72
+     * removed that sentence, which is the point of the floor: the paragraph must frame the derived
+     * platform sentence, not merely print it.
+     *
+     * A literal would stop biting the moment a platform is added and `platformSentence` grows past
+     * it — the same shape as the count guard two tests below, which went quiet when the number it
+     * named stopped being the number on the page. Three words of framing around the derived
+     * sentence is the actual requirement, so that is what is asserted.
+     */
+    const derived = platformSentence.trim().split(/\s+/).length;
+    expect(words, "the hero's supporting paragraph is the platform list with nothing around it")
+      .toBeGreaterThanOrEqual(derived + 3);
   });
 
   it("does not make the beta badge the first thing in the hero", () => {

@@ -214,18 +214,21 @@ export default function HomePage() {
               </h1>
 
               {/*
-                One supporting paragraph, and only one: the hero's mobile fold is a measured constraint
-                (`homepage-truth.test.tsx`), so the approved supporting headline and supporting description
-                ship as two sentences in one paragraph rather than two stacked blocks.
+                One supporting paragraph, and now one sentence.
+
+                Its second sentence read "Keep design decisions consistent across platforms through shared
+                design tokens, platform-specific implementations and verifiable component coverage", which is
+                what the supporting line directly beneath it already says — "Shared design tokens.
+                Platform-specific implementations. Verifiable coverage." Removing it costs no fact and takes
+                the paragraph from five rendered lines to two at 1366px. The platform names and Angular's
+                maturity stay, which is what `homepage-truth.test.tsx` asserts of this element.
 
                 `data-hero-platforms` is on this paragraph because this paragraph is now where the platforms
                 are named in static text at every width — one sentence instead of the headline plus a separate
                 derived list that repeated it.
               */}
               <p data-hero-platforms className="mt-6 max-w-xl text-muted-foreground md:text-lg">
-                A shared design foundation for {platformSentence}. Keep design decisions consistent across
-                platforms through shared design tokens, platform-specific implementations and verifiable
-                component coverage.
+                A shared design foundation for {platformSentence}.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3 [&>*]:max-w-full">
@@ -242,33 +245,18 @@ export default function HomePage() {
               </div>
 
               {/*
-                The core value proposition, and the availability taxonomy under it.
+                The core value proposition. The availability taxonomy that used to sit under it is now a band
+                of its own below the hero — see "What ships where" after this section.
 
-                Three axes, three derived strings, none of them collapsed: family (web/native), maturity
-                (Angular's "preview" travels with its name) and distribution (what installs, what you compile).
-                Preview is in the same type size as everything else here — CLAIMS.md C2 says both halves of the
-                Angular claim always travel together, and small print is how one half gets dropped.
+                It moved because it was 183px of the 258px by which the install command and the beta
+                disclosure fell out of the desktop first view, measured at 1366x768. Three axes in three
+                bordered rows is a table, and a table reads as reference material rather than as part of a
+                lead: it is better served by a band the reader reaches than by a block the primary call to
+                action has to be scrolled past.
               */}
               <p className="mt-6 max-w-xl font-display text-base font-semibold text-foreground sm:text-lg">
                 Shared design tokens. Platform-specific implementations. Verifiable coverage.
               </p>
-              <dl className="mt-4 max-w-xl border-t border-border text-sm">
-                {(
-                  [
-                    ["Web", webSentence],
-                    ["Native", nativeSentence],
-                    ["Distribution", `${installableSentence} from npm; ${sourceOnlySentence} are source you compile`],
-                  ] as const
-                ).map(([k, v]) => (
-                  <div
-                    key={k}
-                    className="grid grid-cols-1 gap-1 border-b border-border py-3 sm-rem:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] sm-rem:gap-4"
-                  >
-                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
-                    <dd className="min-w-0 leading-relaxed text-muted-foreground">{v}</dd>
-                  </div>
-                ))}
-              </dl>
 
               <div className="mt-7 w-full max-w-xl">
                 <HeroCommand />
@@ -314,6 +302,44 @@ export default function HomePage() {
             </span>
             <PlatformTicker />
           </div>
+        </div>
+      </section>
+
+      {/*
+        ─── What ships where ───────────────────────────────────────────────────────────────────────
+
+        The availability taxonomy, lifted out of the hero's copy column in M5.72 and given a band of its
+        own. Three axes, three derived strings, none of them collapsed: family (web/native), maturity
+        (Angular's "preview" travels with its name) and distribution (what installs, what you compile).
+        Preview is in the same type size as everything else here — CLAIMS.md C2 says both halves of the
+        Angular claim always travel together, and small print is how one half gets dropped.
+
+        It is the first thing below the hero, before the token map, so a reader who wants the detail meets
+        it immediately. The hero still names every platform and still carries Angular's preview in its own
+        static text, so nothing about what is claimed moved below the fold with it — only the table.
+      */}
+      <section aria-label="What ships where" className="border-b border-border">
+        <div className={`${container} py-10 md:py-12`}>
+          <h2 className="font-mono text-label-md uppercase tracking-[0.18em] text-muted-foreground">
+            What ships where
+          </h2>
+          <dl className="mt-5 max-w-3xl border-t border-border text-sm">
+                {(
+                  [
+                    ["Web", webSentence],
+                    ["Native", nativeSentence],
+                    ["Distribution", `${installableSentence} from npm; ${sourceOnlySentence} are source you compile`],
+                  ] as const
+                ).map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="grid grid-cols-1 gap-1 border-b border-border py-3 sm-rem:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] sm-rem:gap-4"
+                  >
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
+                    <dd className="min-w-0 leading-relaxed text-muted-foreground">{v}</dd>
+                  </div>
+                ))}
+          </dl>
         </div>
       </section>
 
