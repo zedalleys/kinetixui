@@ -19,9 +19,19 @@ import { type BioPalette, readPalette, renderCurrents, renderHero } from "@/lib/
  *   - `prefers-reduced-motion` is not `reduce`
  *   - `forced-colors` is not `active`
  *   - the reader has not pressed the hero's pause
+ *   - the browser actually gave us a 2D context
  * The state is mirrored to `data-running` on the host so a browser gate can
  * read the component's own claim and check it against the pixels, rather than
  * taking either on trust.
+ *
+ * A refused context is the one condition that never clears. Nothing tells a
+ * page that a blocked canvas has been unblocked — there is no event and no
+ * media query for it — so the only way to discover a context is to ask for one,
+ * and asking on a loop is the defect itself. The scene therefore asks exactly
+ * once per mount: after a refusal `refused` latches, every later paint and
+ * re-measure returns before touching the element, and the static poster stands
+ * in until the next navigation. Recovery within a mount is deliberately NOT
+ * implemented, and is not claimed.
  *
  * Suspension is not blanking. Whenever the scene is suspended but still
  * *visible*, one static frame is drawn at the elapsed time it had reached — so
@@ -95,17 +105,46 @@ export function BioluminescentCanvas({
   scene,
   className,
   paused = false,
+  onUnsupported,
 }: {
   scene: Scene;
   className?: string;
   /** Only meaningful for an animated scene; a still one is already stopped. */
   paused?: boolean;
+  /**
+   * Called once, if the browser refuses a 2D context. The scene handles its own
+   * fallback; this exists for the things OUTSIDE it that only make sense while
+   * there is a scene — chiefly the pause, which otherwise offers to stop a
+   * static poster. Module-private by intent: `apps/web` composes these two, and
+   * nothing is exported from the design system.
+   */
+  onUnsupported?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const palette = useRef<BioPalette | null>(null);
   const size = useRef<[number, number]>([0, 0]);
   const elapsed = useRef(0);
+  /*
+   * The same fact as `unsupported` below, held where a closure can read it.
+   *
+   * A refusal is discovered INSIDE `paint`, which runs from a rAF callback that
+   * captured its own scope. Setting state there does not change what that
+   * already-scheduled callback can see, and setting it to a value it already
+   * holds does not even re-render — so a check written against the state alone
+   * would let the frame that discovered the refusal, and every frame after it,
+   * ask for the context again. The ref is what makes the first refusal the last
+   * one; the state is what re-renders the fallback.
+   */
+  const refused = useRef(false);
+  /*
+   * Held in a ref, not read from the closure. `paint` is a dependency of the
+   * observer effect, so a callback whose identity changes every render would
+   * tear down and rebuild the observers on every render — which is the leak
+   * this component was written to avoid, reintroduced through its own API.
+   */
+  const notifyUnsupported = useRef(onUnsupported);
+  notifyUnsupported.current = onUnsupported;
 
   const [onScreen, setOnScreen] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
@@ -120,17 +159,31 @@ export function BioluminescentCanvas({
   const forced = useMediaQuery("(forced-colors: active)");
 
   const suppressed = !ANIMATED[scene] || reduced || forced || paused;
-  const running = onScreen && documentVisible && !suppressed;
+  /*
+   * `unsupported` is a suspension condition like any other, and it is in the
+   * derived boolean for the same reason the other five are: the loop is started
+   * and cancelled by `running` alone, so a condition that is not in `running`
+   * does not stop the loop however faithfully it is reported elsewhere.
+   *
+   * It was not, and that was the whole of M635-R04-001. `data-running` read
+   * `running && !unsupported` — the attribute told the truth while the loop it
+   * described carried on, which is the one shape of this bug that a gate
+   * reading the attribute cannot see. Reporting stopped is not stopping.
+   */
+  const running = onScreen && documentVisible && !suppressed && !unsupported;
   /** Visible but not moving: draw the scene once, standing still. */
-  const still = onScreen && documentVisible && suppressed && !forced;
+  const still = onScreen && documentVisible && suppressed && !forced && !unsupported;
 
   /** Paint one frame at `elapsed`. Shared by the loop, the resize and the theme change. */
   const paint = useCallback(() => {
+    if (refused.current) return;
     const element = canvas.current;
     if (!element) return;
     const ctx = element.getContext("2d");
     if (!ctx) {
+      refused.current = true;
       setUnsupported(true);
+      notifyUnsupported.current?.();
       return;
     }
     const [w, h] = size.current;
@@ -142,6 +195,7 @@ export function BioluminescentCanvas({
 
   /** Re-measure the backing store for the element's CSS box and the current DPR, then repaint. */
   const measure = useCallback(() => {
+    if (refused.current) return;
     const element = canvas.current;
     if (!element) return;
     const rect = element.getBoundingClientRect();
@@ -228,7 +282,7 @@ export function BioluminescentCanvas({
   }, [still, paint]);
 
   return (
-    <div ref={host} className={className} data-scene={scene} data-running={running && !unsupported}>
+    <div ref={host} className={className} data-scene={scene} data-running={running}>
       {/* Decoration: hidden from assistive technology, no tab stop, and no
           pointer target — a drag or a touch here scrolls the page. */}
       <canvas ref={canvas} aria-hidden="true" className="kx-bio-canvas" hidden={unsupported} />

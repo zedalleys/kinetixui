@@ -17,11 +17,25 @@ import { BioluminescentCanvas, SceneMotionControl } from "@/components/biolumine
  */
 export function HeroBioluminescent() {
   const [paused, setPaused] = useState(false);
+  /*
+   * A refused 2D context leaves a static poster where the animation was, and a
+   * pause for a still picture is the same noise in the tab order that the
+   * control already declines to be under reduced motion and forced colors. The
+   * scene reports the refusal because the scene is the only thing that can
+   * observe it; the decision about the control is made here, where the control
+   * is rendered.
+   */
+  const [unsupported, setUnsupported] = useState(false);
 
   return (
     <div className="kx-hero-figure">
-      <BioluminescentCanvas scene="hero" className="kx-bio-stage" paused={paused} />
-      <SceneMotionControl paused={paused} onToggle={() => setPaused(!paused)} />
+      <BioluminescentCanvas
+        scene="hero"
+        className="kx-bio-stage"
+        paused={paused}
+        onUnsupported={() => setUnsupported(true)}
+      />
+      {unsupported ? null : <SceneMotionControl paused={paused} onToggle={() => setPaused(!paused)} />}
     </div>
   );
 }

@@ -154,6 +154,20 @@
 }
 
 /*
+ * A refused 2D context sets `hidden` on the canvas, and `display: block` above
+ * overrode it — so the element the component believed it had withdrawn stayed
+ * laid out, at full size, on top of the poster that replaces it. The rule above
+ * is a class selector and `hidden` is a UA style, so specificity went the wrong
+ * way: the withdrawal has to be stated here, at matching specificity, or the
+ * attribute means nothing. This half is the other half of M635-R04-001, and it
+ * is why "the hidden attribute is set" was not evidence that anything was
+ * hidden.
+ */
+.kx-bio-canvas[hidden] {
+  display: none;
+}
+
+/*
  * The static stand-in. Rendered only when there is no canvas to paint —
  * scripting off (a <noscript> block) or a 2D context the browser refused — so
  * it never doubles the aura the renderer draws.

@@ -89,6 +89,8 @@
     "check:home-systems": "node scripts/home-systems-browser.mjs --base http://127.0.0.1:3000",
     "check:bio-hero": "node scripts/bio-hero-browser.mjs",
     "check:bio-hero-negative-controls": "node scripts/bio-hero-negative-controls.mjs",
+    "check:bio-hero-lifecycle": "node scripts/bio-hero-lifecycle.mjs",
+    "check:bio-hero-lifecycle-controls": "node scripts/bio-hero-lifecycle-controls.mjs",
     "measure:bio-hero": "node scripts/bio-hero-performance.mjs",
     "check:rebrand-hero": "node scripts/rebrand-browser.mjs",
     "check:rebrand-hero-negative-controls": "node scripts/rebrand-hero-negative-controls.mjs",
