@@ -952,10 +952,21 @@ const FIRST_VIEW = [
   { width: 1024, height: 768, fold: false },
 ];
 const EDGE_INK = 12;
+/*
+ * The artwork's own ink, isolated by hiding it and differencing the two frames.
+ *
+ * The selector was `.kx-hero-polygon` until M5.71. That class survives in `brand-hero.css` but no
+ * element on the homepage carries it any more, so the stylesheet hid nothing, the two frames were
+ * identical, and every count below was zero: the check asserted `0 === 0` at five viewports in both
+ * directions and could not fail. Measured on the frozen candidate, `.kx-hero-polygon` matched 0
+ * elements and sampled 0 lit pixels; `.kx-bio-canvas` matches 2 and samples 4,842 at 1366x768 and
+ * 8,290 at 1440x900. The contract itself held — start, end and fold are still 0 once the instrument
+ * can see — so this is a blind gate corrected, not a defect in the page.
+ */
 const edgeInkProfile = async (page, width, height) => {
   const shoot = async () => (await page.screenshot()).toString('base64');
   const lit = await shoot();
-  await page.addStyleTag({ content: '.kx-hero-polygon { visibility: hidden !important }' });
+  await page.addStyleTag({ content: '.kx-bio-canvas { visibility: hidden !important }' });
   await page.waitForTimeout(150);
   const unlit = await shoot();
   return page.evaluate(
@@ -1003,6 +1014,35 @@ for (const { width, height, fold } of FIRST_VIEW) {
       if (rtl) {
         await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
         await page.waitForTimeout(150);
+      }
+      /*
+       * Planted defects for the three assertions below, one each, applied after the scene has
+       * painted. The stage is placed so its brightest middle sits on the edge the assertion
+       * guards, because the artwork fades at its own boundary and a thin slice of it carries no
+       * ink at all.
+       *
+       *   artwork-to-the-end   the artwork runs off the trailing edge instead of fading out.
+       *   artwork-to-the-start the same at the leading edge.
+       *   artwork-cut-by-fold  the artwork is severed by the fold rather than ending above it.
+       */
+      const plant = process.env.KX_FIRSTVIEW_NC;
+      if (plant) {
+        await page.evaluate((which) => {
+          const stage = document.querySelector('.kx-bio-stage');
+          // `inset: auto` first: the stage carries an inline-end offset, and an over-constrained
+          // absolutely positioned box ignores `left` when the direction is RTL, so without this the
+          // two edge plants land back where the stage already was and report a passing gate.
+          const place = (css) =>
+            Object.assign(stage.style, { position: 'fixed', inset: 'auto', zIndex: '99', ...css });
+          if (which === 'artwork-to-the-end') {
+            place({ left: `${innerWidth - 200}px`, top: '25%', width: '400px', height: '320px' });
+          } else if (which === 'artwork-to-the-start') {
+            place({ left: '-200px', top: '25%', width: '400px', height: '320px' });
+          } else if (which === 'artwork-cut-by-fold') {
+            place({ left: '20%', top: `${innerHeight - 160}px`, width: '400px', height: '320px' });
+          }
+        }, plant);
+        await page.waitForTimeout(200);
       }
       const edges = await edgeInkProfile(page, width, height);
       assert.equal(edges.end, 0, `${edges.end} pixels of mesh ink reach the viewport's trailing edge`);
