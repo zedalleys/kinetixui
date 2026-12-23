@@ -68,5 +68,12 @@
     "axe": "not run — scripting off",
     "violations": [],
     "errors": []
+  },
+  {
+    "name": "renderer-unavailable",
+    "width": 1440,
+    "axe": "not run — scripting off",
+    "violations": [],
+    "errors": []
   }
 ]

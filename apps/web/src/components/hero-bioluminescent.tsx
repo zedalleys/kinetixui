@@ -26,35 +26,36 @@ export function HeroBioluminescent() {
    * is rendered.
    */
   const [unsupported, setUnsupported] = useState(false);
+  /*
+   * The scene has actually painted. The pause is rendered on this and nothing
+   * else, which is a stronger rule than the three it replaces.
+   *
+   * It used to be server-rendered and then withdrawn by whichever condition
+   * applied — reduced motion, forced colors, a refused context — each of which
+   * is decided by code that arrives in the same chunk as the scene. When that
+   * chunk failed to load, none of them was decided and the button survived:
+   * measured as a live "Pause motion" with `aria-pressed="false"` beside an
+   * empty canvas. A <noscript> rule covered scripting that never ran and could
+   * not cover scripting that ran and failed.
+   *
+   * Waiting for the paint covers all of it, because every one of those
+   * conditions ends in no frame being painted, and so does every delivery
+   * failure. The control now appears when there is something to pause.
+   */
+  const [ready, setReady] = useState(false);
 
   return (
     <div className="kx-hero-figure">
-      {/*
-       * Scripting off: the control is server-rendered like everything else, so it arrives in the
-       * markup as a real button with `aria-pressed="false"` — and nothing to press. There is no
-       * scene to pause (the canvas never mounts; the poster stands in), and no handler to run, so it
-       * is a tab stop that announces a state it cannot change.
-       *
-       * This is the same rule the control already follows under reduced motion, forced colors and —
-       * since this session — a refused Canvas context: a control that can never do anything is noise
-       * in the tab order. The difference is that those three are decided in JavaScript, and this one
-       * cannot be, because the decision is "JavaScript did not run".
-       *
-       * <noscript> renders exactly then and only then, and a <style> inside it applies, so the rule
-       * below is present precisely when the button is dead and absent whenever it works. No class to
-       * toggle, nothing to get wrong, and no flash for readers who do have scripting.
-       */}
-      <noscript>
-        {/* eslint-disable-next-line react/no-danger */}
-        <style dangerouslySetInnerHTML={{ __html: ".kx-bio-motion{display:none}" }} />
-      </noscript>
       <BioluminescentCanvas
         scene="hero"
         className="kx-bio-stage"
         paused={paused}
         onUnsupported={() => setUnsupported(true)}
+        onPainted={() => setReady(true)}
       />
-      {unsupported ? null : <SceneMotionControl paused={paused} onToggle={() => setPaused(!paused)} />}
+      {ready && !unsupported ? (
+        <SceneMotionControl paused={paused} onToggle={() => setPaused(!paused)} />
+      ) : null}
     </div>
   );
 }

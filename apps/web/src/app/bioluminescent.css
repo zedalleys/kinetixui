@@ -183,6 +183,19 @@
  * The poster is deliberately not applied to the footer's field: a jellyfish at
  * the bottom of every page is not what that canvas draws.
  */
+/*
+ * Withdrawn by a frame that painted, not by a failure that was detected.
+ *
+ * `data-painted` is set once, by the first paint that reaches the canvas, so
+ * this rule is the only thing that ever takes the poster away. Every way the
+ * renderer can fail to arrive leaves the attribute false and the poster
+ * standing, including the one that used to leave nothing at all: this module's
+ * chunk failing to load with scripting on.
+ */
+[data-painted="true"] > .kx-bio-fallback {
+  display: none;
+}
+
 .kx-bio-fallback {
   position: absolute;
   inset: 0;

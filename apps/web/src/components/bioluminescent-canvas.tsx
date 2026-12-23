@@ -123,6 +123,7 @@ export function BioluminescentCanvas({
   className,
   paused = false,
   onUnsupported,
+  onPainted,
 }: {
   scene: Scene;
   className?: string;
@@ -136,6 +137,14 @@ export function BioluminescentCanvas({
    * nothing is exported from the design system.
    */
   onUnsupported?: () => void;
+  /**
+   * Called once, when a frame has actually painted. The counterpart of
+   * `onUnsupported`: it is what tells the composer that the scene arrived, so a
+   * control that only makes sense beside a running scene can wait for it rather
+   * than being server-rendered beside a scene that may never come. Module-private
+   * for the same reason.
+   */
+  onPainted?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -155,6 +164,26 @@ export function BioluminescentCanvas({
    */
   const refused = useRef(false);
   /*
+   * Set by the first frame that actually reaches the canvas, and never cleared.
+   *
+   * This is the positive signal the static poster hangs off, and it is a latch
+   * rather than a derived boolean on purpose. Before M5.71 the poster was
+   * rendered on `unsupported` or inside `<noscript>`, so it covered a refused
+   * context and scripting that never ran — and nothing else. When this chunk
+   * failed to load with scripting on, neither held: the reader was left with an
+   * unsized 300x150 canvas carrying no ink inside a 795x544 box, no artwork at
+   * all, and a server-rendered pause offering to stop it. Measured on the
+   * frozen candidate by blocking the one chunk that carries this module.
+   *
+   * Making the poster the default and withdrawing it only on a frame that
+   * painted inverts that: every way the renderer can fail to arrive — chunk
+   * unavailable, initialization pending, context refused, a throw inside the
+   * first paint — is the absence of this latch, so none of them has to be
+   * enumerated or detected. The failure path is the path not taken.
+   */
+  const painted = useRef(false);
+  const [hasPainted, setHasPainted] = useState(false);
+  /*
    * Held in a ref, not read from the closure. `paint` is a dependency of the
    * observer effect, so a callback whose identity changes every render would
    * tear down and rebuild the observers on every render — which is the leak
@@ -162,6 +191,8 @@ export function BioluminescentCanvas({
    */
   const notifyUnsupported = useRef(onUnsupported);
   notifyUnsupported.current = onUnsupported;
+  const notifyPainted = useRef(onPainted);
+  notifyPainted.current = onPainted;
 
   const [onScreen, setOnScreen] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
@@ -206,8 +237,33 @@ export function BioluminescentCanvas({
     const [w, h] = size.current;
     if (!w || !h) return;
     const resolved = palette.current ?? readPalette(host.current);
-    if (scene === "hero") renderHero(ctx, elapsed.current, w, h, resolved);
-    else renderCurrents(ctx, w, h, resolved);
+    /*
+     * A throw from the renderer is a renderer that is not available, and is
+     * treated exactly as a refused context: latch, stand the poster up, stop
+     * scheduling. Without this the throw escapes a React effect and unmounts
+     * the subtree — measured, with the first paint made to throw: the host
+     * element itself was gone, so the poster went with it and the hero left a
+     * hole in the page. That was the worst of the delivery failures and the
+     * only one that destroyed markup rather than leaving it unused.
+     */
+    try {
+      if (scene === "hero") renderHero(ctx, elapsed.current, w, h, resolved);
+      else renderCurrents(ctx, w, h, resolved);
+    } catch (error) {
+      refused.current = true;
+      setUnsupported(true);
+      notifyUnsupported.current?.();
+      // Once, because the latch above makes the first failure the last: a
+      // renderer that throws is a defect, and a silent fallback hides it.
+      console.error("kinetixui: the bioluminescent scene failed to render", error);
+      return;
+    }
+    // After the render, not before: a throw above leaves the poster standing.
+    if (!painted.current) {
+      painted.current = true;
+      setHasPainted(true);
+      notifyPainted.current?.();
+    }
   }, [scene]);
 
   /** Re-measure the backing store for the element's CSS box and the current DPR, then repaint. */
@@ -299,17 +355,25 @@ export function BioluminescentCanvas({
   }, [still, paint]);
 
   return (
-    <div ref={host} className={className} data-scene={scene} data-running={running}>
+    <div
+      ref={host}
+      className={className}
+      data-scene={scene}
+      data-running={running}
+      data-painted={hasPainted}
+    >
       {/* Decoration: hidden from assistive technology, no tab stop, and no
           pointer target — a drag or a touch here scrolls the page. */}
       <canvas ref={canvas} aria-hidden="true" className="kx-bio-canvas" hidden={unsupported} />
-      {unsupported ? <div aria-hidden="true" className="kx-bio-fallback" /> : null}
-      {/* Scripting off: the element never mounts, so the static wash has to be
-          in the markup. <noscript> is the one mechanism that renders exactly
-          then, and only then, with no class to toggle and nothing to get wrong. */}
-      <noscript>
-        <div aria-hidden="true" className="kx-bio-fallback" />
-      </noscript>
+      {/* The static artwork, in the server markup unconditionally and withdrawn
+          by `data-painted` once a frame has landed. It is not behind a condition
+          because every condition that could gate it is itself delivered by the
+          code that may not arrive — which is what left a hole in the layout when
+          this module's chunk failed to load. One element now covers scripting
+          off, a chunk that never came, initialization still pending and a
+          refused context, and the <noscript> copy it replaces is gone with the
+          duplicate it created. */}
+      <div aria-hidden="true" className="kx-bio-fallback" />
     </div>
   );
 }

@@ -29,6 +29,12 @@
  *                            scripting to press it with — a tab stop announcing a state
  *                            nothing can change. Planted in the response, like the poster
  *                            control below, because that path has no scripting to plant with.
+ *   no-stand-in-when-renderer-fails
+ *                            the stand-in element is stripped from the markup, which is what the
+ *                            design before M5.71 produced when the renderer's chunk failed to load
+ *                            with scripting on: not a blank poster but no poster at all, beside an
+ *                            unsized canvas. Planted in the response for the same reason as the two
+ *                            below.
  *   poster-not-shown         with scripting off the stand-in is present,
  *                            positioned and aria-hidden, and shows nothing:
  *                            the hero is an empty column for the readers least
@@ -53,6 +59,7 @@ const CONTROLS = [
   'two-controls',
   'poster-not-shown',
   'dead-pause-with-no-js',
+  'no-stand-in-when-renderer-fails',
 ];
 
 const run = (env) =>

@@ -442,16 +442,32 @@ try {
    * URL is pulled out of it, and that URL is fetched and required to be an
    * image the server actually serves.
    */
-  for (const [name, dark] of [
-    ['no-js', true],
-    ['no-js-light', false],
+  /*
+   * `renderer-unavailable` is the same page for a different reason, and the reason is the point.
+   *
+   * Scripting is ON and the one chunk that carries this module is refused, which is how a CDN
+   * object goes missing, a deploy races a cache, or an extension blocks a path. Until M5.71 this
+   * landed between every net the hero had: `<noscript>` did not render because scripting ran, and
+   * the conditions that stand the poster up — a refused context, reduced motion, forced colors —
+   * are all decided by the code that did not arrive. Measured on the frozen candidate: an unsized
+   * 300x150 canvas carrying no ink inside a 795x544 box, no artwork anywhere on the page, and a
+   * server-rendered "Pause motion" with `aria-pressed="false"` offering to stop it.
+   *
+   * The chunk is matched by what it contains rather than by its name, because its name carries a
+   * content hash that changes on every build that touches it.
+   */
+  for (const [name, dark, scripting] of [
+    ['no-js', true, false],
+    ['no-js-light', false, false],
+    ['renderer-unavailable', true, true],
   ]) {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 940 },
       colorScheme: dark ? 'dark' : 'light',
-      javaScriptEnabled: false,
+      javaScriptEnabled: scripting,
     });
     const page = await context.newPage();
+
     /*
      * The no-JS path cannot be mutated with `page.evaluate`, so its negative
      * control is planted in the response instead: the stylesheet is served
@@ -462,12 +478,30 @@ try {
      */
     const stripPoster = process.env.KX_BIO_NC === 'poster-not-shown';
     /*
-     * The second response-level control: the <noscript> block is removed from the document, which is
-     * exactly the state this path was in until 2026-12-23 — a live-looking pause for a reader who
-     * has no scripting to press it with. Planted in the HTML for the same reason the poster control
-     * is planted in the CSS: there is no script here to plant anything with.
+     * The second response-level control: a pause button is injected into the server markup, which is
+     * exactly the regression the current design prevents. Planted in the HTML for the same reason
+     * the poster control is planted in the CSS: there is no script here to plant anything with.
+     *
+     * It planted a different defect until M5.71 — it stripped a <noscript> style rule that withdrew
+     * a server-rendered control. That rule is gone: the control is now rendered only once a frame
+     * has actually painted, so with scripting off it is never in the markup at all, and the old
+     * plant had nothing left to strip. The control said so itself rather than passing quietly: "the
+     * gate PASSED with the defect planted — that assertion proves nothing". Injecting the button is
+     * the same defect expressed against the mechanism that replaced the rule.
+     *
+     * It goes in at the top of the figure rather than after the stage, where the real control sat.
+     * The assertion is about whether a reader meets a dead control, not about its order among its
+     * siblings, so the position does not weaken it.
      */
     const keepDeadControl = process.env.KX_BIO_NC === 'dead-pause-with-no-js';
+    /*
+     * The third response-level control, and the one that guards the M5.71 fix: the stand-in is
+     * removed from the markup, which is precisely what the previous design produced in the
+     * `renderer-unavailable` case. The poster was rendered on client state or inside <noscript>,
+     * so with scripting on and the chunk gone it was in neither — not blank, absent. Stripping the
+     * element reproduces that state without reverting the component.
+     */
+    const stripStandIn = process.env.KX_BIO_NC === 'no-stand-in-when-renderer-fails';
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== new URL(base).origin) return route.abort();
@@ -477,9 +511,34 @@ try {
         const css = (await response.text()).replace(/url\(\s*["']?[^)'"]*poster[^)'"]*["']?\s*\),?/g, '');
         return route.fulfill({ response, body: css });
       }
+      /*
+       * Folded into this handler rather than registered as its own route: the catch-all below is
+       * registered later, Playwright gives the most recent matching handler the request, and its
+       * `route.continue()` sends it rather than falling through. A separate chunk route therefore
+       * never ran — the page loaded whole, the scene painted, the control appeared, and the case
+       * failed on the control assertion while reporting nothing about the chunk. Measured before
+       * this was moved; the symptom read exactly like a page defect.
+       */
+      if (scripting && url.pathname.startsWith('/_next/static/chunks/') && url.pathname.endsWith('.js')) {
+        const response = await route.fetch();
+        const body = await response.text();
+        if (body.includes('kx-bio-canvas')) return route.abort('failed');
+        return route.fulfill({ response, body });
+      }
+      if (stripStandIn && (url.pathname === '/' || url.pathname === '')) {
+        const response = await route.fetch();
+        const html = (await response.text()).replace(
+          /<div aria-hidden="true" class="kx-bio-fallback"><\/div>/g,
+          '',
+        );
+        return route.fulfill({ response, body: html });
+      }
       if (keepDeadControl && (url.pathname === '/' || url.pathname === '')) {
         const response = await route.fetch();
-        const html = (await response.text()).replace(/<noscript>\s*<style>\.kx-bio-motion\{display:none\}<\/style>\s*<\/noscript>/g, '');
+        const html = (await response.text()).replace(
+          /(<div class="kx-hero-figure">)/,
+          '$1<button type="button" data-scene-motion-control aria-pressed="false" class="kx-bio-motion">Pause motion</button>',
+        );
         return route.fulfill({ response, body: html });
       }
       return route.continue();
@@ -507,19 +566,47 @@ try {
     assert.ok(coversCanvas, `${name}: the stand-in does not paint over the unpainted canvas`);
 
     /*
-     * No scene, so no pause. The control is server-rendered like everything else, so with scripting
-     * off it arrives as a real button with `aria-pressed="false"` and no handler behind it — a tab
-     * stop announcing a state nothing can change. It is withdrawn by a <noscript> style rule, which
-     * is present exactly when the button is dead.
+     * No scene, so no pause. The control is rendered only once a frame has painted, and with
+     * scripting off no frame ever does, so it is not in the markup at all — rather than arriving as
+     * a real button with `aria-pressed="false"` and no handler behind it, a tab stop announcing a
+     * state nothing can change.
      *
-     * Asserted as "not displayed" rather than "not in the DOM": the element IS in the markup for the
-     * same reason the canvas is, and what matters is that no reader meets it.
+     * Still asserted as "not displayed" rather than "not in the DOM", which is the weaker claim and
+     * deliberately so: it holds whether the control is absent or merely withdrawn, so it survives a
+     * change of mechanism, and what it protects is the thing that matters — that no reader meets a
+     * control that cannot work.
      */
     assert.equal(
       await page.locator('[data-scene-motion-control]').isVisible().catch(() => false),
       false,
-      `${name}: a pause is offered with scripting off, where there is no motion and no handler`,
+      `${name}: a pause is offered where there is no motion and no handler`,
     );
+
+    /*
+     * The canvas is in the server markup — it has to be, or there would be nothing to hydrate —
+     * so what matters is that the reader does not meet it as an empty box. With the renderer
+     * unavailable it is never sized or painted, and the stand-in above must be covering it.
+     */
+    if (scripting) {
+      const ink = await page.evaluate(() => {
+        const c = document.querySelector('.kx-bio-canvas');
+        if (!(c instanceof HTMLCanvasElement) || !c.width) return 0;
+        try {
+          const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+          let n = 0;
+          for (let i = 3; i < d.length; i += 97 * 4) if (d[i] > 8) n += 1;
+          return n;
+        } catch {
+          return 0;
+        }
+      });
+      assert.equal(ink, 0, `${name}: the canvas painted ${ink} samples without its renderer`);
+      assert.equal(
+        await page.locator('.kx-bio-stage').getAttribute('data-painted'),
+        'false',
+        `${name}: the scene reports a painted frame without its renderer`,
+      );
+    }
 
     const fallback = page.locator('.kx-bio-stage .kx-bio-fallback');
     assert.equal(await fallback.count(), 1, `${name}: the hero has no stand-in with scripting off`);
