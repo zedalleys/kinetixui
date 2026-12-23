@@ -50,6 +50,25 @@ const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_C
 const failures = [];
 // a check that hangs (a page that never settles) fails after this long instead of stalling the whole gate
 const CHECK_TIMEOUT = 180_000;
+/*
+ * Contexts opened by the check that is running, so a failing check cannot leak one.
+ *
+ * Every check body closes its own context as its last statement, which means a check that fails
+ * an assertion never reaches the close. With the ten first-view cells failing on every run — the
+ * open owner decision — ten contexts were left open per run, each holding a page whose hero keeps
+ * painting at 20 frames a second in the background. They accumulated through the run.
+ *
+ * This was written as the cause of the navigation stalls — `page.goto` with `networkidle` timing
+ * out after 30s on an arbitrary cell per run — and it is NOT. Closing them changed nothing: the
+ * stalls continued at the same rate on the next two runs, two and three of them, every one the
+ * same timeout. The hypothesis is recorded as refuted rather than removed, because the leak was
+ * real and worth closing on its own terms: a check that failed an assertion never reached the
+ * close that was its last statement, so it left behind a page whose hero paints at 20 frames a
+ * second for the rest of the run.
+ */
+const live = new Set();
+let leaked = 0;
+
 const check = async (name, fn) => {
   let timer;
   try {
@@ -65,11 +84,19 @@ const check = async (name, fn) => {
     console.log(`FAIL ${name}\n     ${String(e.message).split('\n').slice(0, 6).join('\n     ')}`);
   } finally {
     clearTimeout(timer);
+    leaked += live.size;
+    for (const context of live) await context.close().catch(() => {});
+    live.clear();
   }
 };
 
 async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
+  live.add(context);
+  // Removed when it closes, however it closes, so `live` holds only contexts still open and the
+  // count below is leaks rather than everything this gate ever opened. It counted the latter at
+  // first and reported 71 a run, which is simply the number of checks.
+  context.on('close', () => live.delete(context));
   await context.addInitScript(() => {
     try {
       localStorage.setItem('kx-consent', 'denied');
@@ -82,7 +109,26 @@ async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', 
     const cdp = await context.newCDPSession(page);
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16 * scale, fixed: 13 * scale } });
   }
-  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  /*
+   * `load`, then the two things `networkidle` was standing in for.
+   *
+   * `networkidle` resolves when the page has had no more than two connections in flight for 500ms,
+   * and it does not always resolve at all. Measured against this server, alone, with nothing else
+   * running: 1 stall in 80 navigations with `networkidle` and 0 in 160 with `load`, medians 818ms
+   * and 103ms. At roughly 73 navigations a run that 1.25% predicts about one stalled cell per run,
+   * which is what this gate showed — five times in this session, on a different arbitrary check
+   * each time, and it is what an earlier checkpoint recorded as three navigation-blocked fault
+   * cells. The page settles; the wait condition does not.
+   *
+   * What it was relied on for is laid out and waited for instead: webfonts, because several checks
+   * measure text geometry and a fallback face measures differently, and two animation frames, so
+   * the first layout after hydration has happened. Neither can hang the way the old condition did.
+   */
+  await page.goto(`${base}/`, { waitUntil: 'load' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
   return { page, context };
 }
 
@@ -1096,6 +1142,9 @@ for (const { width, height, fold } of FIRST_VIEW) {
  */
 
 await browser.close();
+// Zero means no check ended with a context still open. Any other number is this gate leaking
+// animating pages into the run that follows, which is what stalled navigation.
+console.log(`\ncontexts recovered from failed checks: ${leaked}`);
 if (failures.length) {
   console.error(`\nhome-systems: ${failures.length} check(s) failed`);
   process.exit(1);
