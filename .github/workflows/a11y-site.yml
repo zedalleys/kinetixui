@@ -32,9 +32,16 @@ on:
       - "scripts/platform-ticker.mjs"
       - "scripts/platform-preference-browser.mjs"
       - "scripts/home-systems-browser.mjs"
-      - "scripts/rebrand-browser.mjs"
-      - "scripts/rebrand-hero-negative-controls.mjs"
-      - "scripts/hero-light-browser.mjs"
+      - "scripts/bio-hero-browser.mjs"
+      - "scripts/bio-hero-negative-controls.mjs"
+      - "scripts/bio-hero-lifecycle.mjs"
+      - "scripts/bio-hero-lifecycle-controls.mjs"
+      - "scripts/bio-hero-cadence.mjs"
+      - "scripts/bio-hero-cadence-controls.mjs"
+      - "apps/web/src/components/bioluminescent-canvas.tsx"
+      - "apps/web/src/components/hero-bioluminescent.tsx"
+      - "apps/web/src/lib/bioluminescent.ts"
+      - "apps/web/src/app/bioluminescent.css"
       - "scripts/cursor-glow-browser.mjs"
       - "scripts/cursor-glow-negative-controls.mjs"
       - "apps/web/src/components/hero-mesh.json"
@@ -85,9 +92,16 @@ on:
       - "scripts/platform-ticker.mjs"
       - "scripts/platform-preference-browser.mjs"
       - "scripts/home-systems-browser.mjs"
-      - "scripts/rebrand-browser.mjs"
-      - "scripts/rebrand-hero-negative-controls.mjs"
-      - "scripts/hero-light-browser.mjs"
+      - "scripts/bio-hero-browser.mjs"
+      - "scripts/bio-hero-negative-controls.mjs"
+      - "scripts/bio-hero-lifecycle.mjs"
+      - "scripts/bio-hero-lifecycle-controls.mjs"
+      - "scripts/bio-hero-cadence.mjs"
+      - "scripts/bio-hero-cadence-controls.mjs"
+      - "apps/web/src/components/bioluminescent-canvas.tsx"
+      - "apps/web/src/components/hero-bioluminescent.tsx"
+      - "apps/web/src/lib/bioluminescent.ts"
+      - "apps/web/src/app/bioluminescent.css"
       - "scripts/cursor-glow-browser.mjs"
       - "scripts/cursor-glow-negative-controls.mjs"
       - "apps/web/src/components/hero-mesh.json"
@@ -242,35 +256,69 @@ jobs:
       - name: Homepage systems visuals (tabs, type floor, headline, map, hero decoration)
         run: pnpm check:home-systems
 
-      # The rebranded hero, against the running production build: the owner-supplied mesh renders unaltered,
-      # the light travels its edges, and the hero answers the reader with nothing — it is decoration (owner
-      # decision, 2026-11-06), so Tab never lands in it and a drag, the arrow keys and Home all leave the
-      # drawing exactly where it was. Run directly: this workflow's path filters cover the script, not
-      # package.json.
-      # The mesh the hero renders is generated from the owner-supplied source; a stale one would make every
-      # assertion below agree with the wrong geometry.
+      # hero-mesh.json is generated from the owner-supplied source and is still in the tree with the
+      # polygon component it describes, so the staleness guard stays: it compares an artifact against
+      # its generator and does not depend on anything being rendered. It is the one polygon-era step
+      # here that was still passing on 2026-12-23, and the reason is exactly that — it has no subject
+      # on the page to lose.
       - name: Hero mesh is current with its source
         run: node scripts/gen-hero-mesh.mjs --check
 
-      - name: Rebrand hero (mesh, light, and decoration only — no controls)
-        run: REBRAND_BASE=http://127.0.0.1:3000 node scripts/rebrand-browser.mjs
+      # ── The homepage hero's gates ───────────────────────────────────────────────────────────────
+      #
+      # Three steps stood here until 2026-12-23 and all three were broken, because their SUBJECT left
+      # the homepage at 3a9ad364 when the polygon mesh was replaced by the bioluminescent canvas:
+      #
+      #   rebrand-browser.mjs                 failed `facet count: 0 !== 44` — independent acceptance
+      #                                       raised this as M635-R04-004, P0
+      #   rebrand-hero-negative-controls.mjs  its baseline failed, so all 11 of its controls reported
+      #                                       nothing, exactly as that script's own design says they
+      #                                       would
+      #   hero-light-browser.mjs              timed out waiting for the mesh's light element. NOT in
+      #                                       the acceptance report; found by running it here
+      #
+      # They are replaced, not removed. Every class of assertion they made is made below about the
+      # artwork that is actually on the page: what they asserted of an SVG by counting elements, these
+      # assert of a canvas by reading pixels, which is the stronger form of the same evidence because a
+      # canvas has no DOM to count. `hero-light-browser.mjs`'s timed lap has no subject at all — there
+      # is no declared duration to time a light against — but its other half, that Tab must never land
+      # in the illustration in either theme, is asserted by `bio-hero-browser.mjs` for both canvases.
+      #
+      # The scripts stay in the tree with the polygon component, which is still there and recoverable;
+      # they are no longer invoked, and their path filters are gone, because a filter that wakes a job
+      # which no longer runs the script is a filter that protects nothing.
+      - name: Bioluminescent scene (both canvases paint, move, suspend and announce — 10 cases)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-browser.mjs
 
-      # The step above was green on 2026-11-05 while the hero kept breathing and shimmering after
-      # `data-running` went false, and offscreen: `running` gated the rAF pulse loop, the two CSS
-      # `infinite` animations were gated by nothing, and the gate's only suspension evidence was the
-      # pulse coordinates, which do stop. It now measures the body transform and a facet's opacity as
-      # well, and these controls let a continuous animation ignore `data-running` again — both layers
-      # at once, then each alone — and require the gate to fail every time. A lifecycle assertion that
-      # has never been made to fail is not evidence that the motion stops.
-      - name: Hero negative controls (a layer ignoring data-running, and each removed control put back)
-        run: REBRAND_BASE=http://127.0.0.1:3000 node scripts/rebrand-hero-negative-controls.mjs
+      # The gate above reads pixels rather than `data-running` precisely so that a stuck loop behind an
+      # honest attribute cannot pass. These plant that defect and six others — a loop the component's
+      # cancellation cannot reach, suspension that blanks instead of stilling, a pause that works
+      # without announcing, a tab stop and a role returning to decoration, a second control, and a
+      # no-JS stand-in that renders nothing — and require a non-zero exit each time.
+      - name: Bioluminescent negative controls (7 planted defects, each required to fail the gate)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-negative-controls.mjs
 
-      # The hero claim that needs a measurement rather than an assertion, and is too slow to repeat per
-      # viewport — the light's lap timed against the duration hero-mesh.json declares — and, since the hero
-      # became decoration, the other half of the focus contract it used to measure: Tab must never land in
-      # the illustration, in light or dark.
-      - name: Hero light (timed lap, and the hero takes no focus)
-        run: node scripts/hero-light-browser.mjs --base http://127.0.0.1:3000
+      # A refused 2D context is a page state the gate above cannot reach: with no canvas there are no
+      # pixels to read, so none of its assertions apply. M635-R04-001 lived in exactly that gap — the
+      # scene reported itself stopped while one callback stayed pending and it asked for a context 42
+      # times per 700ms, and the `hidden` it set was overridden by `display: block`. This counts
+      # `getContext` and `requestAnimationFrame` during an idle window instead of reading the claim,
+      # and checks that the poster actually stands in and the box does not collapse.
+      - name: Refused Canvas lifecycle (scheduling stops, canvas withdraws, poster stands in)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-lifecycle.mjs
+
+      - name: Refused Canvas negative controls (the original loop, the override, a wash, a collapsed box)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-lifecycle-controls.mjs
+
+      # `FRAME_MS` is 40 and the delivered cadence is 50ms, because a 60Hz quantum has no 40ms step:
+      # the scene paints every third frame, 20 a second. Nothing verified that before 2026-12-23, and
+      # the code's own comment invited reading 40 as the cadence. This pins paints per second, the gap
+      # distribution and the frame multiple, so the number and the behaviour cannot drift apart again.
+      - name: Hero paint cadence (every third display frame, measured as paints not as frames)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-cadence.mjs
+
+      - name: Hero cadence negative controls (an unthrottled loop, and a stalled one)
+        run: KX_BIO_BASE=http://127.0.0.1:3000 node scripts/bio-hero-cadence-controls.mjs
 
       # The site-wide pointer glow. Making a brightening follow the cursor across every page is an
       # accessibility change before it is a visual one, and nothing else in CI moves a mouse: no axe run and
