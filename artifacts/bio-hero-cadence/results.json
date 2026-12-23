@@ -9,10 +9,10 @@
       "paints": 120,
       "paintsPerSecond": 20,
       "gapMedianMs": 50,
-      "gapP95Ms": 50.9,
-      "gapMaxMs": 51.1,
+      "gapP95Ms": 51,
+      "gapMaxMs": 66.7,
       "displayFrameMultiple": 2.99,
-      "gapsAtThreeFramesPct": 100
+      "gapsAtThreeFramesPct": 99.2
     },
     {
       "case": "mobile-dark",
@@ -21,8 +21,8 @@
       "paints": 120,
       "paintsPerSecond": 20,
       "gapMedianMs": 50,
-      "gapP95Ms": 50.6,
-      "gapMaxMs": 51,
+      "gapP95Ms": 50.5,
+      "gapMaxMs": 51.1,
       "displayFrameMultiple": 2.99,
       "gapsAtThreeFramesPct": 100
     }

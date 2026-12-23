@@ -141,10 +141,30 @@ try {
       new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort(),
     );
     await page.goto(base, { waitUntil: 'networkidle' });
+    /*
+     * Bring the hero into view before measuring, because the cadence contract is about how OFTEN the
+     * scene paints while it is running, not about whether it happens to be on screen when the page
+     * loads. At 390, 430 and 768 it is not: the homepage stacks to one column there and the hero sits
+     * below the copy, measured at top=1105 in a 940px viewport at 390. The scene then correctly
+     * suspends, `data-running` is false and there are no paints to count — which this gate read as
+     * "the probe is not attached", because an offscreen hero and a broken probe produce the same
+     * zero.
+     *
+     * Scrolling is the right instrument rather than a narrower assertion: it measures the cadence in
+     * the state the contract is about, at every width, and leaves whether the hero is in the first
+     * view to the gate that is actually about first views.
+     */
+    await page.locator('.kx-bio-stage').scrollIntoViewIfNeeded();
     const plant = NEGATIVE_CONTROLS[process.env.KX_BIO_NC ?? ''];
     if (plant) await page.evaluate(plant);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(600);
+    // The scroll must have actually produced a running scene, or the zero below is still ambiguous.
+    assert.equal(
+      await page.locator('.kx-bio-stage').getAttribute('data-running'),
+      'true',
+      'the hero is not running after being scrolled into view — a paint count of zero would not be attributable',
+    );
     await page.evaluate(() => {
       window.__kxCadence.paints.length = 0;
       window.__kxCadence.frames.length = 0;
