@@ -104,12 +104,23 @@ screenshot of the production build, with the canvas present and with it
 | light | link | 12.64 | 14.06 |
 | light | legal | 11.92 | 13.95 |
 
-The largest cost is 1.42 in the light theme, and every ratio stays far above
-the 4.5 AA threshold. An earlier draft of this port deepened both themes' wash
-tokens as a precaution; the measurement does not support that change, so R04's
-own values are used. `scripts/` holds no gate for this — it is a one-off
-measurement, recorded here so the next person does not re-litigate it from
-appearance alone.
+The largest cost is **2.03**, in the light theme's legal text
+(13.95 - 11.92). An earlier version of this paragraph said 1.42, which is the
+link row's reduction (14.06 - 12.64) — the larger of the two columns was read
+off the wrong row. Independent acceptance caught it as M635-R04-003; the table
+itself was correct throughout, and no ratio changes. Every ratio stays far above
+the 4.5 AA threshold.
+
+An earlier draft of this port deepened both themes' wash tokens as a
+precaution; the measurement does not support that change, so R04's own values
+are used.
+
+These four rows are a one-off sample, taken by hand at two positions. They are
+no longer the only evidence: `pnpm check:bio-footer-contrast` measures the
+composited raster behind 19 text subjects in four theme and viewport groups, and
+its minimum is 4.88430. That gate is the one to trust and the one to re-run; this
+table is kept because it is what the decision to keep R04's wash values was made
+on, and deleting it would delete the reason.
 
 ## What the hero costs
 

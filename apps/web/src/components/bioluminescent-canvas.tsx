@@ -74,10 +74,27 @@ const DPR_CAP = 1.75;
  * SLOWER, because the cost is the composite and not the gradient, and a scaled
  * `drawImage` of a large alpha bitmap resamples as well as composites.
  *
- * What is left is painting less often. The scene's fastest motion is a bell
- * contraction with a 4.8-second period, so 40ms between frames is far inside
- * what this artwork resolves; time still advances every frame, so nothing
- * about the animation's timing changes, only how often it is drawn.
+ * What is left is painting less often. Time still advances every frame, so
+ * nothing about the animation's timing changes, only how often it is drawn.
+ *
+ * This threshold is NOT the cadence, and reading it as one is a mistake this
+ * comment used to invite. A 60Hz display presents frames 16.7ms apart: two are
+ * 33.4ms, which is below 40 and so skipped, and three are 50.1ms, which is
+ * above it. The scene therefore paints every THIRD frame — 50ms, 20 paints a
+ * second — and 40 names a budget the quantum never lands on. Measured on the
+ * production build at 1440 and 390: 20.0 paints/s, median gap 50.0ms, p95
+ * 50.7ms, 100% of gaps exactly three frames.
+ *
+ * That cadence is kept, on measurement rather than on preference. Motion is
+ * continuous at it (40 consecutive 50ms canvas samples, 39 non-zero diffs, no
+ * frozen step) and the fastest feature moves ~2.6px per painted frame in the
+ * worst case — a filament tip at amp(<=44) * 0.78 = 34.3px/s plus the body's
+ * 18.6px/s drift, on soft alpha-blended strokes where 2.6px blends rather than
+ * steps. Painting every second frame instead would spend about half the saving
+ * again to recover 0.9px on one soft edge.
+ *
+ * `pnpm check:bio-hero-cadence` pins all of this, so the number and the
+ * behaviour cannot drift apart again without a gate failing.
  */
 const FRAME_MS = 40;
 /** A phone's extra samples buy nothing in a gradient drawing and cost fill rate quadratically. */

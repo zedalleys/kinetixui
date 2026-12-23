@@ -1,0 +1,45 @@
+{
+  "base": "http://127.0.0.1:3147",
+  "idleMs": 1000,
+  "idleRafCeiling": 12,
+  "results": [
+    {
+      "case": "refused-desktop-dark",
+      "width": 1440,
+      "theme": "dark",
+      "refused": 4,
+      "idle": {
+        "getContext": 0,
+        "refused": 0,
+        "raf": 0
+      },
+      "afterNav": {
+        "getContext": 0,
+        "refused": 0,
+        "raf": 0
+      },
+      "figureHeight": 544,
+      "poster": "bioluminescent-poster-dark.webp",
+      "posterPixels": "1140x780"
+    },
+    {
+      "case": "refused-mobile-light",
+      "width": 390,
+      "theme": "light",
+      "refused": 4,
+      "idle": {
+        "getContext": 0,
+        "refused": 0,
+        "raf": 0
+      },
+      "afterNav": {
+        "getContext": 0,
+        "refused": 0,
+        "raf": 0
+      },
+      "figureHeight": 265,
+      "poster": "bioluminescent-poster-light.webp",
+      "posterPixels": "1140x780"
+    }
+  ]
+}

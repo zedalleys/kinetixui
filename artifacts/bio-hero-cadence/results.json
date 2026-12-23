@@ -1,0 +1,30 @@
+{
+  "base": "http://127.0.0.1:3147",
+  "seconds": 6,
+  "results": [
+    {
+      "case": "desktop-dark",
+      "width": 1440,
+      "refreshMs": 16.7,
+      "paints": 120,
+      "paintsPerSecond": 20,
+      "gapMedianMs": 50,
+      "gapP95Ms": 50.9,
+      "gapMaxMs": 51.1,
+      "displayFrameMultiple": 2.99,
+      "gapsAtThreeFramesPct": 100
+    },
+    {
+      "case": "mobile-dark",
+      "width": 390,
+      "refreshMs": 16.7,
+      "paints": 120,
+      "paintsPerSecond": 20,
+      "gapMedianMs": 50,
+      "gapP95Ms": 50.6,
+      "gapMaxMs": 51,
+      "displayFrameMultiple": 2.99,
+      "gapsAtThreeFramesPct": 100
+    }
+  ]
+}
