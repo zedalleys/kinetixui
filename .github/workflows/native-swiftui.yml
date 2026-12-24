@@ -12,6 +12,7 @@ on:
       - "apps/web/src/app/docs/swiftui/**"
       - "scripts/adoption/swiftui-consumer.mjs"
       - "scripts/adoption/swiftui-mirror-consumer.mjs"
+      - ".github/workflows/native-swiftui.yml"
   pull_request:
     paths:
       - "packages/ui-swiftui/**"
@@ -20,6 +21,7 @@ on:
       - "apps/web/src/app/docs/swiftui/**"
       - "scripts/adoption/swiftui-consumer.mjs"
       - "scripts/adoption/swiftui-mirror-consumer.mjs"
+      - ".github/workflows/native-swiftui.yml"
 
 permissions:
   contents: read

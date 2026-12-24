@@ -555,3 +555,36 @@ jobs:
           set +f
           echo "ran $count negative control(s)"
           [ "$count" -ge 3 ]
+
+      # The admission contract: whether the job answering to a required name is the RIGHT job, and
+      # whether it is reported at all. Both halves are observed on live pull requests into main —
+      # #449 shows three green checks named `build`, all from the native workflows, with no ci.yml
+      # run at its head; #482 and #570 show the complement, no `build` emitter at all, so a required
+      # context sits pending with no red check to explain it. The naming gate above cannot see
+      # either: once the primary job is gone, the surviving emitter is unique.
+      - name: CI admission contract holds
+        run: pnpm check:ci-admission-contract
+
+      # Its five negative controls. Each injects a condition that has been observed or that the rule
+      # exists to prevent, and the run fails unless that exact check fires — an arm firing the WRONG
+      # check is a failure too. Two of the five rules have no subject in this repository today
+      # (`path-globstar-crosses-directories`, `branch-filter-is-expressible`); their controls are the
+      # only thing that shows those rules can fail at all, which is why the count is asserted.
+      - name: CI admission contract negative controls
+        run: |
+          set -euo pipefail
+          controls="$(node scripts/check-ci-admission-contract.mjs --list-negatives | cut -f1)"
+          if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
+            echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
+            exit 1
+          fi
+          count=0
+          set -f
+          set -- $controls
+          for control in "$@"; do
+            node scripts/check-ci-admission-contract.mjs --negative="$control"
+            count=$((count + 1))
+          done
+          set +f
+          echo "ran $count negative control(s)"
+          [ "$count" -eq 5 ]
