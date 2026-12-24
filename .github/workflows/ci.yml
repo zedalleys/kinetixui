@@ -518,3 +518,40 @@ jobs:
       # Was `--filter @kinetixui/ui` + `continue-on-error`, which let real apps/web type errors through unseen.
       - name: Typecheck (all workspaces)
         run: pnpm typecheck
+
+      # Branch protection selects a required status check BY NAME, and a check run's name is the
+      # job's `name:` or else its key — with a matrix leg adding a parenthesised suffix. Measured at
+      # 7087e991: four jobs answered to `build`, four to `publish`, and four native matrix legs
+      # collided as full strings, so a required context `build` was satisfiable by a job that is not
+      # this one. Three `semantics-negative-controls` names also ran past the 100 characters GitHub
+      # truncates at, which makes an identity out of a prefix. The gate asserts uniqueness over the
+      # DISPLAYED names, expanding every matrix the way GitHub does.
+      #
+      # It lives here, in the only check a PR into main always reports, because main is what the
+      # required list protects and every change reaches main through a PR into main. It does NOT
+      # cover a PR whose base is another branch — ci.yml is filtered to `branches: [main]` — and that
+      # gap is recorded rather than papered over.
+      - name: Hosted check names are unique and untruncated
+        run: pnpm check:check-name-identity
+
+      # The gate's own three negative controls: each injects the defect its check exists for and the
+      # run fails unless that exact check fires. A control that fires the WRONG check is a failure
+      # too, so a mutation cannot be credited to a rule it did not break.
+      - name: Hosted check-name identity negative controls
+        run: |
+          set -euo pipefail
+          controls="$(node scripts/check-check-name-identity.mjs --list-negatives | cut -f1)"
+          if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
+            echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
+            exit 1
+          fi
+          count=0
+          set -f
+          set -- $controls
+          for control in "$@"; do
+            node scripts/check-check-name-identity.mjs --negative="$control"
+            count=$((count + 1))
+          done
+          set +f
+          echo "ran $count negative control(s)"
+          [ "$count" -ge 3 ]
