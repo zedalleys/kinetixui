@@ -208,10 +208,13 @@
   pointer-events: none;
 }
 
+/* Keep the fallback wash inside its box too: an off-centre ellipse leaked
+ * colour at the top edge and made the artwork look like a separate panel.
+ * The poster itself stays fully contained and is never masked or cropped. */
 .kx-bio-stage .kx-bio-fallback {
   background-image: url("/hero/bioluminescent-poster-light.webp"),
     radial-gradient(
-      ellipse 52% 48% at 50% 40%,
+      ellipse 48% 44% at 50% 50%,
       hsl(var(--kx-bio-aura-core) / 0.26) 0%,
       hsl(var(--kx-bio-aura-mid) / 0.1) 48%,
       hsl(var(--kx-bio-aura-mid) / 0) 100%
@@ -224,7 +227,7 @@
 .dark .kx-bio-stage .kx-bio-fallback {
   background-image: url("/hero/bioluminescent-poster-dark.webp"),
     radial-gradient(
-      ellipse 52% 48% at 50% 40%,
+      ellipse 48% 44% at 50% 50%,
       hsl(var(--kx-bio-aura-core) / 0.26) 0%,
       hsl(var(--kx-bio-aura-mid) / 0.1) 48%,
       hsl(var(--kx-bio-aura-mid) / 0) 100%

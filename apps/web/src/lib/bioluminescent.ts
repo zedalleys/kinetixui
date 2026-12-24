@@ -244,6 +244,7 @@ export function renderHero(
   ctx.clearRect(0, 0, w, h);
   if (!w || !h) return;
   const c = palette.color;
+  const viewportTransform = ctx.getTransform();
 
   ctx.save();
   ctx.translate(w * 0.51, h * 0.32);
@@ -278,6 +279,29 @@ export function renderHero(
   // warmer and low, so the volume has a direction rather than being a halo.
   bloom(ctx, -40, -55, 290, hsla(c.auraCore, 0.23), hsla(c.auraMid, 0.095));
   bloom(ctx, 90, 102, 240, hsla(c.aura2Core, 0.13), hsla(c.aura2Mid, 0.055));
+
+  // The water glow extends beyond the drawing surface, especially in the short
+  // mobile box. Fade that backdrop into the page rather than exposing a hard
+  // rectangular edge. Apply this BEFORE the animal and plankton are drawn:
+  // their silhouette, filaments and motion remain completely unmasked.
+  ctx.save();
+  ctx.setTransform(viewportTransform);
+  ctx.globalCompositeOperation = "destination-in";
+  const verticalFade = ctx.createLinearGradient(0, 0, 0, h);
+  verticalFade.addColorStop(0, "transparent");
+  verticalFade.addColorStop(0.16, "#000");
+  verticalFade.addColorStop(0.84, "#000");
+  verticalFade.addColorStop(1, "transparent");
+  ctx.fillStyle = verticalFade;
+  ctx.fillRect(0, 0, w, h);
+  const horizontalFade = ctx.createLinearGradient(0, 0, w, 0);
+  horizontalFade.addColorStop(0, "transparent");
+  horizontalFade.addColorStop(0.12, "#000");
+  horizontalFade.addColorStop(0.88, "#000");
+  horizontalFade.addColorStop(1, "transparent");
+  ctx.fillStyle = horizontalFade;
+  ctx.fillRect(0, 0, w, h);
+  ctx.restore();
 
   for (const p of PLANKTON) {
     dot(
