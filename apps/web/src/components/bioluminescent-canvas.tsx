@@ -227,7 +227,16 @@ export function BioluminescentCanvas({
     if (refused.current) return;
     const element = canvas.current;
     if (!element) return;
-    const ctx = element.getContext("2d");
+    let ctx: CanvasRenderingContext2D | null = null;
+    try {
+      ctx = element.getContext("2d");
+    } catch (error) {
+      // A throwing getContext and a null return mean the same thing to this component.
+      // Spell both, or the throw escapes the effect and takes the host element - and
+      // therefore the poster - out of the page.
+      console.error("[bioluminescent-canvas] 2D context acquisition failed", error);
+      ctx = null;
+    }
     if (!ctx) {
       refused.current = true;
       setUnsupported(true);
@@ -278,7 +287,15 @@ export function BioluminescentCanvas({
     element.height = Math.max(1, Math.round(rect.height * ratio));
     // setTransform rather than scale: this runs again on every resize, and
     // scale() would compound.
-    element.getContext("2d")?.setTransform(ratio, 0, 0, ratio, 0, 0);
+    try {
+      element.getContext("2d")?.setTransform(ratio, 0, 0, ratio, 0, 0);
+    } catch (error) {
+      refused.current = true;
+      setUnsupported(true);
+      notifyUnsupported.current?.();
+      console.error("[bioluminescent-canvas] 2D context unavailable during resize", error);
+      return;
+    }
     size.current = [rect.width, rect.height];
     paint();
   }, [paint]);

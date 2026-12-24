@@ -133,7 +133,7 @@ const NEGATIVE_CONTROLS = {
  * inside the page is the only place these are observable at all: neither leaves
  * a trace in the DOM, which is precisely why the original defect was invisible.
  */
-const instrument = ({ refuse }) => {
+const instrument = ({ refuse, throws }) => {
   const counters = { getContext: 0, refused: 0, raf: 0 };
   // @ts-expect-error — the probe's own channel, read back by the gate.
   window.__kxBioProbe = counters;
@@ -144,6 +144,15 @@ const instrument = ({ refuse }) => {
       counters.getContext++;
       if (refuse) {
         counters.refused++;
+        if (throws) {
+          // The acquisition that THROWS rather than returning null. A try/catch
+          // placed around the renderer protects nothing here: with no guard at
+          // the acquisition itself the throw escapes paint() -> measure() -> the
+          // effect, and React unmounts the subtree the poster lives in. Until
+          // this arm existed every planted control exercised the path that
+          // already worked.
+          throw new DOMException('operation is insecure', 'SecurityError');
+        }
         return null;
       }
     }
@@ -173,9 +182,11 @@ const browser = await chromium.launch();
 const results = [];
 
 try {
-  for (const [name, width, dark] of [
-    ['refused-desktop-dark', 1440, true],
-    ['refused-mobile-light', 390, false],
+  for (const [name, width, dark, throws] of [
+    ['refused-desktop-dark', 1440, true, false],
+    ['refused-mobile-light', 390, false, false],
+    ['throwing-desktop-dark', 1440, true, true],
+    ['throwing-mobile-light', 390, false, true],
   ]) {
     const context = await browser.newContext({
       viewport: { width, height: 940 },
@@ -191,7 +202,7 @@ try {
     // The refusal and the counters are installed in one script, before the
     // page's own, so there is no window in which the scene could have obtained
     // a context the gate did not see it obtain.
-    await context.addInitScript(instrument, { refuse: true });
+    await context.addInitScript(instrument, { refuse: true, throws });
 
     const page = await context.newPage();
     const errors = [];
@@ -218,6 +229,17 @@ try {
     // trivially on a page that was never refused anything.
     const total = await page.evaluate(() => ({ ...window.__kxBioProbe }));
     assert.ok(total.refused > 0, 'the probe never refused a context — the gate measured nothing');
+
+    // ── The refusal did not destroy the page ───────────────────────────────
+    // This is the assertion the throwing arm exists for. Unguarded, a throwing
+    // acquisition escapes the effect and React tears the subtree down: the host
+    // element and the poster both leave the document and the error surfaces
+    // here. With the acquisition guarded it reads exactly like a null refusal.
+    assert.equal(
+      errors.length,
+      0,
+      `the page raised ${errors.length} error(s) under a ${throws ? 'throwing' : 'null'} acquisition: ${errors.join(' | ')}`,
+    );
 
     // ── The scene stopped, measured as scheduling rather than as a claim ────
     const idle = await idleWindow(page);
