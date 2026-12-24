@@ -169,13 +169,58 @@ async function blockChecks(page, block, tag, cond, expect) {
     expectThat(tag, !expect.glyph || drawn > 0, "declares a state glyph but drew none, so the forced-colours sweep measured nothing");
   }
   if (cond.rtl) {
-    // A number and its unit are one left-to-right run inside an RTL page.
-    const runs = await block.evaluate((el) => [...el.querySelectorAll("bdi")].map((b) => getComputedStyle(b).direction));
-    expectThat(tag, runs.every((d) => d === "ltr"), `a value run is not LTR under RTL (${runs.join(",")})`);
+    // A number and its unit are one left-to-right run inside an RTL page — asserted on what the browser
+    // PAINTED, not on `getComputedStyle(...).direction`. The style says what was asked for; the x-centre
+    // of each character, taken from a Range, says what a person sees. The two came apart in review: a run
+    // can carry `direction: ltr` and still paint its unit first if its isolation is reversed.
+    const runs = await block.evaluate((el) =>
+      [...el.querySelectorAll("bdi")].map((b) => {
+        const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+        const centres = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          for (let i = 0; i < node.nodeValue.length; i++) {
+            if (/\s/.test(node.nodeValue[i])) continue;
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const r = range.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) continue;
+            centres.push({ ch: node.nodeValue[i], x: r.left + r.width / 2 });
+          }
+        }
+        return {
+          text: b.textContent,
+          direction: getComputedStyle(b).direction,
+          glyphs: centres.length,
+          // The painted string: the same characters, read off the screen left to right.
+          painted: [...centres].sort((a, c) => a.x - c.x).map((g) => g.ch).join(""),
+          source: centres.map((g) => g.ch).join(""),
+        };
+      }),
+    );
+    // A single character has no internal order, so it can neither pass nor fail an ordering claim. A `—`
+    // placeholder is exactly that, and the four status-only cases that isolate one used to collect an
+    // order pass from `[].every(…)` being vacuously true. Measured runs are the ones with something to
+    // order; placeholders are counted and deliberately credited with nothing.
+    const measured = runs.filter((r) => r.glyphs > 1);
+    for (const run of measured) {
+      expectThat(
+        tag,
+        run.painted === run.source,
+        `a value run paints out of order under RTL: ${JSON.stringify(run.text)} paints as ${JSON.stringify(run.painted)}`,
+      );
+      expectThat(tag, run.direction === "ltr", `a value run is not LTR under RTL (${run.direction})`);
+    }
     // Without this, the sweep above passes over a block with no isolated run at all — the other half of
     // the Phase 9 fail-open. An unisolated reading really does reorder: measured in Chromium, 124 value
-    // runs across 32 IoT stories drew their unit before their digits ("18 °C" as "°C 18").
-    expectThat(tag, !expect.numeric || runs.length > 0, "declares a numeric readout but drew no isolated value run, so the RTL sweep measured nothing");
+    // runs across 32 IoT stories drew their unit before their digits ("18 °C" as "°C 18"). It counts
+    // MEASURED runs, so a case that declares a number and isolates only a dash no longer satisfies it.
+    expectThat(
+      tag,
+      !expect.numeric || measured.length > 0,
+      `declares a numeric readout but drew no measurable isolated value run, so the RTL sweep measured nothing (${runs.length} run(s), ${runs.length - measured.length} of them single-character placeholders)`,
+    );
   }
 }
 
