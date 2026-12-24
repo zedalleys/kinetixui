@@ -30,6 +30,7 @@ concurrency:
 
 jobs:
   build:
+    name: native-swiftui / build
     runs-on: macos-latest
     defaults:
       run:
@@ -108,6 +109,7 @@ jobs:
   # of a right one. The grep is the second check; the baseline is what makes the control sound, and
   # it must not be removed in favour of a cleverer expectation.
   semantics-negative-controls:
+    name: native-swiftui / semantics-negative-controls (${{ matrix.control }})
     runs-on: macos-latest
     strategy:
       fail-fast: false

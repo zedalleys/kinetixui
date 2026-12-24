@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   publish:
+    name: publish-compose / publish
     runs-on: ubuntu-latest
     defaults:
       run:
