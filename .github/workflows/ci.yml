@@ -545,14 +545,19 @@ jobs:
             echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
             exit 1
           fi
-          count=0
-          set -f
-          set -- $controls
-          for control in "$@"; do
+          # The split is intentional: ids are whitespace-separated and the printed count must BE the
+          # iteration count. The unquoted positional split that expresses it most directly is what
+          # SC2086 reports and what `GitHub Actions lint` fails on once shellcheck is on PATH --
+          # measured, not assumed: actionlint v1.7.12 exits 0 without shellcheck and 1 with it.
+          # #696's accepted control loops already settled this; `mapfile` states the same split
+          # explicitly, `tr` collapses every whitespace run to one newline, `sed` drops the empty
+          # lines a whitespace-only listing leaves behind, and the array length is therefore exactly
+          # the number of bodies the loop runs. Every expansion stays quoted.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          for control in "${controls_list[@]}"; do
             node scripts/check-check-name-identity.mjs --negative="$control"
-            count=$((count + 1))
           done
-          set +f
           echo "ran $count negative control(s)"
           [ "$count" -ge 3 ]
 
@@ -578,13 +583,12 @@ jobs:
             echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
             exit 1
           fi
-          count=0
-          set -f
-          set -- $controls
-          for control in "$@"; do
+          # Same split, stated the way #696's accepted loops state it, so the count is the
+          # iteration count and no expansion is unquoted. See the note on the step above.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          for control in "${controls_list[@]}"; do
             node scripts/check-ci-admission-contract.mjs --negative="$control"
-            count=$((count + 1))
           done
-          set +f
           echo "ran $count negative control(s)"
           [ "$count" -eq 5 ]
