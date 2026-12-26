@@ -19,8 +19,14 @@
  *
  *   MISSING    the baseline ref does not resolve, or holds no releases.ts. Nothing was compared.
  *   SELF       the baseline resolves to HEAD. A file compared with itself is equal by construction.
+ *   EMPTY      the baseline holds an entry that carries NO usable date. `null !== null` is false, so
+ *              the comparison succeeded without ever looking at a date. M648-DATE-01: two distinct
+ *              history snapshots naming a version with no `date:` yielded `1 activated date
+ *              unchanged`, exit 0, having compared no actual value. A version with no historical
+ *              date is not evidence of an unchanged date; it is the absence of evidence.
+ *   NONE       every baseline entry was unusable, so nothing was compared and no error was raised.
  *
- * Both EXIT NON-ZERO here. A check that reports success when it had nothing to check against is
+ * All EXIT NON-ZERO here. A check that reports success when it had nothing to check against is
  * not a check; it is a green light wired to the wall. Reporting them as NOT CHECKED and exiting 0
  * is the same failure wearing better manners.
  *
@@ -99,12 +105,28 @@ if (was.size === 0) {
 const now = dates(readFileSync(path.join(root, FILE), "utf8"));
 const errors = [];
 let compared = 0;
+
+/** A date a comparison can actually rest on. Anything else is not a value to compare; it is a hole. */
+const USABLE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
 for (const [version, before] of was) {
   const after = now.get(version);
   if (after === undefined) {
     errors.push(
       `${version} was in ${FILE} at ${base.ref} and is gone. A published release's note is not deleted; ` +
         `removing it also removes it from every check that reads this file.`,
+    );
+    continue;
+  }
+  // EMPTY: a baseline entry with no usable date earns no compared count. Without this the loop
+  // compares null with null, finds them equal, and reports a date as verified unchanged when no
+  // date was ever read on either side.
+  if (before === null || !USABLE_DATE.test(before)) {
+    errors.push(
+      `${version}: the baseline at ${base.ref} (${base.sha.slice(0, 8)}) carries no usable date ` +
+        `(${before === null ? "<missing>" : JSON.stringify(before)}). There is no historical value to ` +
+        `compare against, so this cannot be counted as compared evidence. Either the baseline is not ` +
+        `the one intended, or this entry's date was never recorded.`,
     );
     continue;
   }
@@ -122,6 +144,16 @@ if (errors.length) {
   console.error(errors.map((e) => `  ✗ ${e}`).join("\n"));
   console.error(`\ncheck:activated-dates failed (${errors.length}).`);
   process.exit(1);
+}
+// NONE: every baseline entry was skipped and nothing raised an error. A run that compared zero
+// dates is the same green-light-wired-to-the-wall this gate exists to refuse.
+if (compared === 0) {
+  console.error(
+    `check:activated-dates: ${was.size} baseline entr${was.size === 1 ? "y" : "ies"} at ${base.ref} ` +
+      `(${base.sha.slice(0, 8)}), but ZERO dates were compared. Nothing was checked, so this is a ` +
+      `failure, not a pass.`,
+  );
+  process.exit(2);
 }
 const added = [...now.keys()].filter((v) => !was.has(v));
 console.log(
