@@ -69,6 +69,13 @@ jobs:
       - name: Curated release notes validate and cover the planned cohorts
         run: pnpm check:release-notes
 
+      # An activated note's DATE is not covered by check:release-notes — the sync check normalises
+      # it away on both sides so a re-activated note can be compared at all. This reads the previous
+      # commit's releases.ts and asserts no published date moved. It needs real history, which the
+      # checkout above already fetches (fetch-depth: 0).
+      - name: Activated release dates are immutable
+        run: pnpm check:activated-dates
+
       - name: Website component dogfooding (reviewed native-pattern ratchet)
         run: pnpm check:web-dogfooding
 

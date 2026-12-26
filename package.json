@@ -172,6 +172,7 @@
     "check:release-note": "node scripts/release/check-release-note.mjs",
     "check:release-note-coverage": "node scripts/check-release-note-coverage.mjs",
     "check:release-note-sync": "node scripts/check-release-note-sync.mjs",
+    "check:activated-dates": "node scripts/check-activated-dates.mjs",
     "check:release-notes": "pnpm check:release-note && pnpm check:release-note-coverage && pnpm check:release-note-sync"
   },
   "devDependencies": {
