@@ -106,8 +106,25 @@ const now = dates(readFileSync(path.join(root, FILE), "utf8"));
 const errors = [];
 let compared = 0;
 
-/** A date a comparison can actually rest on. Anything else is not a value to compare; it is a hole. */
-const USABLE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** A date a comparison can actually rest on. Anything else is not a value to compare; it is a hole.
+ *  The shape is necessary but not sufficient: `2026-13-26` and `2026-02-30` match it and name no
+ *  day that exists, so two equal impossible strings used to compare equal and earn immutability
+ *  credit for a date that was never a date. The calendar is checked by constructing the day and
+ *  requiring it to read back as the SAME fields — that rejects without normalising, which matters
+ *  because `new Date("2026-02-30")` silently becomes 2 March and `Date.UTC(2026, 12, 26)` silently
+ *  becomes January 2027. A gate that accepts a corrected value has not detected anything. */
+const DATE_SHAPE = /^(\d{4})-(\d{2})-(\d{2})$/;
+function isCalendarDate(value) {
+  if (typeof value !== "string") return false;
+  const m = DATE_SHAPE.exec(value);
+  if (!m) return false;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const utc = new Date(Date.UTC(y, mo - 1, d));
+  // Round trip: any month-length or leap-year violation lands on a different day than it names.
+  return utc.getUTCFullYear() === y && utc.getUTCMonth() === mo - 1 && utc.getUTCDate() === d;
+}
+const USABLE_DATE = { test: (v) => isCalendarDate(v) };
 
 for (const [version, before] of was) {
   const after = now.get(version);
@@ -124,7 +141,9 @@ for (const [version, before] of was) {
   if (before === null || !USABLE_DATE.test(before)) {
     errors.push(
       `${version}: the baseline at ${base.ref} (${base.sha.slice(0, 8)}) carries no usable date ` +
-        `(${before === null ? "<missing>" : JSON.stringify(before)}). There is no historical value to ` +
+        `(${before === null ? "<missing>" : JSON.stringify(before)}` +
+        `${before !== null && DATE_SHAPE.test(before) ? " — that is a well-formed string naming a day that does not exist on the calendar" : ""}). ` +
+        `There is no historical value to ` +
         `compare against, so this cannot be counted as compared evidence. Either the baseline is not ` +
         `the one intended, or this entry's date was never recorded.`,
     );
