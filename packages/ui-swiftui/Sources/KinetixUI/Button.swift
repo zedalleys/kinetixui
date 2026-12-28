@@ -12,10 +12,13 @@
 // are docs/snapshot-only there) and the `sr-only` text treatment on the `icon` size (pass an
 // icon-only `label` yourself; nothing is auto-hidden).
 //
-// Numbers (padding, radii, type) are hardcoded from the Figma spacing /
-// radius / type scale — there's no `dimensionResource` equivalent for a
-// plain SwiftPM target. Each is annotated with the token it maps to, the
-// same convention the Compose port uses.
+// Padding and radii are hardcoded from the Figma spacing / radius scale —
+// there's no `dimensionResource` equivalent for a plain SwiftPM target.
+// Each is annotated with the token it maps to, the same convention the
+// Compose port uses. Type is NOT hardcoded: each size carries a role from
+// the generated `KinetixType` scale, so the label follows the reader's
+// Dynamic Type setting (`.custom(_:size:relativeTo:)`). A bare
+// `.system(size:)` is a fixed point size and does not scale.
 //
 
 import SwiftUI
@@ -35,8 +38,10 @@ public enum KinetixCorners {
 private struct KinetixButtonSizeSpec {
     let horizontal: CGFloat
     let vertical: CGFloat
-    let fontSize: CGFloat
-    let tracking: CGFloat
+    /// Role from `KinetixType.swift` (generated): carries the family, the
+    /// point size, the weight, the Dynamic Type style it scales against and
+    /// the role's own tracking.
+    let textStyle: KinetixTextStyle
     /// icon size renders square (equal padding, min width matches height)
     let square: Bool
 }
@@ -45,16 +50,16 @@ private func spec(for size: KinetixButtonSize) -> KinetixButtonSizeSpec {
     switch size {
     // padding = spacing/3 + spacing/2 ; Label Small (11, +0.5 tracking)
     case .sm:
-        return .init(horizontal: 12, vertical: 8, fontSize: 11, tracking: 0.5, square: false)
+        return .init(horizontal: 12, vertical: 8, textStyle: KinetixType.labelSm, square: false)
     // spacing/4 + spacing/3 ; Label Medium (12, +0.5)
     case .md:
-        return .init(horizontal: 16, vertical: 12, fontSize: 12, tracking: 0.5, square: false)
+        return .init(horizontal: 16, vertical: 12, textStyle: KinetixType.labelMd, square: false)
     // spacing/6 + spacing/3 ; Label Large (14, +0.1)
     case .lg:
-        return .init(horizontal: 24, vertical: 12, fontSize: 14, tracking: 0.1, square: false)
+        return .init(horizontal: 24, vertical: 12, textStyle: KinetixType.labelLg, square: false)
     // spacing/3 all round, square — same type scale as md
     case .icon:
-        return .init(horizontal: 12, vertical: 12, fontSize: 12, tracking: 0.5, square: true)
+        return .init(horizontal: 12, vertical: 12, textStyle: KinetixType.labelMd, square: true)
     }
 }
 
@@ -77,6 +82,10 @@ public struct KinetixButton<Label: View>: View {
     @Environment(\.kinetixColors) private var colors
     @Environment(\.isEnabled) private var isEnabled
     @State private var isHovering = false
+    /// `icon` size's square floor: Label Medium (12) + 12pt padding either
+    /// side = 36. Scaled against the same text style the role uses, so the
+    /// control stays square as the label grows.
+    @ScaledMetric(relativeTo: .caption) private var squareMinWidth: CGFloat = 36
 
     private let variant: KinetixButtonVariant
     private let size: KinetixButtonSize
@@ -105,12 +114,12 @@ public struct KinetixButton<Label: View>: View {
 
         Button(action: action) {
             label
-                .font(.system(size: s.fontSize, weight: .medium))
-                .tracking(s.tracking)
+                .font(s.textStyle.font)
+                .tracking(s.textStyle.tracking)
                 .padding(.horizontal, isLink ? 0 : s.horizontal)   // Link drops its own x-padding (`px-0`)
                 .padding(.vertical, isLink ? 0 : s.vertical)
                 // icon size renders square — floor the width to the button height
-                .frame(minWidth: s.square ? (s.fontSize + s.vertical * 2) : nil)
+                .frame(minWidth: s.square ? squareMinWidth : nil)
                 .foregroundStyle(foreground)
         }
         .buttonStyle(KinetixButtonStyle(radius: radius, resting: background, hover: hoverBackground, pressed: pressedBackground, showsBorder: variant == .outline, border: colors.input))
