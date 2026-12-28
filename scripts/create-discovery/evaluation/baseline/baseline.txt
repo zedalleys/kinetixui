@@ -1,0 +1,54 @@
+# baseline-no-vocabulary (mode: default)
+empty    h1/en  total=0    top=-  missing: component:time-slot-picker, component:calendar
+wrong    h1/ar  total=226  top=block:account-security  missing: component:time-slot-picker, component:calendar
+empty    h2/en  total=0    top=-  missing: component:description-list
+wrong    h2/ar  total=226  top=block:account-security  missing: component:description-list
+empty    h3/en  total=0    top=-  missing: component:notification-center, component:alert
+wrong    h3/ar  total=226  top=block:account-security  missing: component:notification-center, component:alert
+empty    h4/en  total=0    top=-  missing: component:form, component:field
+wrong    h4/ar  total=226  top=block:account-security  missing: component:form, component:field
+empty    h5/en  total=0    top=-  missing: component:timeline
+wrong    h5/ar  total=226  top=block:account-security  missing: component:timeline
+empty    c1/en  total=0    top=-  missing: block:filter-panel
+partial  c1/ar  total=226  top=block:account-security
+empty    c2/en  total=0    top=-  missing: block:order-summary, component:price-breakdown
+partial  c2/ar  total=226  top=block:account-security  missing: component:price-breakdown
+empty    c3/en  total=0    top=-  missing: component:form, component:input-group
+wrong    c3/ar  total=226  top=block:account-security  missing: component:form, component:input-group
+empty    c4/en  total=0    top=-  missing: block:order-summary
+partial  c4/ar  total=226  top=block:account-security
+empty    c5/en  total=0    top=-  missing: block:receipt
+partial  c5/ar  total=226  top=block:account-security
+empty    e1/en  total=0    top=-  missing: component:data-table
+wrong    e1/ar  total=226  top=block:account-security  missing: component:data-table
+empty    e2/en  total=0    top=-  missing: component:progress
+wrong    e2/ar  total=226  top=block:account-security  missing: component:progress
+empty    e3/en  total=0    top=-  missing: component:file-upload
+wrong    e3/ar  total=226  top=block:account-security  missing: component:file-upload
+empty    e4/en  total=0    top=-  missing: component:sidebar, component:table-of-contents
+wrong    e4/ar  total=226  top=block:account-security  missing: component:sidebar, component:table-of-contents
+empty    a1/en  total=0    top=-  missing: iot:TelemetryGrid, iot:TelemetryMetric
+wrong    a1/ar  total=226  top=block:account-security  missing: iot:TelemetryGrid, iot:TelemetryMetric
+empty    a2/en  total=0    top=-  missing: iot:DevicePowerControl
+wrong    a2/ar  total=226  top=block:account-security  missing: iot:DevicePowerControl
+empty    a3/en  total=0    top=-  missing: iot:SpaceRollup
+wrong    a3/ar  total=226  top=block:account-security  missing: iot:SpaceRollup
+empty    a4/en  total=0    top=-  missing: iot:AlertList
+wrong    a4/ar  total=226  top=block:account-security  missing: iot:AlertList
+empty    s1/en  total=0    top=-  missing: block:team-members
+wrong    s1/ar  total=226  top=block:account-security  missing: block:team-members
+empty    s2/en  total=0    top=-  missing: component:timeline
+wrong    s2/ar  total=226  top=block:account-security  missing: component:timeline
+empty    s3/en  total=0    top=-  missing: block:settings-list
+partial  s3/ar  total=226  top=block:account-security
+empty    s4/en  total=0    top=-  missing: block:team-members
+wrong    s4/ar  total=226  top=block:account-security  missing: block:team-members
+empty    s5/en  total=0    top=-  missing: component:data-table
+wrong    s5/ar  total=226  top=block:account-security  missing: component:data-table
+empty    s6/en  total=0    top=-  missing: block:table-toolbar
+partial  s6/ar  total=226  top=block:account-security
+
+en {"answered":0,"partial":0,"empty":24,"wrong":0}
+ar {"answered":0,"partial":6,"empty":0,"wrong":18}
+all {"answered":0,"partial":6,"empty":24,"wrong":18}
+pass rule: {"answeredAtLeast40":false,"noEmpty":false,"noWrong":false,"parityWithin2":true}  =>  FAIL
