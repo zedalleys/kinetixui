@@ -228,6 +228,13 @@ const args = process.argv.slice(2);
 const negative = args.find((a) => a.startsWith("--negative="))?.slice("--negative=".length);
 
 if (args.includes("--list-negatives")) {
+  // Every check needs a control of its own. Asserted here, not as a number in the workflow, so that
+  // dropping one control fails by name and the CI loop stays free of a count that goes stale.
+  const uncontrolled = CHECKS.filter((c) => !Object.values(NEGATIVES).some((m) => m.check === c));
+  if (uncontrolled.length) {
+    console.error(`no negative control for: ${uncontrolled.join(", ")}`);
+    process.exit(1);
+  }
   for (const [id, meta] of Object.entries(NEGATIVES)) console.log(`${id}\t${meta.check}\t${meta.why}`);
   process.exit(0);
 }
@@ -267,6 +274,8 @@ if (negative) {
     console.error(`NEGATIVE CONTROL ${negative} fired the WRONG check: expected ${meta.check}, got ${caught.check}`);
     process.exit(1);
   }
+  // The line the CI loop counts. Exit status alone cannot tell a control that ran from a stub.
+  console.log(`PASS: negative control ${negative}`);
   console.log(`ok — ${negative} fired ${meta.check}: ${String(caught.message).split("\n")[0]}`);
   process.exit(0);
 }

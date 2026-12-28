@@ -540,7 +540,7 @@ jobs:
       - name: Hosted check-name identity negative controls
         run: |
           set -euo pipefail
-          controls="$(node scripts/check-check-name-identity.mjs --list-negatives | cut -f1)"
+          controls=$(node scripts/check-check-name-identity.mjs --list-negatives | cut -f1)
           if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
             echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
             exit 1
@@ -555,11 +555,20 @@ jobs:
           # the number of bodies the loop runs. Every expansion stays quoted.
           mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
           count=${#controls_list[@]}
+          # A control that exits 0 without reporting has not run, so the announcements are counted
+          # against the iterations. This is the form check:negative-control-registries requires.
+          passed=0
           for control in "${controls_list[@]}"; do
-            node scripts/check-check-name-identity.mjs --negative="$control"
+            echo "--- $control"
+            out=$(node scripts/check-check-name-identity.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
           echo "ran $count negative control(s)"
-          [ "$count" -ge 3 ]
 
       # The admission contract: whether the job answering to a required name is the RIGHT job, and
       # whether it is reported at all. Both halves are observed on live pull requests into main —
@@ -574,11 +583,12 @@ jobs:
       # exists to prevent, and the run fails unless that exact check fires — an arm firing the WRONG
       # check is a failure too. Two of the five rules have no subject in this repository today
       # (`path-globstar-crosses-directories`, `branch-filter-is-expressible`); their controls are the
-      # only thing that shows those rules can fail at all, which is why the count is asserted.
+      # only thing that shows those rules can fail at all, which is why the lister itself exits
+      # non-zero when any check has no control.
       - name: CI admission contract negative controls
         run: |
           set -euo pipefail
-          controls="$(node scripts/check-ci-admission-contract.mjs --list-negatives | cut -f1)"
+          controls=$(node scripts/check-ci-admission-contract.mjs --list-negatives | cut -f1)
           if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
             echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
             exit 1
@@ -587,11 +597,20 @@ jobs:
           # iteration count and no expansion is unquoted. See the note on the step above.
           mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
           count=${#controls_list[@]}
+          # A control that exits 0 without reporting has not run, so the announcements are counted
+          # against the iterations. This is the form check:negative-control-registries requires.
+          passed=0
           for control in "${controls_list[@]}"; do
-            node scripts/check-ci-admission-contract.mjs --negative="$control"
+            echo "--- $control"
+            out=$(node scripts/check-ci-admission-contract.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
           echo "ran $count negative control(s)"
-          [ "$count" -eq 5 ]
 
       # Command integrity: whether a required substantive command can fail its step at all. A
       # DIFFERENT contract from the admission gate above — that one is about triggers and
