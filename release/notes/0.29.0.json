@@ -34,6 +34,13 @@
       "area": "platforms",
       "title": "@kinetixui/angular accepts the 0.29 tokens without raising its floor",
       "body": "The @kinetixui/tokens peer range's upper bound moves to <0.30.0 so this package accepts these tokens. The lower bound stays at >=0.24.0. The widening is declared explicitly because, without it, versioning rewrites the range to >=0.29.0 <0.30.0 and raises the published floor by five minors inside a patch release, dropping support that @kinetixui/angular 0.26.3 already claims. The peer-floor audit rejects that rewrite, naming 0.24.0. Nothing installed today changes behaviour, and the wider range admits a newer tokens without narrowing what consumers may install."
+    },
+    {
+      "kind": "fixed",
+      "area": "components",
+      "title": "A new Next.js 15 app can build with @kinetixui/ui",
+      "body": "react-resizable-panels 4.16.0 started importing Activity from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. @kinetixui/ui accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The accepted range is now >=4.14.4 <4.16.0. ResizablePanelGroup, ResizablePanel and ResizableHandle keep the same props.",
+      "href": "/docs/components/resizable"
     }
   ],
   "coverage": [
@@ -44,7 +51,8 @@
         "carousel-arrow-keys-follow-the-axis",
         "carousel-endpoint-keeps-focus",
         "carousel-reaches-only-the-slides-you-can-see",
-        "carousel-reads-in-its-own-direction"
+        "carousel-reads-in-its-own-direction",
+        "resizable-panels-stays-below-activity"
       ]
     },
     {
@@ -61,6 +69,7 @@
     "@kinetixui/tokens and @kinetixui/cli are published at 0.29.0 by the fixed core cohort and carry no change of their own.",
     "The Carousel evidence is rendered browser measurement in Chromium. No other engine was measured, and no native platform receives these changes in this release.",
     "@kinetixui/iot stays on 0.6.0.",
-    "A stricter 0.02 endpoint assumption applied to scaled text during the Angular pass fails on the published 0.28 baseline and the experimental 0.29 build identically \u2014 it is the normal-text travel assertion applied where the large-text contract governs. It is retained as a diagnostic and is not a 0.29 regression. An optional Home/End diagnostic also fails because this native-radio contract does not implement that extension. Neither was resolved, and no threshold was lowered to pass."
+    "A stricter 0.02 endpoint assumption applied to scaled text during the Angular pass fails on the published 0.28 baseline and the experimental 0.29 build identically \u2014 it is the normal-text travel assertion applied where the large-text contract governs. It is retained as a diagnostic and is not a 0.29 regression. An optional Home/End diagnostic also fails because this native-radio contract does not implement that extension. Neither was resolved, and no threshold was lowered to pass.",
+    "The react-resizable-panels cap covers the npm package. Copying the Resizable component into a project with the CLI still installs the newest react-resizable-panels, so on Next.js 15 that project needs react-resizable-panels@4.15 pinned by hand."
   ]
 }
