@@ -39,7 +39,7 @@
       "kind": "fixed",
       "area": "components",
       "title": "A new Next.js 15 app can build with @kinetixui/ui",
-      "body": "react-resizable-panels 4.16.0 started importing Activity from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. @kinetixui/ui accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The accepted range is now >=4.14.4 <4.16.0. ResizablePanelGroup, ResizablePanel and ResizableHandle keep the same props.",
+      "body": "react-resizable-panels 4.16.0 started importing Activity from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. @kinetixui/ui accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The accepted range is now >=4.14.4 <4.16.0. ResizablePanelGroup, ResizablePanel and ResizableHandle keep the same props. Adding Resizable with the CLI now installs a 4.15 release too.",
       "href": "/docs/components/resizable"
     }
   ],
@@ -70,6 +70,6 @@
     "The Carousel evidence is rendered browser measurement in Chromium. No other engine was measured, and no native platform receives these changes in this release.",
     "@kinetixui/iot stays on 0.6.0.",
     "A stricter 0.02 endpoint assumption applied to scaled text during the Angular pass fails on the published 0.28 baseline and the experimental 0.29 build identically \u2014 it is the normal-text travel assertion applied where the large-text contract governs. It is retained as a diagnostic and is not a 0.29 regression. An optional Home/End diagnostic also fails because this native-radio contract does not implement that extension. Neither was resolved, and no threshold was lowered to pass.",
-    "The react-resizable-panels cap covers the npm package. Copying the Resizable component into a project with the CLI still installs the newest react-resizable-panels, so on Next.js 15 that project needs react-resizable-panels@4.15 pinned by hand."
+    "The registry fix reaches the CLI when this website is deployed, not through an npm version. A project that added Resizable earlier keeps the react-resizable-panels version it installed; on Next.js 15, set it to 4.15 by hand."
   ]
 }
