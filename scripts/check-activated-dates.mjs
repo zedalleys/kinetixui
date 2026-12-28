@@ -105,7 +105,9 @@ if (was.size === 0) {
 
 const now = dates(readFileSync(path.join(root, FILE), "utf8"));
 const errors = [];
-let compared = 0;
+/** One record per entry the loop actually compares. The tally this gate prints is derived from
+ *  these, never counted beside them — see the accounting below. */
+const verdicts = [];
 
 /** A date a comparison can actually rest on. Anything else is not a value to compare; it is a hole.
  *  The shape is necessary but not sufficient, and the predicate that decides it lives in
@@ -136,8 +138,12 @@ for (const [version, before] of was) {
     );
     continue;
   }
-  compared++;
-  if (before !== after) {
+  // The count and the enforcement have to come from ONE value. A bare `compared++` standing beside a
+  // separate `if (before !== after)` can outlive it: with the push below deleted and a rewritten date
+  // present, this gate printed "43 activated dates unchanged" and exited 0. Measured, M5.85.
+  const unchanged = before === after;
+  verdicts.push({ version, unchanged });
+  if (!unchanged) {
     errors.push(
       `${version}: date was ${before ?? "<missing>"} at ${base.ref} (${base.sha.slice(0, 8)}) and is now ` +
         `${after ?? "<missing>"}. An activated release note's date is the day it went out; it is not edited ` +
@@ -151,6 +157,20 @@ if (errors.length) {
   console.error(`\ncheck:activated-dates failed (${errors.length}).`);
   process.exit(1);
 }
+// APART: the line below claims N dates are UNCHANGED. That claim is derived from the recorded
+// verdicts and refused while any verdict contradicts it, so removing the enforcement above no longer
+// buys a green run — this is what fails instead.
+const changed = verdicts.filter((v) => !v.unchanged);
+if (changed.length) {
+  console.error(
+    `check:activated-dates: ${changed.length} date${changed.length === 1 ? " was" : "s were"} compared as ` +
+      `CHANGED (${changed.map((v) => v.version).join(", ")}) and yet no error was raised. The tally and the ` +
+      `enforcement have come apart, so neither can be trusted. This is a failure, not a pass.`,
+  );
+  process.exit(2);
+}
+const compared = verdicts.filter((v) => v.unchanged).length;
+
 // NONE: every baseline entry was skipped and nothing raised an error. A run that compared zero
 // dates is the same green-light-wired-to-the-wall this gate exists to refuse.
 if (compared === 0) {
