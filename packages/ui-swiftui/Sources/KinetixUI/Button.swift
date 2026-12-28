@@ -82,11 +82,6 @@ public struct KinetixButton<Label: View>: View {
     @Environment(\.kinetixColors) private var colors
     @Environment(\.isEnabled) private var isEnabled
     @State private var isHovering = false
-    /// `icon` size's square floor: Label Medium (12) + 12pt padding either
-    /// side = 36. Scaled against the same text style the role uses, so the
-    /// control stays square as the label grows.
-    @ScaledMetric(relativeTo: .caption) private var squareMinWidth: CGFloat = 36
-
     private let variant: KinetixButtonVariant
     private let size: KinetixButtonSize
     private let corners: KinetixCorners
@@ -118,8 +113,8 @@ public struct KinetixButton<Label: View>: View {
                 .tracking(s.textStyle.tracking)
                 .padding(.horizontal, isLink ? 0 : s.horizontal)   // Link drops its own x-padding (`px-0`)
                 .padding(.vertical, isLink ? 0 : s.vertical)
-                // icon size renders square — floor the width to the button height
-                .frame(minWidth: s.square ? squareMinWidth : nil)
+                // icon size renders square — see KinetixSquareLayout
+                .kinetixSquare(s.square)
                 .foregroundStyle(foreground)
         }
         .buttonStyle(KinetixButtonStyle(radius: radius, resting: background, hover: hoverBackground, pressed: pressedBackground, showsBorder: variant == .outline, border: colors.input))
@@ -187,5 +182,53 @@ private struct KinetixButtonStyle: ButtonStyle {
                         .strokeBorder(border, lineWidth: 1) // border/width/default
                 }
             }
+    }
+}
+
+
+/// Renders its content square, at the larger of the content's own two dimensions.
+///
+/// The `icon` size used to floor its width with
+/// `@ScaledMetric(relativeTo: .caption) = 36`, read as "Label Medium (12) + 12pt
+/// padding either side". That made the floor and the height two INDEPENDENT functions
+/// of Dynamic Type: `@ScaledMetric` scales the whole 36, padding included, while the
+/// height is a scaled label plus 24pt of padding that does not scale. Measured on a
+/// UIKit host they never agreed, and they crossed over:
+///
+///     xSmall           32.33 x 35.67     taller than wide
+///     large (default)  36.00 x 38.00     taller than wide
+///     xxxLarge         51.67 x 43.67     wider than tall
+///     accessibility2   72.00 x 51.67
+///     accessibility5  114.67 x 68.00     the reported defect
+///
+/// The 36 was also arithmetically wrong at the default size: a label's rendered
+/// height is its line height, not its point size, so the true height is 38. A
+/// constant cannot be made to track the height — it can only be tuned until it
+/// agrees at one step.
+///
+/// Reading the height through a preference was tried and rejected by measurement:
+/// `sizeThatFits` resolves in a single pass, so the preference arrives after the size
+/// is decided and the control measured NARROWER than tall at every step
+/// (-3.33 to -14.33). A `Layout` resolves in that same pass, which is why this is one.
+///
+/// iOS 16 / macOS 13 is the package floor, and `Layout` is available from there.
+struct KinetixSquareLayout: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let content = subviews.first?.sizeThatFits(proposal) ?? .zero
+        let side = max(content.width, content.height)
+        return CGSize(width: side, height: side)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            subview.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: proposal)
+        }
+    }
+}
+
+private extension View {
+    /// Applied only by the `icon` size. Module-private: no consumer sets it.
+    @ViewBuilder func kinetixSquare(_ square: Bool) -> some View {
+        if square { KinetixSquareLayout() { self } } else { self }
     }
 }
