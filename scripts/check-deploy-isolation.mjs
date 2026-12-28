@@ -153,6 +153,17 @@ function runNegative(name) {
 }
 
 /**
+ * What a control says once it has done its work. Exit 0 alone is what a control that did nothing also
+ * returns: with runNegative() reduced to a bare `return`, this runner printed "10 negative controls
+ * ran and all rejected their injected defect". Measured, M5.88. So a child counts only when it names
+ * itself and its verdict.
+ */
+export const confirmed = (name, output) =>
+  ["rejected", "detected"].some((verdict) => `\n${output}`.includes(`\ncontrol ${name}: ${verdict}, as required — `));
+
+const UNCONFIRMED = "exited 0 without reporting a verdict, so it cannot be said to have run.";
+
+/**
  * The control RUNNER, in-process and fail-closed.
  *
  * It replaces `… --list-negatives | while read c; do … || exit 1; done`, which was a #516-family
@@ -190,27 +201,33 @@ export function runNegatives({ self = SELF, node = process.execPath } = {}) {
   }
 
   for (const name of names) {
+    let printed;
     try {
-      execFileSync(node, [self, `--negative=${name}`], { encoding: "utf8", stdio: "pipe" });
+      printed = execFileSync(node, [self, `--negative=${name}`], { encoding: "utf8", stdio: "pipe" });
     } catch (error) {
       const output = `${error.stdout ?? ""}${error.stderr ?? ""}`.trim();
       return { ok: false, reason: `control ${name} did not pass (exit ${error.status ?? "unknown"}). ${output}` };
     }
+    if (!confirmed(name, printed)) return { ok: false, reason: `control ${name} ${UNCONFIRMED}` };
   }
   return { ok: true, count: names.length };
 }
 
 /**
  * One mutation per failure mode the runner must reject, applied to a throwaway copy of THIS file.
- * Each targets the lister branch only, leaving the runner under test untouched, and each is checked
- * to have actually applied — a mutation that changes nothing reads exactly like a working gate.
+ * Each targets the lister or the child branch, leaving the runner under test untouched, and each is
+ * checked to have actually applied — a mutation that changes nothing reads exactly like a working gate.
  */
 const LISTER_CALL = 'console.log(NEGATIVE_CONTROLS.join("\\n"));';
+// Joined so that this definition is not itself the first match for the replacement.
+const CHILD_CALL = ["runNegative(arg", '.slice("--negative=".length));'].join("");
 
 export const RUNNER_MUTATIONS = {
-  "runner-empty-listing": 'console.log("");',
-  "runner-lister-fails": "process.exit(3);",
-  "runner-lister-fails-after-partial": "console.log(NEGATIVE_CONTROLS[0]);\n  process.exit(3);",
+  "runner-empty-listing": { from: LISTER_CALL, to: 'console.log("");' },
+  "runner-lister-fails": { from: LISTER_CALL, to: "process.exit(3);" },
+  "runner-lister-fails-after-partial": { from: LISTER_CALL, to: "console.log(NEGATIVE_CONTROLS[0]);\n  process.exit(3);" },
+  "runner-inert-child": { from: CHILD_CALL, to: "process.exit(0);" },
+  "runner-child-names-another": { from: CHILD_CALL, to: 'console.log("control other: rejected, as required — nothing ran");' },
 };
 
 export const RUNNER_CONTROLS = Object.keys(RUNNER_MUTATIONS);
@@ -246,11 +263,11 @@ function runRunnerControl(name) {
     }
 
     const source = readFileSync(copy, "utf8");
-    if (!source.includes(LISTER_CALL)) {
-      console.error(`control ${name}: the lister call could not be found, so the mutation would be a no-op.`);
+    if (!source.includes(mutation.from)) {
+      console.error(`control ${name}: the call to replace could not be found, so the mutation would be a no-op.`);
       process.exit(1);
     }
-    const mutated = source.replace(LISTER_CALL, mutation);
+    const mutated = source.replace(mutation.from, mutation.to);
     if (mutated === source) {
       console.error(`control ${name}: the mutation changed nothing.`);
       process.exit(1);
@@ -260,7 +277,7 @@ function runRunnerControl(name) {
     const after = runNegatives({ self: copy });
     if (after.ok) {
       console.error(
-        `control ${name}: the runner ACCEPTED the mutated lister and reported ${after.count} ` +
+        `control ${name}: the runner ACCEPTED the mutated copy and reported ${after.count} ` +
           `control(s). It is fail-open for this mode.`,
       );
       process.exit(1);
@@ -444,7 +461,9 @@ if (arg === "--list-negatives") {
   }
   for (const name of ALIAS_CONTROLS) {
     try {
-      console.log(execFileSync(process.execPath, [SELF, `--alias-control=${name}`], { encoding: "utf8" }).trim());
+      const printed = execFileSync(process.execPath, [SELF, `--alias-control=${name}`], { encoding: "utf8" }).trim();
+      if (!confirmed(name, printed)) throw Object.assign(new Error(), { stdout: `it ${UNCONFIRMED}` });
+      console.log(printed);
     } catch (error) {
       console.error(`check:deploy-isolation-alias-controls FAILED — ${name} did not hold.\n${`${error.stdout ?? ""}${error.stderr ?? ""}`.trim()}`);
       process.exit(1);
@@ -459,7 +478,9 @@ if (arg === "--list-negatives") {
   }
   for (const name of RUNNER_CONTROLS) {
     try {
-      console.log(execFileSync(process.execPath, [SELF, `--runner-control=${name}`], { encoding: "utf8" }).trim());
+      const printed = execFileSync(process.execPath, [SELF, `--runner-control=${name}`], { encoding: "utf8" }).trim();
+      if (!confirmed(name, printed)) throw Object.assign(new Error(), { stdout: `it ${UNCONFIRMED}` });
+      console.log(printed);
     } catch (error) {
       console.error(`check:deploy-isolation-runner-controls FAILED — ${name}: ${`${error.stdout ?? ""}${error.stderr ?? ""}`.trim()}`);
       process.exit(1);

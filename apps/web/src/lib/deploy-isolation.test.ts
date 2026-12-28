@@ -58,7 +58,8 @@ describe("deployment isolation", () => {
     // Each control copies the real config, injects one distinct cause, and runs the real check
     // against the copy. It exits non-zero if the check ACCEPTS what it must reject — so a gate
     // that stopped checking fails here rather than passing quietly. Nothing tracked is mutated.
-    expect(() => run(`--negative=${control}`)).not.toThrow();
+    // Its verdict is read back too: a control that did nothing also exits 0.
+    expect(run(`--negative=${control}`)).toContain(`control ${control}: rejected, as required — `);
   });
 
   it("both files are defended by the full set of five causes each", () => {
@@ -91,20 +92,23 @@ describe("deployment isolation", () => {
 
   const runnerControls = run("--list-runner-controls").trim().split("\n").filter(Boolean);
 
-  it("all three required failure modes have a committed control", () => {
+  it("every required failure mode has a committed control", () => {
     expect(runnerControls).toEqual([
       "runner-empty-listing",
       "runner-lister-fails",
       "runner-lister-fails-after-partial",
+      "runner-inert-child",
+      "runner-child-names-another",
     ]);
   });
 
   it.each(runnerControls)("runner control %s: the runner rejects the failure mode", (control) => {
     // Each control stages a throwaway copy of the script and both configs, asserts the UNMUTATED
-    // copy passes, then mutates the lister branch only — leaving the runner under test intact — and
-    // fails if the runner reports success. Measured against the shipped pipe, all three report
-    // ACCEPTED (0, 0 and 1 controls run), so these controls can fail.
-    expect(() => run(`--runner-control=${control}`)).not.toThrow();
+    // copy passes, then mutates the lister or the child branch — leaving the runner under test intact — and
+    // fails if the runner reports success. Measured against the original pipe, the three
+    // lister arms report ACCEPTED (0, 0 and 1 controls run); against a runner that trusts exit 0,
+    // both child arms report ACCEPTED (10). So these controls can fail.
+    expect(run(`--runner-control=${control}`)).toContain(`control ${control}: rejected, as required — `);
   });
 
   // ---- The ALIAS, executed rather than described (M5.38 §8). ---------------------------------
@@ -134,7 +138,7 @@ describe("deployment isolation", () => {
     // Measured non-vacuity: with the real alias temporarily changed to `… --run-negatives || true`,
     // alias-propagates-failure exits 1. Worth knowing — the positive test above still PASSES against
     // that swallowing alias, because it still prints the line. Only the injected control catches it.
-    expect(() => run(`--alias-control=${control}`)).not.toThrow();
+    expect(run(`--alias-control=${control}`)).toMatch(new RegExp(`^control ${control}: (rejected|detected), as required — `, "m"));
   });
 
   it("the package.json alias drives the runner instead of piping into a shell loop", () => {

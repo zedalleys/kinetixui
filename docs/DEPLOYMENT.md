@@ -37,7 +37,7 @@ Rules that make this a provenance record rather than a habit:
   integrated and reviewed.
 
 **Until the first promotion after the migration, a push to `release` builds but does not go live.** On
-2026-12-28 kinetixui.com served an older deployment while three newer production builds from `main` had
+2026-12-28 kinetixui.com served an older deployment while six newer production builds from `main` had
 finished without taking the domain. That is what Vercel documents after an Instant Rollback: it turns
 off automatic domain assignment until someone promotes a deployment. So check the build at its own
 URL, then promote it in Vercel. That promotion also turns automatic assignment back on, and later
