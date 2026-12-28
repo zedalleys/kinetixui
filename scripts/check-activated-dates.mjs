@@ -118,6 +118,7 @@ const USABLE_DATE = { test: (v) => isCalendarDate(v) };
 for (const [version, before] of was) {
   const after = now.get(version);
   if (after === undefined) {
+    verdicts.push({ version, state: "deleted" });
     errors.push(
       `${version} was in ${FILE} at ${base.ref} and is gone. A published release's note is not deleted; ` +
         `removing it also removes it from every check that reads this file.`,
@@ -128,6 +129,7 @@ for (const [version, before] of was) {
   // compares null with null, finds them equal, and reports a date as verified unchanged when no
   // date was ever read on either side.
   if (before === null || !USABLE_DATE.test(before)) {
+    verdicts.push({ version, state: "without a usable baseline date" });
     errors.push(
       `${version}: the baseline at ${base.ref} (${base.sha.slice(0, 8)}) carries no usable date ` +
         `(${before === null ? "<missing>" : JSON.stringify(before)}` +
@@ -141,9 +143,9 @@ for (const [version, before] of was) {
   // The count and the enforcement have to come from ONE value. A bare `compared++` standing beside a
   // separate `if (before !== after)` can outlive it: with the push below deleted and a rewritten date
   // present, this gate printed "43 activated dates unchanged" and exited 0. Measured, M5.85.
-  const unchanged = before === after;
-  verdicts.push({ version, unchanged });
-  if (!unchanged) {
+  const state = before === after ? "unchanged" : "changed";
+  verdicts.push({ version, state });
+  if (state !== "unchanged") {
     errors.push(
       `${version}: date was ${before ?? "<missing>"} at ${base.ref} (${base.sha.slice(0, 8)}) and is now ` +
         `${after ?? "<missing>"}. An activated release note's date is the day it went out; it is not edited ` +
@@ -158,18 +160,25 @@ if (errors.length) {
   process.exit(1);
 }
 // APART: the line below claims N dates are UNCHANGED. That claim is derived from the recorded
-// verdicts and refused while any verdict contradicts it, so removing the enforcement above no longer
-// buys a green run — this is what fails instead.
-const changed = verdicts.filter((v) => !v.unchanged);
-if (changed.length) {
+// verdicts and refused while any verdict contradicts it, so removing an enforcement above no longer
+// buys a green run — this is what fails instead. Every baseline entry must hold a verdict, because a
+// deleted entry used to leave the loop unrecorded: with its error push gone too, this gate printed
+// "45 activated dates unchanged" over a baseline of 46 and exited 0. Measured, M5.86.
+const judged = new Set(verdicts.map((v) => v.version));
+const unjudged = [...was.keys()].filter((v) => !judged.has(v));
+const contradicting = verdicts.filter((v) => v.state !== "unchanged");
+if (unjudged.length || contradicting.length) {
+  const found = [
+    ...contradicting.map((v) => `${v.version} is ${v.state}`),
+    ...unjudged.map((v) => `${v} was never judged`),
+  ];
   console.error(
-    `check:activated-dates: ${changed.length} date${changed.length === 1 ? " was" : "s were"} compared as ` +
-      `CHANGED (${changed.map((v) => v.version).join(", ")}) and yet no error was raised. The tally and the ` +
+    `check:activated-dates: ${found.join("; ")}, and yet no error was raised. The tally and the ` +
       `enforcement have come apart, so neither can be trusted. This is a failure, not a pass.`,
   );
   process.exit(2);
 }
-const compared = verdicts.filter((v) => v.unchanged).length;
+const compared = verdicts.length;
 
 // NONE: every baseline entry was skipped and nothing raised an error. A run that compared zero
 // dates is the same green-light-wired-to-the-wall this gate exists to refuse.
