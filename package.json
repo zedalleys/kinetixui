@@ -176,7 +176,8 @@
     "check:release-note-coverage": "node scripts/check-release-note-coverage.mjs",
     "check:release-note-sync": "node scripts/check-release-note-sync.mjs",
     "check:activated-dates": "node scripts/check-activated-dates.mjs",
-    "check:release-notes": "pnpm check:release-note && pnpm check:release-note-coverage && pnpm check:release-note-sync",
+    "check:release-group-dates": "node scripts/check-release-group-dates.mjs",
+    "check:release-notes": "pnpm check:release-note && pnpm check:release-note-coverage && pnpm check:release-note-sync && pnpm check:release-group-dates",
     "build:react-harness": "node packages/ui/browser/build.mjs",
     "check:react-carousel-slide-exposure": "node scripts/react-carousel-slide-exposure.mjs",
     "check:react-carousel-slide-exposure-negative-controls": "node scripts/react-carousel-slide-exposure-negative-controls.mjs"
