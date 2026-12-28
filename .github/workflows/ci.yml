@@ -592,3 +592,19 @@ jobs:
           done
           echo "ran $count negative control(s)"
           [ "$count" -eq 5 ]
+
+      # Command integrity: whether a required substantive command can fail its step at all. A
+      # DIFFERENT contract from the admission gate above — that one is about triggers and
+      # attribution, this one about the shell the command runs under and the condition its step
+      # carries. The two shipped under one filename on divergent branches; composing them by
+      # filename would have deleted one outright, so they carry separate names and separate steps.
+      - name: CI command integrity holds
+        run: pnpm check:ci-command-integrity
+
+      # Its controls are fixture workflows, not an in-process --negative interface, so the loop
+      # above does not apply. They lived in handoff packets until M5.85, which meant the repository
+      # could not run them: a green gate arrived with no evidence inside CI that it detects
+      # anything. The runner asserts the verdict on each fixture in both directions and restores the
+      # working ci.yml afterwards.
+      - name: CI command integrity controls
+        run: pnpm check:ci-command-integrity-controls
