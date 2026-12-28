@@ -36,6 +36,13 @@ Rules that make this a provenance record rather than a habit:
 - **The sha must be an ancestor of `main`**, so nothing reaches production that has not been
   integrated and reviewed.
 
+**Until the first promotion after the migration, a push to `release` builds but does not go live.** On
+2026-12-28 kinetixui.com served an older deployment while three newer production builds from `main` had
+finished without taking the domain. That is what Vercel documents after an Instant Rollback: it turns
+off automatic domain assignment until someone promotes a deployment. So check the build at its own
+URL, then promote it in Vercel. That promotion also turns automatic assignment back on, and later
+pushes to `release` go live by themselves.
+
 What was deployed, and when, is then readable from git — `git log --first-parent release` — and not
 only from the Vercel dashboard. Vercel records the same sha on the deployment as
 `meta.githubCommitSha`, so the two can be checked against each other.
@@ -84,37 +91,51 @@ both for the same reason.
 - No workflow in `.github/workflows/` writes to `release`. The branch is advanced only by someone
   pushing an explicit sha.
 - The branch already exists. It was created on 2026-11-24 at `6b1c990e`, which on 2026-12-28 was four
-  commits **behind** the live commit. It deploys nothing to production while Production Branch is
-  `main`. Move it to the live commit before anything deploys from it, or the site goes backwards.
+  commits **behind** the live commit. Step 2 of the [migration](#migration) moves it forward before
+  Vercel is pointed at it.
 - A GitHub ruleset restricting who may push to `release` would make this enforced rather than
   conventional. That is a protected-settings change and needs its own authorization; it is **not**
   part of the configuration change this document ships with.
 
 ## Migration
 
-The order matters, because of one question this repository cannot answer by rehearsal.
+`release` is put on the live commit first, Vercel is switched second, and the configuration change is
+merged last. Each of steps 2, 4 and 5 needs the owner's own approval, naming the exact commit.
 
-1. Merge the configuration change into `main`.
-2. In Vercel → Settings → Git, confirm the Root Directory, then set **Production Branch** to
-   `release`.
-3. Fast-forward the existing `release` branch to the commit that is already live:
-   `git push origin <sha-of-the-current-production-deployment>:refs/heads/release`. This deploys the
-   commit that is already deployed, so the site does not change.
-4. Verify: a subsequent ordinary merge into `main` produces no production deployment.
+1. **Record what is live.** In Vercel, open the deployment serving kinetixui.com and note its id and
+   commit. On 2026-12-28 that was `dpl_7yGrcnHDMyzzAu51EmhLFm8bbbwA`, commit
+   `930f05c29e66847494ddbb02c89fcb6a365860cf`. Read it again on the day; if it differs, use the new
+   values below and get approval for them.
+2. **Move `release` to the live commit**, while Production Branch is still `main`:
 
-**The open question is step 1.** Either Vercel reads `git.deploymentEnabled` from the commit being
-pushed, in which case the merge is skipped and no deployment occurs at all, or it reads the
-configuration already present on the production branch, in which case the merge produces exactly one
-more automatic production deployment — the last one. Which of the two happens cannot be settled
-without performing the push, so the authorization for step 1 covers both readings.
+   ```sh
+   git fetch origin
+   git merge-base --is-ancestor origin/release <live-sha> && git push origin <live-sha>:refs/heads/release
+   ```
 
-What bounds it: the configuration change touches no file that affects rendered output, so the build
-matches the `main` it was merged into. That is **not** the same as matching the live site. On
-2026-12-28 kinetixui.com still served `930f05c2`, eight commits behind `main` (`27fba7ad`), so if that
-last deployment occurs and takes the production domains, visitors get those eight commits too.
-Authorize step 1 as a possible release of current `main`.
+   This is a fast-forward and produces a preview at most. If the first command fails, stop: `release`
+   holds something the live site does not.
+3. **Check it.** `git ls-remote origin refs/heads/release` prints the live sha, and kinetixui.com is
+   still on the deployment from step 1. Do not continue otherwise.
+4. **Switch Vercel.** Confirm the Root Directory is `apps/web`, then set the Production Branch to
+   `release` (Project Settings, Environments, Production). Check kinetixui.com again. If Vercel builds
+   anything here, it builds the commit that is already live.
+5. **Merge the configuration change into `main`.** `main` is no longer the production branch, so this
+   merge cannot start a production deployment. `git.deploymentEnabled.main: false` then stops its
+   previews too, and keeps `main` from deploying if the dashboard setting is ever changed back.
+6. **Verify.** The merge and the next ordinary merge into `main` show no production deployment in
+   Vercel, and kinetixui.com is unchanged.
 
-Steps 2 and 3 cannot be reordered. With Production Branch still `main` and `main` excluded, no
-branch is a production branch and the site has no deployment source; with `release` set but not yet
-moved, the only source is an older commit than the one live. Doing 2 and 3 together, in that order,
-is what keeps the gap to minutes.
+**Do not merge first.** With Production Branch still `main`, the merge may start one more production
+build, because Vercel does not document which commit's configuration it reads. That build would carry
+all of current `main`, eight commits ahead of the live site on 2026-12-28. After it, `main` would be
+excluded while still the production branch, so nothing could deploy until the switch.
+
+### Undoing the migration
+
+| Reached | To undo |
+| --- | --- |
+| Step 2 | Nothing is live from `release`. Leave it, or restore the old value: `git push --force-with-lease=refs/heads/release:<live-sha> origin 6b1c990e82606edcbd0f782ed4cdc5d26abdaa72:refs/heads/release` |
+| Step 4 | Set Production Branch back to `main` |
+| Step 5 | Revert the merge on `main` **first**, while `release` is still the production branch, so the revert deploys nothing to production. Then set Production Branch back to `main` |
+| The site itself changed | In Vercel, use Instant Rollback to the deployment recorded in step 1. It needs no rebuild. Do not delete that deployment |
