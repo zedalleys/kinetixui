@@ -83,7 +83,9 @@ both for the same reason.
 
 - No workflow in `.github/workflows/` writes to `release`. The branch is advanced only by someone
   pushing an explicit sha.
-- The branch does not exist until the migration creates it, so nothing deploys from it before then.
+- The branch already exists. It was created on 2026-11-24 at `6b1c990e`, which on 2026-12-28 was four
+  commits **behind** the live commit. It deploys nothing to production while Production Branch is
+  `main`. Move it to the live commit before anything deploys from it, or the site goes backwards.
 - A GitHub ruleset restricting who may push to `release` would make this enforced rather than
   conventional. That is a protected-settings change and needs its own authorization; it is **not**
   part of the configuration change this document ships with.
@@ -95,7 +97,7 @@ The order matters, because of one question this repository cannot answer by rehe
 1. Merge the configuration change into `main`.
 2. In Vercel → Settings → Git, confirm the Root Directory, then set **Production Branch** to
    `release`.
-3. Create the branch at the commit that is already live:
+3. Fast-forward the existing `release` branch to the commit that is already live:
    `git push origin <sha-of-the-current-production-deployment>:refs/heads/release`. This deploys the
    commit that is already deployed, so the site does not change.
 4. Verify: a subsequent ordinary merge into `main` produces no production deployment.
@@ -106,9 +108,13 @@ configuration already present on the production branch, in which case the merge 
 more automatic production deployment — the last one. Which of the two happens cannot be settled
 without performing the push, so the authorization for step 1 covers both readings.
 
-What makes that bounded: the configuration change touches no file that affects rendered output. If
-the deployment does occur, it serves byte-identical site content.
+What bounds it: the configuration change touches no file that affects rendered output, so the build
+matches the `main` it was merged into. That is **not** the same as matching the live site. On
+2026-12-28 kinetixui.com still served `930f05c2`, eight commits behind `main` (`27fba7ad`), so if that
+last deployment occurs and takes the production domains, visitors get those eight commits too.
+Authorize step 1 as a possible release of current `main`.
 
 Steps 2 and 3 cannot be reordered. With Production Branch still `main` and `main` excluded, no
 branch is a production branch and the site has no deployment source; with `release` set but not yet
-created, the same. Doing 2 and 3 together, in that order, is what keeps the gap to minutes.
+moved, the only source is an older commit than the one live. Doing 2 and 3 together, in that order,
+is what keeps the gap to minutes.
