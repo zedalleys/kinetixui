@@ -30,7 +30,8 @@ vi.mock("next-themes", () => ({ useTheme: () => ({ setTheme: theme.setTheme }) }
 import { Dialog, DialogContent, DialogTitle } from "@kinetixui/ui";
 import { searchProjection } from "@/lib/search-projection";
 import { docsNav, mainNav } from "@/lib/site";
-import { CommandMenu, resetSearchProjectionForTests } from "./command-menu";
+import { resetSearchProjectionForTests } from "@/lib/search-projection-client";
+import { CommandMenu } from "./command-menu";
 
 beforeEach(() => {
   nav.push.mockClear();

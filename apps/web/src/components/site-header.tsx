@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/intent-link";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "./brand-mark";
 import { cn } from "@/lib/utils";
-import { mainNav, siteConfig } from "@/lib/site";
+import { mainNav, siteLinks } from "@/lib/site-links";
 import { CommandMenu } from "./command-menu";
 import { GitHubButton } from "./github-button";
 import { ModeToggle } from "./mode-toggle";
@@ -14,7 +14,9 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    // 95%, not a lighter wash: the page scrolls under this bar, and at 70% the marks passing beneath took
+    // the menu labels from 5.10:1 to 3.44:1. At 95% even solid black underneath leaves them above 4.5:1.
+    <header className="sticky top-0 z-40 w-full bg-background/95 backdrop-blur">
       {/* row 1 — identity + tools */}
       {/*
         `min-h-12` and `flex-wrap`, not `h-12`: everything in this row is sized in `rem` — the mark is `size-8`
@@ -46,7 +48,7 @@ export function SiteHeader() {
         </Link>
 
         <span data-site-version className="hidden font-mono text-body-sm text-muted-foreground sm:inline">
-          v{siteConfig.version} — beta
+          v{siteLinks.version} — beta
         </span>
 
         {/*

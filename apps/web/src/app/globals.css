@@ -207,7 +207,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0.06em;
+    bottom: -0.12em;
     height: 0.14em;
     border-radius: 999px;
     background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary-foreground)));
@@ -555,7 +555,7 @@
   /* The tally: one chip per state present, strongest first. Words and a count of dimensions, never a score,
      so no meter and no red: "not yet verified" is a gap in the evidence, not a failure of the platform. */
   .kx-evidence-tally {
-    @apply mt-3 flex flex-wrap gap-1.5 border-t border-border pt-3;
+    @apply mb-3 mt-3 flex flex-wrap gap-1.5 border-t border-border pt-3;
   }
   .kx-evidence-tally > span {
     @apply rounded-md border border-border px-1.5 py-0.5 font-mono text-label-md text-muted-foreground;

@@ -189,7 +189,17 @@ const firstView = async (width, height, css) => {
     return Math.round(beta.getBoundingClientRect().bottom) - window.innerHeight;
   });
   const lit = (await page.screenshot()).toString("base64");
-  await page.addStyleTag({ content: ".kx-hero-polygon { visibility: hidden !important }" });
+  /*
+   * The "unlit" half of the edge measurement: the artwork is hidden and the two shots are diffed, so
+   * the ink that remains on the trailing edge and at the fold is the ARTWORK's, not the page's.
+   *
+   * This read `.kx-hero-polygon` until 2026-12-23. That element left the homepage at 3a9ad364, so
+   * the stylesheet matched nothing, `lit` and `unlit` were the same screenshot, and the diff was
+   * identically zero — for the baseline and for every planted control alike. The table reported
+   * "trailing 0, fold 0 … passes the first-view assertions" on all five rows, which is how a
+   * measurement of nothing reads when it is printed as a result.
+   */
+  await page.addStyleTag({ content: ".kx-hero-figure { visibility: hidden !important }" });
   await page.waitForTimeout(150);
   const unlit = (await page.screenshot()).toString("base64");
   const edges = await page.evaluate(
@@ -227,18 +237,41 @@ const firstView = async (width, height, css) => {
   return { ...edges, below };
 };
 
-const PORTRAIT_HEIGHT = "@media (min-width: 64rem) { .kx-hero-polygon { block-size: auto !important } .kx-hero-mesh { block-size: auto !important } }";
+/*
+ * These plants target the hero's BOX, which is what the first-view assertions are about: the
+ * trailing edge, the fold, and where the beta line sits. The box constants survived the R04 port
+ * unchanged — `bioluminescent.css` carries the polygon's own height budget and bleed over without
+ * re-deriving them — so the contract is still live and `check:home-systems` still passes it.
+ *
+ * The SELECTORS did not survive. Until 2026-12-23 these read `.kx-hero-polygon` and
+ * `.kx-hero-mesh`, which left the homepage at 3a9ad364, so the stylesheets planted nothing and all
+ * four rows printed readings byte-identical to the baseline beside the verdict "passes the
+ * first-view assertions". Identical is the signature of a control that is measuring nothing, and
+ * this table was stating it as a pass.
+ *
+ * They now target `.kx-hero-figure`, the element that actually carries those constants.
+ *
+ * The mask control is NOT re-pointed. Its subject was the mesh's `mask-image`, whose radii reached
+ * their transparent stop outside the box; a canvas has no mask and there is nothing analogous to
+ * put back. Inventing an equivalent would be writing a control for a defect that cannot occur, so
+ * it is retired and said to be retired, which is the honest form of that.
+ *
+ * Note for whoever reads a red row here: this script is a developer diagnostic, not a gate. It ends
+ * in `console.table` and has no `process.exit(1)`, and no workflow invokes it — only
+ * `check:home-systems` (the gate) runs in CI. That is by construction and predates R04; it is
+ * recorded here so a reader does not mistake this file for the thing protecting the contract.
+ */
+const PORTRAIT_HEIGHT =
+  "@media (min-width: 64rem) { .kx-hero-figure { block-size: auto !important; min-block-size: 0 !important } }";
 const EXTRA_BLEED =
-  "@media (min-width: 64rem) { .kx-hero-polygon { margin-inline-end: calc(-1 * (50vw - min(50vw, 48rem)) - 4rem) !important } }";
-const OLD_MASK =
-  "@media (min-width: 64rem) { .kx-hero-mesh { -webkit-mask-image: radial-gradient(ellipse 78% 72% at 46% 48%, #000 0%, #000 52%, #0009 74%, #0000 97%) !important; mask-image: radial-gradient(ellipse 78% 72% at 46% 48%, #000 0%, #000 52%, #0009 74%, #0000 97%) !important } }";
+  "@media (min-width: 64rem) { .kx-hero-figure { margin-inline-end: calc(-1 * (50vw - min(50vw, 48rem)) - 4rem) !important } }";
 
 for (const [label, css] of [
   ["baseline — the first view as shipped", null],
-  ["the polygon takes its height from the portrait artwork again", PORTRAIT_HEIGHT],
+  ["the hero box takes its height from the artwork again", PORTRAIT_HEIGHT],
   ["the trailing bleed takes 4rem past the viewport again", EXTRA_BLEED],
-  ["the old mask, whose radii reach their transparent stop outside the box", OLD_MASK],
-  ["all three together — the hero as it was before the fix", `${PORTRAIT_HEIGHT} ${EXTRA_BLEED} ${OLD_MASK}`],
+  ["the old mask — RETIRED: a canvas has no mask-image, so there is nothing to put back", null],
+  ["both together — the hero box as it was before the fix", `${PORTRAIT_HEIGHT} ${EXTRA_BLEED}`],
 ]) {
   const r = await firstView(1920, 1030, css);
   const broken = [];

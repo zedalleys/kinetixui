@@ -1,8 +1,8 @@
-import uiPkg from "@kinetixui/ui/package.json";
 import { CATEGORY_ORDER as TAXONOMY_ORDER, categoryOf as categoryOfSlug } from "./component-taxonomy";
 import { IOT_MATURITY } from "./iot";
 import { PLATFORMS, PLATFORM_DEFINITIONS, type Platform } from "./platform-parity";
-import { availabilityClause } from "./platform-prose";
+import { availabilityClause, platformSentence } from "./platform-prose";
+import { type NavItem, mainNav, siteLinks } from "./site-links";
 
 /**
  * A platform's maturity as a nav tag, read from `platformDefinitions` in components.manifest.json. Stable
@@ -14,7 +14,7 @@ function maturityBadge(platform: Platform): string | undefined {
 }
 
 export const siteConfig = {
-  name: "KinetixUI",
+  ...siteLinks,
   // The canonical hero, `marketing/MESSAGING.md` §E, and the same sentence the homepage renders.
   //
   // It replaces "One token architecture, in motion across every platform.", which Phase 2 retired from the
@@ -25,7 +25,7 @@ export const siteConfig = {
   //
   // The count is DERIVED, never typed. This string is painted into the OG image at 72px and into every
   // `<title>`, so a hard-coded number here would be a wrong number on a surface nobody re-reads.
-  tagline: `One design language. ${PLATFORMS.length} platforms. Claims you can check.`,
+  tagline: `Stop your web and native apps drifting apart. ${PLATFORMS.length} platforms. Claims you can check.`,
   // Derived, not typed: this is the OpenGraph and search snippet, and it named four platforms for weeks
   // after Angular shipped. It also used to say one source becomes "tokens and components", which implies the
   // component code is generated too — it is not, and the homepage stopped saying so in #199.
@@ -34,44 +34,13 @@ export const siteConfig = {
   // `platformSentence` is derived from maturity alone, and every native port is "stable" on that axis while
   // being on no package registry. A search snippet is a surface someone acts on, so it has to say which of
   // the five they can install — see platform-prose.ts.
-  description: `KinetixUI compiles one DTCG token source into every platform's own token output. Components are native per platform: ${availabilityClause}.`,
-  url: "https://kinetixui.com",
-  repo: "https://github.com/zedalleys/kinetixui",
-  figma: "https://www.figma.com/design/GQXTKKJAPbawd4wcuE77Pf/KinetixUI?node-id=3877-10388",
-  // Read from @kinetixui/ui at build time — @kinetixui/{ui,cli,tokens} are a
-  // changesets `fixed` group, so this one number tracks all three.
-  version: uiPkg.version,
-  license: uiPkg.license,
+  description: `Stop your web and native apps drifting apart. One DTCG token source generates every platform's own token output; components are implemented per platform in that platform's idiom — ${platformSentence} (${availabilityClause}).`,
 };
 
-export type NavItem = {
-  title: string;
-  href: string;
-  /** show a "soon" marker in the nav; the route is a coming-soon page */
-  soon?: boolean;
-  /** a short status tag shown beside the title (e.g. a platform's maturity) — derive it, never type it */
-  badge?: string;
-};
+export type { NavItem };
+export { mainNav };
 
 export type NavGroup = { title: string; items: NavItem[] };
-
-export const mainNav: NavItem[] = [
-  { title: "Docs", href: "/docs" },
-  { title: "Components", href: "/components" },
-  { title: "Blocks", href: "/blocks" },
-  { title: "Charts", href: "/charts" },
-  { title: "Infographic", href: "/infographic" },
-  { title: "Themes", href: "/themes" },
-  { title: "Create", href: "/create" },
-  // A module, beside Create, rather than a sixth entry in any platform list: IoT adds a domain vocabulary on
-  // top of the token contract, it does not re-implement the component surface for a platform.
-  //
-  // No `badge` here on purpose. The primary nav and the mobile sheet render `soon` but not `badge` — badges are
-  // a docs-sidebar affordance — so one would be a prop that silently does nothing, and IoT would be the only
-  // item in an eight-item bar carrying a maturity. The module's maturity is stated where someone reads it: the
-  // /iot hero, the homepage module section, and the docs sidebar entry below.
-  { title: "IoT", href: "/iot" },
-];
 
 const built = (title: string, slug: string): NavItem => ({ title, href: `/docs/components/${slug}` });
 

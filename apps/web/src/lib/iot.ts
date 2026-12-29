@@ -35,10 +35,13 @@ export const IOT_MATURITY_LABEL = `Experimental · ${IOT_VERSION}`;
  *
  * `./package.json` is deliberately excluded: it is in the exports map because tooling reads it, not because it
  * is a surface anyone imports from. Everything else the map lists is shown.
+ *
+ * Compared by code unit, not `localeCompare`: these are ASCII paths, and this runs on load in a module every
+ * page ships, where the first locale comparison makes the browser start its collator.
  */
 export const IOT_ENTRY_POINTS: readonly { subpath: string; specifier: string }[] = Object.keys(iotPackage.exports)
   .filter((subpath) => subpath !== "./package.json")
-  .sort((a, b) => (a === "." ? -1 : b === "." ? 1 : a.localeCompare(b)))
+  .sort((a, b) => (a === "." ? -1 : b === "." ? 1 : a < b ? -1 : 1))
   .map((subpath) => ({
     subpath,
     specifier: subpath === "." ? iotPackage.name : `${iotPackage.name}${subpath.slice(1)}`,

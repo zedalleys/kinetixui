@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as Tabs from "@radix-ui/react-tabs";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/intent-link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { PlatformMark } from "./platform-marks";
 import { useDocumentDirection } from "@/lib/use-document-direction";

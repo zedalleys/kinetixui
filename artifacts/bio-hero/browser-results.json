@@ -1,0 +1,79 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "desktop-light",
+    "width": 1440,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "mobile-light-rtl",
+    "width": 390,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "mobile-430",
+    "width": 430,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "narrow-reduced",
+    "width": 320,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "tablet-forced",
+    "width": 768,
+    "axe": "not run — see the note above",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "desktop-text-200",
+    "width": 1024,
+    "axe": "wcag2a/2aa/21aa",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "no-js",
+    "width": 1440,
+    "axe": "not run — scripting off",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "no-js-light",
+    "width": 1440,
+    "axe": "not run — scripting off",
+    "violations": [],
+    "errors": []
+  },
+  {
+    "name": "renderer-unavailable",
+    "width": 1440,
+    "axe": "not run — scripting off",
+    "violations": [],
+    "errors": []
+  }
+]

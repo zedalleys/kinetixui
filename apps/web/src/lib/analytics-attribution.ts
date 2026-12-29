@@ -42,7 +42,7 @@
  * degrades to "attribution missing" and never throws.
  */
 import { SAFE_VALUE, cleanPath } from "./analytics-safe";
-import { siteConfig } from "./site";
+import { siteLinks } from "./site-links";
 
 /* ------------------------------------------------------------------ taxonomy */
 
@@ -500,7 +500,7 @@ function browserInput(): AttributionInput | null {
     search: window.location.search,
     referrer: document.referrer,
     pathname: window.location.pathname,
-    ownHostname: new URL(siteConfig.url).hostname,
+    ownHostname: new URL(siteLinks.url).hostname,
   };
 }
 

@@ -1,0 +1,4391 @@
+{
+  "candidate": "3a9ad364887531132ab40b68bc3ab3d6873da3e3",
+  "browser": "159.0.8154.113",
+  "method": "Actual footer raster after making only tested text transparent; computed RGBA foreground is composited over sampled background.9 sample points per text run; minimum ratio. CSS display/foreground faults are disposable only. No blanket physical/accessibility certification.",
+  "rows": [
+    {
+      "id": "390-light-field",
+      "width": 390,
+      "theme": "light",
+      "state": "field",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-light-no-field",
+      "width": 390,
+      "theme": "light",
+      "state": "no-field",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-light-insufficient-control",
+      "width": 390,
+      "theme": "light",
+      "state": "insufficient-control",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgb(120, 120, 120)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-light-restored",
+      "width": 390,
+      "theme": "light",
+      "state": "restored",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-dark-field",
+      "width": 390,
+      "theme": "dark",
+      "state": "field",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-dark-no-field",
+      "width": 390,
+      "theme": "dark",
+      "state": "no-field",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-dark-insufficient-control",
+      "width": 390,
+      "theme": "dark",
+      "state": "insufficient-control",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgb(120, 120, 120)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "390-dark-restored",
+      "width": 390,
+      "theme": "dark",
+      "state": "restored",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 119,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 145,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 266.703125,
+              "y": 145,
+              "w": 84.65625,
+              "h": 20
+            },
+            {
+              "x": 16,
+              "y": 171,
+              "w": 86.859375,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 235,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 271,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 303,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 335,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 367,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 427,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 463,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 495,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 527,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 559,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 591,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 651,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 687,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 719,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 751,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 843,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 81.703125,
+              "y": 867,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 16,
+              "y": 891,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-light-field",
+      "width": 1440,
+      "theme": "light",
+      "state": "field",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-light-no-field",
+      "width": 1440,
+      "theme": "light",
+      "state": "no-field",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-light-insufficient-control",
+      "width": 1440,
+      "theme": "light",
+      "state": "insufficient-control",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgb(120, 120, 120)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-light-restored",
+      "width": 1440,
+      "theme": "light",
+      "state": "restored",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(22, 34, 59)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(22, 34, 59, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-dark-field",
+      "width": 1440,
+      "theme": "dark",
+      "state": "field",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-dark-no-field",
+      "width": 1440,
+      "theme": "dark",
+      "state": "no-field",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-dark-insufficient-control",
+      "width": 1440,
+      "theme": "dark",
+      "state": "insufficient-control",
+      "field": false,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgb(120, 120, 120)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1440-dark-restored",
+      "width": 1440,
+      "theme": "dark",
+      "state": "restored",
+      "field": true,
+      "data": [
+        {
+          "index": 0,
+          "text": "Stop your web and native apps drifting apart. 5 platforms. Claims you can check. This site is built with it.",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 135,
+              "w": 354.375,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 161,
+              "w": 250.703125,
+              "h": 20
+            },
+            {
+              "x": 282.703125,
+              "y": 161,
+              "w": 121.640625,
+              "h": 20
+            },
+            {
+              "x": 32,
+              "y": 187,
+              "w": 49.890625,
+              "h": 20
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "text": "Docs",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 81,
+              "w": 34.484375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "text": "Introduction",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 117,
+              "w": 79.53125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "text": "Installation",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 149,
+              "w": 71.21875,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "text": "Theming",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 181,
+              "w": 58,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "text": "Accessibility",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 574.390625,
+              "y": 213,
+              "w": 83.453125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "text": "Explore",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 81,
+              "w": 50.90625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "text": "Components",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 117,
+              "w": 84.390625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "text": "Blocks",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 149,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "text": "Use cases",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 181,
+              "w": 68.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "text": "Charts",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 213,
+              "w": 43.703125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "text": "Create",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 865.59375,
+              "y": 245,
+              "w": 44.03125,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "text": "Project",
+          "color": "rgb(247, 248, 252)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 81,
+              "w": 47.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "text": "Changelog",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 117,
+              "w": 71.765625,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "text": "Source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 149,
+              "w": 46.859375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "text": "Design source",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1156.796875,
+              "y": 181,
+              "w": 95.109375,
+              "h": 17
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "text": "© 2026 KinetixUI — beta",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 32,
+              "y": 337,
+              "w": 141.96875,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "text": "Zed Alleys",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 255.671875,
+              "y": 337,
+              "w": 59.203125,
+              "h": 15
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "text": "tokens · DTCG → Style Dictionary",
+          "color": "rgba(247, 248, 252, 0.7)",
+          "rects": [
+            {
+              "x": 1169.03125,
+              "y": 337,
+              "w": 238.96875,
+              "h": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

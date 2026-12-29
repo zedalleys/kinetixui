@@ -1,16 +1,8 @@
-import type * as React from "react";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/intent-link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  NativeSelect,
-  NativeSelectOption,
-  SegmentedControl,
-  SegmentedControlItem,
-  Slider,
-} from "@kinetixui/ui";
-import { PreferencesPanel } from "@/examples/flagship-preferences";
 import { cn } from "@/lib/utils";
 import { MountNear } from "./mount-near";
+import { SpotlightPreview } from "./spotlight-preview";
 
 /**
  * The homepage's component discovery: fewer components, shown larger, each with what is true of it on every
@@ -36,25 +28,6 @@ export type SpotlightItem = {
   strip: StripCell[];
 };
 
-const PREVIEW: Record<string, () => React.ReactNode> = {
-  "flagship-preferences": () => <PreferencesPanel />,
-  "segmented-control": () => (
-    <SegmentedControl defaultValue="grid" aria-label="View" className="w-full max-w-xs">
-      <SegmentedControlItem value="list">List</SegmentedControlItem>
-      <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
-      <SegmentedControlItem value="board">Board</SegmentedControlItem>
-    </SegmentedControl>
-  ),
-  slider: () => <Slider aria-label="Volume" defaultValue={[64]} max={100} step={1} className="w-full max-w-xs" />,
-  "native-select": () => (
-    <NativeSelect aria-label="Region" className="max-w-xs" defaultValue="eu">
-      <NativeSelectOption value="eu">Europe</NativeSelectOption>
-      <NativeSelectOption value="us">United States</NativeSelectOption>
-      <NativeSelectOption value="apac">Asia Pacific</NativeSelectOption>
-    </NativeSelect>
-  ),
-};
-
 export function ComponentSpotlight({ items }: { items: SpotlightItem[] }) {
   const [lead, ...rest] = items;
   return (
@@ -76,7 +49,6 @@ export function ComponentSpotlight({ items }: { items: SpotlightItem[] }) {
 }
 
 function Tile({ item, lead = false, className }: { item: SpotlightItem; lead?: boolean; className?: string }) {
-  const preview = PREVIEW[item.slug];
   // Styled by `.kx-tile*` in globals.css (the lead tile through `data-lead`): four tiles repeating the same utility
   // lists cost more in the page's HTML and component payload than everything they hold.
   return (
@@ -90,7 +62,9 @@ function Tile({ item, lead = false, className }: { item: SpotlightItem; lead?: b
       <p className="kx-tile-note">{item.note}</p>
       <div className="kx-tile-preview">
         {/* the live component mounts as the tile nears the screen; the box holds its height until then */}
-        {preview ? <MountNear className="kx-tile-mount">{preview()}</MountNear> : null}
+        <MountNear className="kx-tile-mount">
+          <SpotlightPreview slug={item.slug} />
+        </MountNear>
       </div>
       <div className="kx-tile-foot">
         <p id={`strip-${item.slug}`}>{item.stripLabel}</p>

@@ -1,0 +1,29 @@
+Stop your web and native apps drifting apart.
+
+That sentence is the new headline on kinetixui.com, and it replaced one I got wrong.
+
+The old headline read "One design language. Five native implementations." The count was derived from the manifest, so it could never go stale. The word next to it was typed by hand, and it was wrong: two of those five are web libraries. KinetixUI's own manifest records React and Angular as family "web" and SwiftUI, Jetpack Compose and Flutter as family "native". Our own stats script prints "(web)" beside the first two every time it runs.
+
+A reviewer on X caught it before we did. The test that was supposed to catch it banned the string "four native implementations" — the count from before Angular arrived — so it went on passing while the page said five. A check that can only fail on last year's wording is not a check.
+
+So here is the positioning, stated as three separate facts rather than one adjective.
+
+Shared design tokens. One DTCG source compiles to every platform's own token output: CSS custom properties, Swift, Kotlin and Dart.
+
+Platform-specific implementations. Components are hand-written per platform in that platform's idiom. Nothing is transpiled from one component source into five, and we do not say otherwise.
+
+Verifiable coverage. Every platform claim is generated from one manifest and checked against real source in CI. A component that claims SwiftUI without SwiftUI source fails the build.
+
+What that looks like today, from the manifest rather than from memory:
+
+React, 109 of 109 catalogue entries, on npm.
+Angular, 80 of 109, on npm, and in preview. Both halves are true and we always say both.
+SwiftUI, Jetpack Compose and Flutter, 90 of 109 each. Real implementations, compiled by their own CI, and today they are source you build rather than a registry install.
+
+90 of 109 entries are on all four catalogue-complete platforms, with 19 documented exceptions that say why.
+
+The page I would rather you read is not the changelog. It is the coverage page: verified per platform, per component and per dimension, as fractions rather than ticks. Reduced motion sits at 8 of 109 on React there. That is the row I like least, and it is published for the same reason as the rest.
+
+https://kinetixui.com/docs/platforms
+
+#designsystems #crossplatform #accessibility #frontend #designtokens

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/intent-link";
 import { ArrowUpRight } from "lucide-react";
 import type { Token } from "@/lib/highlight";
 import type { Platform } from "@/lib/platform-parity";

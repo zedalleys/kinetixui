@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Star } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { siteLinks } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 
 // lucide-react dropped brand/logo icons (including this one) — inlined at
@@ -21,7 +21,7 @@ export function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-const SLUG = siteConfig.repo.replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+const SLUG = siteLinks.repo.replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
 const CACHE_KEY = "kx:gh-stats";
 const TTL = 6 * 60 * 60 * 1000; // 6h
 
@@ -79,7 +79,7 @@ export function GitHubButton() {
 
   return (
     <a
-      href={siteConfig.repo}
+      href={siteLinks.repo}
       target="_blank"
       rel="noreferrer"
       aria-label={

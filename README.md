@@ -8,8 +8,11 @@ claims verified against source in CI.**
 Your web app and your native apps drift apart the moment they are maintained
 separately. KinetixUI is the design system for teams in that position:
 **one DTCG token source** generates every platform's native token output, and
-**components are implemented natively per platform** — **React, SwiftUI,
-Jetpack Compose and Flutter**, with **Angular in preview**.
+**components are implemented per platform in that platform's own idiom** —
+**React, SwiftUI, Jetpack Compose and Flutter**, with **Angular in preview**.
+Two of those five are web (React, Angular) and three are native (SwiftUI,
+Jetpack Compose, Flutter); the manifest records which, and says so wherever a
+count appears.
 
 The token contract is shared; the component code is hand-written for each
 platform, **never one source converted into five**. And every platform claim is
@@ -41,14 +44,14 @@ MIT licensed, all of it.
 
 <div align="center">
   <a href="https://kinetixui.com">
-    <img src=".github/assets/home.png" alt="The KinetixUI homepage: one design language, five platforms, claims you can check — with the platform coverage spec panel" />
+    <img src=".github/assets/home.png" alt="The KinetixUI homepage: stop your web and native apps drifting apart — with the web, native and distribution taxonomy under the hero" />
   </a>
 </div>
 
-**[See one interface, four native implementations →](https://kinetixui.com/#flagship)** — a real
+**[See one interface, four implementations →](https://kinetixui.com/#flagship)** — a real
 "Notification preferences" panel, rendered live in React, with the actual SwiftUI, Jetpack Compose
 and Flutter source alongside it — each compiled by that platform's own CI, not typed by hand for
-the page.
+the page. One of the four is web and three are native; the manifest is what says which.
 
 ## Quick start
 
