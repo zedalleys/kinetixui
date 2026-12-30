@@ -336,7 +336,7 @@ export function HeroSystemMap({
               "kx-map-chip kx-map-stage min-w-0 rounded-lg border bg-background px-2.5 py-2 transition-colors duration-fast",
               o.id === activeOutput ? "border-primary/70" : "border-border",
             )}
-            style={{ ["--span" as string]: o.platforms.length, ["--stage" as string]: i, ["--stage-base" as string]: "650ms" }}
+            style={{ ["--span" as string]: o.platforms.length, ["--row" as string]: outputs.slice(0, i).reduce((n, q) => n + q.platforms.length + 1, 1), ["--stage" as string]: i, ["--stage-base" as string]: "650ms" }}
           >
             <div className="flex items-center gap-1.5">
               <span
@@ -374,7 +374,7 @@ export function HeroSystemMap({
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "data-[state=active]:border-solid data-[state=active]:border-primary data-[state=active]:bg-primary/10 data-[state=active]:text-foreground",
           )}
-          style={{ ["--stage" as string]: i, ["--stage-base" as string]: "1000ms" }}
+          style={{ ["--row" as string]: i + 2 + outputs.findIndex((o) => o.id === p.output), ["--stage" as string]: i, ["--stage-base" as string]: "1000ms" }}
         >
           <PlatformMark platform={p.platform} className="size-5 shrink-0" />
           <span className="kx-map-tab-text flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
@@ -387,7 +387,7 @@ export function HeroSystemMap({
           </span>
         </Tabs.Trigger>
       )),
-    [platforms],
+    [platforms, outputs],
   );
   const panelBodies = React.useMemo(
     () =>

@@ -17,6 +17,8 @@
  *   - map, first frame: where the map's box waits a frame, it holds the exact height the map then has
  *   - map, desktop: four outputs over five platforms, every output card the same width, and no trace runs
  *     through an output it does not belong to
+ *   - map, phone at 200% text: the platform labels never break inside a word, and each output sits above the
+ *     platforms that read it, in the order the arrow keys move
  *   - no horizontal overflow at any of those widths, in either direction
  *   - height: the page settles at a bounded height and stays there, with the stylesheet and without it — the
  *     trace overlays must never write a measured size into a layout property inside the subtree they observe
@@ -489,6 +491,48 @@ for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl'], [768, 'ltr
       true,
       `the outputs are not equal width: ${f.chipWidths.join(', ')}`,
     );
+    assert.ok(f.overflow <= 0, `horizontal overflow ${f.overflow}px`);
+    await context.close();
+  });
+}
+
+// 200% text on a phone: beside each other the two columns leave a platform's name about 29px, one or two letters a
+// line. There the map is one column, each generated file directly above the platforms that read it.
+for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl']]) {
+  await check(`map at ${width}px ${dir.toUpperCase()}, 200% text: words stay whole, each output sits above its platforms`, async () => {
+    const { page, context } = await open({ width, height: 844, scale: 2 });
+    await setDir(page, dir);
+    await page.locator('[data-hero-system-map]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const f = await page.evaluate(() => {
+      const map = document.querySelector('[data-hero-system-map]');
+      const split = [];
+      const words = [...map.querySelectorAll('.kx-map-tab-text > span')].flatMap((el) => [...el.childNodes]).filter((n) => n.nodeType === 3);
+      for (const n of words) {
+        for (const m of n.data.matchAll(/[A-Za-z]+/g)) {
+          const r = document.createRange();
+          r.setStart(n, m.index);
+          r.setEnd(n, m.index + m[0].length);
+          if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) split.push(m[0]);
+        }
+      }
+      const cards = [...map.querySelectorAll('[data-output], [role="tab"]')]
+        .map((el) => ({ id: el.dataset.output ?? el.dataset.platform, output: el.hasAttribute('data-output'), r: el.getBoundingClientRect() }))
+        .sort((a, b) => a.r.top - b.r.top);
+      return {
+        split,
+        words: words.length,
+        order: cards.map((c) => (c.output ? `[${c.id}]` : c.id)).join(' '),
+        overlap: cards.some((c, i) => i > 0 && c.r.top < cards[i - 1].r.bottom - 1),
+        tabs: [...map.querySelectorAll('[role="tab"]')].map((t) => t.dataset.platform).join(' '),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    assert.ok(f.words >= 5, `only ${f.words} labels were read`);
+    assert.deepEqual(f.split, [], 'a platform label breaks inside a word');
+    assert.equal(f.overlap, false, `cards overlap: ${f.order}`);
+    assert.match(f.order, /^(\[\S+\]( [^[\s]+)+ ?)+$/, `an output has no platform under it: ${f.order}`);
+    assert.equal(f.order.replace(/\[\S+\] /g, ''), f.tabs, 'the platforms read in the order the arrow keys move');
     assert.ok(f.overflow <= 0, `horizontal overflow ${f.overflow}px`);
     await context.close();
   });

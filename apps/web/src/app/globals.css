@@ -799,6 +799,31 @@
     grid-column: 1 / -1;
     margin-block-start: 0.75rem;
   }
+  /*
+   * Text too large for two columns (200% on a phone): one column, each generated file above the platforms that read
+   * it. The order says what the traces draw, so they are left out. Tab order and names are the same. The width is in
+   * rem, so it follows the text size: at the default size even a 320px phone is wider than this.
+   */
+  @container (max-width: 15rem) {
+    .kx-map-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto repeat(calc(var(--kx-impl, 5) + var(--kx-outputs, 4)), auto);
+      padding-inline-start: 0;
+    }
+    .kx-map-outputs,
+    .kx-map-tabs {
+      grid-column: 1;
+      grid-row: 2 / span calc(var(--kx-impl, 5) + var(--kx-outputs, 4));
+    }
+    .kx-map-chip,
+    .kx-map-tab {
+      grid-row: var(--row);
+    }
+    .kx-map-rule,
+    [data-map-traces] {
+      display: none;
+    }
+  }
   @container (min-width: 34rem) {
     .kx-map-grid {
       grid-template-columns: repeat(var(--kx-impl, 5), minmax(0, 1fr));
