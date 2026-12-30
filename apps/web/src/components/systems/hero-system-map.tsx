@@ -100,6 +100,20 @@ const hcurve = (a: Point, b: Point) => {
 /** The container width (in rem) at which outputs and platforms turn from rows into columns: `.kx-map-grid`. */
 const COLUMNS_AT_REM = 34;
 
+/**
+ * Says which way the tab list runs before React does.
+ *
+ * The server cannot know the width, so its HTML says "horizontal", and on a phone the list is a vertical stack
+ * from the first paint. Left to hydration alone, that wrong orientation stayed on the painted page until the map
+ * hydrated (about 0.15s on a fast machine, around 2s with the CPU slowed eight times).
+ *
+ * This runs while the HTML is parsed, with the rule `measure` uses. The width comes from the observer's first
+ * callback, after layout and before paint, so it forces no layout of its own and is right on the first frame that
+ * shows the map. Then it stops: `measure` keeps the value current. The list carries `suppressHydrationWarning`
+ * because hydration finds this value where the server's was; React keeps it, and writes only when its own changes.
+ */
+const ORIENT_BEFORE_HYDRATION = `(function(f,l){if(l&&window.ResizeObserver)new ResizeObserver(function(e,o){var w=e[0].contentRect.width;if(!w)return;o.disconnect();l.setAttribute("aria-orientation",w>=${COLUMNS_AT_REM}*(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)?"horizontal":"vertical")}).observe(f)})(document.currentScript.parentElement,document.currentScript.parentElement.querySelector(".kx-map-tabs"))`;
+
 export function HeroSystemMap({
   token,
   outputs,
@@ -473,7 +487,7 @@ export function HeroSystemMap({
 {chipLayer}
 
         {/* ── the implementations ── */}
-        <Tabs.List aria-label="Platform implementations" className="kx-map-tabs">
+        <Tabs.List aria-label="Platform implementations" className="kx-map-tabs" suppressHydrationWarning>
           {triggers}
         </Tabs.List>
 
@@ -494,6 +508,7 @@ export function HeroSystemMap({
           );
         })}
       </Tabs.Root>
+      <script dangerouslySetInnerHTML={{ __html: ORIENT_BEFORE_HYDRATION }} />
       {/* the tour's pause control (WCAG 2.2.2); nothing tours under reduced motion, so nothing to pause */}
       {!reduced && (
         <div className="mt-3 flex justify-end">

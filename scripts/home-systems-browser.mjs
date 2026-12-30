@@ -8,7 +8,8 @@
  *
  *   - tabs: both platform tablists (hero map, implementation explorer) move with the arrow keys in reading order,
  *     and follow a runtime change of `<html dir>` without a reload; the hero list turns vertical on a phone and
- *     then takes Up/Down, not Left/Right; Home and End reach the ends
+ *     then takes Up/Down, not Left/Right; Home and End reach the ends; and the list already says so before the
+ *     page hydrates
  *   - type: no text inside the Systems in Motion visuals renders under 12px (the site's compact-text floor)
  *   - headline: the hero headline never splits a word across lines, at phone to wide widths and at 200% text
  *   - map, phone: the generated-output layer, the token boundary and the written layer are all on screen; the
@@ -90,7 +91,7 @@ const check = async (name, fn) => {
   }
 };
 
-async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false }) {
+async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
   live.add(context);
   // Removed when it closes, however it closes, so `live` holds only contexts still open and the
@@ -102,7 +103,28 @@ async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', 
       localStorage.setItem('kx-consent', 'denied');
     } catch {}
   });
+  if (recordOrientation) {
+    // Read in a task after each frame, not in its rAF: rAF runs before the frame's layout and ResizeObserver
+    // callbacks, so it would report a value the reader never sees. And only if the frame shows the list: the
+    // page's sections arrive in a hidden element and are moved into place, and nobody is told anything before then.
+    await context.addInitScript((selector) => {
+      const seen = (window.__orientations = { frames: 0, values: [] });
+      const { port1, port2 } = new MessageChannel();
+      const onFrame = () => port2.postMessage(document.querySelector(selector)?.checkVisibility() ?? false);
+      port1.onmessage = ({ data: shown }) => {
+        if (shown) {
+          const value = document.querySelector(selector).getAttribute('aria-orientation');
+          seen.frames += 1;
+          if (seen.values.at(-1) !== value) seen.values.push(value);
+        }
+        requestAnimationFrame(onFrame);
+      };
+      requestAnimationFrame(onFrame);
+    }, HERO);
+  }
   const page = await context.newPage();
+  if (blockScripts) await page.route('**/_next/static/**/*.js', (route) => route.abort());
+  if (cpu !== 1) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: cpu });
   if (blockStyles) await page.route('**/*.css', (route) => route.abort());
   if (scale !== 1) {
     // 200% text the way a reader sets it, as check:a11y-site does
@@ -153,6 +175,11 @@ async function walk(page, list, startPlatform, keys) {
 }
 
 const HERO = '[data-hero-system-map] [role="tablist"]';
+/** Wait for the map to be on screen: its section arrives hidden, and what it says before then reaches nobody. */
+const heroShown = async (page) => {
+  await page.locator(HERO).waitFor();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+};
 const EXPLORER = '[data-implementation-explorer] [role="tablist"]';
 
 // ── tabs ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -174,6 +201,7 @@ await check('hero tabs, desktop: horizontal, Left/Right follow reading order, li
 await check('hero tabs, phone: vertical, Up/Down move, Left/Right do not', async () => {
   const { page, context } = await open({ width: 390, height: 844 });
   const list = page.locator(HERO);
+  await heroShown(page);
   assert.equal(await list.getAttribute('aria-orientation'), 'vertical');
   const platforms = await page.locator(`${HERO} [role="tab"]`).evaluateAll((t) => t.map((n) => n.dataset.platform));
   const [first, second] = platforms;
@@ -181,6 +209,32 @@ await check('hero tabs, phone: vertical, Up/Down move, Left/Right do not', async
   assert.deepEqual(await walk(page, HERO, first, ['ArrowRight', 'ArrowLeft']), [first, first], 'Left/Right do nothing on a vertical list');
   await setDir(page, 'rtl');
   assert.deepEqual(await walk(page, HERO, first, ['ArrowDown', 'End', 'Home']), [second, platforms.at(-1), first], 'RTL: Down, End, Home');
+  await context.close();
+});
+
+/*
+ * The orientation on the painted page before React is there. The check above reads it after `load`, so it passes
+ * or fails on how fast the runner hydrates. This one takes the race away: with every script file refused the map
+ * never hydrates, which is the longest a slow phone can take.
+ */
+for (const [width, expected] of [[390, 'vertical'], [1440, 'horizontal']]) {
+  await check(`hero tabs at ${width}px: ${expected} before hydration`, async () => {
+    const { page, context } = await open({ width, blockScripts: true });
+    await heroShown(page);
+    assert.equal(await page.locator('[data-hero-tour]').count(), 0, 'the map hydrated, so this did not test the page before hydration');
+    assert.equal(await page.locator(HERO).getAttribute('aria-orientation'), expected);
+    await context.close();
+  });
+}
+
+// And across hydration: every value on a painted frame, with the CPU slowed so the two states are far apart.
+await check('hero tabs, phone: never horizontal on a painted frame while the page hydrates', async () => {
+  const { page, context } = await open({ width: 390, height: 844, cpu: 4, recordOrientation: true, reducedMotion: 'no-preference' });
+  await page.locator('[data-hero-tour]').waitFor({ timeout: 30_000 }); // drawn only once the map has hydrated
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const seen = await page.evaluate(() => window.__orientations);
+  assert.ok(seen.frames > 0, 'no painted frame was recorded');
+  assert.deepEqual(seen.values, ['vertical'], `over ${seen.frames} frames`);
   await context.close();
 });
 
