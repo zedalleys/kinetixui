@@ -132,6 +132,14 @@ const NEGATIVE_CONTROLS = {
   },
 
   /*
+   * The same tab stop one element up, on the box that holds the canvas. Reading the canvas's own `tabindex`
+   * cannot see it; pressing Tab can.
+   */
+  'stage-takes-focus': () => {
+    document.querySelector('.kx-bio-stage').setAttribute('tabindex', '0');
+  },
+
+  /*
    * The canvas is announced to assistive technology. The drawing has nothing to
    * say that the headline beside it does not already say better.
    */
@@ -424,6 +432,24 @@ try {
     if (['desktop', 'desktop-light', 'mobile', 'mobile-430'].includes(name)) {
       await figure.screenshot({ path: `${output}/${name}-figure.png`, animations: 'disabled' });
     }
+    // ── Tab never lands in the artwork, wherever a tab stop sits ────────────
+    //    Last, because it moves focus and scrolls. `hero-light-browser.mjs` held this for the polygon hero.
+    await page.evaluate(() => {
+      document.activeElement?.blur();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    let stops = 0;
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('Tab');
+      const at = await page.evaluate(() => {
+        const el = document.activeElement;
+        return { moved: el !== document.body, art: el?.closest('.kx-bio-stage') ? el.outerHTML.slice(0, 120) : null };
+      });
+      if (at.moved) stops++;
+      assert.equal(at.art, null, `Tab landed in the hero artwork — ${at.art}`);
+    }
+    assert.ok(stops > 10, `Tab reached only ${stops} elements, so the walk proves nothing`);
+
     results.push({ name, width, axe: forced ? 'not run — see the note above' : 'wcag2a/2aa/21aa', violations, errors });
     await context.close();
   }

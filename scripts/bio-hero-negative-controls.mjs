@@ -20,6 +20,7 @@
  *                            so a screen-reader user is told motion is running
  *                            when it is not. Invisible to any pixel gate.
  *   canvas-takes-focus       a tab stop returns to decoration.
+ *   stage-takes-focus        the same, on the box around the canvas, where only pressing Tab finds it.
  *   canvas-is-announced      the drawing is described to AT, duplicating the
  *                            headline beside it.
  *   two-controls             a second pause appears, and the reader has two
@@ -55,6 +56,7 @@ const CONTROLS = [
   'suspension-blanks',
   'pause-does-not-announce',
   'canvas-takes-focus',
+  'stage-takes-focus',
   'canvas-is-announced',
   'two-controls',
   'poster-not-shown',
