@@ -250,6 +250,28 @@ await check('explorer tabs: Left/Right follow reading order, live dir change', a
   await context.close();
 });
 
+// ── scripting off ──────────────────────────────────────────────────────────────────────────────────────────────
+for (const path of ['/', '/components', '/docs']) {
+  await check(`without scripting, ${path} shows every heading and the footer`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+    live.add(context);
+    context.on('close', () => live.delete(context));
+    const page = await context.newPage();
+    await page.goto(`${base}${path}`, { waitUntil: 'load' });
+    const { total, unseen } = await page.evaluate(() => {
+      const all = [...document.querySelectorAll('h1, h2, footer')];
+      const name = (n) => (n.matches('footer') ? 'footer' : n.textContent.trim().slice(0, 40));
+      return {
+        total: { headings: all.filter((n) => !n.matches('footer')).length, footers: all.filter((n) => n.matches('footer')).length },
+        unseen: all.filter((n) => !n.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map(name),
+      };
+    });
+    assert.ok(total.headings > 0 && total.footers === 1, `nothing to look at: ${JSON.stringify(total)}`);
+    assert.deepEqual(unseen, []);
+    await context.close();
+  });
+}
+
 // ── type floor ─────────────────────────────────────────────────────────────────────────────────────────────────
 const SYSTEMS = '[data-hero-system-map], [data-implementation-explorer], [data-token-pipeline], [data-evidence-columns], [data-spotlight]';
 for (const width of [390, 1440]) {
