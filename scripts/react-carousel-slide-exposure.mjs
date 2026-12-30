@@ -782,8 +782,10 @@ async function main() {
   // A source defect gets its OWN output directory and is ALWAYS rebuilt. Sharing `dist` would leave a
   // mutated bundle behind for the next clean run to measure, which is the contamination the whole
   // in-memory approach exists to avoid.
-  const dist = join(root, SOURCE_DEFECT ? `packages/ui/browser/dist-defect-${SOURCE_DEFECT}` : "packages/ui/browser/dist");
-  if (SOURCE_DEFECT || !existsSync(join(dist, "vertical.html")) || process.env.KX_REACT_HARNESS_REBUILD) {
+  // Another React (`KX_REACT_DIR`, see the harness's build.mjs) is kept apart for the same reason.
+  const otherReact = process.env.KX_REACT_DIR ? "-other-react" : "";
+  const dist = join(root, SOURCE_DEFECT ? `packages/ui/browser/dist-defect-${SOURCE_DEFECT}${otherReact}` : `packages/ui/browser/dist${otherReact}`);
+  if (SOURCE_DEFECT || otherReact || !existsSync(join(dist, "vertical.html")) || process.env.KX_REACT_HARNESS_REBUILD) {
     execFileSync("node", [join(root, "packages/ui/browser/build.mjs"), dist], {
       cwd: root,
       stdio: ["ignore", SOURCE_DEFECT ? "inherit" : "ignore", "inherit"],

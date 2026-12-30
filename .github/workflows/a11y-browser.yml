@@ -478,5 +478,13 @@ jobs:
       - name: React Carousel slide exposure (Tab reach, inert, focus follows the view, announcements)
         run: pnpm check:react-carousel-slide-exposure
 
+      # The package supports React 18, and the workspace installs only the newest React. React 18 drops a
+      # boolean `inert` prop, so off-screen slides stayed reachable there while every step above was green.
+      # Installed outside the workspace so the lockfile and every other gate keep their one React.
+      - name: React Carousel slide exposure on React 18
+        run: |
+          npm install --prefix "$RUNNER_TEMP/react18" --no-audit --no-fund --ignore-scripts react@18.3.1 react-dom@18.3.1
+          KX_REACT_DIR="$RUNNER_TEMP/react18" pnpm check:react-carousel-slide-exposure
+
       - name: React Carousel slide exposure — negative controls (each defect restored, in the page and in source)
         run: pnpm check:react-carousel-slide-exposure-negative-controls

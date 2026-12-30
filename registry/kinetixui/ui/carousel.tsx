@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect;
+
 type CarouselApi = UseEmblaCarouselType[1];
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
 type CarouselOptions = UseCarouselParameters[0];
@@ -553,6 +555,16 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
     const measured = index >= 0 && slidesInView.length > 0;
     const outOfView = measured && !slidesInView.includes(index);
 
+    // Written to the node, not passed as a prop, because the package supports React 18 and no JSX value
+    // works on both majors: React 18 drops `inert={true}` as an unknown attribute, and React 19 reads
+    // `inert=""` as false. It runs after React's own commit and before the carousel's focus effect, which
+    // needs the attribute in place. A consumer's own `inert` still wins and stays with React. It is read
+    // through a cast because React 18's types have no `inert`, and the registry copy compiles against those.
+    const consumerInert = (props as { inert?: unknown }).inert;
+    useIsomorphicLayoutEffect(() => {
+      if (consumerInert === undefined) node.current?.toggleAttribute("inert", outOfView);
+    }, [outOfView, consumerInert]);
+
     return (
       <div
         ref={setNode}
@@ -561,7 +573,6 @@ const CarouselItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLD
         // `tabIndex={-1}` adds no Tab stop; it makes the slide a focus TARGET, which is what the carousel
         // needs when focus has to leave a slide that just went out of view.
         tabIndex={-1}
-        inert={outOfView || undefined}
         // Destructured out of `props`, NOT read from it and then overwritten by the spread below: a
         // consumer who writes `aria-label={undefined}` — which is what any optional label prop passes when
         // it is unset — would otherwise erase the computed name with that undefined. Measured: the naming

@@ -97,11 +97,30 @@ const defectPlugin = sourceDefect
     }
   : null;
 
+/**
+ * `KX_REACT_DIR` compiles the harness against another React: a directory whose `node_modules` holds a
+ * `react` and a `react-dom`. The package supports `react: >=18` and its own tree installs only the newest,
+ * so a prop React 19 understands and React 18 drops looks correct in every other gate here.
+ */
+const reactDir = process.env.KX_REACT_DIR && resolve(process.env.KX_REACT_DIR);
+const reactAlias = {};
+if (reactDir) {
+  for (const name of ["react", "react-dom"]) {
+    const from = join(reactDir, "node_modules", name);
+    if (!existsSync(join(from, "package.json"))) {
+      console.error(`react harness: KX_REACT_DIR has no ${name} at ${from}`);
+      process.exit(2);
+    }
+    reactAlias[name] = from;
+  }
+}
+
 process.chdir(here);
 
 await vite.build({
   configFile: false,
   root: here,
+  resolve: { alias: reactAlias },
   plugins: defectPlugin ? [defectPlugin, react()] : [react()],
   logLevel: "warn",
   css: {
