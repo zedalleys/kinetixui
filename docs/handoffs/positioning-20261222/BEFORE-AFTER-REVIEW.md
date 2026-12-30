@@ -1,7 +1,8 @@
 # Phase E — before and after
 
 Captured with Playwright 1.64.0 / Chromium 156 against `next dev` on `http://localhost:3077`, in the same
-worktree, before and after the change. Screenshots in `evidence/before/` and `evidence/after/`.
+worktree, before and after the change. The measurements are in `evidence/before/` and `evidence/after/`. The 22
+screenshots are not in this repository; they are kept privately and `EVIDENCE-IMAGES-SHA256.txt` identifies them.
 
 ## Positioning comparison
 

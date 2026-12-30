@@ -34,3 +34,6 @@ marketing/content/drafts/release-*.md
 
 # Local browser captures; durable direction and design records remain tracked.
 .impeccable/review/
+
+# Browser captures the R04 homepage gates write. They are kept outside the repository; the JSON results are committed.
+/artifacts/bio-*/**/*.png

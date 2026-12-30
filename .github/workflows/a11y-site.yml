@@ -362,14 +362,14 @@ jobs:
         run: node scripts/cursor-glow-browser.mjs --base http://127.0.0.1:3000
 
       # The footer's own contrast gate. It existed, had a `check:bio-footer-contrast` alias in
-      # package.json, produced the 20 committed rasters under artifacts/bio-footer-contrast/ — and was
+      # package.json, writes 20 rasters under artifacts/bio-footer-contrast/ (not committed) — and was
       # invoked by no workflow at all. The six bio-hero gates above ARE wired, by script path; this one
       # was the exception, so its committed evidence was free to go stale without anything noticing.
       # Measured before wiring it: re-running it against the current footer reproduces all 16 committed
       # ratios to four decimal places, 0 rows of drift. The evidence had NOT gone stale; nothing was
       # keeping it from doing so. That is what this step changes, and all it changes.
       #
-      # `--out` is a runner temp path, not artifacts/: the committed rasters are the author-side record
+      # `--out` is a runner temp path, not artifacts/: the committed ratios are the author-side record
       # and CI rewriting them would dirty the tree the generated-file guards read. What CI enforces here
       # is the contract — four theme/viewport groups, 19 pinned text subjects each, every baseline at or
       # above 4.5 and every planted 1:1 fault rejected — not the bytes of the pictures.
