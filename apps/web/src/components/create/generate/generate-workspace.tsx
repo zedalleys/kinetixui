@@ -44,6 +44,57 @@ type Capability = {
 type Outcome = RunOutcome & { discovery?: { domain: string | null; workflows: string[]; cited: string[]; preferred: string[] } };
 
 /**
+ * Whose result is on screen.
+ *
+ * The sections below render from `outcome`, which deliberately survives a cancellation, a failure
+ * and a timeout so a reader does not lose an application they already have. That preservation is
+ * only honest if the screen also says the result belongs to the EARLIER request: measured before
+ * this, an older successful export and a current one rendered identically, so a reader whose newest
+ * request had failed read the previous application as the answer to the brief they had just sent.
+ *
+ * `phase.kind === "done"` is the ONLY state in which the result below belongs to the newest request.
+ * Every other phase that can coexist with a result — running, cancelled, timed-out, failed — means a
+ * newer request exists and did not produce it. The standing is therefore derived from the phase
+ * rather than held as a second piece of state, which could drift out of step with it.
+ *
+ * Deliberately NOT a live region. The run's own `role="status"` and `role="alert"` already announce
+ * each disposition once; this is a persistent label on the result, and a persistent label inside a
+ * live region is re-announced every time anything near it changes.
+ */
+function OutcomeStanding({ outcome, phase }: { outcome: Outcome; phase: Phase }) {
+  const newest =
+    phase.kind === "running" ? "is still running and has not finished"
+      : phase.kind === "cancelled" ? "was cancelled"
+        : phase.kind === "timed-out" ? "timed out"
+          : phase.kind === "failed" ? "failed"
+            : undefined;
+
+  if (!newest) {
+    return (
+      <p
+        data-testid="generate-outcome-standing"
+        className="rounded-lg border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground"
+      >
+        Showing request <span className="font-mono text-foreground">{outcome.requestId}</span> — the
+        result of your most recent request
+        {outcome.support === "full" ? "" : `, ${outcome.support === "partial" ? "a partial result: some of what you asked for could not be built" : `reported as ${outcome.support}`}`}.
+      </p>
+    );
+  }
+
+  return (
+    <p
+      data-testid="generate-outcome-provenance"
+      className="rounded-lg border border-amber-500/40 bg-amber-500/5 px-3 py-2 text-xs text-foreground"
+    >
+      Showing the result of an earlier request (
+      <span className="font-mono">{outcome.requestId}</span>). Your most recent request {newest}, so
+      what follows is not its result. It is kept so you do not lose it.
+    </p>
+  );
+}
+
+/**
  * The phase is what the RUN is doing; the outcome below is the last run that produced something.
  * They are separate state on purpose: holding the outcome inside the phase meant a cancellation or
  * a failure replaced it, so the screen went blank under a message promising the previous result was
@@ -388,6 +439,8 @@ export function GenerateWorkspace() {
 
       {outcome ? (
         <>
+          {/* Whose result this is, before any of it is read. */}
+          <OutcomeStanding outcome={outcome} phase={phase} />
           {/* 3 — the requirements, each with what the contract could say about it. */}
           {outcome.requirements.length > 0 ? (
             <section aria-labelledby="generate-requirements" className="grid grid-cols-[minmax(0,1fr)] gap-4">
