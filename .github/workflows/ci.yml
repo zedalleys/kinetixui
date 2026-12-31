@@ -183,6 +183,34 @@ jobs:
             node scripts/check-native-publish-preflight.mjs --negative="$control"
           done
 
+      - name: Production deployment of main is disabled in both configs
+        run: pnpm check:deploy-isolation
+
+      - name: "Deployment isolation: negative controls"
+        run: |
+          controls=$(node scripts/check-deploy-isolation.mjs --list-negatives)
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
+          echo "running $count negative control(s)"
+          passed=0
+          for control in "${controls_list[@]}"; do
+            echo "--- $control"
+            out=$(node scripts/check-deploy-isolation.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"control $control"*) passed=$((passed+1)) ;; esac
+          done
+          if [ "$passed" -ne "$count" ]; then echo "only $passed of $count controls reported"; exit 1; fi
+
+      - name: "Deployment isolation: runner controls"
+        run: pnpm check:deploy-isolation-runner-controls
+
+      - name: "Deployment isolation: the alias runs for real"
+        run: pnpm check:deploy-isolation-alias
+
+      - name: "Deployment isolation: alias failure contract"
+        run: pnpm check:deploy-isolation-alias-controls
+
       # The npm route's own door. release.yml is `on: push: branches: [main]`, so until the publish
       # job was split out and bound to the `publish-npm` environment, merging the Version PR *was*
       # the publication. This asserts the arrangement that replaced it: one gated publishing job,
