@@ -74,8 +74,8 @@ export type BlockPlatformEvidence = {
 };
 type BlockRecord = { title: string; platforms: Record<Platform, BlockPlatformEvidence> };
 const BLOCK_EVIDENCE = verification.blocks as unknown as Record<string, BlockRecord>;
-/** The environments that count as observing a block run. Read from the generated file, never restated. */
-export const RUNTIME_ENVIRONMENTS: readonly string[] = verification.runtimeEnvironments;
+/** The environments that count as observing a part run, per platform. Read from the generated file, never restated. */
+export const RUNTIME_ENVIRONMENTS: Readonly<Record<Platform, readonly string[]>> = verification.runtimeEnvironments;
 
 type ComponentLevelRecord = { level: EvidenceLevel; interaction?: string[]; accessibility?: string[] };
 const COMPONENT_LEVELS = verification.componentLevels as unknown as Record<string, Partial<Record<Platform, ComponentLevelRecord>>>;
@@ -190,13 +190,13 @@ export function implementedLine(r: Pick<PlatformReadiness, "implemented" | "tota
  * (jsdom, Robolectric, flutter_test), or nothing. Said beside the level, so a Build verified block with headless
  * tests reads differently from one with none, and neither reads as more than it is.
  */
-export function blockEvidenceNote(e: BlockPlatformEvidence): string | null {
+export function blockEvidenceNote(e: BlockPlatformEvidence, platform: Platform): string | null {
   if (e.level === "not-implemented") return null;
   const observed: string[] = [];
   const headless: string[] = [];
   for (const kind of ["interaction", "accessibility"] as const) {
     const list = e[kind] ?? [];
-    if (list.some((r) => RUNTIME_ENVIRONMENTS.includes(r.environment ?? ""))) observed.push(kind);
+    if (list.some((r) => RUNTIME_ENVIRONMENTS[platform].includes(r.environment ?? ""))) observed.push(kind);
     else if (list.length) headless.push(kind);
   }
   const out: string[] = [];
