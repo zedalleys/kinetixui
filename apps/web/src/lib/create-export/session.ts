@@ -35,7 +35,12 @@ export function eligibility(result: GenerationResult | undefined): Eligibility {
       return {
         eligible: true,
         acknowledgementRequired: true,
-        reason: `${result.removed.length} node(s) could not be expressed and were removed; the application is incomplete and must be presented as partial`,
+        // The type says `removed` is always here. A response that crossed the network is not held to
+        // it: `runGeneration` omits the list when validation or the audit stops a partial run. This
+        // is read while a run settles, so throwing here would leave the request unanswered.
+        reason: Array.isArray(result.removed)
+          ? `${result.removed.length} node(s) could not be expressed and were removed; the application is incomplete and must be presented as partial`
+          : "the run did not report which parts were removed; the application is incomplete and must still be presented as partial",
       };
     case "unsupported":
       return { eligible: false, reason: "the request named nothing this exporter can express", acknowledgementRequired: false };

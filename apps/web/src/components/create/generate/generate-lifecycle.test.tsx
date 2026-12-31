@@ -123,6 +123,19 @@ describe("Lane B — loading-state consistency and out-of-order responses", () =
     await waitFor(() => expect(screen.getByRole("button", { name: "Generate" })).toBeEnabled());
   });
 
+  it("leaves Generating when a partial run is stopped and reports no `removed` list", async () => {
+    // The shape `runGeneration` returns when the audit blocks a partial run. Settling it used to
+    // throw inside the session, so the phase was never written and the screen waited for good.
+    const posts = controllableFetch();
+    await start(posts);
+    posts[0].settle({
+      status: 200,
+      body: { ...RUN, removed: undefined, source: undefined, theme: undefined, status: "partially-supported", support: "partial", errors: [{ code: "blocked", message: "a blocking finding" }] },
+    });
+    await waitFor(() => expect(screen.getByText(/Generated: partially-supported/)).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: "Generate" })).toBeEnabled();
+  });
+
   it("a stale run settling after a newer one does not take the screen out of Generating", async () => {
     const posts = controllableFetch();
     await start(posts);

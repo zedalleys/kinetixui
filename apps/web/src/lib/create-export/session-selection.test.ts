@@ -280,6 +280,25 @@ describe("eligibility() answers for every value it is handed, including ones it 
     expect(got).toEqual([true, true, false, false, false, false]);
   });
 
+  it("a partial result that does not report `removed` settles, and is still partial", async () => {
+    // `runGeneration` returns exactly this when validation or the quality audit stops a partial run:
+    // the status stays `partially-supported` and the `removed` list is not in the response at all.
+    const session = createExportSession();
+    const settled = await session.submit(() => ({ status: "partially-supported" } as unknown as GenerationResult));
+    expect(settled.disposition).toBe("latest");
+    expect(session.pending(), "the request must not be left unanswered").toEqual([]);
+    const answer = eligibility(settled.result);
+    expect(answer).toMatchObject({ eligible: true, acknowledgementRequired: true });
+    expect(answer.reason).toMatch(/did not report which parts were removed/);
+    expect(answer.reason).toMatch(/must still be presented as partial/);
+  });
+
+  it("a partial result that does report `removed` keeps its counted sentence: the control", () => {
+    expect(eligibility(partial()).reason).toBe(
+      "1 node(s) could not be expressed and were removed; the application is incomplete and must be presented as partial",
+    );
+  });
+
   it("a session handed an unrecognised status records no current export", async () => {
     const session = createExportSession();
     await session.submit(() => ok("one"));
