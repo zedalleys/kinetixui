@@ -220,7 +220,8 @@
       hsl(var(--kx-bio-aura-mid) / 0) 100%
     );
   background-size: contain, auto;
-  background-position: center, center;
+  /* The point `renderHero` hangs the animal from, so the still sits where the live frame lands. */
+  background-position: 51% 32%, center;
   background-repeat: no-repeat, no-repeat;
 }
 
@@ -266,6 +267,28 @@
     block-size: clamp(20rem, 100svh - 22rem, 34rem);
     margin-inline-end: calc(-1 * (50vw - min(50vw, 48rem)));
     margin-block: -4rem;
+  }
+
+  /*
+   * The drawing is larger than the box that lays it out.
+   *
+   * The figure's height is what the grid row can afford, and it is short on a
+   * laptop: at 1224x660 it stands at its 20rem floor, which drew a 149px bell
+   * beside a 505px headline with 284px of empty page between them. Raising the
+   * figure would move the fold, so only the stage grows. It is absolutely
+   * positioned, so nothing around it moves.
+   *
+   * The height is the first view less the header and a margin, up to 45rem.
+   * Below 48rem of viewport height the figure's centre sits under the middle of
+   * the first view, so the stage rises by half the difference to stay above the
+   * fold. The end inset is the nudge toward the copy: it narrows the box from
+   * its far side, because moving the near side would put the stage on the type.
+   */
+  .kx-bio-stage {
+    --kx-bio-stage-block: clamp(20rem, 100svh - 7.5rem, 45rem);
+    inset-block: calc(50% - var(--kx-bio-stage-block) / 2 - clamp(0rem, 24rem - 50svh, 4rem)) auto;
+    inset-inline: 0 max(0rem, 15vw - 9.6rem);
+    block-size: var(--kx-bio-stage-block);
   }
 }
 @media (min-width: 90rem) {

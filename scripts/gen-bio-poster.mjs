@@ -32,15 +32,20 @@ const BASE = process.env.KX_BIO_BASE ?? 'http://127.0.0.1:3000';
 const OUT = path.resolve('apps/web/public/hero');
 
 /**
- * The poster is drawn at the hero's widest common box and CSS scales it down.
- * 1.5x and quality 0.72 are deliberate: this image is only ever shown to a
- * reader whose browser is not running the animation, often because scripting
- * is off, and a 270 KB decoration is the wrong thing to send them. The scene
- * is soft gradients, so the loss is not visible at the size it renders.
+ * The poster is drawn in a box of the scene's own shape: 620 x 730, `SCENE` in
+ * `lib/bioluminescent.ts`. The renderer fits that shape into whatever box it is
+ * given and `background-size: contain` fits the poster the same way, so the
+ * still and the first live frame are the same size at every width. Any other
+ * shape makes the animal jump in size when the scene takes over.
+ *
+ * 1.2x and quality 0.72 are deliberate: every visit downloads this image, and it
+ * is only left standing for a reader whose browser is not running the animation,
+ * often because scripting is off. The scene is soft gradients, so the loss is
+ * not visible at the size it renders.
  */
-const WIDTH = 760;
-const HEIGHT = 520;
-const SCALE = 1.5;
+const WIDTH = 620;
+const HEIGHT = 730;
+const SCALE = 1.2;
 
 const browser = await chromium.launch();
 
@@ -64,14 +69,23 @@ for (const theme of ['dark', 'light']) {
     new URL(route.request().url()).origin === new URL(BASE).origin ? route.continue() : route.abort(),
   );
   await page.goto(BASE, { waitUntil: 'load' });
-  await page.waitForTimeout(600);
+  await page.waitForSelector('.kx-bio-stage[data-painted="true"]');
+  // The scene re-measures and repaints itself for the box it is given here.
+  await page.addStyleTag({
+    content: `.kx-bio-stage { inset: 0 auto auto 0 !important; inline-size: ${WIDTH}px !important; block-size: ${HEIGHT}px !important; }`,
+  });
+  await page.waitForFunction(
+    ([w, h]) => {
+      const canvas = document.querySelector('.kx-bio-stage canvas');
+      return canvas.width === w && canvas.height === h;
+    },
+    [WIDTH * SCALE, HEIGHT * SCALE],
+  );
 
   const data = await page.evaluate(
     ({ w, h, scale }) => {
       const source = document.querySelector('.kx-bio-stage canvas');
       if (!source) throw new Error('no hero canvas to read');
-      // Re-draw into a poster-shaped canvas rather than cropping the live one:
-      // the hero's box follows the viewport, and the poster must not.
       const out = document.createElement('canvas');
       out.width = w * scale;
       out.height = h * scale;

@@ -292,14 +292,20 @@ try {
       figureHeight > 240,
       `the hero's box collapsed to ${Math.round(figureHeight)}px once the canvas was withdrawn`,
     );
-    // The poster fills the box it reserved, rather than sitting in a corner of it.
+    // The poster fills the box the drawing had, rather than sitting in a corner of it. That box is
+    // the stage, which stands taller than the figure at two columns and never shorter.
+    const stageHeight = await page.locator('.kx-bio-stage').evaluate((el) => el.getBoundingClientRect().height);
+    assert.ok(
+      stageHeight > figureHeight - 2,
+      `the stage is ${Math.round(stageHeight)}px, shorter than the ${Math.round(figureHeight)}px figure that reserves its room`,
+    );
     const fallbackBox = await fallback.evaluate((el) => {
       const r = el.getBoundingClientRect();
       return { w: r.width, h: r.height };
     });
     assert.ok(
-      Math.abs(fallbackBox.h - figureHeight) < 2,
-      `the stand-in is ${Math.round(fallbackBox.h)}px in a ${Math.round(figureHeight)}px box`,
+      Math.abs(fallbackBox.h - stageHeight) < 2,
+      `the stand-in is ${Math.round(fallbackBox.h)}px in a ${Math.round(stageHeight)}px box`,
     );
 
     // ── No pause is offered for motion that cannot run ──────────────────────
