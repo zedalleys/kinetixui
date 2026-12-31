@@ -1,0 +1,100 @@
+name: Visual trial
+
+# A measurement for VERIFY-1 (https://trello.com/c/G1T2KgAe), approved as a trial on 31 December 2026. It captures
+# 80 React story cells on two runners and reports the time and any pixel differences.
+#
+# It is not a gate. It is not a required check, stores no reference image and changes no verification level. It runs
+# only on a pull request that touches the trial itself, so no other pull request pays for it. Remove this file and
+# scripts/visual-trial.mjs when the questions are answered.
+on:
+  pull_request:
+    paths:
+      - "scripts/visual-trial.mjs"
+      - ".github/workflows/visual-trial.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-trial-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-trial-storybook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build tokens and UI
+        run: pnpm build:tokens && pnpm build:ui
+      - name: Build Storybook
+        run: pnpm build-storybook
+      # One build for both runners, so a difference between them is the rendering and not the bundle.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-trial-storybook
+          path: apps/docs/storybook-static
+          retention-days: 1
+
+  visual-trial-capture:
+    needs: visual-trial-storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-trial-storybook
+          path: apps/docs/storybook-static
+      # Same cache key as a11y-browser.yml; the reasoning is there.
+      - name: Playwright version, for the cache key
+        id: playwright
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Capture, repeat and run the controls
+        run: node scripts/visual-trial.mjs capture --out visual-trial-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-trial-${{ matrix.runner }}
+          path: visual-trial-out
+          retention-days: 14
+
+  visual-trial-compare:
+    needs: visual-trial-capture
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-trial-[ab]
+          path: captures
+      - name: Compare the two runners
+        run: node scripts/visual-trial.mjs compare captures/visual-trial-a captures/visual-trial-b
