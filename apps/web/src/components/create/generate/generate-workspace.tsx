@@ -72,7 +72,7 @@ function OutcomeStanding({ outcome, phase }: { outcome: Outcome; phase: Phase })
         : phase.kind === "timed-out" ? "timed out"
           : phase.kind === "failed" ? "failed"
             : undefined;
-  // The same test section 8 uses to decide whether there is any source to show.
+  // The same test the React source section uses to decide whether there is any source to show.
   const hasApp = !!outcome.source;
   const partial = hasApp && outcome.status === "partially-supported";
 
@@ -419,51 +419,14 @@ export function GenerateWorkspace() {
         ) : null}
       </section>
 
-      {/* 2 — capability discovery, before anything is run. */}
-      {capability ? (
-        <section aria-labelledby="generate-capability" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-          <SectionHead index="02" label="What can be built" meta={capability.source} />
-          {/* The head above is the heading a reader sees; this carries it into the outline. */}
-          <h2 id="generate-capability" className="sr-only">What can be built</h2>
-          <p className="text-body-sm text-muted-foreground">{capability.summary}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border bg-muted/20 p-4">
-              <p className="eyebrow">Components</p>
-              <p className="mt-2 break-words font-mono text-xs leading-relaxed text-muted-foreground">
-                {capability.components.map((c) => c.label).join(" · ")}
-              </p>
-            </div>
-            <div className="rounded-lg border border-border bg-muted/20 p-4">
-              <p className="eyebrow">Blocks</p>
-              <ul className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1 break-words font-mono text-xs text-muted-foreground">
-                {capability.blocks.map((b) => (
-                  <li key={b.id}>
-                    {b.id} — {b.status === "composable" ? `composes ${b.composedOf.length} components` : "not composable"}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="rounded-lg border border-border bg-muted/20 p-4">
-            <p className="eyebrow">Not supported</p>
-            <ul className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1 text-xs text-muted-foreground">
-              {capability.unsupported.map((u) => <li key={u.subject}><span className="text-foreground">{u.subject}</span> — {u.reason}</li>)}
-            </ul>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Export targets: {capability.platforms.map((p) => `${p.target} ${p.emitted ? "emitted" : "not emitted"}`).join(" · ")}.
-            </p>
-          </div>
-        </section>
-      ) : null}
-
       {outcome ? (
         <>
           {/* Whose result this is, before any of it is read. */}
           <OutcomeStanding outcome={outcome} phase={phase} />
-          {/* 3 — the requirements, each with what the contract could say about it. */}
+          {/* 2 — the requirements, each with what the contract could say about it. */}
           {outcome.requirements.length > 0 ? (
             <section aria-labelledby="generate-requirements" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="03" label="Requirements" meta={`overall ${outcome.support}`} />
+              <SectionHead index="02" label="Requirements" meta={`overall ${outcome.support}`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-requirements" className="sr-only">Requirements</h2>
               <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
@@ -485,9 +448,9 @@ export function GenerateWorkspace() {
             </section>
           ) : null}
 
-          {/* 4 — the stages, as they actually ran. */}
+          {/* 3 — the stages, as they actually ran. */}
           <section aria-labelledby="generate-stages" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-            <SectionHead index="04" label="What ran" meta={`${outcome.stages.filter((s) => s.passed).length} of ${outcome.stages.length} passed`} />
+            <SectionHead index="03" label="What ran" meta={`${outcome.stages.filter((s) => s.passed).length} of ${outcome.stages.length} passed`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-stages" className="sr-only">What ran</h2>
             <ol className="grid grid-cols-[minmax(0,1fr)] gap-2">
@@ -506,10 +469,10 @@ export function GenerateWorkspace() {
             </ol>
           </section>
 
-          {/* 5 — the inventory, counted from the document. */}
+          {/* 4 — the inventory, counted from the document. */}
           {outcome.pages ? (
             <section aria-labelledby="generate-inventory" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="05" label="What it generated" meta={`${outcome.pages.length} pages`} />
+              <SectionHead index="04" label="What it generated" meta={`${outcome.pages.length} pages`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-inventory" className="sr-only">What it generated</h2>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -545,9 +508,9 @@ export function GenerateWorkspace() {
             </section>
           ) : null}
 
-          {/* 6 — the audit, blocking first. */}
+          {/* 5 — the audit, blocking first. */}
           <section aria-labelledby="generate-quality" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-            <SectionHead index="06" label="Quality" meta={`${blocking.length} blocking · ${advisory.length} advisory`} />
+            <SectionHead index="05" label="Quality" meta={`${blocking.length} blocking · ${advisory.length} advisory`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-quality" className="sr-only">Quality</h2>
             {blocking.length > 0 ? (
@@ -566,10 +529,10 @@ export function GenerateWorkspace() {
             ) : null}
           </section>
 
-          {/* 7 — the Figma specification, and the proof it stayed local. */}
+          {/* 6 — the Figma specification, and the proof it stayed local. */}
           {outcome.figma ? (
             <section aria-labelledby="generate-figma" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="07" label="Figma specification" meta={`${outcome.figma.operations} operations, local adapter`} />
+              <SectionHead index="06" label="Figma specification" meta={`${outcome.figma.operations} operations, local adapter`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-figma" className="sr-only">Figma specification</h2>
               <SourcePanel label="Figma operation log" filename="figma-operations.log" text={outcome.figma.log.join("\n")} clipboard={clipboard} />
@@ -580,10 +543,10 @@ export function GenerateWorkspace() {
             </section>
           ) : null}
 
-          {/* 8 — the React source. */}
+          {/* 7 — the React source. */}
           {outcome.source ? (
             <section aria-labelledby="generate-source" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="08" label="React source" meta={`${outcome.source.split("\n").length} lines`} />
+              <SectionHead index="07" label="React source" meta={`${outcome.source.split("\n").length} lines`} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-source" className="sr-only">React source</h2>
               <SourcePanel label="Generated React source" filename="design.tsx" text={outcome.source} clipboard={clipboard} />
@@ -591,10 +554,10 @@ export function GenerateWorkspace() {
             </section>
           ) : null}
 
-          {/* 9 — the rendered document, with what it is said plainly. */}
+          {/* 8 — the rendered document, with what it is said plainly. */}
           {outcome.document ? (
             <section aria-labelledby="generate-rendered" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="09" label="Rendered preview" meta="the validated document" />
+              <SectionHead index="08" label="Rendered preview" meta="the validated document" />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-rendered" className="sr-only">Rendered preview</h2>
               <p className="text-xs text-muted-foreground">
@@ -609,7 +572,7 @@ export function GenerateWorkspace() {
           {/* A run that produced nothing says why, and what to do about it. */}
           {outcome.errors && outcome.errors.length > 0 ? (
             <section aria-labelledby="generate-errors" className="grid grid-cols-[minmax(0,1fr)] gap-4">
-              <SectionHead index="10" label="Why nothing was generated" meta={outcome.status} />
+              <SectionHead index="09" label="Why nothing was generated" meta={outcome.status} />
           {/* The head above is the heading a reader sees; this carries it into the outline. */}
           <h2 id="generate-errors" className="sr-only">Why nothing was generated</h2>
               <div role="alert" className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
@@ -622,6 +585,47 @@ export function GenerateWorkspace() {
             </section>
           ) : null}
         </>
+      ) : null}
+
+      {/*
+        Capability discovery. Always the last child, so with no result it is directly under the form
+        and with one it follows the result, without being remounted when the first result arrives.
+        Its number follows its place: 02 before a result, 10 after the result's 02 to 09.
+      */}
+      {capability ? (
+        <section aria-labelledby="generate-capability" className="grid grid-cols-[minmax(0,1fr)] gap-4">
+          <SectionHead index={outcome ? "10" : "02"} label="What can be built" meta={capability.source} />
+          {/* The head above is the heading a reader sees; this carries it into the outline. */}
+          <h2 id="generate-capability" className="sr-only">What can be built</h2>
+          <p className="text-body-sm text-muted-foreground">{capability.summary}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-lg border border-border bg-muted/20 p-4">
+              <p className="eyebrow">Components</p>
+              <p className="mt-2 break-words font-mono text-xs leading-relaxed text-muted-foreground">
+                {capability.components.map((c) => c.label).join(" · ")}
+              </p>
+            </div>
+            <div className="rounded-lg border border-border bg-muted/20 p-4">
+              <p className="eyebrow">Blocks</p>
+              <ul className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1 break-words font-mono text-xs text-muted-foreground">
+                {capability.blocks.map((b) => (
+                  <li key={b.id}>
+                    {b.id} — {b.status === "composable" ? `composes ${b.composedOf.length} components` : "not composable"}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="rounded-lg border border-border bg-muted/20 p-4">
+            <p className="eyebrow">Not supported</p>
+            <ul className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1 text-xs text-muted-foreground">
+              {capability.unsupported.map((u) => <li key={u.subject}><span className="text-foreground">{u.subject}</span> — {u.reason}</li>)}
+            </ul>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Export targets: {capability.platforms.map((p) => `${p.target} ${p.emitted ? "emitted" : "not emitted"}`).join(" · ")}.
+            </p>
+          </div>
+        </section>
       ) : null}
     </div>
   );
