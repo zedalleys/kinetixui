@@ -53,8 +53,8 @@ type Outcome = RunOutcome & { discovery?: { domain: string | null; workflows: st
  * request had failed read the previous application as the answer to the brief they had just sent.
  *
  * `phase.kind === "done"` is the ONLY state in which the result below belongs to the newest request.
- * Every other phase that can coexist with a result — running, cancelled, timed-out, failed — means a
- * newer request exists and did not produce it. The standing is therefore derived from the phase
+ * Every other phase that can coexist with a result — running, cancelled, timed-out, failed, no-app —
+ * means a newer request exists and did not produce it. The standing is therefore derived from the phase
  * rather than held as a second piece of state, which could drift out of step with it.
  *
  * What it says about the result comes from what was generated: `source`, `status` and `removed`. It
@@ -71,7 +71,8 @@ function OutcomeStanding({ outcome, phase }: { outcome: Outcome; phase: Phase })
       : phase.kind === "cancelled" ? "was cancelled"
         : phase.kind === "timed-out" ? "timed out"
           : phase.kind === "failed" ? "failed"
-            : undefined;
+            : phase.kind === "no-app" ? "did not produce an app to export"
+              : undefined;
   // The same test the React source section uses to decide whether there is any source to show.
   const hasApp = !!outcome.source;
   const partial = hasApp && outcome.status === "partially-supported";
@@ -125,7 +126,12 @@ type Phase =
   | { kind: "done"; status: string }
   | { kind: "cancelled" }
   | { kind: "timed-out" }
-  | { kind: "failed"; message: string };
+  | { kind: "failed"; message: string }
+  /**
+   * The run completed without an app while an earlier app is on screen. The earlier app stays, so the
+   * newer request's id and reason live here rather than in the outcome: the two never share a place.
+   */
+  | { kind: "no-app"; requestId: string; reasons: { code: string; message?: string }[] };
 
 /**
  * One clipboard implementation for every source panel, and one live region for all of them — the
@@ -278,9 +284,18 @@ export function GenerateWorkspace() {
     if (!isOutcome(result)) {
       return setPhase({ kind: "failed", message: "The run returned something this preview could not read. Retry, or check the server log." });
     }
+    // An app is a result with source. A run that completed without one does not take away an app the
+    // reader already has. `outcome` is the one this run started over: runs are serialised, so nothing
+    // else can have replaced it since.
+    if (!result.source && outcome?.source) {
+      // A run stopped by the export stage carries no `errors`; the stage that did not pass says why.
+      const stopped = result.stages.filter((stage) => !stage.passed).map((stage) => ({ code: stage.name, message: stage.detail }));
+      const reasons = result.errors?.length ? result.errors : stopped.length > 0 ? stopped : [{ code: result.status }];
+      return setPhase({ kind: "no-app", requestId: result.requestId, reasons });
+    }
     setOutcome(result);
     setPhase({ kind: "done", status: result.status });
-  }, [partial]);
+  }, [partial, outcome]);
 
   const running = phase.kind === "running";
   const blocking = (outcome?.diagnostics ?? []).filter((d) => d.severity === "blocking");
@@ -416,6 +431,14 @@ export function GenerateWorkspace() {
           <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
             {phase.message} Retry this run, or change the description and generate again. Nothing was saved.
           </p>
+        ) : null}
+        {/* The reason belongs to the newer request, so it is said here and not among the earlier app's sections. */}
+        {phase.kind === "no-app" ? (
+          <div role="alert" className="grid grid-cols-[minmax(0,1fr)] gap-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
+            <h3 className="font-semibold">Why your most recent request, <span className="font-mono">{phase.requestId}</span>, produced no app</h3>
+            {phase.reasons.map((reason, index) => <p key={`${reason.code}-${index}`}>{reason.code}{reason.message ? ` — ${reason.message}` : ""}</p>)}
+            <p>Retry this run, or change the description and generate again.</p>
+          </div>
         ) : null}
       </section>
 
