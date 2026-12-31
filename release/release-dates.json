@@ -1,0 +1,8 @@
+{
+  "$comment": "Intended UTC publication date per release GROUP and version. RELEASES in apps/web/src/lib/releases.ts is keyed by CORE version and carries the core date, so it has nowhere to record the date of an Angular-only or IoT-only cohort. This register is that place, and only that place: core dates stay in RELEASES and are NOT duplicated here. Absence is not permission — scripts/release/dates.mjs fails closed on a non-core group with no entry. See RELEASE-GROUP-DATE-SCHEMA (M5.80).",
+  "schemaVersion": 1,
+  "groups": {
+    "angular": {},
+    "iot": {}
+  }
+}

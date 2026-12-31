@@ -312,11 +312,16 @@ Two practical consequences:
   date to today, and it runs in the credential-free job — no npm token, no `id-token` permission —
   so a refusal there publishes nothing and consumes no version number.
 
-Two cases fall outside the gate, both deliberately. It reads the `core` entry of `plan.publish`,
-so a release that publishes no core package — an Angular-only or IoT-only cohort release — is not
-date-checked at all. And it returns early when a core package is already on the registry at this
-version (`plan.alreadyPublished`), so it cannot block a recovery for a cohort that has started to
-upload.
+Every other group states its date in `release/release-dates.json`, keyed group, then version.
+Preflight holds an Angular-only or IoT-only release to the same rule and refuses one with no entry.
+`pnpm check:release-group-dates`, part of `pnpm check:release-notes`, then protects what is recorded
+there: a recorded date cannot be changed or removed, and no later released version may be left out.
+
+One case falls outside the preflight gate, deliberately: a group whose packages are already partly on
+the registry at this version (`plan.alreadyPublished`) keeps its date, so recovery is not blocked.
+
+**Merge the Version PR and publish on the same UTC day.** Once a date is on `main`, both history gates
+treat it as published, so a pull request that moves it after a missed day fails the required checks.
 
 ---
 
