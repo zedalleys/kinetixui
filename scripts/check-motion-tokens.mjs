@@ -21,11 +21,25 @@
  * 4. The contract (tokens/contracts/motion.json) is held to the source: every tier is described, every
  *    MX1 proposal decision still matches the values, every role names real tokens and a known reduced
  *    form, every "proven" role names evidence that exists and consumers on at least two platforms,
- *    every consumer still contains what the role says it uses, and every recorded deviation still
- *    deviates.
+ *    every consumer still contains what the role says it uses and names at least one thing to look
+ *    for, and every recorded deviation still deviates — either from the role's tokens, or, where it
+ *    says `departs: "reducedForm"`, from the role's reduced form.
  * 5. The set of consumer identities — (role, platform, file) — matches tokens/contracts/motion-consumers.json
  *    exactly, in both directions. Point 4 can only validate the consumers that are present; this is what
  *    notices one that has gone missing, which no other gate in the repository does.
+ * 6. Every native motion family in scripts/native-motion-spec.mjs is mentioned by the contract role it
+ *    says it implements — as a consumer where it uses that role's tokens, as a deviation where it
+ *    reaches the same intent another way — and every native file the contract names is some family's
+ *    helper. Two files declared native coverage and neither could see the other. The ledger is read
+ *    through scripts/native-motion-ledger.mjs, which check:native-motion reads too, so both gates are
+ *    held to ONE effective ledger: each used to read a different projection of those declarations, and
+ *    the platform mapping this clause needed was a hardcoded allowlist here that skipped in silence
+ *    anything missing from it.
+ * 7. An exemption is declared and registered, not derived. A role excused from naming a duration and
+ *    an easing must say so with `pairingExempt` and a reason, and be named in
+ *    tokens/contracts/motion-exemptions.json — held in both directions, like the identity register in
+ *    point 5. It was keyed on `reducedForm === "rest"`, which the contract author writes, so any role
+ *    could excuse itself.
  *
  * It is a static check. It does not prove rendered motion (`check:motion`, `check:loop-motion`) or
  * native runtime behaviour (native-*.yml); native mappings here are validated against generated
@@ -36,6 +50,8 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+
+import { composeLedger } from "./native-motion-ledger.mjs";
 
 const NATIVE_FILES = {
   swift: ["packages/tokens/dist/ios/KinetixMotion.swift", "packages/ui-swiftui/Sources/KinetixUI/KinetixMotion.swift"],
@@ -63,7 +79,24 @@ const REFERENCE_FILES = [{ f: "packages/ui/tailwind.config.ts", kind: "css" }];
 const STATUSES = ["proven", "observed", "proposed"];
 const DECISIONS = ["matches", "kept-name", "kept-value", "outside-proposal"];
 
-export function motionErrors(overrides = {}) {
+/**
+ * `ledgerPlatforms` is a seam, not a setting. The native ledger is a static ESM import, so
+ * `--overrides` — which substitutes file CONTENT — cannot reach it, and clause 6 below would have had
+ * half its claims untestable: the contract side could be mutated and the ledger side could not. The
+ * CLI never passes it. `apps/web/src/lib/motion-tokens-guard.test.ts` does, to watch the ledger-side
+ * clauses fail.
+ *
+ * Its type is deliberately the shape clause 6 reads, not `typeof PLATFORMS`: a control that proves the
+ * missing-`contractRole` diagnosis has to pass a ledger with that key absent, which the exact type of
+ * the real ledger forbids.
+ *
+ * It is passed through to `composeLedger`, which is also what `check:native-motion` reads, so the two
+ * gates are held to ONE effective ledger rather than to a projection each.
+ *
+ * @param {Record<string, string>} [overrides] file content keyed by repo-relative path
+ * @param {Record<string, { contractPlatform?: string, dir?: string, families?: Record<string, { contractRole?: string | null, roleExemption?: string, helper?: string }> }>} [ledgerPlatforms]
+ */
+export function motionErrors(overrides = {}, ledgerPlatforms = undefined) {
   const read = (p) => (p in overrides ? overrides[p] : readFileSync(join(ROOT, p), "utf8"));
   const exists = (p) => p in overrides || existsSync(join(ROOT, p));
   const errors = [];
@@ -213,6 +246,46 @@ export function motionErrors(overrides = {}) {
     }
   }
 
+  /* An exemption is a declared, reviewed debt, not a derived property.
+   *
+   * The pairing rule — a role must name a duration and an easing — is wrong for a loop rather than
+   * merely inconvenient: a loop has no destination to arrive at, so there is no pairing to name. The
+   * exemption was therefore right, but it was keyed on `reducedForm === "rest"`, a field the contract
+   * author writes, which made it self-service. Measured on `00e2781c`: a fabricated `ambient-glow`
+   * role with `reducedForm: "rest"`, no duration, no easing and one consumer whose `expects` named no
+   * token at all passed this gate with ZERO errors.
+   *
+   * No static check can tell whether a role really loops, so this does not pretend to. It does what
+   * the identity register in point 5 already does for consumers: the claim is written down in
+   * tokens/contracts/motion-exemptions.json and held to the contract in BOTH directions, so taking
+   * the exemption puts a line in a diff for a person to review, and dropping the register line while
+   * keeping the exemption fails. */
+  const exemptions = JSON.parse(read("tokens/contracts/motion-exemptions.json"));
+  const registeredExempt = new Set(exemptions.pairingExempt?.roles ?? []);
+  const declaredExempt = new Set(
+    Object.entries(contract.roles ?? {})
+      .filter(([, r]) => r.pairingExempt !== undefined)
+      .map(([n]) => n),
+  );
+  for (const name of [...registeredExempt].sort()) {
+    if (!declaredExempt.has(name)) {
+      fail(
+        `contract: motion-exemptions.json registers "${name}" as exempt from naming a duration/easing ` +
+          `pairing, but that role does not declare \`pairingExempt\`. If the exemption was given up, ` +
+          `delete the line from the register in the same commit.`,
+      );
+    }
+  }
+  for (const name of [...declaredExempt].sort()) {
+    if (!registeredExempt.has(name)) {
+      fail(
+        `contract: role "${name}" declares \`pairingExempt\`, which motion-exemptions.json does not ` +
+          `register. Add "${name}" to its pairingExempt.roles so the exemption is reviewed — a role ` +
+          `cannot excuse itself from a rule.`,
+      );
+    }
+  }
+
   const forms = Object.keys(contract.reducedForms ?? {});
   const DUR_REF = /(?:--duration-|(?<![\w-])duration-|KinetixDuration\.)([a-z]+)/g;
   const EASE_REF = /(?:--easing-|(?<![\w-])ease-|KinetixEasing\.)([a-z]+)/g;
@@ -222,13 +295,30 @@ export function motionErrors(overrides = {}) {
     if (!forms.includes(role.reducedForm)) fail(`${at} reducedForm "${role.reducedForm}" is not a declared reduced form`);
     for (const d of role.duration ?? []) if (!(d in durations)) fail(`${at} names duration "${d}", which is not a token`);
     for (const e of role.easing ?? []) if (!(e in easings)) fail(`${at} names easing "${e}", which is not a token`);
-    const isLoop = role.reducedForm === "rest";
+    /* Exempt from the pairing only if the role declares the exemption AND the register carries it;
+     * the two loops above fail when either half is missing, so a role that declares it without the
+     * register line is already red and gets no benefit from it here. `reducedForm` no longer decides
+     * this — it describes what happens under reduce, which is a different question from whether
+     * there is a pairing to name. */
+    const pairingExempt = registeredExempt.has(name) && role.pairingExempt !== undefined;
+    if (pairingExempt && !role.pairingExempt.reason) {
+      fail(`${at} declares \`pairingExempt\` with no reason; an exemption without a reason is indistinguishable from an oversight`);
+    }
+    const isLoop = pairingExempt;
     if (!isLoop && (!(role.duration ?? []).length || !(role.easing ?? []).length)) fail(`${at} is a transition but names no duration or no easing`);
     for (const ev of role.evidence ?? []) if (!exists(ev)) fail(`${at} cites evidence ${ev}, which does not exist`);
     const consumers = role.consumers ?? [];
     if (role.status === "proven") {
       if (!(role.evidence ?? []).length) fail(`${at} is proven but cites no evidence`);
-      if (!isLoop && new Set(consumers.map((c) => c.platform)).size < 2) fail(`${at} is proven but has consumers on fewer than two platforms`);
+      /* The two-platform rule applies to loops as well. It did not, and the exemption was wider than the
+       * reason for it: a loop is exempt from naming a duration/easing PAIRING, because it has no
+       * destination to arrive at, but nothing about that frees it from naming the platforms it runs on.
+       * With the exemption in place `loop` sat at "proven" on zero consumers — a weaker bar than
+       * "observed", which demands at least one — so the role's platform coverage was undeclared, no
+       * `loop|…` identity existed, and the register in point 5 had nothing to hold. Four React
+       * components, one Angular stylesheet and three native helpers were all implemented and tested in
+       * their own suites the whole time; the contract simply did not say so. */
+      if (new Set(consumers.map((c) => c.platform)).size < 2) fail(`${at} is proven but has consumers on fewer than two platforms`);
     }
     if (role.status === "observed" && !consumers.length) fail(`${at} is observed but lists no consumer`);
     if (role.status === "proposed" && consumers.length) fail(`${at} is proposed but lists consumers; promote it to observed`);
@@ -252,6 +342,12 @@ export function motionErrors(overrides = {}) {
         }
       }
       if (!isLoop && (!seenD.size || !seenE.size)) fail(`${cat}: names no role duration or no role easing, so it proves nothing about the pairing`);
+      /* A loop consumer is held to the same shape of claim, in its own vocabulary. It cannot name a
+       * duration/easing pairing — its period is a keyframe, not a tier — but it can name the source
+       * that decides whether the loop runs, which is the whole of its contract. An empty `expects`
+       * would register a platform and check nothing in it, so the identity would survive the file
+       * being rewritten; that is the hole the register exists to close, re-opened from the inside. */
+      if (isLoop && !(c.expects ?? []).length) fail(`${cat}: names nothing to look for, so registering it proves nothing about the reduced form`);
     }
     for (const dv of role.deviations ?? []) {
       const dat = `${at}, ${dv.platform} deviation in ${dv.file}`;
@@ -260,7 +356,23 @@ export function motionErrors(overrides = {}) {
       else if (!read(dv.file).includes(dv.uses)) fail(`${dat}: no longer contains "${dv.uses}"; if it was aligned, remove the deviation`);
       const offRole = [...dv.uses.matchAll(DUR_REF)].some(([, d]) => !(role.duration ?? []).includes(d)) ||
         [...dv.uses.matchAll(EASE_REF)].some(([, e]) => !(role.easing ?? []).includes(e));
-      if (!offRole) fail(`${dat}: "${dv.uses}" uses only the role's own tokens, so it is not a deviation`);
+      /* Two kinds of deviation, and until now the contract could only say one of them.
+       *
+       * A TOKEN deviation reaches for a timing that is not the role's, and the test above is exactly
+       * right for it: if every token in `uses` belongs to the role, nothing departed.
+       *
+       * A REDUCED-FORM deviation departs from what the role does when the reader asks for less motion,
+       * and it can do that without naming a token at all. Angular's spinner is the live case: with
+       * reduce it keeps turning at `animation-duration: 3s` instead of taking this role's `rest`. There
+       * is no token in that declaration for the test above to find — `animation-duration` is not
+       * `--duration-…` — so the only ways to record it were to omit Angular, which would have left the
+       * contract claiming a coverage it does not have, or to file it as a consumer, which would have
+       * claimed it rests when it does not. `departs: "reducedForm"` is the third option, and it is held
+       * to the two things that make it checkable: the source still says it, and a reason says why. */
+      if (dv.departs !== undefined && dv.departs !== "reducedForm") fail(`${dat}: departs "${dv.departs}" is not a kind of deviation; the only named kind is reducedForm`);
+      if (dv.departs === "reducedForm") {
+        if (offRole) fail(`${dat}: is filed as a reduced-form deviation but "${dv.uses}" already reaches for a token outside the role; record it as a token deviation and drop \`departs\``);
+      } else if (!offRole) fail(`${dat}: "${dv.uses}" uses only the role's own tokens, so it is not a deviation`);
     }
   }
 
@@ -298,6 +410,136 @@ export function motionErrors(overrides = {}) {
       fail(
         `contract: the contract lists consumer "${id}", which motion-consumers.json does not hold. ` +
           `Add that exact line to its "identities" so the addition is reviewed.`,
+      );
+    }
+  }
+
+  /* 6. The contract and the native ledger must agree about which platforms implement each role.
+   *
+   * Two files in this repository declare native motion coverage, and until now neither could see the
+   * other. `tokens/contracts/motion.json` says which platforms consume a role's tokens.
+   * `scripts/native-motion-spec.mjs` says which platforms have a motion helper for a family, and
+   * `check:native-motion` holds every member of that family to it. Both are canonical. Both were
+   * believed. They disagreed.
+   *
+   * Measured on `590368dd`: the ledger wired SwiftUI's `KinetixSlideMotion.swift` as a strict family
+   * with three members and its own test suite, while the contract's `spatial` role listed React alone
+   * and did not mention SwiftUI in any form. The identity register could not notice — it compares the
+   * contract to itself, so a platform the contract never knew about was never missing. `loop` was the
+   * same divergence three times over until the commit before this one.
+   *
+   * The rule is a MENTION, deliberately, not a consumer. A platform may implement a role's intent
+   * without consuming its tokens: SwiftUI's slide reaches `.move(edge:)`/`.opacity` and its dismissal
+   * borrows the switch role's duration, so filing it as a consumer would claim a token pairing that is
+   * not there. A `deviations` entry says the true thing instead. Either satisfies this clause; silence
+   * does not.
+   *
+   * It runs in both directions. A native consumer or deviation in the contract whose file is no
+   * family's helper is the mirror image: either the ledger lost the family, or the contract names a
+   * file nothing holds the members of.
+   *
+   * The ledger reaches this clause through `composeLedger`, which `check:native-motion` also reads, so
+   * the two gates can no longer be green on two different readings of the same declarations. Which
+   * contract platform a ledger platform is now comes from the platform itself rather than from a map
+   * kept here, because a map kept here could only name the platforms it had been taught about. */
+  /* The composition is shared with `check:native-motion`, so a ledger that does not agree with itself
+   * is red in both gates. Its errors are surfaced here rather than thrown: this gate reports every
+   * problem it finds in one run, and a ledger fault should not hide a contract fault. */
+  const composed = composeLedger(ledgerPlatforms ? { platforms: ledgerPlatforms } : undefined);
+  for (const e of composed.errors) fail(e);
+
+  /* The platform mapping comes from the ledger, which now names itself. It used to be a hardcoded
+   * `{ SwiftUI, Compose, Flutter }` allowlist here, with `if (!platform) continue;` — so a platform
+   * the allowlist had not been taught about was skipped in silence. Measured on `00e2781c`: a fourth
+   * platform with a disclosure family, a helper and a declared role produced ZERO errors from this
+   * clause while `check:native-motion` held it. The contract was simply never checked against it.
+   * A gate that skips what it does not recognise fails open. */
+  /* Which platforms are NATIVE is the contract's own declaration, not something derived from the
+   * ledger. Deriving it from the ledger made the reverse direction cancel itself out: a platform
+   * dropped from `PLATFORMS` left the ledger with no entries for it AND removed its contract entries
+   * from `mentioned`, so its consumers were no longer checked by anything. Measured on `ee38bfa5`:
+   * deleting the whole Compose platform produced ZERO errors while four `compose` consumers stayed
+   * declared in the contract, where the hardcoded-allowlist version this clause replaced produced
+   * four. Two independent sources, required to agree, is what makes either side's loss visible. */
+  const nativePlatforms = Object.entries(contract.platforms ?? {})
+    .filter(([, p]) => p.surface === "native")
+    .map(([name]) => name);
+  for (const [name, p] of Object.entries(contract.platforms ?? {})) {
+    if (p.surface !== "native" && p.surface !== "web") {
+      fail(
+        `contract: platform "${name}" does not say whether its surface is "native" or "web". The ` +
+          `reverse native check reads that field to know which of the contract's consumers a native ` +
+          `ledger is answerable for, so a platform with no surface is held to nothing.`,
+      );
+    }
+  }
+  const ledgerPlatformNames = new Set(composed.platforms.map((p) => p.contractPlatform).filter(Boolean));
+  for (const name of nativePlatforms) {
+    if (!ledgerPlatformNames.has(name)) {
+      fail(
+        `native ledger: the contract registers "${name}" as a native platform, but no platform in ` +
+          `scripts/native-motion-spec.mjs claims it. Either the ledger lost that whole platform — in ` +
+          `which case every one of its components silently stopped being checked — or the contract ` +
+          `registers a platform that was never implemented.`,
+      );
+    }
+  }
+  for (const name of ledgerPlatformNames) {
+    if (!nativePlatforms.includes(name)) {
+      fail(
+        `native ledger: a platform in scripts/native-motion-spec.mjs calls itself "${name}", which ` +
+          `tokens/contracts/motion.json does not register with \`"surface": "native"\`. A ledger ` +
+          `platform the contract does not know as native is checked against nothing.`,
+      );
+    }
+  }
+  const ledger = new Map();
+  for (const p of composed.platforms) {
+    if (!p.contractPlatform) continue; // the composition has already failed on this
+    for (const f of p.families) {
+      /* An exempt family — `contractRole: null` with a reason — implements no role, so there is
+       * nothing for the contract to mention and nothing for this clause to require. The reason is
+       * what makes that a decision rather than a hole; the composition refuses the `null` without
+       * one. */
+      if (f.contractRole === null) continue;
+      /* A contractRole that names no role in the contract used to be reported as the contract
+       * failing to mention it — advice to add a consumer to a role that does not exist. Say what is
+       * actually wrong instead. */
+      if (!(f.contractRole in (contract.roles ?? {}))) {
+        fail(
+          `native ledger: the ${p.name} ${f.name} family says it implements the "${f.contractRole}" ` +
+            `motion role, which tokens/contracts/motion.json does not define. Either the role was ` +
+            `renamed and the ledger still names the old one, or this is a typo — in both cases the ` +
+            `family is held to nothing.`,
+        );
+        continue;
+      }
+      ledger.set(`${f.contractRole}|${p.contractPlatform}|${f.helperPath}`, `${p.name} ${f.name}`);
+    }
+  }
+  const mentioned = new Set(
+    Object.entries(contract.roles ?? {}).flatMap(([name, role]) =>
+      [...(role.consumers ?? []), ...(role.deviations ?? [])]
+        .filter((e) => nativePlatforms.includes(e.platform))
+        .map((e) => `${name}|${e.platform}|${e.file}`),
+    ),
+  );
+  for (const [id, where] of [...ledger].sort(([a], [b]) => (a < b ? -1 : 1))) {
+    if (!mentioned.has(id)) {
+      fail(
+        `contract: the native ledger wires ${where} (${id.split("|")[2]}), which the contract's ` +
+          `"${id.split("|")[0]}" role does not mention on ${id.split("|")[1]}. ` +
+          `Add it as a consumer if it uses the role's tokens, or as a deviation if it implements the ` +
+          `role differently — but the contract cannot stay silent about a platform that has the motion.`,
+      );
+    }
+  }
+  for (const id of [...mentioned].sort()) {
+    if (!ledger.has(id)) {
+      fail(
+        `contract: "${id}" names a native file that is no motion family's helper in ` +
+          `scripts/native-motion-spec.mjs. Either the ledger lost that family, or the contract points ` +
+          `at a file whose members nothing holds to the reader's setting.`,
       );
     }
   }
