@@ -1,5 +1,58 @@
 # @kinetixui/angular
 
+## 0.26.4
+
+### Patch Changes
+
+- 8f93fc0: Angular: `@kinetixui/tokens` 0.29.0 is accepted, as a reviewed compatibility assertion rather than
+  an automatic range rewrite.
+  
+  The peer range widens from `>=0.24.0 <0.29.0` to `>=0.24.0 <0.30.0`. The **floor stays at 0.24.0**:
+  nothing here drops support for a tokens version this package already published as supporting. Left
+  to itself, `changeset version` would have rewritten the range to `>=0.29.0 <0.30.0` on the first
+  tokens minor that crossed the old ceiling, raising the floor by five minors; the peer-floor audit
+  rejects that, and this changeset is what it is asking for.
+  
+  What the assertion rests on, and what it does not cover, is recorded in
+  `packages/ui-angular/COMPATIBILITY.md`. In short: a strict offline consumer install of the actual
+  packed Angular package against actual tokens 0.29.0, with AOT compilation and a production
+  partial-linker build, twelve theme × direction × text-scale arms against the package's existing
+  large-text contract, and paired axe scans. It does not certify every component, every Angular or
+  framework version, physical screen readers, or future 0.29.x behaviour. Angular remains **Preview**;
+  accepting a newer tokens is not a graduation.
+
+## 0.26.3
+
+### Patch Changes
+
+- ac51106: Support `@kinetixui/tokens` 0.28.x. The peer range becomes `>=0.24.0 <0.29.0`, widening the ceiling by one token minor while keeping the `0.24.0` floor, so consumers on tokens 0.24 through 0.28 are all still supported. Tokens 0.28.0 adds 25 token names and removes none, so nothing Angular reads has changed or disappeared. The bound stays closed rather than open-ended: compatibility with a future token minor is a claim to be evidenced per release, not assumed.
+
+## 0.26.2
+
+### Patch Changes
+
+- a5fab42: `.kx-metric`'s value and trend now wrap instead of colliding.
+  
+  The Angular stylesheet stated the same layout contract as React's `Metric` and carried the same
+  defect: `.kx-metric__body` was a `space-between` flex row of two intrinsically-sized children, so
+  once the value and the trend together exceeded the card's content box the pair was painted outside
+  it, with no way for either child to give ground.
+  
+  `.kx-metric__body` now wraps, with `column-gap: var(--spacing-3)` and `row-gap: var(--spacing-1)`;
+  `.kx-metric__value` takes `min-width: 0` and `overflow-wrap: break-word`; `.kx-metric__trend` keeps
+  `white-space: nowrap` on the figure while allowing the arrow and figure to wrap relative to each
+  other as the last resort. This is the shared contract — semantics, state model, accessibility
+  outcome — expressed in idiomatic CSS rather than a copy of the React class list, and it uses the
+  existing spacing tokens rather than new values.
+  
+  No selector, no public class name and no component API changed; the Angular package remains Preview
+  and this release does not move its graduation criteria.
+  
+  The browser measurement that drove the contract was taken on the React implementation, which is
+  where the defect was reported and reproduced. The Angular change was verified by the package's own
+  stylesheet gates and its negative controls, not by a rendered Angular measurement, so it is stated
+  as a corrected layout contract rather than as rendered Angular evidence.
+
 ## 0.26.1
 
 ### Patch Changes
