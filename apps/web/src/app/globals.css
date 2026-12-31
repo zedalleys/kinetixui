@@ -436,6 +436,39 @@
     contain-intrinsic-size: auto 60rem;
   }
 
+  /*
+   * The token map, just below the hero. It is too near the viewport for `kx-defer`, so the browser laid it out together
+   * with the hero, which was the longest part of the first rendering task on a slow phone. On an upright phone its first
+   * frame holds only its height, and the next one lays it out in a task of its own.
+   *
+   * This goes on the box inside the section: on the section itself Chromium reports a layout shift of up to 1.0. Only
+   * widths where the map has one known height wait, in windows that end above the map, and only on a page opened fresh
+   * (`data-kx-fresh`, set in page.tsx): a reload, a return or a link to a place in the page may start with the map on
+   * screen, and WebKit then also restored the wrong scroll position. So nothing on screen waits and nothing below
+   * moves. Nothing is seen to move, so reduced motion needs no other form.
+   */
+  .kx-next-frame {
+    --kx-first-frame: visible;
+    animation: kx-next-frame 1ms;
+  }
+  @media (min-width: 355px) and (max-width: 364px) and (max-height: 60rem) and (min-width: 22.1875rem) {
+    :root[data-kx-fresh] .kx-next-frame {
+      --kx-first-frame: hidden;
+      contain-intrinsic-block-size: 870.5px;
+    }
+  }
+  @media (min-width: 368px) and (max-width: 448px) and (max-height: 60rem) and (min-width: 23rem) {
+    :root[data-kx-fresh] .kx-next-frame {
+      --kx-first-frame: hidden;
+      contain-intrinsic-block-size: 838.5px;
+    }
+  }
+  @keyframes kx-next-frame {
+    from {
+      content-visibility: var(--kx-first-frame);
+    }
+  }
+
   /* Evidence meter: a 4px track along the row's bottom edge, filled to `--kx-meter` (the count over its own denominator). */
   .kx-meter {
     background:

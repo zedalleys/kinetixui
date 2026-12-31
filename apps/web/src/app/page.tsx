@@ -144,6 +144,13 @@ const SPOTLIGHT: SpotlightItem[] = [
   })),
 ];
 
+/**
+ * Marks a page opened fresh, at its top, until it has loaded (`kx-next-frame` in globals.css). A link to a place in the
+ * page, a reload or a return may start further down. The browser runs this only from the server's HTML, so arriving
+ * from another page of the site marks nothing either.
+ */
+const MARK_FRESH = `if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="navigate"){const d=document.documentElement;d.dataset.kxFresh="";addEventListener("load",()=>delete d.dataset.kxFresh)}`;
+
 export default function HomePage() {
   const story = systemsInMotion();
   const mapPlatforms = story.platforms.map((p) => ({
@@ -349,7 +356,8 @@ export default function HomePage() {
           committing the whole page in one task while the reader waits to tap. */}
       <Suspense>
       <section aria-label="Token to native implementation map" className="border-b border-border">
-        <div className={`${container} py-12 md:py-16`}>
+        <script dangerouslySetInnerHTML={{ __html: MARK_FRESH }} />
+        <div className={`${container} kx-next-frame py-12 md:py-16`}>
           <HeroSystemMap token={story.token} outputs={story.outputs} platforms={mapPlatforms} />
         </div>
       </section>

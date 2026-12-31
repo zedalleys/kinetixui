@@ -14,6 +14,7 @@
  *   - headline: the hero headline never splits a word across lines, at phone to wide widths and at 200% text
  *   - map, phone: the generated-output layer, the token boundary and the written layer are all on screen; the
  *     written branches are dashed and the generated ones solid
+ *   - map, first frame: where the map's box waits a frame, it holds the exact height the map then has
  *   - map, desktop: four outputs over five platforms, every output card the same width, and no trace runs
  *     through an output it does not belong to
  *   - no horizontal overflow at any of those widths, in either direction
@@ -223,6 +224,43 @@ for (const [width, expected] of [[390, 'vertical'], [1440, 'horizontal']]) {
     await heroShown(page);
     assert.equal(await page.locator('[data-hero-tour]').count(), 0, 'the map hydrated, so this did not test the page before hydration');
     assert.equal(await page.locator(HERO).getAttribute('aria-orientation'), expected);
+    await context.close();
+  });
+}
+
+/*
+ * On upright phones the map's box holds only its height for the page's first frame (`kx-next-frame`). A held height
+ * that is not the real one moves everything below it, so any change to the map's height at these widths fails here.
+ * The mark is gone once the page has loaded, so it is recorded as it is set.
+ */
+for (const [width, height, waits] of [[355, 740, true], [364, 740, true], [368, 740, true], [390, 844, true], [448, 900, true], [366, 740, false], [390, 1400, false], [1280, 800, false]]) {
+  await check(`map at ${width}x${height}: ${waits ? 'the first frame holds its exact height' : 'nothing waits'}`, async () => {
+    const { page, context } = await open({ width, height, blockScripts: true });
+    await heroShown(page);
+    assert.equal(await page.locator('html[data-kx-fresh]').count(), 0, 'the mark stayed after the page had loaded');
+    const f = await page.locator('.kx-next-frame').evaluate((box) => {
+      document.documentElement.dataset.kxFresh = '';
+      const real = box.getBoundingClientRect().height;
+      const waits = getComputedStyle(box).getPropertyValue('--kx-first-frame').trim() === 'hidden';
+      box.style.contentVisibility = 'hidden';
+      return { real, waits, held: box.getBoundingClientRect().height };
+    });
+    assert.equal(f.waits, waits);
+    if (waits) assert.ok(Math.abs(f.held - f.real) < 0.5, `held ${f.held}px, really ${f.real}px`);
+    if (waits) {
+      await context.addInitScript(() => {
+        window.__fresh = false;
+        new MutationObserver(() => (window.__fresh ||= 'kxFresh' in document.documentElement.dataset)).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-kx-fresh'] });
+      });
+      const marks = async (go) => {
+        await go();
+        await heroShown(page);
+        return page.evaluate(() => window.__fresh);
+      };
+      assert.equal(await marks(() => page.goto(`${base}/?fresh`)), true, 'a page opened fresh was not marked');
+      assert.equal(await marks(() => page.reload()), false, 'a reload may start with the map on screen, so it must not wait');
+      assert.equal(await marks(async () => { await page.goto('about:blank'); await page.goto(`${base}/#flagship`); }), false, 'a link to a place in the page must not wait');
+    }
     await context.close();
   });
 }
