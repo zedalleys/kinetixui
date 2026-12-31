@@ -86,7 +86,7 @@ async function capture(out) {
             const png = await page.screenshot({ animations: "disabled", caret: "hide" });
             const { w: width, h, data } = decode(png);
             cells[cell] = { file: sha(png), pixels: sha(Buffer.concat([Buffer.from(`${width}x${h}:`), Buffer.from(data)])) };
-            if (save) writeFileSync(join(out, `${cell.replace("|", "--")}.png`), png);
+            if (save) writeFileSync(join(out, `${cell.replaceAll("|", "--")}.png`), png);
           }
         }
         await page.close();
@@ -147,9 +147,9 @@ function compare(a, b) {
   if (!moved.length) return;
   say(`\n| Cell | Pixels that differ | Largest channel difference |\n| --- | --- | --- |`);
   for (const c of moved) {
-    const read = (d) => readFileSync(join(d, `${c.replace("|", "--")}.png`));
+    const read = (d) => readFileSync(join(d, `${c.replaceAll("|", "--")}.png`));
     const d = pixelDifference(read(a), read(b));
-    say(`| ${c.replace("|", ", ")} | ${d.pixels}${d.resized ? " (size changed)" : ""} | ${d.largest} |`);
+    say(`| ${c.replaceAll("|", ", ")} | ${d.pixels}${d.resized ? " (size changed)" : ""} | ${d.largest} |`);
   }
 }
 
