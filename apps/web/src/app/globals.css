@@ -435,6 +435,13 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 60rem;
   }
+  /*
+   * An address that points at a chapter renders the chapters above it. The browser aims at a place worked out from
+   * their placeholders; on the way there they rendered, grew, and `/#flagship` stopped 1,749px short on a phone.
+   */
+  .kx-defer:has(~ .kx-defer:target) {
+    content-visibility: visible;
+  }
 
   /*
    * The token map, just below the hero. It is too near the viewport for `kx-defer`, so the browser laid it out together

@@ -29,6 +29,8 @@
  *     `muted-foreground` role at its smallest, with the least headroom over WCAG AA — keeps 4.5:1 against the
  *     most adverse background pixel under its own glyphs; and the gradient itself stays a wash, measured as
  *     what it adds to the pixels underneath rather than read from the stylesheet
+ *   - chapter address: `/#flagship` leaves that chapter under the header, opened fresh or followed inside the page,
+ *     on a phone and on a desktop, with and without reduced motion
  *   - structure (a performance guard, not a timing threshold): the HTML carries the open explorer panel and the
  *     height reserve and nothing else, and the payload no second copy of the open one; the hero map's client
  *     props stay under a byte budget; the hero map, its outputs and its tabs exist once at phone and desktop
@@ -92,7 +94,7 @@ const check = async (name, fn) => {
   }
 };
 
-async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false }) {
+async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false, hash = '' }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
   live.add(context);
   // Removed when it closes, however it closes, so `live` holds only contexts still open and the
@@ -147,7 +149,7 @@ async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', 
    * measure text geometry and a fallback face measures differently, and two animation frames, so
    * the first layout after hydration has happened. Neither can hang the way the old condition did.
    */
-  await page.goto(`${base}/`, { waitUntil: 'load' });
+  await page.goto(`${base}/${hash}`, { waitUntil: 'load' });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -611,6 +613,38 @@ await check('hero tour: none under reduced motion, and no pause button', async (
   assert.equal(await page.locator('[data-hero-tour]').count(), 0, 'a pause button with nothing to pause');
   await context.close();
 });
+
+// ── chapter address ────────────────────────────────────────────────────────────────────────────────────────────
+// The chapters above it are placeholders until they render, so this is only true once the page has stopped moving.
+// A fresh load in normal motion may end lower by the hero tour's 48px pause row, which arrives while the page glides.
+for (const width of [390, 1280]) {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    for (const opened of ['opened fresh', 'followed inside the page']) {
+      await check(`#flagship at ${width}px, ${reducedMotion === 'reduce' ? 'reduced' : 'normal'} motion, ${opened}: the chapter lands under the header`, async () => {
+        const fresh = opened === 'opened fresh';
+        const { page, context } = await open({ width, height: 844, reducedMotion, hash: fresh ? '#flagship' : '' });
+        if (!fresh) {
+          if (reducedMotion === 'no-preference') await page.locator('[data-hero-system-map] button[aria-pressed]').waitFor();
+          await page.evaluate(() => { location.hash = 'flagship'; });
+        }
+        const { top, want } = await page.evaluate(async () => {
+          const target = document.getElementById('flagship');
+          for (let still = 0, last = NaN; still < 10; still = scrollY === last ? still + 1 : 0) {
+            last = scrollY;
+            await new Promise((r) => setTimeout(r, 100));
+          }
+          return {
+            top: target.getBoundingClientRect().top,
+            want: parseFloat(getComputedStyle(target).scrollMarginTop) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
+          };
+        });
+        const lower = fresh && reducedMotion === 'no-preference' ? 50 : 2;
+        assert.ok(top >= want - 2 && top <= want + lower, `the chapter stopped at ${Math.round(top)}px, not ${want}px`);
+        await context.close();
+      });
+    }
+  }
+}
 
 // ---- structure: what the page sends before anyone interacts with it ----------------------------------------------
 
@@ -1287,4 +1321,4 @@ if (failures.length) {
   console.error(`\nhome-systems: ${failures.length} check(s) failed`);
   process.exit(1);
 }
-console.log('\nhome-systems ok — tabs (LTR/RTL/live, horizontal/vertical), type floor, headline, map layers and routing, overlays (height and hit testing), tour, hero decoration (placement, lede contrast and gradient strength), structure');
+console.log('\nhome-systems ok — tabs (LTR/RTL/live, horizontal/vertical), type floor, headline, map layers and routing, overlays (height and hit testing), tour, chapter address, hero decoration (placement, lede contrast and gradient strength), structure');
