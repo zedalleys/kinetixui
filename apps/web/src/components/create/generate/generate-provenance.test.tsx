@@ -10,7 +10,7 @@
  *
  * Seven conditions, each read from the rendered output rather than from state.
  */
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EXPORTABLE_REFS } from "@/lib/create-export/adapter";
@@ -167,5 +167,81 @@ describe("M5.73 Phase H — the result on screen says which request produced it"
     posts[1].settle({ status: 500, body: { message: "the generator fell over" } });
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(/the generator fell over/));
     expect(within(provenance() as HTMLElement).getByText(/req_first/)).toBeInTheDocument();
+  });
+});
+
+/** What a run that stopped before export answers with: no source, no theme, no `removed` list. */
+const stopped = (over: Record<string, unknown>) =>
+  run({ source: undefined, theme: undefined, removed: undefined, errors: [{ code: "stopped", message: "why it stopped" }], ...over });
+
+/** The label over a single settled run, after `Generated: <status>` says it has settled. */
+const standingOf = async (body: Record<string, unknown>) => {
+  const posts = controllableFetch();
+  await start(posts);
+  posts[0].settle({ status: 200, body });
+  await waitFor(() => expect(screen.getByText(`Generated: ${String(body.status)}.`)).toBeInTheDocument());
+  expect(provenance(), "the newest request's result is never labelled as an earlier one").toBeNull();
+  return screen.getByTestId("generate-outcome-standing");
+};
+
+describe("M5.73 Phase H — the label describes what was generated, not how the requirements were classified", () => {
+  it.each(["partial", "none"])("a fully-supported run whose requirements read `%s` carries no qualifier", async (support) => {
+    const note = await standingOf(run({ support }));
+    expect(note.textContent).toBe("Showing request req_prov — the result of your most recent request.");
+  });
+
+  it("a partially-supported run says partial even when its requirements read `full`, and counts what went", async () => {
+    const removed = [{ nodeId: "a", ref: "component:Chart", reason: "not exportable" }, { nodeId: "b", reason: "not exportable" }];
+    const note = await standingOf(run({ status: "partially-supported", support: "full", removed }));
+    expect(note).toHaveTextContent("It is a partial result: 2 parts could not be built and were removed.");
+  });
+
+  it("one removed part is counted in the singular, and an unreported list is not given a number", async () => {
+    const one = await standingOf(run({ status: "partially-supported", removed: [{ nodeId: "a", reason: "not exportable" }] }));
+    expect(one).toHaveTextContent("It is a partial result: 1 part could not be built and was removed.");
+    cleanup();
+    const unreported = await standingOf(run({ status: "partially-supported", removed: undefined }));
+    expect(unreported).toHaveTextContent("It is a partial result: some parts could not be built and were removed.");
+  });
+
+  it("a refused run is not a partial result: it produced no app", async () => {
+    const note = await standingOf(stopped({ status: "invalid-output", support: "partial" }));
+    expect(note.textContent).toBe("Your most recent request, req_prov, did not produce an app to export.");
+  });
+
+  it.each(["fully-supported", "partially-supported"])("a %s run the audit stopped produced no app either", async (status) => {
+    const note = await standingOf(stopped({ status }));
+    expect(note.textContent).toBe("Your most recent request, req_prov, did not produce an app to export.");
+  });
+
+  /** Settles run 1 with `first`, fails run 2, and returns the label over what is still on screen. */
+  const earlierLabelOver = async (first: Record<string, unknown>) => {
+    const posts = controllableFetch();
+    await start(posts);
+    posts[0].settle({ status: 200, body: first });
+    await waitFor(() => expect(screen.getByText(/^Generated: /)).toBeInTheDocument());
+    await userEvent.click(screen.getByRole("button", { name: "Generate" }));
+    await waitFor(() => expect(posts).toHaveLength(2));
+    posts[1].settle({ status: 500, body: { message: "the generator fell over" } });
+    await waitFor(() => expect(provenance()).toHaveTextContent(/failed/));
+    return provenance() as HTMLElement;
+  };
+
+  it("an earlier complete result keeps the wording it had", async () => {
+    expect((await earlierLabelOver(run())).textContent).toBe(
+      "Showing the result of an earlier request (req_prov). Your most recent request failed, so what follows is not its result. It is kept so you do not lose it.",
+    );
+  });
+
+  it("an earlier partial result says it was partial, and is still kept", async () => {
+    const note = await earlierLabelOver(run({ status: "partially-supported", removed: [{ nodeId: "a", reason: "not exportable" }] }));
+    expect(note).toHaveTextContent("That earlier result was partial.");
+    expect(note).toHaveTextContent("It is kept so you do not lose it.");
+  });
+
+  it("an earlier run that produced no app does not promise to keep one", async () => {
+    const note = await earlierLabelOver(stopped({ status: "invalid-output" }));
+    expect(note).toHaveTextContent("That earlier request did not produce an app to export.");
+    expect(note).not.toHaveTextContent(/do not lose it/);
   });
 });

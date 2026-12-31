@@ -57,6 +57,10 @@ type Outcome = RunOutcome & { discovery?: { domain: string | null; workflows: st
  * newer request exists and did not produce it. The standing is therefore derived from the phase
  * rather than held as a second piece of state, which could drift out of step with it.
  *
+ * What it says about the result comes from what was generated: `source`, `status` and `removed`. It
+ * does not read `support`, which classifies the requirements as they were written: a run can export
+ * every part and still have requirements the contract only partly covers.
+ *
  * Deliberately NOT a live region. The run's own `role="status"` and `role="alert"` already announce
  * each disposition once; this is a persistent label on the result, and a persistent label inside a
  * live region is re-announced every time anything near it changes.
@@ -68,16 +72,29 @@ function OutcomeStanding({ outcome, phase }: { outcome: Outcome; phase: Phase })
         : phase.kind === "timed-out" ? "timed out"
           : phase.kind === "failed" ? "failed"
             : undefined;
+  // The same test section 8 uses to decide whether there is any source to show.
+  const hasApp = !!outcome.source;
+  const partial = hasApp && outcome.status === "partially-supported";
 
   if (!newest) {
+    const removed = outcome.removed?.length ?? 0;
     return (
       <p
         data-testid="generate-outcome-standing"
         className="rounded-lg border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground"
       >
-        Showing request <span className="font-mono text-foreground">{outcome.requestId}</span> — the
-        result of your most recent request
-        {outcome.support === "full" ? "" : `, ${outcome.support === "partial" ? "a partial result: some of what you asked for could not be built" : `reported as ${outcome.support}`}`}.
+        {hasApp ? (
+          <>
+            Showing request <span className="font-mono text-foreground">{outcome.requestId}</span> — the
+            result of your most recent request.
+            {partial ? ` It is a partial result: ${removed === 0 ? "some parts could not be built and were" : removed === 1 ? "1 part could not be built and was" : `${removed} parts could not be built and were`} removed.` : ""}
+          </>
+        ) : (
+          <>
+            Your most recent request, <span className="font-mono text-foreground">{outcome.requestId}</span>, did
+            not produce an app to export.
+          </>
+        )}
       </p>
     );
   }
@@ -89,7 +106,9 @@ function OutcomeStanding({ outcome, phase }: { outcome: Outcome; phase: Phase })
     >
       Showing the result of an earlier request (
       <span className="font-mono">{outcome.requestId}</span>). Your most recent request {newest}, so
-      what follows is not its result. It is kept so you do not lose it.
+      what follows is not its result.
+      {partial ? " That earlier result was partial." : ""}
+      {hasApp ? " It is kept so you do not lose it." : " That earlier request did not produce an app to export."}
     </p>
   );
 }
