@@ -292,8 +292,9 @@ jobs:
 
       # The homepage starts its framework and attaches the page in two tasks because an inline script tells Next to
       # (layout.tsx), and a Next update could undo that without a change here. This compares the page with itself
-      # minus that script, so it holds at any runner speed. It does not judge the 50 ms requirement.
-      - name: Homepage startup stays split into short tasks
+      # minus that script, so it holds at any runner speed. It does not judge the 50 ms requirement. It also fails when
+      # the page moves while it loads: layout shift, at a phone, a laptop and a tall window.
+      - name: Homepage startup stays split into short tasks, and nothing moves
         run: pnpm check:home-startup --runs 5
 
       # hero-mesh.json is generated from the owner-supplied source and is still in the tree with the
