@@ -46,6 +46,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { dirname, resolve } from "node:path";
 import { argv } from "node:process";
 import { fileURLToPath } from "node:url";
+import { registrySpec, uiRanges } from "./registry-spec.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -130,6 +131,7 @@ const NODE = {
 /** Everything the generator would produce, as a pure value: no writes, no order dependence. */
 export function buildRegistry(root = ROOT) {
   const { src: SRC, out: OUT, lib: LIB } = layout(root);
+  const ranges = uiRanges(root);
   const items = [
     {
       name: "tokens",
@@ -182,7 +184,7 @@ export function buildRegistry(root = ROOT) {
       description: NODE[name]
         ? `Reconciled 1:1 with the KinetixUI design source, node ${NODE[name]}.`
         : `Ported onto the KinetixUI token contract.`,
-      dependencies: [...deps].sort(),
+      dependencies: [...deps].sort().map((name) => registrySpec(name, ranges[name])),
       registryDependencies: [...registryDeps],
       files: filesArr,
     });
