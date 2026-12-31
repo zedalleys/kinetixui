@@ -106,9 +106,8 @@ export class ExportSession {
   #latest: Settled | undefined;
   /**
    * The selection side of the model, kept apart from the history side above. `#latest` answers
-   * "what was promoted at settlement time", which in ascending completion order is every run in
-   * turn; these three answer "what may be handed to the user right now", which is a different
-   * question and used to have no answer at all. EXPORT-SESSION-CONTRACT.md Rules 1 and 4-6.
+   * "which settled run is newest"; these three answer "what may be handed to the user right now",
+   * which is a different question and used to have no answer at all. EXPORT-SESSION-CONTRACT.md Rules 1 and 4-6.
    */
   #latestRequested = 0;
   #currentExport: Settled | undefined;
@@ -261,7 +260,14 @@ export class ExportSession {
     // An already-promoted result is NOT cleared by a later failure. If this run was the newest when
     // it succeeded, it is still the application the user has in front of them; a subsequent failed
     // request is a failed request, not a reason to take their work away.
-    if (settled.disposition === "latest") this.#latest = settled;
+    if (settled.disposition === "latest") {
+      // The mirror of the rule above: a run that was promoted and has now been OVERTAKEN stops being
+      // the latest. The settlement is updated in place, because history and the caller that awaited
+      // it hold the same object, and rewriting a copy in history alone left the caller's copy still
+      // reading `latest`.
+      if (this.#latest) this.#latest.disposition = "superseded";
+      this.#latest = settled;
+    }
     this.#settleSelection(settled);
     this.history.push(settled);
     return settled;

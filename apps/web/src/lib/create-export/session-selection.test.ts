@@ -134,7 +134,7 @@ describe("Rule 2 — an older completion never overwrites a newer submission's s
 });
 
 describe("concurrent schedules — twenty submits, every completion order", () => {
-  it("ascending completion: history records twenty promotions, exactly one current export", async () => {
+  it("ascending completion: each promotion is demoted in turn, exactly one latest and one current export", async () => {
     const session = createExportSession();
     const gates = Array.from({ length: 20 }, (_, i) => gated(() => ok(`r${i + 1}`)));
     const all = gates.map((g) => session.submit(g.run));
@@ -145,8 +145,8 @@ describe("concurrent schedules — twenty submits, every completion order", () =
     expect(session.history, "Rule 3: every settlement stays").toHaveLength(20);
     expect(
       session.history.filter((h) => h.disposition === "latest").length,
-      "the settlement-time label is not exclusive, and the contract keeps it that way (U4)",
-    ).toBe(20);
+      "an overtaken run stops reading latest, whatever order the runs settle in",
+    ).toBe(1);
     expect(session.currentExport()?.sequence, "but there is exactly one current export").toBe(20);
     expect(session.lastSuccessful()?.sequence).toBe(20);
     expect(session.pending()).toEqual([]);
@@ -169,7 +169,7 @@ describe("concurrent schedules — twenty submits, every completion order", () =
     expect(session.currentExport()?.sequence).toBe(20);
   });
 
-  it("the 19 -> 20 -> 18..1 schedule: two promotions in history, one current export", async () => {
+  it("the 19 -> 20 -> 18..1 schedule: 19 is demoted when 20 settles, one current export", async () => {
     const session = createExportSession();
     const gates = Array.from({ length: 20 }, (_, i) => gated(() => ok(`r${i + 1}`)));
     const all = gates.map((g) => session.submit(g.run));
@@ -178,8 +178,8 @@ describe("concurrent schedules — twenty submits, every completion order", () =
     await Promise.all(all);
     expect(
       session.history.filter((h) => h.disposition === "latest").length,
-      "19 then 20 were each newest when they settled; this is the shipped CI assertion's 2",
-    ).toBe(2);
+      "19 was newest when it settled, and is overtaken by 20",
+    ).toBe(1);
     expect(session.currentExport()?.sequence, "and still exactly one current export").toBe(20);
   });
 
