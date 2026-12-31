@@ -66,6 +66,184 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.29.0",
+    summary: "KinetixUI 0.29.0 is a Carousel accessibility release, and it carries a breaking change for one configuration. Arrow keys now follow the carousel's axis: ArrowLeft/ArrowRight drive a horizontal track and ArrowUp/ArrowDown drive a vertical one. A vertical carousel previously answered the horizontal pair and ignored the vertical pair, which was the exact inverse of @kinetixui/angular. Three further fixes keep the reader inside the slides they can see, keep focus on an endpoint control, and read the carousel in the document's own direction. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.0; @kinetixui/tokens and @kinetixui/cli carry no change of their own in this release. @kinetixui/angular publishes 0.26.4 on its own line, where its @kinetixui/tokens peer range widens to >=0.24.0 <0.30.0 so it accepts these tokens while still supporting every line back to 0.24.0. @kinetixui/angular remains Preview and @kinetixui/iot stays on 0.6.0.",
+    breaking: [
+      "Carousel arrow keys follow the axis. A vertical carousel driven by ArrowLeft/ArrowRight must move to ArrowUp/ArrowDown. Nothing else changes: onKeyDown is still composed first, so a consumer who handled those keys themselves is unaffected; a modifier chord (Alt/Ctrl/Meta+Arrow) still belongs to the browser on both axes; and a key a nested control has already handled is still not claimed, so a text field inside a slide keeps its caret keys. A vertical carousel's keys do not depend on the document's direction, because the block axis has no direction to resolve."
+    ],
+    changes: [
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Carousel arrow keys follow the axis",
+        body: "ArrowLeft/ArrowRight drive a horizontal track, still resolved against the engine's direction so right-to-left is unchanged, and ArrowUp/ArrowDown drive a vertical one. A vertical carousel answered the horizontal pair and ignored the vertical pair, the inverse of @kinetixui/angular, which has shipped the block pair since it was written. No existing test covered the vertical inline keys: the suite passed both before and after the key change in isolation, so the behaviour this replaces was invisible to the tests that were supposed to protect it. A rendered browser gate now measures it, with its own negative controls."
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "A Carousel reader reaches only the slides they can see",
+        body: "Slides scrolled out of view stayed reachable to assistive technology and to sequential focus, so a reader could land on content the sighted user had moved past. The slides left behind are now inert. Measured in a real browser across 106 assertions, with four inert slides confirmed per run rather than inferred from attributes."
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "A Carousel endpoint keeps the reader's focus",
+        body: "Pressing a navigation control at the first or last slide dropped focus to the document body, so a keyboard user lost their place at exactly the moment the control refused to move. Focus now stays on the control through every activation, including the refused presses past an endpoint, and neither control submits a surrounding form. The gate's negative control restores the native disabled attribute and fails on six of fifteen assertions, each naming focus falling to BODY."
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "A Carousel reads in its own direction",
+        body: "The navigation controls and the announced position were mirrored against the document rather than the engine, so in a right-to-left document Next moved backwards. Direction is now resolved from the engine, and the contract holds in both directions and across a runtime flip of dir."
+      },
+      {
+        kind: "improved",
+        area: "platforms",
+        title: "@kinetixui/angular accepts the 0.29 tokens without raising its floor",
+        body: "The @kinetixui/tokens peer range's upper bound moves to <0.30.0 so this package accepts these tokens. The lower bound stays at >=0.24.0. The widening is declared explicitly because, without it, versioning rewrites the range to >=0.29.0 <0.30.0 and raises the published floor by five minors inside a patch release, dropping support that @kinetixui/angular 0.26.3 already claims. The peer-floor audit rejects that rewrite, naming 0.24.0. Nothing installed today changes behaviour, and the wider range admits a newer tokens without narrowing what consumers may install."
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "A new Next.js 15 app can build with @kinetixui/ui",
+        body: "react-resizable-panels 4.16.0 started importing Activity from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. @kinetixui/ui accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The accepted range is now >=4.14.4 <4.16.0. ResizablePanelGroup, ResizablePanel and ResizableHandle keep the same props. Adding Resizable with the CLI now installs a 4.15 release too.",
+        href: "/docs/components/resizable"
+      }
+    ],
+    limitations: [
+      "@kinetixui/angular remains Preview. Its graduation criteria are tracked separately and this release does not move them.",
+      "The @kinetixui/angular peer range and the compatibility evidence behind it are not the same size, and the range is the larger of the two. The range DECLARES `>=0.24.0 <0.30.0` — every tokens line from 0.24.0 through 0.29.x. What was EXECUTED is one point in it: tokens 0.29.0 against Angular 21.2.25, RxJS 7.8.2 and TypeScript 5.9.3, installed and built offline with no `--legacy-peer-deps` and no `--force`, plus twelve behaviour and accessibility arms and eight paired 0.28-against-0.29 comparisons, with each instrument shown able to fail and then restored. The floor of the range was not re-measured in this release; it is carried forward from the lines this package already published as supported. No 0.29.x beyond 0.29.0 exists to measure. The measurement used an experimental tarball that changes only version and peer metadata — every code, style and typing file matches the actual packed 0.26.3 by hash — and that tarball was never published. Treat the range as a supported-and-not-known-to-break claim, not as executed proof across its width.",
+      "@kinetixui/tokens and @kinetixui/cli are published at 0.29.0 by the fixed core cohort and carry no change of their own.",
+      "The Carousel evidence is rendered browser measurement in Chromium. No other engine was measured, and no native platform receives these changes in this release.",
+      "@kinetixui/iot stays on 0.6.0.",
+      "A stricter 0.02 endpoint assumption applied to scaled text during the Angular pass fails on the published 0.28 baseline and the experimental 0.29 build identically — it is the normal-text travel assertion applied where the large-text contract governs. It is retained as a diagnostic and is not a 0.29 regression. An optional Home/End diagnostic also fails because this native-radio contract does not implement that extension. Neither was resolved, and no threshold was lowered to pass.",
+      "The registry fix reaches the CLI when this website is deployed, not through an npm version. A project that added Resizable earlier keeps the react-resizable-panels version it installed; on Next.js 15, set it to 4.15 by hand."
+    ],
+    date: "2026-12-31"
+  },
+  {
+    version: "0.28.1",
+    summary: "KinetixUI 0.28.1 gives a chart's category axis an opt-in adaptive label policy, and brings the registry copy of the chart that consumers install back into step with its source. The policy is opt-in: `axisLabels` defaults to `\"verbatim\"`, so a chart that does not ask for the new behaviour renders as it did on 0.28.0. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together on the 0.28.1 line.",
+    breaking: [],
+    changes: [
+      {
+        kind: "new",
+        area: "components",
+        title: "A chart's category axis can adapt labels that do not fit",
+        body: "ChartContainer takes `axisLabels`, which chooses how a category axis presents labels too long for the room it has. Under `\"adaptive\"` the axis climbs a four-rung ladder: show every label, then show fewer of them, then wrap onto two lines, then truncate with an ellipsis. It measures each label with the browser's own text metrics in the font the ticks are painted in, falling back to an estimate from the grapheme count where those metrics are unavailable, such as a server render. Wrapping is reached only on a horizontal axis whose labels all have a place to break; elsewhere the ladder goes from fewer labels straight to truncation. A numeric axis is never wrapped or truncated, because half a number reads as a different number. The default is `\"verbatim\"`: Recharts' own behaviour, unchanged.",
+        href: "/docs/components/chart"
+      },
+      {
+        kind: "fixed",
+        area: "release",
+        title: "The chart registry payload is back in sync with its source",
+        body: "`apps/web/public/r/chart.json` is the file the CLI and the registry hand to consumers, and it had been carrying a 35,375-character chart while the source had grown to 81,854 — so anyone installing the chart received a copy from before the axis work, missing all eight of the commits that built it. The cause was that `pnpm gen:registry` regenerates the mirrored source but not the distributed payload, which only the `shadcn build` step of `pnpm build:registry` writes. The payload is regenerated here and is now byte-equal to its source, and a second regeneration pass changes nothing further, so the committed tree is a fixed point rather than merely in step once."
+      }
+    ],
+    limitations: [
+      "The adaptive policy measures the axis line that Recharts renders. A chart that sets `axisLine={false}` has no such element, so the policy does nothing there and that axis behaves exactly as it does under `\"verbatim\"`. On this site's own charts page, this applies to 39 of 43 horizontal axes and 16 of 22 vertical axes. The adaptive policy remains opt-in.",
+      "Under `\"adaptive\"` the plan is computed after the first paint, so a chart that opts in shows its verbatim axis briefly — about 70 milliseconds in our own measurements — before the adapted one replaces it.",
+      "The plan is recomputed as part of rendering, and its cost grows faster than the number of labels: in a bench of the planning function alone, a wide axis of 120 long labels took tens of milliseconds per call. A chart that opts in with many long labels should be measured in its own page before it is relied on."
+    ],
+    date: "2026-12-26"
+  },
+  {
+    version: "0.28.0",
+    summary: "KinetixUI 0.28.0 gives Tabs a selectable indicator motion, makes the reduced-motion floor cap delays as well as durations, and adds the Kinetic Weave colour ramps to the generated tokens. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together on the 0.28.0 line. @kinetixui/angular publishes 0.26.3 on its own line, widening its tokens peer range to >=0.24.0 <0.29.0 so it supports tokens 0.28.x; it remains Preview. @kinetixui/iot publishes 0.6.0 with the device-ledger surface.",
+    breaking: [],
+    changes: [
+      {
+        kind: "new",
+        area: "components",
+        title: "Tabs takes a selectable indicator motion",
+        body: "Tabs can now choose how its selected indicator moves: classic, fluid, or none. The choice is exported as TABS_MOTION with a TabsMotion type, and TabsListProps becomes public. Nothing is removed and the default behaviour is unchanged, so an existing Tabs renders and animates exactly as before.",
+        href: "/docs/components/tabs"
+      },
+      {
+        kind: "accessibility",
+        area: [
+          "components",
+          "tokens"
+        ],
+        title: "Reduced motion caps the delays, not only the durations",
+        body: "The shared Tailwind preset carries the only library-wide reduced-motion guarantee, and under prefers-reduced-motion: reduce it capped animation-duration and transition-duration while saying nothing about the delays. That inverted the setting: a reader who asked for less motion still waited out the full delay for content everyone else saw at once. Measured in Chromium, an animation with a 700ms delay fired animationend at 719ms; with the delays zeroed it fires at 13ms. The floor now sets animation-delay and transition-delay to 0ms alongside the duration caps. Normal-motion behaviour is untouched, and no call site needed changing — the audit found every existing delay either already gated behind motion-safe, already zeroed, or on decoration already set to animation: none.",
+        href: "/docs/accessibility"
+      },
+      {
+        kind: "new",
+        area: "tokens",
+        title: "Kinetic Weave colour ramps",
+        body: "The generated tokens gain the navy ramp (50 through 950), indigo (50 through 900), cyan (100, 400, 700) and violet (100, 400, 600), plus a blue-75 step: 25 new CSS custom properties and 5 new keys on the token object, emitted across the web, iOS, Android and Flutter outputs. Nothing is renamed and nothing is removed, so every token that existed keeps its name and its value semantics. The addition is why this is a minor rather than a patch.",
+        href: "/docs/tokens"
+      },
+      {
+        kind: "fixed",
+        area: "platforms",
+        title: "Angular supports tokens 0.28.x",
+        body: "@kinetixui/angular 0.26.3 widens its @kinetixui/tokens peer range from >=0.24.0 <0.28.0 to >=0.24.0 <0.29.0. The ceiling moves by one token minor and the 0.24.0 floor is held, so consumers on tokens 0.24 through 0.28 are all still supported rather than the lower bound being dragged forward with the upper one. The bound stays closed rather than open-ended: tokens 0.28.0 is additive, which is evidence for 0.28 and not a warrant for 0.29. No Angular source, selector or public class name changed in this release, and Angular remains Preview.",
+        href: "/docs/angular"
+      },
+      {
+        kind: "new",
+        area: "components",
+        title: "IoT publishes the device-ledger surface",
+        body: "@kinetixui/iot 0.6.0 adds thirteen function exports and eight type exports for the device ledger — creating a ledger, requesting a device change, deriving device state, expiring commands, applying signals and selecting connectivity or capability lifecycle. The change is additive: no export was renamed or removed, and the React entry point's export set is unchanged. IoT remains a React-only module on its own release line.",
+        href: "/docs/iot"
+      },
+      {
+        kind: "improved",
+        area: "release",
+        title: "Core moves together on the 0.28.0 release line",
+        body: "@kinetixui/ui and @kinetixui/tokens carry the changes. @kinetixui/cli moves with them because the three packages are one fixed Changesets cohort, even though it has no change of its own in this release. Angular and IoT continue on their independent release lines, at 0.26.3 and 0.6.0."
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Field names only the description and message that exist, and announces an error",
+        body: "Field no longer points aria-describedby at ids that are not in the document, and an inline error is announced once as an alert. The attribute is resolved at render time, so server markup is already correct and hydration does not change it."
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "Carousel leaves arrow keys to the control that owns them",
+        body: "A text field inside a slide keeps its caret keys, a nested control that handled the arrow keeps it, and Alt+ArrowLeft (browser Back) is no longer cancelled. A plain arrow from a button or the slide still scrolls."
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "SegmentedControl cannot be emptied by pressing the selected segment",
+        body: "Activating the selected segment again no longer clears the selection, so one segment is always marked. A controlled consumer can still pass value=\"\" to clear it."
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Removing a chip or a file row keeps the keyboard",
+        body: "After Tag, FileUpload or MultiSelect removes an item, focus moves to a surviving neighbour, in either text direction, and never overrides a focus move the consumer made."
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "The Image demo's artwork ships with the package",
+        body: "The Image story's demo artwork is served from the repository instead of picsum.photos. The published story carried a third-party image URL, so it rendered three blank frames wherever that host was unreachable. The artwork is now three committed SVGs drawn with KinetixUI primitive token colours; the component's API, the demo's layout and its alt semantics are unchanged."
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Progress announces the value it paints",
+        body: "Progress destructured `value` out of its props and never passed it to the underlying primitive. The bar painted its fill from that value directly, but the primitive stayed indeterminate and emitted no `aria-valuenow`, so a determinate bar showed progress to a sighted reader while telling a screen-reader user there was none. The value and the maximum now reach the primitive, the painted fraction is computed from `value / max` instead of from `value` alone — so a bar with a maximum other than 100 paints the right fraction rather than nothing — and a non-finite maximum is withheld so it cannot be announced as an infinite range. The public props are unchanged.",
+        href: "/docs/components/progress"
+      }
+    ],
+    limitations: [
+      "The reduced-motion delay fix is proven in Chromium against the compiled preset; it is not verified in WebKit or Gecko.",
+      "Angular's tokens 0.28.x support is a range widening justified by the token change being additive. No rendered Angular measurement against tokens 0.28.0 was taken, and the ceiling must be re-evidenced before it moves again.",
+      "Angular remains Preview; this release does not graduate it.",
+      "SwiftUI, Jetpack Compose and Flutter remain source-checkout distributions rather than packages published to their platform registries.",
+      "The Storybook category rename that accompanied the component taxonomy work changes story titles only; it is not published package API."
+    ],
+    date: "2026-12-07"
+  },
+  {
     version: "0.27.0",
     summary: "KinetixUI 0.27.0 turns React's Rating into a real radio group, stops Metric's value and trend from colliding, and adds four rem-based responsive variants to the shared Tailwind preset. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together on the 0.27.0 line. @kinetixui/angular publishes 0.26.2 on its own line, carrying the same Metric fix and a tokens peer range widened to >=0.24.0 <0.28.0; it remains Preview. @kinetixui/iot stays on 0.5.0.",
     breaking: [],
