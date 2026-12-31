@@ -52,6 +52,14 @@ export const PLATFORM_EVENTS = ["platform_selected", "component_code_viewed", "i
 /** analytics.md §10: fewer than ~30 qualified evaluations in a comparison is noise. */
 export const MIN_QE_FOR_COMPARISON = 30;
 
+/**
+ * The day marked internal sessions left the canonical count (analytics.md §11 "Internal traffic"). Reports for a
+ * week that starts before `INTERNAL_RULE_BOTH_UNTIL` also print the rate under the earlier rule, which covers the
+ * first four full weeks after adoption (4 January to 1 February 2027) and every older week.
+ */
+export const INTERNAL_RULE_ADOPTED = "2026-12-31";
+export const INTERNAL_RULE_BOTH_UNTIL = "2027-02-01";
+
 /** Sessions the 2026-10-09 audit already excluded by id (analytics.md §11). */
 export const EXCLUDED_SESSION_IDS = ["01a120d7-2b07-7ed0-af0c-f96d32e4c5bd"];
 
@@ -189,12 +197,16 @@ const rate = (n, d) => (d === 0 ? "n/a (no sessions)" : `${((100 * n) / d).toFix
 export function summarise(rows) {
   const by = { not_arrival: [], diagnostic: [], internal: [], suspected_automation: [], audience: [] };
   for (const r of rows) by[classifySession(r)].push(r);
-  const eligible = rows.filter((r) => !["not_arrival", "diagnostic"].includes(classifySession(r)));
+  // Eligible = arrived, not diagnostic and not internal (analytics.md §4). Internal sessions keep their own cohort row.
+  const eligible = rows.filter((r) => !["not_arrival", "diagnostic", "internal"].includes(classifySession(r)));
+  // The rule before INTERNAL_RULE_ADOPTED, kept only so the two rates can be printed side by side.
+  const withInternal = [...eligible, ...by.internal];
   const audience = by.audience;
   return {
     raw: rows.length,
     cohorts: Object.fromEntries(Object.entries(by).map(([k, v]) => [k, { sessions: v.length, qe: v.filter(isQE).length, ai: v.filter(isAI).length }])),
     canonical: { eligible: eligible.length, qe: eligible.filter(isQE).length, ai: eligible.filter(isAI).length, progressed: eligible.filter(isProgressed).length },
+    canonicalBefore: { eligible: withInternal.length, qe: withInternal.filter(isQE).length },
     progressionKnown: rows.every((r) => r.progressed !== undefined && r.progressed !== null),
     audience: {
       sessions: audience.length,
@@ -369,12 +381,12 @@ ${cohortLine("not_arrival", "Not an arrival (no page event)")}
 
 | Measure | Definition | Sessions | Qualified | Rate |
 | --- | --- | --- | --- | --- |
-| **QER, canonical** | analytics.md §2–§4: eligible arriving sessions, diagnostic excluded | ${s.canonical.eligible} | ${s.canonical.qe} | ${rate(s.canonical.qe, s.canonical.eligible)} |
-| QER, audience only *(sensitivity, not the metric)* | canonical minus internal and suspected automation | ${s.audience.sessions} | ${s.audience.qe} | ${rate(s.audience.qe, s.audience.sessions)} |
+| **QER, canonical** | analytics.md §2–§4: eligible arriving sessions, diagnostic and internal excluded | ${s.canonical.eligible} | ${s.canonical.qe} | ${rate(s.canonical.qe, s.canonical.eligible)} |
+${from < INTERNAL_RULE_BOTH_UNTIL ? `| QER, earlier rule *(for comparison)* | the canonical rule before ${INTERNAL_RULE_ADOPTED}: internal sessions counted | ${s.canonicalBefore.eligible} | ${s.canonicalBefore.qe} | ${rate(s.canonicalBefore.qe, s.canonicalBefore.eligible)} |\n` : ""}| QER, audience only *(sensitivity, not the metric)* | canonical minus suspected automation | ${s.audience.sessions} | ${s.audience.qe} | ${rate(s.audience.qe, s.audience.sessions)} |
 | Human-evidenced evaluations *(sensitivity)* | audience QE sessions that also show an input, a click event or a second page | ${s.audience.sessions} | ${s.audience.qeHuman} | ${rate(s.audience.qeHuman, s.audience.sessions)} |
 
-The canonical figure is the metric. The other two are shown beside it so automated or internal sessions are never
-silently inside it; changing the definition is the owner's decision (analytics.md §3).
+The canonical figure is the metric. The others are shown beside it so automated sessions are never silently inside
+it. Sessions marked internal are outside it and keep their own cohort row above; changing the definition is the owner's decision (analytics.md §3).
 
 ## Adoption Intent
 

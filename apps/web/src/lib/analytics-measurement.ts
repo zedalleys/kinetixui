@@ -11,7 +11,7 @@
  * Change a signal here only together with analytics.md — `analytics-measurement.test.ts` compares the two.
  */
 import type { AnalyticsCtaTarget, AnalyticsEventName } from "./analytics";
-import { DIAGNOSTIC_TRAFFIC_TYPE } from "./analytics-attribution";
+import { DIAGNOSTIC_TRAFFIC_TYPE, INTERNAL_TRAFFIC_TYPE } from "./analytics-attribution";
 
 /** One qualifying signal: an event, or `cta_clicked` with one of the listed targets. */
 export type MeasurementSignal = { event: Exclude<AnalyticsEventName, "cta_clicked"> } | { event: "cta_clicked"; targets: readonly AnalyticsCtaTarget[] };
@@ -117,7 +117,7 @@ export interface MeasuredEvent {
   target?: string;
   /** the event's `kx_campaign`, when attribution carried one */
   campaign?: string;
-  /** the event's `kx_traffic_type`, set only on diagnostic traffic */
+  /** the event's `kx_traffic_type`, set only on diagnostic and internal traffic */
   trafficType?: string;
   /** PostHog's anonymous `distinct_id`: the unit of Returning evaluators, and of nothing else */
   distinctId?: string;
@@ -131,10 +131,12 @@ export const isQualifiedEvaluation = (e: Pick<MeasuredEvent, "event" | "target">
 export const isAdoptionIntent = (e: Pick<MeasuredEvent, "event" | "target">) => matches(ADOPTION_INTENT_SIGNALS, e);
 
 export interface SessionSummary {
-  /** sessions with at least one `ARRIVAL_EVENTS` event and no diagnostic marking: the denominator of QE Rate and Adoption Intent Rate */
+  /** sessions with at least one `ARRIVAL_EVENTS` event and no diagnostic or internal marking: the denominator of QE Rate and Adoption Intent Rate */
   eligibleSessions: number;
   /** sessions left out because an event in them carried `kx_traffic_type = diagnostic`; reported, never counted */
   diagnosticSessions: number;
+  /** arriving sessions left out because an event in them carried `kx_traffic_type = internal` (and none was diagnostic); reported, never counted */
+  internalSessions: number;
   /** eligible sessions in which at least one event carried a `kx_campaign` */
   attributedSessions: number;
   qualifiedEvaluationSessions: number;
@@ -154,14 +156,14 @@ export interface SessionSummary {
  * opened from a campaign landing can carry no campaign of its own while still belonging to that session.
  *
  * Every count is over ELIGIBLE sessions only. A session is dropped first if any of its events is diagnostic,
- * then if none of its events proves arrival (`ARRIVAL_EVENTS`). A `$pageleave`-only session still carries the
+ * then if none of its events proves arrival (`ARRIVAL_EVENTS`), then if any of its events is internal. A `$pageleave`-only session still carries the
  * tab's `kx_campaign`, so attribution must be filtered by eligibility too, not only the denominator.
  */
 export function summarizeSessions(events: readonly MeasuredEvent[]): SessionSummary {
   const sessions = new Map<string, MeasuredEvent[]>();
   for (const e of events) sessions.set(e.sessionId, [...(sessions.get(e.sessionId) ?? []), e]);
 
-  const summary: SessionSummary = { eligibleSessions: 0, diagnosticSessions: 0, attributedSessions: 0, qualifiedEvaluationSessions: 0, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 };
+  const summary: SessionSummary = { eligibleSessions: 0, diagnosticSessions: 0, internalSessions: 0, attributedSessions: 0, qualifiedEvaluationSessions: 0, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 };
   const qeSessionsByVisitor = new Map<string, number>();
   for (const list of sessions.values()) {
     if (list.some((e) => e.trafficType === DIAGNOSTIC_TRAFFIC_TYPE)) {
@@ -169,6 +171,10 @@ export function summarizeSessions(events: readonly MeasuredEvent[]): SessionSumm
       continue;
     }
     if (!list.some((e) => isArrivalEvent(e.event))) continue;
+    if (list.some((e) => e.trafficType === INTERNAL_TRAFFIC_TYPE)) {
+      summary.internalSessions++;
+      continue;
+    }
     summary.eligibleSessions++;
     if (list.some((e) => e.campaign)) summary.attributedSessions++;
     const qe = list.filter(isQualifiedEvaluation);

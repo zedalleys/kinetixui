@@ -199,7 +199,7 @@ describe("session-level measurement", () => {
       ev("a", "cta_clicked", 5, { target: "view_verification" }),
       ev("b", "$pageview", 0),
     ]);
-    expect(s).toEqual({ eligibleSessions: 2, diagnosticSessions: 0, attributedSessions: 0, qualifiedEvaluationSessions: 1, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 });
+    expect(s).toEqual({ eligibleSessions: 2, diagnosticSessions: 0, internalSessions: 0, attributedSessions: 0, qualifiedEvaluationSessions: 1, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 });
   });
 
   it("separates attributed, evaluating and intending sessions", () => {
@@ -211,7 +211,7 @@ describe("session-level measurement", () => {
       ev("direct", "cli_command_copied", 0),
       ev("bounce", "$pageview", 0, { campaign: "kx_p2_b_token_boundary" }),
     ]);
-    expect(s).toEqual({ eligibleSessions: 3, diagnosticSessions: 0, attributedSessions: 2, qualifiedEvaluationSessions: 1, adoptionIntentSessions: 2, progressionSessions: 1, returningEvaluators: 0 });
+    expect(s).toEqual({ eligibleSessions: 3, diagnosticSessions: 0, internalSessions: 0, attributedSessions: 2, qualifiedEvaluationSessions: 1, adoptionIntentSessions: 2, progressionSessions: 1, returningEvaluators: 0 });
   });
 
   it("does not count a campaign landing on a docs page as evaluation or intent by itself", () => {
@@ -297,7 +297,20 @@ describe("eligible arriving sessions and diagnostic traffic", () => {
       ev("probe", "cli_command_copied", 2, { campaign: "kx_p2_a_drift" }),
       ev("real", "$pageview", 0),
     ]);
-    expect(s).toEqual({ eligibleSessions: 1, diagnosticSessions: 1, attributedSessions: 0, qualifiedEvaluationSessions: 0, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 });
+    expect(s).toEqual({ eligibleSessions: 1, diagnosticSessions: 1, internalSessions: 0, attributedSessions: 0, qualifiedEvaluationSessions: 0, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 });
+  });
+
+  it("drops an internal session from every count, reports it separately, and lets diagnostic win", () => {
+    const s = summarizeSessions([
+      ev("team", "$pageview", 0),
+      ev("team", "component_viewed", 1, { trafficType: "internal", campaign: "kx_p2_a_drift" }),
+      ev("team", "installation_viewed", 2),
+      ev("both", "component_viewed", 0, { trafficType: "internal" }),
+      ev("both", "component_viewed", 1, { trafficType: "diagnostic" }),
+      ev("left", "$pageleave", 0, { trafficType: "internal" }),
+      ev("real", "component_viewed", 0),
+    ]);
+    expect(s).toEqual({ eligibleSessions: 1, diagnosticSessions: 1, internalSessions: 1, attributedSessions: 0, qualifiedEvaluationSessions: 1, adoptionIntentSessions: 0, progressionSessions: 0, returningEvaluators: 0 });
   });
 
   it("keeps a genuine session that has no traffic marking", () => {

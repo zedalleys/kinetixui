@@ -126,7 +126,7 @@ conversion rate**, and nothing may present it as one.
 ### Eligible arriving session
 
 > A session that holds at least one event proving the visitor was on a page of the site, and no event
-> marked as diagnostic traffic (§11 *Diagnostic traffic*).
+> marked as diagnostic traffic (§11 *Diagnostic traffic*) or internal traffic (§11 *Internal traffic*).
 
 The denominator of Qualified Evaluation Rate and Adoption Intent Rate, and the population every other count
 on the dashboard is drawn from: Qualified Evaluation, Adoption Intent, Progression, campaign-attributed
@@ -468,6 +468,11 @@ case for each rule.
    range ends, so a marked event just outside the range still removes it. On a tile that counts events, each
    event is placed by its own timestamp, so the two kinds of tile can disagree at a range's edges: that is the
    cost of needing whole sessions for a session measure, and it is stated on the dashboard.
+8. **Internal sessions are excluded from the canonical rates** (adopted 2026-12-31): any session holding an event
+   with `kx_traffic_type = 'internal'`. They are reported as their own cohort (§11 *Internal traffic*). The weekly
+   report and `summarizeSessions` apply this rule; the PostHog dashboard tiles do not yet, because changing them
+   needs the owner's separate approval. No session had been marked when the rule was adopted, so the two agree
+   until the first marked visit.
 
 ### Defects found and corrected 2026-10-09
 
@@ -537,7 +542,14 @@ past events.
 ### Internal traffic
 
 **Policy.** The team's own browsing is real use of the site but not audience growth. It is kept, labelled and
-reported as its own cohort; it is not excluded from the canonical rate (only diagnostic traffic is, rule 7).
+reported as its own cohort. **Since 2026-12-31 it is excluded from the canonical rates (rule 8)**, on the owner's
+approval; before that date it was counted.
+
+**Comparability.** From the adoption date, the Qualified Evaluation Rate leaves out sessions marked internal. They
+are still reported on their own line. Rates published before that date are unchanged, because no session had been
+marked: from 1 October to 30 December 2026 both rules give 244 of 485 sessions (PostHog project 620385, read
+2026-12-31). Weekly reports for windows starting before 2027-02-01 print both rates, which covers the first four full
+weeks after adoption.
 
 **Marking.** Open any page once with `?kx_traffic=internal` (for example
 `https://kinetixui.com/?kx_traffic=internal`). The mark is **session-scoped** (sessionStorage, IA-5.21 §4.1): it
@@ -569,16 +581,16 @@ are pinned to `analytics-measurement.ts` by `weekly-report-signals.test.ts`):
 | --- | --- | --- |
 | Not an arrival | no arrival event (§4) | no (already the §4 rule) |
 | Diagnostic | any event with `kx_traffic_type = diagnostic` | no (rule 7) |
-| Internal | any event with `kx_traffic_type = internal` | yes; shown separately |
+| Internal | any event with `kx_traffic_type = internal` | no (rule 8, since 2026-12-31); shown separately |
 | Suspected automation | at most one `$pageview`, no event a person causes (anything outside `$pageview`, `$pageleave`, `docs_viewed`, `component_viewed`, `installation_viewed`, `changelog_viewed`), under 5 seconds, `kx_referrer = direct` | yes; shown separately |
 | Audience | everything else | yes |
 
 "Human-evidenced" is a further label on audience sessions with a `page_engaged`, any event a person causes, or a
 second page view. It is a sensitivity figure only.
 
-**The canonical QER is unchanged.** It still counts every eligible arriving session except diagnostic ones (§2–§4).
-Reports print two sensitivities beside it, never instead of it: *audience-only QER* (canonical minus internal and
-suspected automation) and *human-evidenced evaluations*. Removing suspected automation from the metric itself would
+**The canonical QER** counts every arriving session except diagnostic and internal ones (§2–§4, rules 7 and 8).
+Reports print two sensitivities beside it, never instead of it: *audience-only QER* (canonical minus suspected
+automation) and *human-evidenced evaluations*. Removing suspected automation from the metric itself would
 be a definition change, which needs the owner's explicit approval.
 
 **Why "suspected", and the evidence.** The rule describes a page that loaded and was left at once with nothing done
@@ -594,7 +606,7 @@ Raw events are never rewritten; cohorts exist only in queries and reports. Full 
 [`measurement/M2-TRAFFIC-QUALITY.md`](./measurement/M2-TRAFFIC-QUALITY.md).
 
 **How the dashboard should split cohorts.** Each QER tile keeps its canonical definition and gains a breakdown, not
-a filter: diagnostic stays excluded (rule 7); internal is `kx_traffic_type = 'internal'`; suspected automation is
+a filter: diagnostic stays excluded (rule 7); internal is excluded by rule 8 once the owner approves the tile change, and is `kx_traffic_type = 'internal'`; suspected automation is
 the rule above computed per session in HogQL (the weekly report's query is the reference implementation). Do not use
 the project's test-account toggle for any of this until its filter is moved from the empty cohort to
 `kx_traffic_type`.
