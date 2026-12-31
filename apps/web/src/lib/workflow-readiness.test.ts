@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import verification from "../../../../verification.json";
 import manifest from "../../../../components.manifest.json";
 import blocksManifest from "../../../../blocks.manifest.json";
@@ -9,9 +11,11 @@ import {
   componentEvidence,
   blockLevel,
   componentLevel,
+  EVIDENCE_LEVEL_MEANING,
   EVIDENCE_LEVELS,
   readinessFor,
   RUNTIME_ENVIRONMENTS,
+  runtimeWhere,
   weakest,
   workflowReadiness,
   type BlockPlatformEvidence,
@@ -128,6 +132,23 @@ describe("evidence levels: negative controls", () => {
   it("lists every platform, and refuses to grade one it does not list", () => {
     expect(Object.keys(RUNTIME_ENVIRONMENTS)).toEqual(["React", "Angular", "SwiftUI", "Compose", "Flutter"]);
     expect(() => levelFrom({ platform: "Windows", implemented: true, build: true })).toThrow(/Windows/);
+  });
+
+  it("tells readers only about environments a platform lists", () => {
+    const DEVICE = /simulator|emulator|\bdevice/i;
+    const nativeListed = (["SwiftUI", "Compose", "Flutter"] as const).some((p) => RUNTIME_ENVIRONMENTS[p].length > 0);
+    expect(runtimeWhere()).toBe(
+      "That means a real browser for React and Angular. No test environment counts for SwiftUI, Compose or Flutter yet, so nothing there is runtime verified.",
+    );
+    expect(EVIDENCE_LEVEL_MEANING.runtime).toContain(runtimeWhere());
+    expect(DEVICE.test(EVIDENCE_LEVEL_MEANING.runtime)).toBe(nativeListed);
+    // the two places that word it by hand: the readiness table's caption, and the platforms page
+    const read = (f: string) => readFileSync(resolve(__dirname, "..", f), "utf8");
+    expect(DEVICE.test(read("components/workflow-readiness.tsx"))).toBe(nativeListed);
+    expect(read("app/docs/platforms/page.mdx").includes("so none is Runtime verified")).toBe(!nativeListed);
+    // an environment nobody has worded for readers cannot be listed silently
+    expect(() => runtimeWhere({ Compose: ["android-emulator"] })).toThrow(/android-emulator/);
+    expect(runtimeWhere({ React: ["chromium"] })).toBe("That means a real browser for React.");
   });
 
   it("does not let evidence stand in for a missing implementation", () => {

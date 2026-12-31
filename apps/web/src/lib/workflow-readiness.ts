@@ -28,8 +28,8 @@ import { workflowParts, type Workflow } from "./business-discovery";
  *   build             a required CI step compiles it; interaction and accessibility are not both tested.
  *   headless          compiled, and tests CI executes assert both interaction and accessibility, at least one of
  *                     them only headless (jsdom, Robolectric, flutter_test, XCTest).
- *   runtime           compiled, and both interaction and accessibility were OBSERVED: in a real browser for web, on
- *                     a simulator, emulator or device for native.
+ *   runtime           compiled, and both interaction and accessibility were OBSERVED in an environment listed for
+ *                     that platform (`RUNTIME_ENVIRONMENTS`). A platform with an empty list cannot reach it.
  *
  * A package build is not runtime evidence, source inspection is never build evidence, and a headless run is never
  * runtime evidence. A workflow is as verified as its weakest part, so adding a rung can never raise a floor that a
@@ -47,6 +47,33 @@ export const EVIDENCE_LEVEL_LABEL: Record<EvidenceLevel, string> = {
   runtime: "Runtime verified",
 };
 
+/** The environments that count as observing a part run, per platform. Read from the generated file, never restated. */
+export const RUNTIME_ENVIRONMENTS: Readonly<Record<Platform, readonly string[]>> = verification.runtimeEnvironments;
+
+/** How each listed environment reads to a visitor. An environment with no wording here throws, so none can be listed unexplained. */
+const ENVIRONMENT_WORDING: Record<string, string> = { chromium: "a real browser" };
+
+const listed = (xs: string[], joiner: string) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${joiner} ${xs.at(-1)}`);
+
+/**
+ * Where a part has to be observed to be runtime verified, and which platforms have nowhere yet. Built from the
+ * published list, so the site cannot promise a simulator, emulator or device that no platform lists.
+ */
+export function runtimeWhere(environments: Readonly<Record<string, readonly string[]>> = RUNTIME_ENVIRONMENTS): string {
+  const places = new Map<string, string[]>();
+  const none: string[] = [];
+  for (const [platform, envs] of Object.entries(environments)) {
+    if (!envs.length) none.push(platform);
+    const words = envs.map((e) => {
+      if (!ENVIRONMENT_WORDING[e]) throw new Error(`no reader-facing wording for the runtime environment "${e}"`);
+      return ENVIRONMENT_WORDING[e];
+    });
+    if (words.length) places.set(listed(words, "or"), [...(places.get(listed(words, "or")) ?? []), platform]);
+  }
+  const counts = `That means ${listed([...places].map(([where, platforms]) => `${where} for ${listed(platforms, "and")}`), "and")}.`;
+  return none.length ? `${counts} No test environment counts for ${listed(none, "or")} yet, so nothing there is runtime verified.` : counts;
+}
+
 /** What each level means, in a sentence a reader can act on. */
 export const EVIDENCE_LEVEL_MEANING: Record<EvidenceLevel, string> = {
   "not-implemented": "There is no implementation on this platform.",
@@ -55,7 +82,7 @@ export const EVIDENCE_LEVEL_MEANING: Record<EvidenceLevel, string> = {
   build: "A CI step compiles it; interaction and accessibility are not both tested.",
   headless:
     "Tests CI runs assert both interaction and accessibility, but at least one ran only headless (jsdom, Robolectric, flutter_test or XCTest), not in a browser or on a device. The note under it says which.",
-  runtime: "Both interaction and accessibility were observed running: in a real browser for web, on a simulator, emulator or device for native.",
+  runtime: `Both interaction and accessibility were observed running in an environment that counts for the platform. ${runtimeWhere()}`,
 };
 
 const rank = (l: EvidenceLevel) => EVIDENCE_LEVELS.indexOf(l);
@@ -74,8 +101,6 @@ export type BlockPlatformEvidence = {
 };
 type BlockRecord = { title: string; platforms: Record<Platform, BlockPlatformEvidence> };
 const BLOCK_EVIDENCE = verification.blocks as unknown as Record<string, BlockRecord>;
-/** The environments that count as observing a part run, per platform. Read from the generated file, never restated. */
-export const RUNTIME_ENVIRONMENTS: Readonly<Record<Platform, readonly string[]>> = verification.runtimeEnvironments;
 
 type ComponentLevelRecord = { level: EvidenceLevel; interaction?: string[]; accessibility?: string[] };
 const COMPONENT_LEVELS = verification.componentLevels as unknown as Record<string, Partial<Record<Platform, ComponentLevelRecord>>>;

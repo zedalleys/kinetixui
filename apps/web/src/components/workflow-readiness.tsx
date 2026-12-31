@@ -22,6 +22,7 @@ import {
   blockEvidenceNote,
   EVIDENCE_LEVEL_LABEL,
   EVIDENCE_LEVEL_MEANING,
+  runtimeWhere,
   EVIDENCE_LEVELS,
   implementedLine,
   workflowReadiness,
@@ -67,8 +68,8 @@ export function WorkflowReadiness({ workflow }: { workflow: Workflow }) {
       <p className="mt-1 max-w-2xl text-body-sm text-muted-foreground">
         Over the {rows[0]!.total} components and blocks the shipping stages use. Each evidence column is the weakest part of
         that kind on that platform, never an average, and a part missing there counts as not implemented. A component or
-        block is runtime verified only when its interaction and accessibility were observed in a real browser or on a
-        device. When tests assert both but at least one ran headless, it is headless verified, and the note under it says
+        block is runtime verified only when its interaction and accessibility were both observed running in an
+        environment that counts for the platform. {runtimeWhere()} When tests assert both but at least one ran headless, it is headless verified, and the note under it says
         which. A platform missing any part cannot build the whole workflow.
       </p>
       {/* a phone cannot fit four columns at 200% text: the table scrolls in its own region, the page does not */}
