@@ -136,7 +136,10 @@ export function inspect(doc, { registries = loadRegistries(), spacing = loadSpac
     if (node.kind === "component") {
       const name = String(node.ref).split(":")[1];
       for (const [prop, why] of NAME_RULES[name] ?? []) {
-        const value = node.props?.[prop];
+        // An OMITTED name is not a missing one: `validateProps` and the exporter both read the adapter's
+        // default for it, and apps/web's omitted-props.test.ts asserts every one of those is announceable.
+        if (!Object.hasOwn(node.props ?? {}, prop)) continue;
+        const value = node.props[prop];
         if (typeof value !== "string" || !value.trim()) add("missing-accessible-name", "blocking", `${path}.props.${prop}`, why);
       }
     }

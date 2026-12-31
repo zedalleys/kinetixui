@@ -65,7 +65,7 @@ describe("a blocking diagnostic stops the run before export", () => {
     const base = await docOf();
     const pages = structuredClone(base.pages);
     const victim = pages[0].root.children[0];
-    pages[0].root.children[0] = { id: victim.id, kind: "component", ref: "component:Input", props: { placeholder: "you@example.com" } };
+    pages[0].root.children[0] = { id: victim.id, kind: "component", ref: "component:Input", props: { label: "", placeholder: "you@example.com" } };
     const result = await runPipeline(request(CLEAN), { generate: returning({ ...base, pages }) });
     assert.equal(result.status, "blocked");
     assert.ok(result.diagnostics.some((d) => d.code === "missing-accessible-name"));

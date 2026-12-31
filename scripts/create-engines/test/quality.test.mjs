@@ -47,15 +47,23 @@ describe("the rules, each with a control that must not fire", () => {
     assert.deepEqual([...codes], ["empty-page"]);
   });
 
-  it("flags a component missing the accessible name its own validator requires", () => {
-    const bad = clone();
-    bad.pages[0].root.children[0] = { id: bad.pages[0].root.children[0].id, kind: "component", ref: "component:Input", props: { placeholder: "you@example.com" } };
-    const codes = inspect(bad, options).findings.map((f) => f.code);
-    assert.ok(codes.includes("missing-accessible-name"), `got ${codes.join(", ")}`);
+  const withInput = (props) => {
+    const next = clone();
+    next.pages[0].root.children[0] = { id: next.pages[0].root.children[0].id, kind: "component", ref: "component:Input", props };
+    return next;
+  };
 
-    const good = clone();
-    good.pages[0].root.children[0] = { id: good.pages[0].root.children[0].id, kind: "component", ref: "component:Input", props: { label: "Email address" } };
-    assert.deepEqual(inspect(good, options).findings, []);
+  it("flags a component whose accessible name is blank or not text", () => {
+    for (const label of ["", "   ", null, 7]) {
+      const findings = inspect(withInput({ label }), options).findings;
+      assert.deepEqual(findings.map((f) => [f.code, f.severity]), [["missing-accessible-name", "blocking"]], `label ${JSON.stringify(label)}`);
+    }
+    assert.deepEqual(inspect(withInput({ label: "Email address" }), options).findings, []);
+  });
+
+  it("accepts an omitted name, because the exporter fills it from the adapter's default", () => {
+    assert.deepEqual(inspect(withInput({ placeholder: "you@example.com" }), options).findings, []);
+    assert.deepEqual(inspect(withInput({}), options).findings, []);
   });
 
   it("flags a node left unattributed in a document that attributes the others", () => {
