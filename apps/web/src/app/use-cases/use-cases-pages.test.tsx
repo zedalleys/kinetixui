@@ -215,7 +215,7 @@ describe("use-case pages (/use-cases/<domain>)", () => {
           // every cell also says what stands behind it, computed, never typed
           const note = cell.querySelector(part.kind === "block" ? "[data-block-evidence]" : "[data-component-evidence]")?.textContent ?? null;
           const record = part.kind === "block" ? blockEvidence(part.slug, r.platform) : componentEvidence(part.slug, r.platform);
-          expect(note, `${part.slug} ${r.platform} note`).toBe(blockEvidenceNote(record));
+          expect(note, `${part.slug} ${r.platform} note`).toBe(blockEvidenceNote(record, r.platform));
           // the label and the note can never disagree: runtime means both kinds observed, headless says what ran headless
           const observed = (k: "interaction" | "accessibility") => (record[k] ?? []).some((e) => e.environment === "chromium");
           if (part.level === "runtime") expect(observed("interaction") && observed("accessibility"), `${part.slug} ${r.platform}`).toBe(true);
