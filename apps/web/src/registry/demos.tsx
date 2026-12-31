@@ -415,14 +415,19 @@ add(
 add(
   "progress-demo",
   () => {
-    const [v, setV] = React.useState(13);
-    React.useEffect(() => {
-      const t = setTimeout(() => setV(66), 600);
-      return () => clearTimeout(t);
-    }, []);
-    return <Progress value={v} aria-label="Upload progress" className="w-[60%]" />;
+    const [files, setFiles] = React.useState<number | null>(1);
+    return (
+      <div className="w-full max-w-sm space-y-3">
+        <Progress value={files} max={4} aria-label="Upload progress" />
+        <div className="flex flex-wrap gap-2">
+          <Button variant="Outline" onClick={() => setFiles(1)}>1 file uploaded</Button>
+          <Button variant="Outline" onClick={() => setFiles(3)}>3 files uploaded</Button>
+          <Button variant="Ghost" onClick={() => setFiles(null)}>Unknown progress</Button>
+        </div>
+      </div>
+    );
   },
-  `const [value, setValue] = React.useState(13)\n// ...\n<Progress value={value} aria-label=\"Upload progress\" />`,
+  `<Progress value={1} max={4} aria-label="Upload progress" />`,
 );
 add(
   "radio-group-demo",
@@ -1223,10 +1228,17 @@ add(
 add(
   "image-demo",
   () => (
+    // Committed placeholders, not a third-party image host. The demo used
+    // picsum.photos, which made this the one page in the site that fetches an
+    // outside image: `scripts/a11y-site.mjs` navigates with `page.goto`, which
+    // waits for `load`, which waits for every subresource, so the host being
+    // slow or unreachable timed the whole page out at every viewport. A reader
+    // with no route to that host saw the same blank frames. The displayed
+    // source below is unchanged, so what the page teaches is unchanged.
     <div className="grid w-full max-w-md grid-cols-3 gap-3">
-      <Image ratio="1:1" src="https://picsum.photos/seed/kx1/400" alt="" />
-      <Image ratio="4:3" src="https://picsum.photos/seed/kx2/400/300" alt="" />
-      <Image ratio="3:4" src="https://picsum.photos/seed/kx3/300/400" alt="" />
+      <Image ratio="1:1" src="/img/placeholder-1-1.svg" alt="" />
+      <Image ratio="4:3" src="/img/placeholder-4-3.svg" alt="" />
+      <Image ratio="3:4" src="/img/placeholder-3-4.svg" alt="" />
     </div>
   ),
   `<Image ratio="1:1" src="/photo.jpg" alt="" />\n<Image ratio="4:3" src="/photo.jpg" alt="" />\n<Image ratio="16:9" src="/photo.jpg" alt="" rounded={false} />`,
