@@ -30,6 +30,13 @@ on:
       - "scripts/toggle-motion.mjs"
       - "scripts/checkbox-radio-motion.mjs"
       - "scripts/switch-motion.mjs"
+      - "scripts/tabs-indicator.mjs"
+      - "scripts/react-overlays.mjs"
+      - "scripts/react-carousel-focus.mjs"
+      - "scripts/react-carousel-direction.mjs"
+      - "scripts/react-carousel-focus-negative-controls.mjs"
+      - "scripts/react-carousel-slide-exposure.mjs"
+      - "scripts/react-carousel-slide-exposure-negative-controls.mjs"
       - "scripts/loop-motion.mjs"
       - "scripts/iot-control-strategies.mjs"
       - "scripts/iot-monitoring.mjs"
@@ -39,6 +46,7 @@ on:
       - "scripts/entry-visual.mjs"
       - "scripts/composite-visual.mjs"
       - "scripts/navigation-visual.mjs"
+      - "scripts/navigation-visual-negative-controls.mjs"
       - "scripts/overlay-visual.mjs"
       - "scripts/menu-visual.mjs"
       - "scripts/layout-visual.mjs"
@@ -52,6 +60,12 @@ on:
       - "scripts/angular-layout.mjs"
       - "scripts/angular-selection-motion.mjs"
       - "scripts/ui-dist-stamp.mjs"
+      - "scripts/story-id.mjs"
+      - "scripts/check-story-ids.mjs"
+      # story ids are derived from the component categories, so a rename here moves every gate's
+      # story id and this workflow has to run
+      - "components.manifest.json"
+      - "component-taxonomy.json"
       - "a11y-baseline.json"
       - ".github/workflows/a11y-browser.yml"
   pull_request:
@@ -69,6 +83,13 @@ on:
       - "scripts/toggle-motion.mjs"
       - "scripts/checkbox-radio-motion.mjs"
       - "scripts/switch-motion.mjs"
+      - "scripts/tabs-indicator.mjs"
+      - "scripts/react-overlays.mjs"
+      - "scripts/react-carousel-focus.mjs"
+      - "scripts/react-carousel-direction.mjs"
+      - "scripts/react-carousel-focus-negative-controls.mjs"
+      - "scripts/react-carousel-slide-exposure.mjs"
+      - "scripts/react-carousel-slide-exposure-negative-controls.mjs"
       - "scripts/loop-motion.mjs"
       - "scripts/iot-control-strategies.mjs"
       - "scripts/iot-monitoring.mjs"
@@ -78,6 +99,7 @@ on:
       - "scripts/entry-visual.mjs"
       - "scripts/composite-visual.mjs"
       - "scripts/navigation-visual.mjs"
+      - "scripts/navigation-visual-negative-controls.mjs"
       - "scripts/overlay-visual.mjs"
       - "scripts/menu-visual.mjs"
       - "scripts/layout-visual.mjs"
@@ -91,6 +113,12 @@ on:
       - "scripts/angular-layout.mjs"
       - "scripts/angular-selection-motion.mjs"
       - "scripts/ui-dist-stamp.mjs"
+      - "scripts/story-id.mjs"
+      - "scripts/check-story-ids.mjs"
+      # story ids are derived from the component categories, so a rename here moves every gate's
+      # story id and this workflow has to run
+      - "components.manifest.json"
+      - "component-taxonomy.json"
       - "a11y-baseline.json"
       - ".github/workflows/a11y-browser.yml"
 
@@ -123,6 +151,44 @@ jobs:
 
       - name: Build Storybook
         run: pnpm build-storybook
+
+      # Before Chromium, because it is the cheap half of the same question: every gate below drives
+      # Storybook by story id, and an id that addresses nothing reports a missing story rather than the
+      # component being wrong. CAT-2 renamed three categories and moved `card`, which changed 52 ids at
+      # once; only three of them were checked by anything.
+      - name: Story ids resolve to real stories
+        run: pnpm check:story-ids
+
+      - name: Story-id gate negative controls (it really fails)
+        run: pnpm check:story-id-controls
+
+      # Chromium is re-downloaded on every run and the download time is not stable. Measured on #514's head
+      # 1a362696, same commit, same trigger: `Install Chromium` took 24s in `Accessibility (browser)` and
+      # 9m30s in `Accessibility (site)` — a 24x spread, and on an earlier head it reached 11m10s. In a job
+      # that finishes within minutes of its cap, that tail is the whole risk of a cancellation, and a
+      # cancellation truncates the run rather than failing loudly.
+      #
+      # So cache the browser instead of raising `timeout-minutes`, which would move the cliff and hide how
+      # close the job sits to it. The cap is deliberately unchanged by this.
+      #
+      # The key is the pinned Playwright version and nothing else. Playwright pins its browser revisions per
+      # version — 1.64.0 wants chromium-1248, chromium_headless_shell-1248 and ffmpeg-1013 — so a version
+      # bump is a new key and cannot be served a stale binary. Keying on the lockfile hash instead would
+      # miss on every unrelated dependency bump for no benefit.
+      #
+      # `--with-deps` is kept on a hit: the apt packages it installs live in the system, not in
+      # ~/.cache/ms-playwright, so they are not cacheable and must still be installed. With the browser
+      # already present, `playwright install` verifies the INSTALLATION_COMPLETE markers and downloads
+      # nothing — measured locally as exit 0 with no output.
+      - name: Playwright version, for the cache key
+        id: playwright
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
 
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
@@ -173,6 +239,37 @@ jobs:
       # forced colours, and the pre-hydration edge it takes over from.
       - name: Tabs indicator geometry (scrolling, dynamic tabs, direction, orientation, text size)
         run: pnpm check:tabs-indicator
+
+      # The overlay family's interaction contract, which `check:a11y-browser` scans for violations but does
+      # not drive: a real press on the trigger, focus entry and the browser's own Tab order inside the
+      # surface, Escape returning focus to the exact trigger element, hit-tested presses outside (and the
+      # AlertDialog that must not be dismissed by one) and inside, the surface painted and hittable outside
+      # an overflow-clipped transformed ancestor, reduced motion still landing on the open state, and the
+      # two collection surfaces opened and moved from the keyboard with Select's choice read back off its
+      # trigger. verification.json publishes these six components' Chromium `interaction` evidence off this
+      # script, so a removed step fails generation rather than quietly dropping the claim.
+      - name: React overlay interaction (focus entry and order, Escape and restore, hit-tested dismissal, clipping, reduced motion)
+        run: pnpm check:react-overlays
+
+      # The Carousel's endpoint contract. A natively disabled control cannot hold focus, so the press that
+      # exhausted the track used to disable the button under the reader's focus and Chromium moved focus to
+      # BODY — the reader's place in the page, gone, at the end of every carousel. jsdom keeps focus on a
+      # disabled button, so the same assertion written as a unit test would pass against the defect; it has
+      # to be measured here. Both endpoints, LTR, RTL and reduced motion, plus the control that proves this
+      # gate would notice the defect coming back.
+      - name: React Carousel endpoints (focus kept, activation refused, Tab order, RTL, reduced motion)
+        run: pnpm check:react-carousel-focus
+
+      - name: React Carousel endpoints — negative controls
+        run: pnpm check:react-carousel-focus-negative-controls
+
+      # Which way a carousel's track travels is a layout question, and the engine answers it from the
+      # writing mode of real boxes. jsdom performs no layout, so a unit test can confirm that an option was
+      # passed and nothing about the direction the slides then run. This drives the track in both
+      # directions, reads which side slide 1 lands on, proves the arrow that advances moves it the same way
+      # Next does, and flips `dir` after mount the way a language switcher does.
+      - name: React Carousel direction (track travel, slide order, logical arrow keys, runtime dir flip)
+        run: pnpm check:react-carousel-direction
 
       # Loops are the case the pass above cannot express: nothing to click, no destination to seek to.
       # This reads whether each loop is really running normally and really stopped under reduced motion
@@ -306,3 +403,88 @@ jobs:
       # motion, and a 32-cell viewport, theme, direction and text matrix.
       - name: Angular selection motion (Switch 100ms, Checkbox/Radio/Toggle 200ms, forced colours, RTL, reduced motion)
         run: pnpm check:angular-selection-motion
+
+  # The negative controls for the focus-ring assertion in `axe`'s "Navigation and disclosure visual
+  # contract" step. They run the real gate four times — once unmutated, then once per injected defect —
+  # so they cost about as much as four copies of that step, and `axe` is a single 32-step sequence
+  # already inside six minutes of its 45-minute ceiling: added there on 2026-11-04 they pushed the job
+  # over it, and the last two steps were cancelled and skipped rather than run. They do not depend on
+  # anything `axe` computes, so they belong beside it rather than inside it, and they need the tokens,
+  # the package build and Chromium but not the Storybook build.
+  navigation-negative-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build tokens and UI
+        run: pnpm build:tokens && pnpm build:ui
+
+      # Same browser cache as the job above; see that job's note for the key and the measurement.
+      - name: Playwright version, for the cache key
+        id: playwright
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Navigation focus-ring negative controls (the corrected assertion still catches its defect)
+        run: pnpm check:navigation-visual-negative-controls
+
+      # Hosted here rather than in `axe` deliberately: this needs Chromium, and the axe job already runs
+      # within about six minutes of its 45-minute cap. This job has a 25-minute cap and ~15 seconds of work,
+      # so the gate costs a Tailwind compile and two browser contexts in a job with room for them.
+      # One step, not two: the script measures the floor AND runs its four negative controls in the same
+      # browser launch, so splitting it would pay for the launch twice to assert the same thing.
+      - name: Reduced motion caps delays as well as durations (with negative controls)
+        run: pnpm check:reduced-motion-delay
+
+      # What a keyboard reader and a screen reader can reach in a Carousel, on both axes: Tab never
+      # landing in a slide that is out of view, an out-of-view slide being `inert`, focus following the
+      # view through a completed move AND through a burst of presses that interrupt one another, and the
+      # reader's move announced once. None of it is decidable in jsdom, because all of it depends on
+      # slides being laid out — and until this step the gate ran nowhere hosted: it was a `package.json`
+      # script no workflow invoked, so its assertions held only on whatever machine last ran them.
+      #
+      # Here rather than in `axe` for the same reason as the step above: `axe` runs within about six
+      # minutes of its 45-minute cap, and this pair costs real time. Measured at `f3a238ba` on this
+      # container: the gate 35s for 106 assertions, the controls 376s for 41 arms. This job spent
+      # 6m51s on CI at `cc2ca8e1` against a 25-minute cap, so the pair fits with room even if a hosted
+      # runner is twice as slow — and it is the job whose check already carries the other negative
+      # controls, so the gate inherits whatever enforcement that check has rather than arriving as a
+      # new, unenforced one.
+      #
+      # Two steps, not one: the gate and its controls are separate scripts with separate exit statuses,
+      # and a reader of a red run should be able to tell "the contract broke" from "the gate stopped
+      # being able to notice it breaking". Each is a single `run:` so the exit status propagates
+      # directly; deliberately NOT a loop over a listing, which is the shape #516 and #542 exist to
+      # repair.
+      - name: React Carousel slide exposure (Tab reach, inert, focus follows the view, announcements)
+        run: pnpm check:react-carousel-slide-exposure
+
+      # The package supports React 18, and the workspace installs only the newest React. React 18 drops a
+      # boolean `inert` prop, so off-screen slides stayed reachable there while every step above was green.
+      # Installed outside the workspace so the lockfile and every other gate keep their one React.
+      - name: React Carousel slide exposure on React 18
+        run: |
+          npm install --prefix "$RUNNER_TEMP/react18" --no-audit --no-fund --ignore-scripts react@18.3.1 react-dom@18.3.1
+          KX_REACT_DIR="$RUNNER_TEMP/react18" pnpm check:react-carousel-slide-exposure
+
+      - name: React Carousel slide exposure — negative controls (each defect restored, in the page and in source)
+        run: pnpm check:react-carousel-slide-exposure-negative-controls
