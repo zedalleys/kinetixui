@@ -76,11 +76,17 @@ export async function preflight({ root, log = () => {}, fetchImpl, skipSmokeTest
     return { plan: releasePlan, packed: [], outDir: null, builds: [] };
   }
 
-  const dateErrors = releaseDateErrors({
+  const dates = releaseDateErrors({
     plan: releasePlan,
     source: readFileSync(resolveInside(root, "apps/web/src/lib/releases.ts"), "utf8"),
+    root,
   });
-  if (dateErrors.length) throw new ReleaseError(dateErrors);
+  if (dates.errors.length) throw new ReleaseError(dates.errors);
+  // Say which groups were proved and from where. A release with dated evidence for every group it
+  // publishes is a different thing from one that was never asked, and the log should not blur them.
+  for (const entry of dates.checked) {
+    log(`publication date: ${entry.group} ${entry.version} dated ${entry.date} (${entry.source})`);
+  }
 
   const builds = await buildPlanned(releasePlan, { root, log });
   const { outDir, packed } = await packPlanned(releasePlan, { root, log });
