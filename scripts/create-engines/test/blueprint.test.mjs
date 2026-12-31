@@ -52,6 +52,34 @@ describe("a blueprint the canonical validator accepts", () => {
   });
 });
 
+describe("page ids, which this engine allocates and a provider cannot choose", () => {
+  const build = (...names) =>
+    buildBlueprint({
+      brief: BRIEF,
+      registries,
+      provider: {
+        id: "test-pages", model: "test",
+        propose: ({ catalogue }) => ({
+          domain: `domain:${catalogue.domains[0]}`, name: "Pages",
+          pages: names.map((name) => ({ name, sections: [{ kind: "block", ref: `block:${catalogue.blocks[0]}`, props: { caption: name } }] })),
+        }),
+      },
+    }).doc;
+
+  for (const names of [["Landing", "Home"], ["Home", "Home"], ["Landing", "Home", "Home 2"], ["Landing", "Home 2", "Home"], ["Landing", "Home", "Home", "Home"]]) {
+    it(`accepts ${names.join(", ")}`, () => {
+      const doc = build(...names);
+      assert.deepEqual(check(doc, { registries }).errors, []);
+      assert.equal(new Set(doc.pages.map((p) => p.id)).size, names.length);
+      assert.equal(doc.pages[0].id, "page_home");
+    });
+  }
+
+  it("leaves every id that did not collide as it was", () => {
+    assert.deepEqual(build("Home", "Pricing", "About us").pages.map((p) => p.id), ["page_home", "page_pricing", "page_about-us"]);
+  });
+});
+
 describe("the deterministic mock provider", () => {
   it("produces a byte-identical document for the same brief", () => {
     const a = buildBlueprint({ brief: BRIEF, registries });

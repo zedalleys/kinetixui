@@ -137,7 +137,21 @@ function routesFor(names) {
   });
 }
 
-const pageIdFor = (route, i) => (i === 0 ? "page_home" : `page_${route.slice(1).replace(/[^a-z0-9_-]/g, "-")}`);
+/**
+ * `page_home` for the first page, `page_<slug>` after. De-duplicated separately from the routes: the
+ * first page is `/` whatever its name, so a later "Home" has a route of its own but wants the same id.
+ */
+function pageIdsFor(routes) {
+  const taken = new Set();
+  return routes.map((route, i) => {
+    const base = i === 0 ? "page_home" : `page_${route.slice(1).replace(/[^a-z0-9_-]/g, "-")}`;
+    let id = base;
+    let n = 2;
+    while (taken.has(id)) id = `${base}-${n++}`;
+    taken.add(id);
+    return id;
+  });
+}
 
 /**
  * Build a validated Create v1 document from a brief.
@@ -190,6 +204,7 @@ export function buildBlueprint({
   const provenance = {};
   const names = (proposal.pages ?? []).map((p) => p.name);
   const routes = routesFor(names);
+  const pageIds = pageIdsFor(routes);
   const record = (nodeId) => {
     provenance[nodeId] = { by: "ai", model: provider.model, requestId: reqId, at: now };
   };
@@ -207,7 +222,7 @@ export function buildBlueprint({
       return node;
     });
     return {
-      id: pageIdFor(routes[i], i),
+      id: pageIds[i],
       name: String(page.name ?? `Page ${i + 1}`),
       route: routes[i],
       root: { id: rootId, kind: "slot", name: "page", children },
