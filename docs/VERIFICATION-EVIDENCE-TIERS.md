@@ -1,4 +1,4 @@
-# Verification evidence tiers (schema version 2)
+# Verification evidence tiers (schema version 3)
 
 Status: **implemented in ENG-2b-5.** The owner approved Option B of `docs/VERIFICATION-RUNTIME-DECISION.md`: a
 distinct Headless verified tier, with the execution environment recorded and shown.
@@ -21,8 +21,9 @@ emits it.
 
 The two lists of environments are in `scripts/evidence-levels.mjs`:
 
-- **Runtime:** `chromium`. A native simulator, emulator or device suite would be added here when one exists. None
-  does today.
+- **Runtime,** keyed by platform: `chromium` for React and Angular, and nothing yet for SwiftUI, Compose and Flutter.
+  An environment earns credit only for the platforms that list it. A native simulator, emulator or device suite is
+  added to its own platform when a required CI step runs one. None does today.
 - **Headless:** `jsdom`, `xctest`, `robolectric` and `flutter_test`.
 
 An environment in neither list fails `gen:verification`, so a new test host cannot fall between the tiers unnoticed.
@@ -75,7 +76,7 @@ These are all additions. No existing key changed meaning, and no evidence refere
 
 | Key | What it holds |
 |---|---|
-| `schemaVersion` | `2` |
+| `schemaVersion` | `2` when these were added; `3` since `runtimeEnvironments` became `{ [platform]: [env] }` instead of one shared list. That change moved no level or total. |
 | `evidenceLevels` | The ladder above |
 | `headlessEnvironments` | Beside the existing `runtimeEnvironments` |
 | `componentLevels[slug][platform]` | `{ level, interaction?: [env], accessibility?: [env] }` for every catalogue component on every platform. This is the only place a component's level is decided. The site reads it; it never recomputes. |
@@ -145,7 +146,7 @@ Individual part cells now say Headless verified where they said Runtime verified
 No evidence today is unclassified. A part would become unclassifiable if:
 
 - a new suite ran in an environment missing from both lists (`gen:verification` fails until it is classified); or
-- a native device or simulator suite appeared (it must be added to `RUNTIME_ENVIRONMENTS` deliberately, with its CI
+- a native device or simulator suite appeared (it must be added to its platform in `RUNTIME_ENVIRONMENTS` deliberately, with its CI
   step).
 
 ## Provenance
