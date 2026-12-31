@@ -16,6 +16,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { registrySpec, specName } from "../../registry-spec.mjs";
 import { auditServedRegistry, auditSourceParity, npmImportsOf, packageOf, RUNTIME_PROVIDED } from "../../check-registry-deps.mjs";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -100,9 +101,37 @@ describe("the auditor detects both ways the invariant breaks", () => {
     assert.match(problems[0], /hand-edited/);
   });
 
+  it("fails when a capped package is installed by its bare name, or by any other version", () => {
+    const ranges = { "class-variance-authority": ">=1.2.0 <1.5.0" };
+    for (const [spec, count] of [["class-variance-authority", 1], ["class-variance-authority@~1.5.0", 1], ["class-variance-authority@~1.4.0", 0]]) {
+      const { problems } = auditServedRegistry(writeFixture(fixture([spec], null)), ranges);
+      assert.equal(problems.length, count, `${spec}: ${problems.join(" | ")}`);
+      if (count) assert.match(problems[0], /calls for "class-variance-authority@~1\.4\.0"/);
+    }
+  });
+
   it("does not ask a consumer to install react", () => {
     const dir = writeFixture(fixture(["class-variance-authority"], null));
     assert.deepEqual(auditServedRegistry(dir).problems, [], "react and react-dom must never be required");
+  });
+});
+
+describe("a version cap reaches the registry", () => {
+  it("names the last allowed minor, and stays bare without a cap", () => {
+    assert.equal(registrySpec("a", ">=4.14.4 <4.16.0"), "a@~4.15.0");
+    assert.equal(registrySpec("@s/a", "^4.14.4"), "@s/a");
+    assert.equal(specName("@s/a@~4.15.0"), "@s/a");
+    assert.equal(specName("@s/a"), "@s/a");
+  });
+
+  it("refuses a cap it cannot express rather than dropping it", () => {
+    for (const range of ["<5", ">=4.0.0 <5.0.0", ">=1.0.0 <2.1.3"]) assert.throws(() => registrySpec("a", range), /cannot turn the cap/);
+  });
+
+  /** Next.js 15's own React has no `Activity`, which react-resizable-panels imports from 4.16.0. */
+  it("keeps the copied Resizable on a version Next.js 15 can build", () => {
+    const { dependencies } = JSON.parse(readFileSync(path.join(root, "apps/web/public/r/resizable.json"), "utf8"));
+    assert.ok(dependencies.includes("react-resizable-panels@~4.15.0"), dependencies.join(", "));
   });
 });
 
