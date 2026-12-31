@@ -1,0 +1,75 @@
+{
+  "version": "0.29.0",
+  "summary": "KinetixUI 0.29.0 is a Carousel accessibility release, and it carries a breaking change for one configuration. Arrow keys now follow the carousel's axis: ArrowLeft/ArrowRight drive a horizontal track and ArrowUp/ArrowDown drive a vertical one. A vertical carousel previously answered the horizontal pair and ignored the vertical pair, which was the exact inverse of @kinetixui/angular. Three further fixes keep the reader inside the slides they can see, keep focus on an endpoint control, and read the carousel in the document's own direction. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.0; @kinetixui/tokens and @kinetixui/cli carry no change of their own in this release. @kinetixui/angular publishes 0.26.4 on its own line, where its @kinetixui/tokens peer range widens to >=0.24.0 <0.30.0 so it accepts these tokens while still supporting every line back to 0.24.0. @kinetixui/angular remains Preview and @kinetixui/iot stays on 0.6.0.",
+  "breaking": [
+    "Carousel arrow keys follow the axis. A vertical carousel driven by ArrowLeft/ArrowRight must move to ArrowUp/ArrowDown. Nothing else changes: onKeyDown is still composed first, so a consumer who handled those keys themselves is unaffected; a modifier chord (Alt/Ctrl/Meta+Arrow) still belongs to the browser on both axes; and a key a nested control has already handled is still not claimed, so a text field inside a slide keeps its caret keys. A vertical carousel's keys do not depend on the document's direction, because the block axis has no direction to resolve."
+  ],
+  "changes": [
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "Carousel arrow keys follow the axis",
+      "body": "ArrowLeft/ArrowRight drive a horizontal track, still resolved against the engine's direction so right-to-left is unchanged, and ArrowUp/ArrowDown drive a vertical one. A vertical carousel answered the horizontal pair and ignored the vertical pair, the inverse of @kinetixui/angular, which has shipped the block pair since it was written. No existing test covered the vertical inline keys: the suite passed both before and after the key change in isolation, so the behaviour this replaces was invisible to the tests that were supposed to protect it. A rendered browser gate now measures it, with its own negative controls."
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "A Carousel reader reaches only the slides they can see",
+      "body": "Slides scrolled out of view stayed reachable to assistive technology and to sequential focus, so a reader could land on content the sighted user had moved past. The slides left behind are now inert. Measured in a real browser across 106 assertions, with four inert slides confirmed per run rather than inferred from attributes."
+    },
+    {
+      "kind": "fixed",
+      "area": "components",
+      "title": "A Carousel endpoint keeps the reader's focus",
+      "body": "Pressing a navigation control at the first or last slide dropped focus to the document body, so a keyboard user lost their place at exactly the moment the control refused to move. Focus now stays on the control through every activation, including the refused presses past an endpoint, and neither control submits a surrounding form. The gate's negative control restores the native disabled attribute and fails on six of fifteen assertions, each naming focus falling to BODY."
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "A Carousel reads in its own direction",
+      "body": "The navigation controls and the announced position were mirrored against the document rather than the engine, so in a right-to-left document Next moved backwards. Direction is now resolved from the engine, and the contract holds in both directions and across a runtime flip of dir."
+    },
+    {
+      "kind": "improved",
+      "area": "platforms",
+      "title": "@kinetixui/angular accepts the 0.29 tokens without raising its floor",
+      "body": "The @kinetixui/tokens peer range's upper bound moves to <0.30.0 so this package accepts these tokens. The lower bound stays at >=0.24.0. The widening is declared explicitly because, without it, versioning rewrites the range to >=0.29.0 <0.30.0 and raises the published floor by five minors inside a patch release, dropping support that @kinetixui/angular 0.26.3 already claims. The peer-floor audit rejects that rewrite, naming 0.24.0. Nothing installed today changes behaviour, and the wider range admits a newer tokens without narrowing what consumers may install."
+    },
+    {
+      "kind": "fixed",
+      "area": "components",
+      "title": "A new Next.js 15 app can build with @kinetixui/ui",
+      "body": "react-resizable-panels 4.16.0 started importing Activity from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. @kinetixui/ui accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The accepted range is now >=4.14.4 <4.16.0. ResizablePanelGroup, ResizablePanel and ResizableHandle keep the same props. Adding Resizable with the CLI now installs a 4.15 release too.",
+      "href": "/docs/components/resizable"
+    }
+  ],
+  "coverage": [
+    {
+      "cohort": "core",
+      "version": "0.29.0",
+      "changesets": [
+        "carousel-arrow-keys-follow-the-axis",
+        "carousel-endpoint-keeps-focus",
+        "carousel-reaches-only-the-slides-you-can-see",
+        "carousel-reads-in-its-own-direction",
+        "resizable-panels-stays-below-activity"
+      ]
+    },
+    {
+      "cohort": "angular",
+      "version": "0.26.4",
+      "changesets": [
+        "angular-tokens-029-compatibility"
+      ]
+    }
+  ],
+  "limitations": [
+    "@kinetixui/angular remains Preview. Its graduation criteria are tracked separately and this release does not move them.",
+    "The @kinetixui/angular peer range and the compatibility evidence behind it are not the same size, and the range is the larger of the two. The range DECLARES `>=0.24.0 <0.30.0` \u2014 every tokens line from 0.24.0 through 0.29.x. What was EXECUTED is one point in it: tokens 0.29.0 against Angular 21.2.25, RxJS 7.8.2 and TypeScript 5.9.3, installed and built offline with no `--legacy-peer-deps` and no `--force`, plus twelve behaviour and accessibility arms and eight paired 0.28-against-0.29 comparisons, with each instrument shown able to fail and then restored. The floor of the range was not re-measured in this release; it is carried forward from the lines this package already published as supported. No 0.29.x beyond 0.29.0 exists to measure. The measurement used an experimental tarball that changes only version and peer metadata \u2014 every code, style and typing file matches the actual packed 0.26.3 by hash \u2014 and that tarball was never published. Treat the range as a supported-and-not-known-to-break claim, not as executed proof across its width.",
+    "@kinetixui/tokens and @kinetixui/cli are published at 0.29.0 by the fixed core cohort and carry no change of their own.",
+    "The Carousel evidence is rendered browser measurement in Chromium. No other engine was measured, and no native platform receives these changes in this release.",
+    "@kinetixui/iot stays on 0.6.0.",
+    "A stricter 0.02 endpoint assumption applied to scaled text during the Angular pass fails on the published 0.28 baseline and the experimental 0.29 build identically \u2014 it is the normal-text travel assertion applied where the large-text contract governs. It is retained as a diagnostic and is not a 0.29 regression. An optional Home/End diagnostic also fails because this native-radio contract does not implement that extension. Neither was resolved, and no threshold was lowered to pass.",
+    "The registry fix reaches the CLI when this website is deployed, not through an npm version. A project that added Resizable earlier keeps the react-resizable-panels version it installed; on Next.js 15, set it to 4.15 by hand."
+  ]
+}
