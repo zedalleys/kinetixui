@@ -81,6 +81,8 @@ function sandbox() {
   cpSync(join(ROOT, "packages/ui/src/components"), join(dir, "packages/ui/src/components"), { recursive: true });
   // the generator mirrors lib/utils.ts too, so the throwaway root needs it
   cpSync(join(ROOT, "packages/ui/src/lib"), join(dir, "packages/ui/src/lib"), { recursive: true });
+  // and the version caps in the package manifest, which decide what an item tells the CLI to install
+  cpSync(join(ROOT, "packages/ui/package.json"), join(dir, "packages/ui/package.json"));
   cpSync(join(ROOT, "registry/kinetixui"), join(dir, "registry/kinetixui"), { recursive: true });
   cpSync(join(ROOT, "registry/registry.json"), join(dir, "registry/registry.json"));
   return dir;

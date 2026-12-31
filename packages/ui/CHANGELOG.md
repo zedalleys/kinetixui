@@ -1,5 +1,103 @@
 # @kinetixui/ui
 
+## 0.29.0
+
+### Minor Changes
+
+- 8f93fc0: **Carousel: arrow keys follow the axis — BREAKING for a vertical carousel.**
+  
+  `ArrowLeft`/`ArrowRight` drive a horizontal track, still resolved against the engine's direction so
+  right-to-left is unchanged, and `ArrowUp`/`ArrowDown` drive a vertical one. A vertical carousel
+  previously answered the horizontal pair and ignored the vertical pair — the exact inverse of
+  `@kinetixui/angular`, which has shipped the block pair and documented it since it was written
+  (`packages/ui-angular/src/lib/carousel.ts:68,352`).
+  
+  **What a consumer must do.** If you drive a vertical carousel with `ArrowLeft`/`ArrowRight`, move to
+  `ArrowUp`/`ArrowDown`. Nothing else changes: `onKeyDown` is still composed first, so a consumer who
+  handled those keys themselves is unaffected; a modifier chord (Alt/Ctrl/Meta+Arrow) still belongs to
+  the browser on both axes; and a key a nested control has already handled is still not claimed, so a
+  text field inside a slide keeps its caret keys.
+  
+  A vertical carousel's keys do not depend on the document's direction. The block axis has no
+  direction to resolve — this carousel does not vary `writing-mode`, and a vertical track runs top to
+  bottom — so `ArrowDown` is forward whatever `dir` says.
+  
+  **No existing test covered the vertical inline keys** before the browser harness this is stacked on:
+  the suite passed both before and after the key change in isolation, so the behaviour this replaces
+  was invisible to the tests that were supposed to protect it.
+
+### Patch Changes
+
+- 8f93fc0: `Carousel`'s Previous and Next no longer drop the reader's focus at either end of the track.
+  
+  Both controls carried a native `disabled` attribute at a non-looping end, so the press that exhausted the track disabled the very button under the reader's focus. A natively disabled element cannot hold focus: Chromium moved it to `BODY`, and the following Tab started from the document's position rather than the reader's — stepping to the last slide cost a keyboard reader their place in the page. Measured in Chromium at both endpoints, in LTR, RTL and reduced motion; jsdom reproduces neither form, which is why the guard is `scripts/react-carousel-focus.mjs` and not a unit test.
+  
+  At an end the control is now `aria-disabled` and refuses its own activation, the shape `@kinetixui/angular`'s carousel already documented and `NumberInput`'s step buttons already use. Focus stays on the button, Tab continues past the carousel, and the forbidden navigation is still refused. A consumer's own `onClick` now runs before the guard instead of replacing it.
+  
+  **No API change.** One behaviour change a consumer can see: at each end the control stays in the tab order, reachable and announced as unavailable, instead of leaving it.
+- 8f93fc0: **Carousel: a reader reaches only the slides they can see, and hears where they are.**
+  
+  Four accessibility repairs, each bringing React into line with a contract `@kinetixui/angular` has shipped
+  and documented since it was written. All four were measured as present on `main` before this change, so
+  none of them is a regression in the carousel work that precedes it. **No arrow key changes meaning here**
+  — the axis-aligned keys are a published behaviour change and are held out into a separate follow-up, so
+  this release is a patch.
+  
+  - **Slides out of view are `inert`.** Previously Tab walked into every off-screen slide: with a link in
+    each of five slides the tab order read `slide 1 → 2 → 3 → 4 → 5 → Previous → Next`, so a keyboard reader
+    passed through four slides they could not see before reaching the buttons that would have shown them.
+  - **Focus follows the view.** Focus inside a slide that leaves the view moves to the first slide now in
+    view, instead of being dropped to the page when the slide it was in became inert.
+  - **Each slide is named "N of M"**, unless the consumer names it.
+  - **A reader's own move is announced once**, politely, from a region scoped to the carousel — "Slide 2 of
+    5", naming the SELECTED slide, as `@kinetixui/angular` already does. A carousel showing several slides at
+    once names the selected one rather than the visible range: the range is not final until the engine's
+    physics settle, about 1.7s after the slide has visibly arrived, so a range read at any particular moment
+    is a different range. Initialization, a resize, a direction flip and an autoplay plugin's tick are all
+    silent; a burst of presses or a flung drag announces once, naming where the track came to rest. A press
+    that turns out to be a click rather than a drag, and a press against the endpoint of a non-looping
+    carousel, announce nothing and leave nothing behind for a later movement to be mistaken for the
+    reader's.
+  - **The region has an accessible name**, falling back to "Slides" only when the consumer has not named
+    it: a consumer's own `aria-label` is kept exactly as passed, and `aria-labelledby` names the region from
+    the element it points at with no `aria-label` competing. Two carousels a consumer has not named share
+    the fallback, so naming them is the consumer's call. An unnamed `role="region"` is not exposed as a landmark at all, so the
+    carousel could not be reached by landmark navigation.
+  
+  **Arrow keys are unchanged.** A vertical carousel still answers `ArrowLeft`/`ArrowRight` and still ignores
+  `ArrowUp`/`ArrowDown`, which is the inverse of `@kinetixui/angular`. Aligning them would break a consumer
+  who drives a vertical carousel with the horizontal pair, so it is a separate follow-up rather than part of
+  an accessibility patch.
+  
+  No other public API changes. `CarouselItem` now renders `tabIndex={-1}`, `aria-label` and (when out of view)
+  `inert`; a consumer's own `aria-label` still wins, and `tabIndex={-1}` adds no tab stop.
+- 8f93fc0: `Carousel` now runs in the reading direction, so a right-to-left carousel is laid out and keyed right to left.
+  
+  The carousel passed its engine only `axis`, never `direction`. In a right-to-left document the track therefore still travelled left — measured in Chromium, the transforms in RTL were identical to LTR (`-336px` through `-1344px`) — so the first slide sat on the left, "Next" moved away from the reading direction, and ArrowLeft went back when it pointed at the next slide. `@kinetixui/angular`'s carousel had already documented the contract ("Horizontal slides run in the reading direction… ArrowLeft is Next") and React implemented none of it.
+  
+  The carousel now resolves its own direction from the rendered element — the nearest `[dir]` first, then the computed direction, which is `@kinetixui/angular`'s `isRtl` rule for rule — and passes it to the engine, so in RTL the track travels toward positive x and slide 1 sits on the right. Arrow keys are mapped through the same resolved direction (Angular's `inlineKey`): ArrowLeft advances in RTL, ArrowRight in LTR, each read at the press. A `dir` flipped on an ancestor after mount re-lays the track out, which a language switcher needs and which no resize would otherwise trigger. A vertical carousel keeps the keys it already had, and a consumer's own `opts.direction` still wins.
+  
+  **No API change.** Guarded by `scripts/react-carousel-direction.mjs` in a real browser, because which way a track travels is a layout question and jsdom performs no layout.
+  
+  The Previous and Next controls mirror with the track. Tailwind's `-left-*` and `-right-*` are physical, so once the slides ran right to left the buttons did not follow them: Previous kept the physical left and a left-pointing glyph, which put it at the end of the track it rewinds and pointed it away from the slide it shows. Both controls now take their side and their glyph from the direction the engine is running — the consumer's `opts.direction` included, which is why the side is chosen in the component rather than left to `-start-*` / `-end-*`, since those mirror on the document. A vertical carousel has no inline direction and is unchanged.
+  
+  **No API change.**
+- 8f93fc0: A new Next.js 15 app can build with `@kinetixui/ui` again.
+  
+  `react-resizable-panels` 4.16.0 started importing `Activity` from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. `@kinetixui/ui` accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The range is now `>=4.14.4 <4.16.0`.
+  
+  **No API change.** A project that already has 4.16.0 or later in its lockfile will move back to a 4.15 release on its next install. The cap is temporary and will be lifted with the grouped dependency update.
+- @kinetixui/tokens@0.29.0
+
+## 0.28.1
+
+### Patch Changes
+
+- 4d53b21: Chart: a category axis can thin, wrap and truncate labels that do not fit, under an
+  opt-in `axisLabels="adaptive"`. The default is unchanged, so no existing chart
+  changes appearance unless its consumer asks for it.
+- @kinetixui/tokens@0.28.1
+
 ## 0.28.0
 
 ### Minor Changes

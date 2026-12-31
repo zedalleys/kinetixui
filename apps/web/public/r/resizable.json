@@ -6,7 +6,7 @@
   "dependencies": [
     "clsx",
     "lucide-react",
-    "react-resizable-panels",
+    "react-resizable-panels@~4.15.0",
     "tailwind-merge"
   ],
   "registryDependencies": [
