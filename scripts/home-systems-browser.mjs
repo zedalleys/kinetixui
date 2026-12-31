@@ -265,6 +265,30 @@ for (const [width, height, waits] of [[355, 740, true], [364, 740, true], [368, 
   });
 }
 
+/*
+ * That height is known for the default text size only. With any other size in the browser's settings the map is taller
+ * or shorter, at widths that can still match the rule, so nothing may wait.
+ */
+for (const [width, height, font] of [[414, 844, 16], [390, 844, 14], [414, 844, 15], [414, 844, 17], [414, 844, 18], [448, 900, 19], [448, 900, 20], [448, 900, 32]]) {
+  await check(`map at ${width}x${height}, default text ${font}px: ${font === 16 ? 'the first frame waits' : 'nothing waits'}`, async () => {
+    const { page, context } = await open({ width, height, blockScripts: true });
+    await (await context.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: font, fixed: 13 } });
+    await context.addInitScript(() => {
+      window.__marked = false;
+      new MutationObserver(() => (window.__marked ||= 'kxFresh' in document.documentElement.dataset)).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-kx-fresh'] });
+    });
+    await page.goto(`${base}/?text=${font}`);
+    await heroShown(page);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), `${font}px`, 'the text size was not applied');
+    const waited = await page.locator('.kx-next-frame').evaluate((box) => {
+      document.documentElement.dataset.kxFresh = '';
+      return window.__marked && getComputedStyle(box).getPropertyValue('--kx-first-frame').trim() === 'hidden';
+    });
+    assert.equal(waited, font === 16);
+    await context.close();
+  });
+}
+
 // And across hydration: every value on a painted frame, with the CPU slowed so the two states are far apart.
 await check('hero tabs, phone: never horizontal on a painted frame while the page hydrates', async () => {
   const { page, context } = await open({ width: 390, height: 844, cpu: 4, recordOrientation: true, reducedMotion: 'no-preference' });

@@ -146,10 +146,10 @@ const SPOTLIGHT: SpotlightItem[] = [
 
 /**
  * Marks a page opened fresh, at its top, until it has loaded (`kx-next-frame` in globals.css). A link to a place in the
- * page, a reload or a return may start further down. The browser runs this only from the server's HTML, so arriving
- * from another page of the site marks nothing either.
+ * page, a reload or a return may start further down, and the map's height is known only at the default text size. The
+ * browser runs this only from the server's HTML, so arriving from another page of the site marks nothing either.
  */
-const MARK_FRESH = `if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="navigate"){const d=document.documentElement;d.dataset.kxFresh="";addEventListener("load",()=>delete d.dataset.kxFresh)}`;
+const MARK_FRESH = `if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&getComputedStyle(document.documentElement).fontSize==="16px"){const d=document.documentElement;d.dataset.kxFresh="";addEventListener("load",()=>delete d.dataset.kxFresh)}`;
 
 export default function HomePage() {
   const story = systemsInMotion();

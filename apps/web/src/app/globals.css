@@ -443,9 +443,9 @@
    *
    * This goes on the box inside the section: on the section itself Chromium reports a layout shift of up to 1.0. Only
    * widths where the map has one known height wait, in windows that end above the map, and only on a page opened fresh
-   * (`data-kx-fresh`, set in page.tsx): a reload, a return or a link to a place in the page may start with the map on
-   * screen, and WebKit then also restored the wrong scroll position. So nothing on screen waits and nothing below
-   * moves. Nothing is seen to move, so reduced motion needs no other form.
+   * at the default text size (`data-kx-fresh`, set in page.tsx): a reload, a return or a link to a place in the page may
+   * start with the map on screen, and WebKit then also restored the wrong scroll position. So nothing on screen waits
+   * and nothing below moves. Nothing is seen to move, so reduced motion needs no other form.
    */
   .kx-next-frame {
     --kx-first-frame: visible;
