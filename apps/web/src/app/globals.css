@@ -799,12 +799,22 @@
     grid-column: 1 / -1;
     margin-block-start: 0.75rem;
   }
+  /* Set here, not by a utility, because a utility would win over the enlarged-text rule below. */
+  .kx-map-source {
+    align-items: center;
+  }
+
   /*
    * Text too large for two columns (200% on a phone): one column, each generated file above the platforms that read
    * it. The order says what the traces draw, so they are left out. Tab order and names are the same. The width is in
-   * rem, so it follows the text size: at the default size even a 320px phone is wider than this.
+   * rem, so it follows the text size: at the default size even a 320px phone is wider than this. The token's name
+   * takes the line below its swatch for the same reason.
    */
   @container (max-width: 15rem) {
+    .kx-map-source {
+      flex-direction: column;
+      align-items: flex-start;
+    }
     .kx-map-grid {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto repeat(calc(var(--kx-impl, 5) + var(--kx-outputs, 4)), auto);

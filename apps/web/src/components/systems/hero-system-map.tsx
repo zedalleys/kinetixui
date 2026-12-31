@@ -301,7 +301,7 @@ export function HeroSystemMap({
             <span className="sr-only">Source: </span>
             {breakable(token.files[theme])}
           </p>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="kx-map-source mt-3 flex gap-3">
             <span
               key={theme}
               aria-hidden="true"
@@ -310,7 +310,7 @@ export function HeroSystemMap({
             />
             <div className="min-w-0">
               <p className="font-mono text-lg font-semibold leading-tight text-foreground sm:text-xl" dir="ltr">
-                {token.path}
+                {breakable(token.path)}
               </p>
               <p key={theme} className="kx-swap mt-1 font-mono text-body-sm text-muted-foreground [overflow-wrap:anywhere]" dir="ltr">
                 {token.chain[theme].slice(1).map((step) => `→ ${step} `)}→ {token.resolved[theme]}

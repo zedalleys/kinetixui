@@ -17,7 +17,7 @@
  *   - map, first frame: where the map's box waits a frame, it holds the exact height the map then has
  *   - map, desktop: four outputs over five platforms, every output card the same width, and no trace runs
  *     through an output it does not belong to
- *   - map, phone at 200% text: the platform labels never break inside a word, and each output sits above the
+ *   - map, phone at 200% text: the token's name and the platform labels never break inside a word, and each output sits above the
  *     platforms that read it, in the order the arrow keys move
  *   - no horizontal overflow at any of those widths, in either direction
  *   - height: the page settles at a bounded height and stays there, with the stylesheet and without it — the
@@ -507,7 +507,7 @@ for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl']]) {
     const f = await page.evaluate(() => {
       const map = document.querySelector('[data-hero-system-map]');
       const split = [];
-      const words = [...map.querySelectorAll('.kx-map-tab-text > span')].flatMap((el) => [...el.childNodes]).filter((n) => n.nodeType === 3);
+      const words = [...map.querySelectorAll('.kx-map-source p:first-child, .kx-map-tab-text > span')].flatMap((el) => [...el.childNodes]).filter((n) => n.nodeType === 3);
       for (const n of words) {
         for (const m of n.data.matchAll(/[A-Za-z]+/g)) {
           const r = document.createRange();
@@ -529,7 +529,7 @@ for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl']]) {
       };
     });
     assert.ok(f.words >= 5, `only ${f.words} labels were read`);
-    assert.deepEqual(f.split, [], 'a platform label breaks inside a word');
+    assert.deepEqual(f.split, [], 'the token name or a platform label breaks inside a word');
     assert.equal(f.overlap, false, `cards overlap: ${f.order}`);
     assert.match(f.order, /^(\[\S+\]( [^[\s]+)+ ?)+$/, `an output has no platform under it: ${f.order}`);
     assert.equal(f.order.replace(/\[\S+\] /g, ''), f.tabs, 'the platforms read in the order the arrow keys move');
