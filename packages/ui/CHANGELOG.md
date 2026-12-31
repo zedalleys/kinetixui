@@ -1,5 +1,299 @@
 # @kinetixui/ui
 
+## 0.29.0
+
+### Minor Changes
+
+- 8f93fc0: **Carousel: arrow keys follow the axis — BREAKING for a vertical carousel.**
+  
+  `ArrowLeft`/`ArrowRight` drive a horizontal track, still resolved against the engine's direction so
+  right-to-left is unchanged, and `ArrowUp`/`ArrowDown` drive a vertical one. A vertical carousel
+  previously answered the horizontal pair and ignored the vertical pair — the exact inverse of
+  `@kinetixui/angular`, which has shipped the block pair and documented it since it was written
+  (`packages/ui-angular/src/lib/carousel.ts:68,352`).
+  
+  **What a consumer must do.** If you drive a vertical carousel with `ArrowLeft`/`ArrowRight`, move to
+  `ArrowUp`/`ArrowDown`. Nothing else changes: `onKeyDown` is still composed first, so a consumer who
+  handled those keys themselves is unaffected; a modifier chord (Alt/Ctrl/Meta+Arrow) still belongs to
+  the browser on both axes; and a key a nested control has already handled is still not claimed, so a
+  text field inside a slide keeps its caret keys.
+  
+  A vertical carousel's keys do not depend on the document's direction. The block axis has no
+  direction to resolve — this carousel does not vary `writing-mode`, and a vertical track runs top to
+  bottom — so `ArrowDown` is forward whatever `dir` says.
+  
+  **No existing test covered the vertical inline keys** before the browser harness this is stacked on:
+  the suite passed both before and after the key change in isolation, so the behaviour this replaces
+  was invisible to the tests that were supposed to protect it.
+
+### Patch Changes
+
+- 8f93fc0: `Carousel`'s Previous and Next no longer drop the reader's focus at either end of the track.
+  
+  Both controls carried a native `disabled` attribute at a non-looping end, so the press that exhausted the track disabled the very button under the reader's focus. A natively disabled element cannot hold focus: Chromium moved it to `BODY`, and the following Tab started from the document's position rather than the reader's — stepping to the last slide cost a keyboard reader their place in the page. Measured in Chromium at both endpoints, in LTR, RTL and reduced motion; jsdom reproduces neither form, which is why the guard is `scripts/react-carousel-focus.mjs` and not a unit test.
+  
+  At an end the control is now `aria-disabled` and refuses its own activation, the shape `@kinetixui/angular`'s carousel already documented and `NumberInput`'s step buttons already use. Focus stays on the button, Tab continues past the carousel, and the forbidden navigation is still refused. A consumer's own `onClick` now runs before the guard instead of replacing it.
+  
+  **No API change.** One behaviour change a consumer can see: at each end the control stays in the tab order, reachable and announced as unavailable, instead of leaving it.
+- 8f93fc0: **Carousel: a reader reaches only the slides they can see, and hears where they are.**
+  
+  Four accessibility repairs, each bringing React into line with a contract `@kinetixui/angular` has shipped
+  and documented since it was written. All four were measured as present on `main` before this change, so
+  none of them is a regression in the carousel work that precedes it. **No arrow key changes meaning here**
+  — the axis-aligned keys are a published behaviour change and are held out into a separate follow-up, so
+  this release is a patch.
+  
+  - **Slides out of view are `inert`.** Previously Tab walked into every off-screen slide: with a link in
+    each of five slides the tab order read `slide 1 → 2 → 3 → 4 → 5 → Previous → Next`, so a keyboard reader
+    passed through four slides they could not see before reaching the buttons that would have shown them.
+  - **Focus follows the view.** Focus inside a slide that leaves the view moves to the first slide now in
+    view, instead of being dropped to the page when the slide it was in became inert.
+  - **Each slide is named "N of M"**, unless the consumer names it.
+  - **A reader's own move is announced once**, politely, from a region scoped to the carousel — "Slide 2 of
+    5", naming the SELECTED slide, as `@kinetixui/angular` already does. A carousel showing several slides at
+    once names the selected one rather than the visible range: the range is not final until the engine's
+    physics settle, about 1.7s after the slide has visibly arrived, so a range read at any particular moment
+    is a different range. Initialization, a resize, a direction flip and an autoplay plugin's tick are all
+    silent; a burst of presses or a flung drag announces once, naming where the track came to rest. A press
+    that turns out to be a click rather than a drag, and a press against the endpoint of a non-looping
+    carousel, announce nothing and leave nothing behind for a later movement to be mistaken for the
+    reader's.
+  - **The region has an accessible name**, falling back to "Slides" only when the consumer has not named
+    it: a consumer's own `aria-label` is kept exactly as passed, and `aria-labelledby` names the region from
+    the element it points at with no `aria-label` competing. Two carousels a consumer has not named share
+    the fallback, so naming them is the consumer's call. An unnamed `role="region"` is not exposed as a landmark at all, so the
+    carousel could not be reached by landmark navigation.
+  
+  **Arrow keys are unchanged.** A vertical carousel still answers `ArrowLeft`/`ArrowRight` and still ignores
+  `ArrowUp`/`ArrowDown`, which is the inverse of `@kinetixui/angular`. Aligning them would break a consumer
+  who drives a vertical carousel with the horizontal pair, so it is a separate follow-up rather than part of
+  an accessibility patch.
+  
+  No other public API changes. `CarouselItem` now renders `tabIndex={-1}`, `aria-label` and (when out of view)
+  `inert`; a consumer's own `aria-label` still wins, and `tabIndex={-1}` adds no tab stop.
+- 8f93fc0: `Carousel` now runs in the reading direction, so a right-to-left carousel is laid out and keyed right to left.
+  
+  The carousel passed its engine only `axis`, never `direction`. In a right-to-left document the track therefore still travelled left — measured in Chromium, the transforms in RTL were identical to LTR (`-336px` through `-1344px`) — so the first slide sat on the left, "Next" moved away from the reading direction, and ArrowLeft went back when it pointed at the next slide. `@kinetixui/angular`'s carousel had already documented the contract ("Horizontal slides run in the reading direction… ArrowLeft is Next") and React implemented none of it.
+  
+  The carousel now resolves its own direction from the rendered element — the nearest `[dir]` first, then the computed direction, which is `@kinetixui/angular`'s `isRtl` rule for rule — and passes it to the engine, so in RTL the track travels toward positive x and slide 1 sits on the right. Arrow keys are mapped through the same resolved direction (Angular's `inlineKey`): ArrowLeft advances in RTL, ArrowRight in LTR, each read at the press. A `dir` flipped on an ancestor after mount re-lays the track out, which a language switcher needs and which no resize would otherwise trigger. A vertical carousel keeps the keys it already had, and a consumer's own `opts.direction` still wins.
+  
+  **No API change.** Guarded by `scripts/react-carousel-direction.mjs` in a real browser, because which way a track travels is a layout question and jsdom performs no layout.
+  
+  The Previous and Next controls mirror with the track. Tailwind's `-left-*` and `-right-*` are physical, so once the slides ran right to left the buttons did not follow them: Previous kept the physical left and a left-pointing glyph, which put it at the end of the track it rewinds and pointed it away from the slide it shows. Both controls now take their side and their glyph from the direction the engine is running — the consumer's `opts.direction` included, which is why the side is chosen in the component rather than left to `-start-*` / `-end-*`, since those mirror on the document. A vertical carousel has no inline direction and is unchanged.
+  
+  **No API change.**
+- 8f93fc0: A new Next.js 15 app can build with `@kinetixui/ui` again.
+  
+  `react-resizable-panels` 4.16.0 started importing `Activity` from React. React added it in 19.2, and the copy of React that Next.js 15 builds App Router code with does not export it. `@kinetixui/ui` accepted any 4.x from 4.14.4, so a fresh install picked up a version that could not build there. The range is now `>=4.14.4 <4.16.0`.
+  
+  **No API change.** A project that already has 4.16.0 or later in its lockfile will move back to a 4.15 release on its next install. The cap is temporary and will be lifted with the grouped dependency update.
+- @kinetixui/tokens@0.29.0
+
+## 0.28.1
+
+### Patch Changes
+
+- 4d53b21: Chart: a category axis can thin, wrap and truncate labels that do not fit, under an
+  opt-in `axisLabels="adaptive"`. The default is unchanged, so no existing chart
+  changes appearance unless its consumer asks for it.
+- @kinetixui/tokens@0.28.1
+
+## 0.28.0
+
+### Minor Changes
+
+- ac51106: Selectable indicator motion on Tabs, and reduced motion now caps delays as well as durations.
+  
+  `Tabs` gains a motion choice — classic, fluid or none — exported as `TABS_MOTION` and the `TabsMotion` type, with `TabsListProps` now public. Nothing is removed and the default behaviour is unchanged.
+  
+  The shared Tailwind preset's `prefers-reduced-motion: reduce` floor capped `animation-duration` and `transition-duration` but said nothing about the delays, so a reader who asked for less motion waited the full delay for content others saw immediately — an animation with a 700ms delay still fired `animationend` at 719ms. The floor now zeroes `animation-delay` and `transition-delay` too, which brings that case down to 13ms. Normal-motion behaviour is untouched.
+
+### Patch Changes
+
+- cee2fd0: `Carousel` no longer takes an arrow key that something inside a slide owns.
+  
+  The carousel listened for ArrowLeft and ArrowRight in the capture phase and cancelled them unconditionally, before the focused element saw the key. A text field, textarea or select inside a slide lost caret and option movement, a nested control (a slider, a radio group) that had already handled the arrow was overridden, and Alt+ArrowLeft, the browser's Back shortcut, was cancelled. The carousel now handles the key in the bubble phase, only when nothing inside has claimed it, the target is not an editing control, and no Alt, Ctrl, Meta or Shift modifier is held. A plain arrow from a button or a slide still scrolls, and a consumer's own `onKeyDown` still runs first.
+  
+  **No API change.**
+- e44dedf: `Field` names only the description and message that exist, and an inline error is now announced.
+  
+  `FieldControl` set `aria-describedby="<id>-description <id>-message"` unconditionally, while both parts are optional and usually conditional (`{error && <FieldMessage/>}`). A field with neither named two ids that were not in the document, which is the resting state of every `AddressFields` row without a description. The attribute now lists an id only when its element is rendered: resolved at render time from `Field`'s own children (so server markup is already correct and hydration does not change it), and by registration after mount for a part rendered deeper than a direct child. A `FieldMessage` with nothing to say renders nothing and is not named.
+  
+  `FieldControl` also used to overwrite a consumer's own `aria-describedby`. It now merges: yours first, the field's parts appended.
+  
+  `FieldMessage` had no role, so an error that appears on blur, on submit or after an async check was announced to nobody. An `error` or `warning` is now `role="alert"` and a `success` or `info` is `role="status"`. Either can be overridden with the `role` prop.
+  
+  **No API change.** What a consumer may notice: a test that asserted the old fixed `aria-describedby` value, or that a `FieldMessage` had no role, will now see the corrected values.
+- 260901f: The Image story's demo artwork is served from the repository instead of picsum.photos. The published story carried
+  a third-party image URL, so the story rendered three blank frames wherever that host was unreachable — and in the
+  docs site the same references made the Image page the only one fetching an outside subresource, which timed the
+  accessibility gate's navigation out whenever the host was slow. The artwork is now three committed SVGs drawn with
+  KinetixUI primitive token colours; the component's API, the demo's layout and its alt semantics are unchanged.
+- 6b1c990: Progress announces the value it paints. The component destructured `value` out of its props and never passed it to the underlying primitive, so every determinate bar painted a fill while the primitive stayed indeterminate and emitted no `aria-valuenow`: a sighted reader saw progress, a screen-reader user was told there was none. The value and the maximum now reach the primitive, the painted fraction is computed from `value / max` rather than from `value` alone, and a non-finite maximum is withheld so it cannot be announced as an infinite range.
+- d61228e: Removing a `Tag` chip or a `FileUpload` row keeps the keyboard, and a `MultiSelect` chip can be removed by keyboard at all.
+  
+  A remove button inside a chip or a row unmounts with it, so nothing held focus and the browser dropped it on `<body>`: the next Tab restarted from the top of the page, once per removal. Focus now moves to the next chip's (or row's) remove button, or the previous one when the last goes; `FileUpload` falls back to its Browse button, and `MultiSelect` back to its field. Focus moves only when the removal actually happened and left the keyboard stranded, so a handler that removes nothing, or that restores focus to an input of its own, keeps the focus it chose. Order follows the document, so it is the same in right-to-left layouts.
+  
+  In `MultiSelect`, Enter or Space on a chip's remove button bubbled to the field, which opened the listbox and never removed the chip, so a chip could not be removed by keyboard at all. The field now acts only on keys pressed on itself; opening with Enter, Space or the arrows is unchanged.
+  
+  Also: `lib/utils.ts`, which the CLI installs alongside almost every component, is now generated with the rest of the registry rather than kept by hand.
+  
+  **No API change.** `Tag` and the `FileUpload` rows gain `data-slot` / `data-kx-remove` attributes, which a consumer's selectors can ignore.
+- 99d51ef: Keep SegmentedControl selected when its chosen segment is activated again, in controlled and uncontrolled use. Repeat activation no longer calls onValueChange with an empty string; controlled consumers can still explicitly pass value="". Public props are unchanged. Covers the behavior merged in #555; arrow-key selection work in #559 is separate.
+- Updated dependencies [ac51106]
+  - @kinetixui/tokens@0.28.0
+
+## 0.27.0
+
+### Minor Changes
+
+- a5fab42: `Metric`'s value and trend now wrap instead of colliding, and the shared Tailwind preset carries the
+  `-rem` breakpoints.
+  
+  **The defect.** `Metric` laid its value and trend out as `flex items-end justify-between gap-2` with
+  two intrinsically-sized children. `justify-between` with two such children has no give: once the
+  value and the trend together need more than the card's content box, flex has nothing left to take
+  and the pair is painted outside it. Measured in a browser at 1280px, in both directions, on the
+  Error-rate card of the Theme Creator's dashboard preview: `scrollWidth` 129 against `clientWidth`
+  115 — the pair **14.1px past its own box**, with the gap pinned at the 8px floor, which is exactly
+  how close the two read before they met. At 320px with 200% text two cards overlapped and `2,420`
+  over `1.2%` rendered as the single run `2,42102%`.
+  
+  **The fix.** The row wraps rather than compresses, and the trend degrades one step at a time:
+  `whitespace-nowrap` so a figure is never broken mid-number; the row's `flex-wrap`, which places
+  items by their natural size *before* shrinking any, so a trend too wide to sit beside the value
+  reaches its own line whole; and `flex-wrap` on the trend itself as the last resort, for the case
+  where the trend is alone on a line narrower than it still is (a 158px card at 200% text leaves 92px
+  for a 94px trend) — the figure then goes under the arrow. The trend deliberately carries no
+  `shrink-0`: that holds it at its natural width and puts the overflow straight back, which was
+  measured and is the defect this replaces. The gap moves from `gap-2` to `gap-x-3` / `gap-y-1`.
+  
+  After, across a 6-width × 2-direction × 2-text-size sweep: overflow 0 everywhere, the gap 27.89px on
+  the card that used to collide, and the **minimum gap anywhere in the sweep 18.09px**.
+  
+  **No API change.** `MetricProps` is untouched. A `data-kx-metric-pair` attribute is added to the row
+  as the handle the rendered gate measures it by; it is a marker, never a styling hook.
+  
+  **Why this is a minor and not a patch.** `sm-rem` (40rem), `md-rem` (48rem), `lg-rem` (64rem) and
+  `xl-rem` (80rem) now live in `packages/ui/tailwind.config.ts`, which this package publishes and
+  exports as `./tailwind.config`. Four new variant names a consumer can author against is **additive
+  public API on a published artifact**, not an internal correction, so it takes a minor even though
+  nothing existing changes meaning. `md-rem` is new in this change; the other three previously
+  existed only in the website's own config, so any consumer of the preset — the repository's own
+  Storybook included — generated **no rule at all** for a `sm-rem:` utility.
+  
+  Nothing is removed or renamed, and no existing utility changes which widths it applies at: `md-rem`
+  is `48rem`, which is Tailwind's `md` for a reader who has not changed their text size.
+  
+  They are registered as **variants**, not as `theme.screens`, and that distinction is the whole
+  point. Tailwind 3.4 emits no rule for **any** `min-*` or `max-*` variant once the screen map mixes
+  units, silently: no warning, no error, the class is simply absent. Four `rem` entries beside
+  Tailwind's `px` defaults are exactly that mixture. Measured on one stub carrying `max-md:hidden`,
+  `min-[420px]:grid-cols-2`, `md:flex` and `sm-rem:grid-cols-2`:
+  
+  - as `theme.extend.screens` — `max-md:hidden` **0 rules**, `min-[420px]:grid-cols-2` **0 rules**
+    (`md:flex` survives; plain responsive variants are unaffected)
+  - as variants — all four emitted
+  
+  This had already cost something before the preset carried the breakpoints: the website's own config
+  had them, and `min-[420px]:grid-cols-2` on the blocks gallery emitted **no `min-width: 420px` rule
+  in the built site**, so that grid never took its two-column step. It does now. `check:breakpoints`
+  is a new CI gate that compiles both halves against the published preset and carries its own
+  negative control.
+
+### Patch Changes
+
+- f54476f: `Rating` is a radio group of real radios, which is what a rating is.
+  
+  It declared `role="radiogroup"` and rendered five independent `<button aria-pressed>` stars inside
+  it: a group claiming one choice, holding five toggles, with nothing ever checked and no position for
+  a screen reader to announce. It was also five tab stops with no arrow-key movement, where a radio
+  group is one stop the arrows move within.
+  
+  The stars are now `<input type="radio">`s in one group per instance, named "1 star" … "5 stars", so
+  the roving tab stop, arrow movement, RTL mirroring and the "3 of 5" announcement come from the
+  browser rather than from code. Home and End are implemented here, because the browser does not
+  provide them. `readOnly` is unchanged in appearance and honest underneath: no control, the stars
+  hidden behind the group's own "Rated 3 out of 5", no tab stop.
+  
+  This is `kx-rating`'s contract, which Angular already stated, asserted in its unit tests, and
+  recorded this component as disagreeing with. The arrow-key behaviour itself is the browser's; the
+  tests here exercise it through `user-event`'s emulation of radio-group navigation, not a real
+  engine, which is stated in the docs rather than claimed as browser evidence.
+  
+  **No API change** — `value`, `defaultValue`, `max`, `readOnly`, `size`, `onChange` and your own
+  `aria-label` all behave as before, and every star keeps the classes it had, so nothing moves
+  visually. **What a consumer may notice:** the markup inside the group changed from a `<button>` per
+  star to a `<label>` with an `sr-only` radio, so a stylesheet or test that targeted
+  `.rating button` has to target the label or the star instead. That is the reason this could be
+  argued as a minor; it is released as a patch because it is a defect fix with no API change, which is
+  how the equivalent Angular keyboard fix was released.
+- @kinetixui/tokens@0.27.0
+
+## 0.26.1
+
+### Patch Changes
+
+- c5a9554: `DatePicker`'s visible label now names the field.
+  
+  `label` was rendered as a bare `<label>` with no `htmlFor`, beside a trigger that carried no naming
+  attribute, so the label was associated with nothing: the field's accessible name was "Select date",
+  or the formatted date, and a screen reader never said which field it was. `helperText` had the same
+  shape — visible, referenced by nothing — so a hint and an error message were sighted-only.
+  
+  The trigger's accessible name is now the label followed by the shown date, and `helperText` is its
+  accessible description. `DateRangeInput` and `GuestPicker` already state this contract; this is their
+  pattern rather than a new one. The open calendar is named by the same label.
+  
+  The label renders as a `<span>` the trigger references rather than as a `<label for>`: a `<button>`
+  is labelable, so a `<label>` would work, but the name computation prefers a label element over the
+  contents, which would drop the chosen date out of the name, and clicking the label would open the
+  calendar. Nothing is added for a field with no label and no helper text — no attribute, and no
+  reference to an element that does not exist.
+  
+  No API change: the same props, read correctly. `check:label-association` is a new gate — no
+  component may render a `<label>` that labels nothing, and every component rendering a visible
+  `label` prop must be proven by a test to put it in its control's accessible name.
+- @kinetixui/tokens@0.26.1
+
+## 0.26.0
+
+### Minor Changes
+
+- 5cfbb84: Status notices no longer fail AA when they sit on a muted surface.
+  
+  `Banner`, `Inform` and `ResultState` drew their success, warning and error text in the status colour
+  itself, on that colour's own tint (`bg-success/15`, `bg-warning/15`, `bg-destructive/10`). Measured with
+  `check:contrast`'s own arithmetic, a notice inside a muted panel — the tightest surface these ship on —
+  was **4.20:1 for success in light**, **4.4982:1 for success in dark** and **4.28:1 for error in dark**.
+  All three are below WCAG AA for body text. `information` was already correct, because it was given a
+  dedicated `--on-info-container` role for exactly this reason; the other three were simply never measured
+  there, and `check:contrast` gated the info pair on a muted surface while gating none of the other three.
+  
+  **New roles**, theme-aware in light and dark, tuned against `--muted` as the worst case:
+  `--on-success-container`, `--on-warning-container`, `--on-destructive-container`. Web exposes them as
+  `text-success-on-container`, `text-warning-on-container` and `text-destructive-on-container`; SwiftUI,
+  Compose and Flutter as `onSuccessContainer`, `onWarningContainer` and `onDestructiveContainer`. Light
+  success and dark success/error move one step along their ramp (6.26:1, 6.03:1 and 6.38:1 at the same worst
+  case); warning in both modes and error in light keep the value they had, which already cleared AA, and now
+  have a role of their own so a theme that moves `--warning` cannot silently take the notice text with it.
+  
+  Nothing else changes: the tints, borders, icons, layout and API are untouched, and the three components'
+  `information` and `action` variants are byte-identical. A colour set built before these roles existed
+  falls back to the plain status role on every native platform, which is what those views drew before.
+  
+  `check:contrast` now measures all four statuses on both the page and a muted surface, so the asymmetry
+  that hid these cannot return. Because that gate reads token pairs and cannot see which utility a
+  component writes, `semantic-consumption.test.ts` asserts the consumer side per status per platform.
+  
+  The Figma `color.semantic.*-container` tokens were measured as an alternative and rejected: they exist
+  only in `color.light.json`, so in dark mode they land at 1.51–4.13:1.
+
+### Patch Changes
+
+- Updated dependencies [5cfbb84]
+  - @kinetixui/tokens@0.26.0
+
 ## 0.25.0
 
 ### Minor Changes
