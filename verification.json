@@ -1474,7 +1474,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "scripts/a11y-browser.mjs:417-587",
           "scripts/react-overlays.mjs:56-380"
         ],
@@ -2514,7 +2514,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1104-1241",
+          "packages/ui/src/components-keyboard.test.tsx:1183-1320",
           "packages/ui/src/components-lifecycle.test.tsx:20-174"
         ],
         "accessibility": [
@@ -2777,14 +2777,14 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:545-1103"
+          "packages/ui/src/components-keyboard.test.tsx:545-1182"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-keyboard.test.tsx:545-1103"
+          "packages/ui/src/components-keyboard.test.tsx:545-1182"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3373,7 +3373,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1104-1241"
+          "packages/ui/src/components-keyboard.test.tsx:1183-1320"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -3662,7 +3662,7 @@
           "packages/ui/src/components-behavior.test.tsx:17-214",
           "packages/ui/src/components-form.test.tsx:311-562",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -3798,7 +3798,7 @@
         "interaction": [
           "packages/ui/src/components-form.test.tsx:311-562",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -4017,7 +4017,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1104-1241"
+          "packages/ui/src/components-keyboard.test.tsx:1183-1320"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -4157,7 +4157,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "scripts/a11y-browser.mjs:417-587"
         ],
         "accessibility": [
@@ -4309,7 +4309,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "packages/ui/src/components-overlay.test.tsx:36-324",
           "scripts/a11y-browser.mjs:417-587"
         ],
@@ -4378,7 +4378,7 @@
         "interaction": [
           "packages/ui/src/components-form.test.tsx:311-562",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1104-1241",
+          "packages/ui/src/components-keyboard.test.tsx:1183-1320",
           "packages/ui/src/components-keyboard.test.tsx:315-544"
         ],
         "accessibility": [
@@ -5453,7 +5453,7 @@
         "interaction": [
           "packages/ui/src/components-form.test.tsx:311-562",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "scripts/react-overlays.mjs:56-380"
         ],
         "accessibility": [
@@ -5573,7 +5573,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "packages/ui/src/components-overlay.test.tsx:325-491",
           "packages/ui/src/components-overlay.test.tsx:36-324",
           "scripts/a11y-browser.mjs:417-587",
@@ -5765,7 +5765,7 @@
         ],
         "interaction": [
           "packages/ui/src/components-form.test.tsx:311-562",
-          "packages/ui/src/components-keyboard.test.tsx:1104-1241"
+          "packages/ui/src/components-keyboard.test.tsx:1183-1320"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -6398,7 +6398,7 @@
         "interaction": [
           "packages/ui/src/components-form.test.tsx:311-562",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732"
         ],
         "accessibility": [
           "packages/ui/src/components-a11y.test.tsx:17-74",
@@ -6540,7 +6540,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "packages/ui/src/components-selection.test.tsx:27-137",
           "packages/ui/src/toggle-motion.test.tsx:110-216",
           "scripts/toggle-motion.mjs:40-352"
@@ -6624,7 +6624,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "packages/ui/src/components-selection.test.tsx:27-137",
           "packages/ui/src/toggle-motion.test.tsx:110-216",
           "scripts/toggle-motion.mjs:40-352"
@@ -6703,7 +6703,7 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1321-1732",
           "packages/ui/src/components-overlay.test.tsx:36-324",
           "scripts/a11y-browser.mjs:417-587"
         ],
