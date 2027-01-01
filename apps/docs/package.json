@@ -12,8 +12,8 @@
     "@kinetixui/tokens": "workspace:*",
     "@kinetixui/iot": "workspace:*",
     "lucide-react": "^1.55.0",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "recharts": "^3.10.1"
   },
   "devDependencies": {
