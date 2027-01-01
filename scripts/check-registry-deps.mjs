@@ -33,6 +33,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { registrySpec, specName, uiRanges } from "./registry-spec.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SERVED = join(ROOT, "apps/web/public/r");
@@ -62,7 +63,7 @@ export function npmImportsOf(code) {
  * Audit the served registry. Exported so the release test suite can assert on the result rather than on
  * this script's exit code.
  */
-export function auditServedRegistry(dir = SERVED) {
+export function auditServedRegistry(dir = SERVED, ranges = uiRanges(ROOT)) {
   const index = JSON.parse(readFileSync(join(dir, "registry.json"), "utf8"));
   const payloadNames = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "registry.json");
   const problems = [];
@@ -75,7 +76,8 @@ export function auditServedRegistry(dir = SERVED) {
       continue;
     }
     const payload = JSON.parse(readFileSync(join(dir, file), "utf8"));
-    const declared = new Set(payload.dependencies ?? []);
+    const specs = payload.dependencies ?? [];
+    const declared = new Set(specs.map(specName));
     const required = new Set();
     const targets = [];
     for (const f of payload.files ?? []) {
@@ -95,6 +97,15 @@ export function auditServedRegistry(dir = SERVED) {
         `${entry.name}: declares ${extra.join(", ")}, which nothing it delivers imports. These files are ` +
           `generated from imports, so an extra package means the output was hand-edited.`,
       );
+    }
+    for (const spec of specs) {
+      const expected = registrySpec(specName(spec), ranges[specName(spec)]);
+      if (spec !== expected) {
+        problems.push(
+          `${entry.name}: installs "${spec}", but @kinetixui/ui's own range calls for "${expected}". A copied ` +
+            `component must not get a version the package keeps out.`,
+        );
+      }
     }
     items.push({ name: entry.name, declared: [...declared].sort(), required: [...required].sort(), targets });
   }
