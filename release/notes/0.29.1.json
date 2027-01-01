@@ -1,6 +1,6 @@
 {
   "version": "0.29.1",
-  "summary": "KinetixUI 0.29.1 is a keyboard and focus release for React. Arrow keys in a SegmentedControl now choose the segment they land on, TreeView rows and CodeBlock file tabs paint the focus ring they were missing, and DataTable paging and the sidebar toggle no longer submit a form around them. No API changes, but one behaviour does: `onValueChange` on SegmentedControl fires on every arrow press. The documented audio player also ships a clip that plays. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.1; tokens and cli carry no change of their own.",
+  "summary": "KinetixUI 0.29.1 is a keyboard and focus release for React. Arrow keys in a SegmentedControl now choose the segment they land on, TreeView rows and CodeBlock file tabs paint the focus ring they were missing, and DataTable paging and the sidebar toggle no longer submit a form around them. No API changes, but one behaviour does: `onValueChange` on SegmentedControl fires on every arrow press. Presses made while a Sheet or Drawer is closing now land instead of being lost. The documented audio player also ships a clip that plays. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.1; tokens and cli carry no change of their own.",
   "breaking": [],
   "changes": [
     {
@@ -34,6 +34,13 @@
     {
       "kind": "fixed",
       "area": "components",
+      "title": "A press made while a Sheet or Drawer is closing lands",
+      "body": "Both surfaces stay mounted for their exit animation, and the page behind them did not respond properly until it ended. The fading scrim still took the pointer, a press on the trigger reopened the surface and closed it again, and a control that did receive the press lost focus back to the trigger. Measured in Chromium, the scrim swallowed presses for about 120ms on the Sheet and for the whole 500ms exit on the Drawer. The scrim now stops taking the pointer when closing starts, the trigger reopens the surface with focus inside it, and a pressed control keeps its focus. An open surface still shields the page, and a close with no press still returns focus to the trigger. No API change.",
+      "href": "/docs/components/sheet"
+    },
+    {
+      "kind": "fixed",
+      "area": "components",
       "title": "The documented audio player ships the clip it plays",
       "body": "The AudioPlayer demo, and the Storybook story generated from it, pointed both players at an MP3 on a third-party host. The website serves itself under `default-src 'self'` with no `media-src`, so the browser did not fetch that clip slowly — it refused the load: both players reported MEDIA error 4, `networkState` 3 and a null duration, and pressing Play did nothing. The documented player could not play. The clip is now an eight-second tone figure synthesised for this repository and served alongside the site, so it reaches no outside host and carries no third-party rights. The component's API, props and markup are unchanged — only the demo's source and its title. A consumer who copied the demo's `src` verbatim should point it at their own audio.",
       "href": "/docs/components/audio-player"
@@ -49,6 +56,8 @@
   "limitations": [
     "The focus and keyboard evidence is for React. No native platform and no Angular component changes in this release.",
     "The focus-ring pixel measurements were made in Chromium. No other browser engine was measured.",
+    "The closing behaviour was measured in Chromium with a mouse. No other browser engine and no touch input was measured.",
+    "Only the React Sheet and Drawer change. Dialog, AlertDialog, Modal and Select still hold the page until their shorter exits end.",
     "@kinetixui/tokens and @kinetixui/cli are published at 0.29.1 by the fixed core cohort and carry no change of their own.",
     "@kinetixui/angular stays on 0.26.4 and remains Preview, and @kinetixui/iot stays on 0.6.0."
   ],
@@ -58,6 +67,7 @@
       "version": "0.29.1",
       "changesets": [
         "audio-demo-ships-its-clip",
+        "closing-press-lands",
         "code-block-file-tab-focus-ring",
         "segmented-control-selection-follows-focus",
         "table-and-sidebar-controls-do-not-submit",
