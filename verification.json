@@ -1322,14 +1322,14 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214"
+          "packages/ui/src/components-behavior.test.tsx:17-213"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -1355,7 +1355,7 @@
           "scripts/angular-browser.mjs:1070-1329"
         ],
         "reducedMotion": [
-          "scripts/angular-browser.mjs:1708-1838"
+          "scripts/angular-browser.mjs:1708-1837"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -1366,7 +1366,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/DisclosureMotionTests.swift:5-105"
+          "packages/ui-swiftui/Tests/KinetixUITests/DisclosureMotionTests.swift:5-104"
         ]
       },
       "Compose": {
@@ -1374,10 +1374,10 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-248"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-247"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-248"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-247"
         ]
       },
       "Flutter": {
@@ -1388,10 +1388,10 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/disclosure_motion_test.dart:5-291"
+          "packages/ui-flutter/test/disclosure_motion_test.dart:5-290"
         ]
       }
     },
@@ -1404,14 +1404,14 @@
           "packages/ui/src/components-business.test.tsx:61-357"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -1424,7 +1424,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1464,7 +1464,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1474,20 +1474,20 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
-          "scripts/a11y-browser.mjs:417-587",
-          "scripts/react-overlays.mjs:56-380"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
+          "scripts/a11y-browser.mjs:417-586",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -1511,7 +1511,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -1535,7 +1535,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1545,15 +1545,15 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -1566,7 +1566,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1593,7 +1593,7 @@
           "scripts/angular-browser.mjs:1070-1329"
         ],
         "reducedMotion": [
-          "scripts/angular-browser.mjs:1708-1838"
+          "scripts/angular-browser.mjs:1708-1837"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -1617,7 +1617,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1627,7 +1627,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1639,10 +1639,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -1667,7 +1667,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1677,7 +1677,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1702,7 +1702,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1712,7 +1712,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1724,10 +1724,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -1752,7 +1752,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1762,7 +1762,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1774,10 +1774,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -1791,10 +1791,10 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214"
+          "packages/ui/src/components-behavior.test.tsx:17-213"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1834,7 +1834,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1844,7 +1844,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1890,7 +1890,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1938,7 +1938,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -1948,10 +1948,10 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214"
+          "packages/ui/src/components-behavior.test.tsx:17-213"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -1988,10 +1988,10 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-127"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-126"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ]
       },
       "Flutter": {
@@ -1999,16 +1999,16 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111"
+          "packages/ui-flutter/test/interaction_test.dart:18-110"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/semantics_test.dart:30-116"
+          "packages/ui-flutter/test/semantics_test.dart:30-115"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2018,7 +2018,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2064,11 +2064,11 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2096,7 +2096,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2138,7 +2138,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2148,7 +2148,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2173,7 +2173,7 @@
           "scripts/angular-layout.mjs:1375-1497"
         ],
         "reducedMotion": [
-          "scripts/angular-layout.mjs:1498-1596"
+          "scripts/angular-layout.mjs:1498-1595"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -2197,7 +2197,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2207,7 +2207,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2232,7 +2232,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2246,17 +2246,17 @@
           "packages/ui/src/checkbox-radio-motion.test.tsx:50-252",
           "packages/ui/src/components-keyboard.test.tsx:315-544",
           "packages/ui/src/components-selection.test.tsx:27-137",
-          "scripts/checkbox-radio-motion.mjs:40-452"
+          "scripts/checkbox-radio-motion.mjs:40-451"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2292,12 +2292,12 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-127",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-126",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ]
       },
       "Flutter": {
@@ -2305,19 +2305,19 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111",
+          "packages/ui-flutter/test/interaction_test.dart:18-110",
           "packages/ui-flutter/test/selection_motion_test.dart:156-274",
           "packages/ui-flutter/test/selection_motion_test.dart:275-305"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/selection_motion_test.dart:306-394",
-          "packages/ui-flutter/test/semantics_test.dart:30-116"
+          "packages/ui-flutter/test/selection_motion_test.dart:306-393",
+          "packages/ui-flutter/test/semantics_test.dart:30-115"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
           "packages/ui-flutter/test/selection_motion_test.dart:275-305"
@@ -2330,7 +2330,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2370,7 +2370,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2380,7 +2380,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2392,18 +2392,18 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/content.spec.ts:569-635",
+          "packages/ui-angular/src/lib/content.spec.ts:569-634",
           "packages/ui-angular/src/lib/content.spec.ts:57-568",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/content.spec.ts:569-635",
+          "packages/ui-angular/src/lib/content.spec.ts:569-634",
           "packages/ui-angular/src/lib/content.spec.ts:57-568",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "rtl": [
-          "packages/ui-angular/src/lib/content.spec.ts:569-635",
+          "packages/ui-angular/src/lib/content.spec.ts:569-634",
           "scripts/angular-browser.mjs:1330-1707"
         ],
         "published": [
@@ -2428,7 +2428,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2438,14 +2438,14 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214"
+          "packages/ui/src/components-behavior.test.tsx:17-213"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2468,7 +2468,7 @@
           "scripts/angular-browser.mjs:1070-1329"
         ],
         "reducedMotion": [
-          "scripts/angular-browser.mjs:1708-1838"
+          "scripts/angular-browser.mjs:1708-1837"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -2479,7 +2479,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/DisclosureMotionTests.swift:5-105"
+          "packages/ui-swiftui/Tests/KinetixUITests/DisclosureMotionTests.swift:5-104"
         ]
       },
       "Compose": {
@@ -2487,10 +2487,10 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-248"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-247"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-248"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DisclosureMotionTest.kt:63-247"
         ]
       },
       "Flutter": {
@@ -2501,10 +2501,10 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/disclosure_motion_test.dart:5-291"
+          "packages/ui-flutter/test/disclosure_motion_test.dart:5-290"
         ]
       }
     },
@@ -2515,10 +2515,10 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:1104-1241",
-          "packages/ui/src/components-lifecycle.test.tsx:20-174"
+          "packages/ui/src/components-lifecycle.test.tsx:20-173"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2547,7 +2547,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2582,14 +2582,14 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-overlay.test.tsx:325-491"
+          "packages/ui/src/components-overlay.test.tsx:325-490"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-overlay.test.tsx:325-491"
+          "packages/ui/src/components-overlay.test.tsx:325-490"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2638,7 +2638,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2689,18 +2689,18 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:67-258",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2724,7 +2724,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -2753,18 +2753,18 @@
         ],
         "interaction": [
           "packages/ui/src/components-business.test.tsx:61-357",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2780,7 +2780,7 @@
           "packages/ui/src/components-keyboard.test.tsx:545-1103"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
@@ -2812,7 +2812,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2837,7 +2837,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -2847,7 +2847,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2864,7 +2864,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DatePickerLabelTest.kt:30-98"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/DatePickerLabelTest.kt:30-97"
         ]
       },
       "Flutter": {
@@ -2872,7 +2872,7 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/date_picker_label_test.dart:24-113"
+          "packages/ui-flutter/test/date_picker_label_test.dart:24-112"
         ]
       }
     },
@@ -2883,18 +2883,18 @@
         ],
         "interaction": [
           "packages/ui/src/components-business.test.tsx:61-357",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2907,7 +2907,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -2953,18 +2953,18 @@
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:67-258",
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587",
-          "scripts/react-overlays.mjs:56-380"
+          "scripts/a11y-browser.mjs:417-586",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -2988,7 +2988,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -3012,7 +3012,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3022,7 +3022,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3051,27 +3051,27 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-keyboard.test.tsx:259-314",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
-          "packages/ui/src/components-selection.test.tsx:138-208"
+          "packages/ui/src/components-overlay.test.tsx:325-490",
+          "packages/ui/src/components-selection.test.tsx:138-207"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/checkbox-radio-motion.test.tsx:449-492",
-          "packages/ui/src/components-business.test.tsx:461-543",
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/checkbox-radio-motion.test.tsx:449-491",
+          "packages/ui/src/components-business.test.tsx:461-542",
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-keyboard.test.tsx:259-314",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
-          "packages/ui/src/components-rtl.test.tsx:60-259",
-          "packages/ui/src/components-selection.test.tsx:138-208",
-          "packages/ui/src/components-transactional.test.tsx:255-317",
-          "packages/ui/src/switch-motion.test.tsx:263-303",
-          "packages/ui/src/toggle-motion.test.tsx:217-281"
+          "packages/ui/src/components-overlay.test.tsx:325-490",
+          "packages/ui/src/components-rtl.test.tsx:60-258",
+          "packages/ui/src/components-selection.test.tsx:138-207",
+          "packages/ui/src/components-transactional.test.tsx:255-316",
+          "packages/ui/src/switch-motion.test.tsx:263-302",
+          "packages/ui/src/toggle-motion.test.tsx:217-280"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3085,17 +3085,17 @@
         ],
         "interaction": [
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3119,7 +3119,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -3143,7 +3143,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3154,20 +3154,20 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:67-258",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
-          "scripts/a11y-browser.mjs:417-587",
-          "scripts/react-overlays.mjs:56-380"
+          "packages/ui/src/components-overlay.test.tsx:325-490",
+          "scripts/a11y-browser.mjs:417-586",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-overlay.test.tsx:325-491"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-overlay.test.tsx:325-490"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3191,7 +3191,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -3219,7 +3219,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3231,10 +3231,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -3263,7 +3263,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3305,7 +3305,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3315,7 +3315,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3327,11 +3327,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -3352,7 +3352,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ]
       },
       "Flutter": {
@@ -3363,7 +3363,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3376,7 +3376,7 @@
           "packages/ui/src/components-keyboard.test.tsx:1104-1241"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3401,7 +3401,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3411,7 +3411,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3459,7 +3459,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3474,11 +3474,11 @@
           "packages/ui/src/switch-motion.test.tsx:27-262"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3492,18 +3492,18 @@
         ],
         "interaction": [
           "packages/ui/src/components-business.test.tsx:61-357",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3516,7 +3516,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3541,7 +3541,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -3569,7 +3569,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3613,7 +3613,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3659,20 +3659,20 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214",
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-behavior.test.tsx:17-213",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3711,7 +3711,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ]
       },
       "Flutter": {
@@ -3719,13 +3719,13 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111"
+          "packages/ui-flutter/test/interaction_test.dart:18-110"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3735,11 +3735,11 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3750,11 +3750,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -3786,7 +3786,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3796,19 +3796,19 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -3819,11 +3819,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -3855,7 +3855,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -3865,10 +3865,10 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-lifecycle.test.tsx:20-174"
+          "packages/ui/src/components-lifecycle.test.tsx:20-173"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3897,7 +3897,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3911,7 +3911,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -3923,10 +3923,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -3959,11 +3959,11 @@
           "packages/ui/src/switch-motion.test.tsx:27-262"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4007,7 +4007,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4020,7 +4020,7 @@
           "packages/ui/src/components-keyboard.test.tsx:1104-1241"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4062,7 +4062,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4072,10 +4072,10 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-lifecycle.test.tsx:20-174"
+          "packages/ui/src/components-lifecycle.test.tsx:20-173"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4104,7 +4104,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4131,7 +4131,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-68"
+          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-67"
         ]
       },
       "Compose": {
@@ -4139,7 +4139,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-144"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-143"
         ]
       },
       "Flutter": {
@@ -4147,7 +4147,7 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/loop_motion_test.dart:5-215"
+          "packages/ui-flutter/test/loop_motion_test.dart:5-214"
         ]
       }
     },
@@ -4157,19 +4157,19 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
-          "scripts/a11y-browser.mjs:417-587"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4193,7 +4193,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4221,7 +4221,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4233,7 +4233,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-68"
+          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-67"
         ]
       },
       "Compose": {
@@ -4241,7 +4241,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-144"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-143"
         ]
       },
       "Flutter": {
@@ -4249,7 +4249,7 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/loop_motion_test.dart:5-215"
+          "packages/ui-flutter/test/loop_motion_test.dart:5-214"
         ]
       }
     },
@@ -4259,7 +4259,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4271,10 +4271,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -4299,7 +4299,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4309,16 +4309,16 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4342,7 +4342,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4366,7 +4366,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4376,20 +4376,20 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-form.test.tsx:39-310",
           "packages/ui/src/components-keyboard.test.tsx:1104-1241",
           "packages/ui/src/components-keyboard.test.tsx:315-544"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4413,7 +4413,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4441,11 +4441,11 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4456,11 +4456,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -4478,7 +4478,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4526,7 +4526,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4536,11 +4536,11 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4564,7 +4564,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4577,7 +4577,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4602,7 +4602,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4633,11 +4633,11 @@
           "packages/ui/src/components-business.test.tsx:61-357"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4648,13 +4648,13 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -4686,7 +4686,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4696,7 +4696,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4740,7 +4740,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4788,7 +4788,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4798,15 +4798,15 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-transactional.test.tsx:147-254",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-transactional.test.tsx:255-317"
+          "packages/ui/src/components-transactional.test.tsx:255-316"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4819,7 +4819,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -4831,11 +4831,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -4867,7 +4867,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -4880,15 +4880,15 @@
           "packages/ui/src/components-business.test.tsx:61-357"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4902,22 +4902,22 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:67-258",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
+          "packages/ui/src/components-overlay.test.tsx:325-490",
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587",
-          "scripts/react-overlays.mjs:56-380"
+          "scripts/a11y-browser.mjs:417-586",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-overlay.test.tsx:325-490",
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4941,7 +4941,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -4969,15 +4969,15 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-transactional.test.tsx:147-254",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-transactional.test.tsx:255-317"
+          "packages/ui/src/components-transactional.test.tsx:255-316"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -4990,7 +4990,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5030,7 +5030,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5040,7 +5040,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5052,10 +5052,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -5080,7 +5080,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5093,22 +5093,22 @@
           "packages/ui/src/checkbox-radio-motion.test.tsx:253-448",
           "packages/ui/src/checkbox-radio-motion.test.tsx:50-252",
           "packages/ui/src/components-keyboard.test.tsx:315-544",
-          "packages/ui/src/components-selection.test.tsx:138-208",
+          "packages/ui/src/components-selection.test.tsx:138-207",
           "packages/ui/src/components-selection.test.tsx:27-137",
-          "scripts/checkbox-radio-motion.mjs:40-452"
+          "scripts/checkbox-radio-motion.mjs:40-451"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-selection.test.tsx:138-208"
+          "packages/ui/src/components-selection.test.tsx:138-207"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5119,11 +5119,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -5147,10 +5147,10 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ]
       },
       "Flutter": {
@@ -5161,13 +5161,13 @@
           "packages/ui-flutter/test/selection_motion_test.dart:156-274"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/selection_motion_test.dart:306-394"
+          "packages/ui-flutter/test/selection_motion_test.dart:306-393"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5177,11 +5177,11 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/rating-radio.test.tsx:29-200"
+          "packages/ui/src/rating-radio.test.tsx:29-199"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
-          "packages/ui/src/rating-radio.test.tsx:29-200",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
+          "packages/ui/src/rating-radio.test.tsx:29-199",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5193,11 +5193,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/inputs.spec.ts:31-178",
+          "packages/ui-angular/src/lib/inputs.spec.ts:31-177",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -5229,7 +5229,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5242,15 +5242,15 @@
           "packages/ui/src/components-transactional.test.tsx:35-146"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-transactional.test.tsx:147-254",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-transactional.test.tsx:255-317"
+          "packages/ui/src/components-transactional.test.tsx:255-316"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5263,7 +5263,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5309,7 +5309,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5322,15 +5322,15 @@
           "packages/ui/src/components-transactional.test.tsx:35-146"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-transactional.test.tsx:147-254",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-transactional.test.tsx:255-317"
+          "packages/ui/src/components-transactional.test.tsx:255-316"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5343,7 +5343,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5389,7 +5389,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5399,7 +5399,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5411,11 +5411,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -5451,21 +5451,21 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
-          "scripts/react-overlays.mjs:56-380"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5489,7 +5489,7 @@
           "scripts/angular-collections.mjs:1653-1958"
         ],
         "reducedMotion": [
-          "scripts/angular-collections.mjs:1959-2082"
+          "scripts/angular-collections.mjs:1959-2081"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -5513,7 +5513,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5523,7 +5523,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5563,7 +5563,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5573,22 +5573,22 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
-          "packages/ui/src/components-overlay.test.tsx:325-491",
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
+          "packages/ui/src/components-overlay.test.tsx:325-490",
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587",
-          "scripts/react-overlays.mjs:56-380"
+          "scripts/a11y-browser.mjs:417-586",
+          "scripts/react-overlays.mjs:56-379"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-overlay.test.tsx:325-491"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-overlay.test.tsx:325-490"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5612,7 +5612,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -5636,7 +5636,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5646,7 +5646,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5671,7 +5671,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -5695,7 +5695,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5705,7 +5705,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5717,10 +5717,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -5732,7 +5732,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-68"
+          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-67"
         ]
       },
       "Compose": {
@@ -5740,7 +5740,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-144"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-143"
         ]
       },
       "Flutter": {
@@ -5751,10 +5751,10 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/loop_motion_test.dart:5-215"
+          "packages/ui-flutter/test/loop_motion_test.dart:5-214"
         ]
       }
     },
@@ -5764,18 +5764,18 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-keyboard.test.tsx:1104-1241"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -5786,11 +5786,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -5822,7 +5822,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5832,7 +5832,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5857,7 +5857,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -5881,7 +5881,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -5891,7 +5891,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5903,10 +5903,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484"
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338"
         ],
         "published": [
@@ -5918,7 +5918,7 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-68"
+          "packages/ui-swiftui/Tests/KinetixUITests/LoopMotionTests.swift:5-67"
         ]
       },
       "Compose": {
@@ -5926,7 +5926,7 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-144"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/LoopMotionTest.kt:46-143"
         ]
       },
       "Flutter": {
@@ -5937,10 +5937,10 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/loop_motion_test.dart:5-215"
+          "packages/ui-flutter/test/loop_motion_test.dart:5-214"
         ]
       }
     },
@@ -5950,7 +5950,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -5962,10 +5962,10 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/navigation.spec.ts:379-407"
+          "packages/ui-angular/src/lib/navigation.spec.ts:379-406"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/navigation.spec.ts:379-407",
+          "packages/ui-angular/src/lib/navigation.spec.ts:379-406",
           "scripts/angular-browser.mjs:182-338"
         ],
         "rtl": [
@@ -5996,7 +5996,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6007,24 +6007,24 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:315-544",
-          "packages/ui/src/components-selection.test.tsx:138-208",
+          "packages/ui/src/components-selection.test.tsx:138-207",
           "packages/ui/src/components-selection.test.tsx:27-137",
           "packages/ui/src/switch-motion.test.tsx:27-262",
-          "scripts/switch-motion.mjs:44-476"
+          "scripts/switch-motion.mjs:44-475"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-selection.test.tsx:138-208",
-          "packages/ui/src/switch-motion.test.tsx:263-303"
+          "packages/ui/src/components-selection.test.tsx:138-207",
+          "packages/ui/src/switch-motion.test.tsx:263-302"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6050,7 +6050,7 @@
           "scripts/angular-browser.mjs:1070-1329"
         ],
         "reducedMotion": [
-          "scripts/angular-browser.mjs:1708-1838"
+          "scripts/angular-browser.mjs:1708-1837"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -6061,8 +6061,8 @@
           "packages/ui-swiftui (compiled by CI)"
         ],
         "reducedMotion": [
-          "packages/ui-swiftui/Tests/KinetixUITests/SlideMotionTests.swift:5-38",
-          "packages/ui-swiftui/Tests/KinetixUITests/SwitchMotionTests.swift:5-108"
+          "packages/ui-swiftui/Tests/KinetixUITests/SlideMotionTests.swift:5-37",
+          "packages/ui-swiftui/Tests/KinetixUITests/SwitchMotionTests.swift:5-107"
         ]
       },
       "Compose": {
@@ -6070,16 +6070,16 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-127",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SwitchMotionTest.kt:67-343"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-126",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SwitchMotionTest.kt:67-342"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ],
         "reducedMotion": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SwitchMotionTest.kt:67-343"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SwitchMotionTest.kt:67-342"
         ]
       },
       "Flutter": {
@@ -6087,19 +6087,19 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111"
+          "packages/ui-flutter/test/interaction_test.dart:18-110"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/semantics_test.dart:30-116"
+          "packages/ui-flutter/test/semantics_test.dart:30-115"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ],
         "reducedMotion": [
-          "packages/ui-flutter/test/switch_motion_test.dart:6-308"
+          "packages/ui-flutter/test/switch_motion_test.dart:6-307"
         ]
       }
     },
@@ -6109,7 +6109,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -6157,7 +6157,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6167,7 +6167,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -6196,7 +6196,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -6244,7 +6244,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6255,20 +6255,20 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:259-314",
-          "scripts/tabs-indicator.mjs:39-990"
+          "scripts/tabs-indicator.mjs:39-989"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
           "packages/ui/src/components-keyboard.test.tsx:259-314"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6279,16 +6279,16 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-387",
+          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-386",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-387",
+          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-386",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "rtl": [
-          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-387",
+          "packages/ui-angular/src/lib/kinetix-angular.spec.ts:307-386",
           "scripts/angular-browser.mjs:1330-1707"
         ],
         "largeText": [
@@ -6308,13 +6308,13 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-127"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-126"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-150"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SemanticsTest.kt:40-149"
         ],
         "rtl": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/AdaptivityTest.kt:24-61"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/AdaptivityTest.kt:24-60"
         ]
       },
       "Flutter": {
@@ -6322,16 +6322,16 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111"
+          "packages/ui-flutter/test/interaction_test.dart:18-110"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/semantics_test.dart:30-116"
+          "packages/ui-flutter/test/semantics_test.dart:30-115"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6341,10 +6341,10 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-behavior.test.tsx:17-214"
+          "packages/ui/src/components-behavior.test.tsx:17-213"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -6356,11 +6356,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -6386,7 +6386,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6396,19 +6396,19 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-form.test.tsx:311-562",
+          "packages/ui/src/components-form.test.tsx:311-561",
           "packages/ui/src/components-form.test.tsx:39-310",
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653"
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-form.test.tsx:311-562"
+          "packages/ui/src/components-form.test.tsx:311-561"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6419,11 +6419,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -6455,7 +6455,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6468,15 +6468,15 @@
           "packages/ui/src/components-business.test.tsx:61-357"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6489,15 +6489,15 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "packages/ui/src/components-business.test.tsx:358-460",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-business.test.tsx:461-543"
+          "packages/ui/src/components-business.test.tsx:461-542"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6540,23 +6540,23 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
           "packages/ui/src/components-selection.test.tsx:27-137",
           "packages/ui/src/toggle-motion.test.tsx:110-216",
-          "scripts/toggle-motion.mjs:40-352"
+          "scripts/toggle-motion.mjs:40-351"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/toggle-motion.test.tsx:217-281"
+          "packages/ui/src/toggle-motion.test.tsx:217-280"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6567,11 +6567,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -6592,11 +6592,11 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-127",
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/InteractionTest.kt:27-126",
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ]
       },
       "Flutter": {
@@ -6604,17 +6604,17 @@
           "packages/ui-flutter (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-flutter/test/interaction_test.dart:18-111",
+          "packages/ui-flutter/test/interaction_test.dart:18-110",
           "packages/ui-flutter/test/selection_motion_test.dart:156-274"
         ],
         "accessibility": [
-          "packages/ui-flutter/test/semantics_test.dart:30-116"
+          "packages/ui-flutter/test/semantics_test.dart:30-115"
         ],
         "rtl": [
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6624,23 +6624,23 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
           "packages/ui/src/components-selection.test.tsx:27-137",
           "packages/ui/src/toggle-motion.test.tsx:110-216",
-          "scripts/toggle-motion.mjs:40-352"
+          "scripts/toggle-motion.mjs:40-351"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/toggle-motion.test.tsx:217-281"
+          "packages/ui/src/toggle-motion.test.tsx:217-280"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "reducedMotion": [
-          "scripts/motion.mjs:24-338"
+          "scripts/motion.mjs:24-337"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6651,11 +6651,11 @@
           "packages/ui-angular (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:339-1069"
         ],
         "accessibility": [
-          "packages/ui-angular/src/lib/display-forms.spec.ts:76-484",
+          "packages/ui-angular/src/lib/display-forms.spec.ts:76-483",
           "scripts/angular-browser.mjs:182-338",
           "scripts/angular-browser.mjs:339-1069"
         ],
@@ -6679,10 +6679,10 @@
           "packages/ui-compose (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ],
         "accessibility": [
-          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-284"
+          "packages/ui-compose/ui/src/test/kotlin/com/kinetixui/ui/SelectionMotionTest.kt:121-283"
         ]
       },
       "Flutter": {
@@ -6693,7 +6693,7 @@
           "packages/ui-flutter/test/adaptivity_test.dart:32-68"
         ],
         "largeText": [
-          "packages/ui-flutter/test/adaptivity_test.dart:69-92"
+          "packages/ui-flutter/test/adaptivity_test.dart:69-91"
         ]
       }
     },
@@ -6703,20 +6703,20 @@
           "packages/ui (compiled by CI)"
         ],
         "interaction": [
-          "packages/ui/src/components-keyboard.test.tsx:1242-1653",
+          "packages/ui/src/components-keyboard.test.tsx:1242-1652",
           "packages/ui/src/components-overlay.test.tsx:36-324",
-          "scripts/a11y-browser.mjs:417-587"
+          "scripts/a11y-browser.mjs:417-586"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483",
-          "packages/ui/src/components-rtl.test.tsx:60-259"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482",
+          "packages/ui/src/components-rtl.test.tsx:60-258"
         ],
         "largeText": [
-          "scripts/large-text.mjs:99-739"
+          "scripts/large-text.mjs:99-738"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6740,7 +6740,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -6771,11 +6771,11 @@
           "packages/ui/src/components-keyboard.test.tsx:315-544"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "rtl": [
-          "packages/ui/src/components-direction-portal.test.tsx:48-483"
+          "packages/ui/src/components-direction-portal.test.tsx:48-482"
         ],
         "published": [
           "npm: @kinetixui/ui"
@@ -6799,7 +6799,7 @@
           "scripts/angular-overlays.mjs:1489-1648"
         ],
         "reducedMotion": [
-          "scripts/angular-overlays.mjs:1649-1881"
+          "scripts/angular-overlays.mjs:1649-1880"
         ],
         "published": [
           "npm: @kinetixui/angular"
@@ -6813,10 +6813,10 @@
         ],
         "interaction": [
           "packages/ui/src/components-keyboard.test.tsx:315-544",
-          "packages/ui/src/components-lifecycle.test.tsx:20-174"
+          "packages/ui/src/components-lifecycle.test.tsx:20-173"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
@@ -6845,7 +6845,7 @@
           "packages/ui (compiled by CI)"
         ],
         "accessibility": [
-          "packages/ui/src/components-a11y.test.tsx:17-74",
+          "packages/ui/src/components-a11y.test.tsx:17-73",
           "scripts/a11y-browser.mjs:35-416"
         ],
         "published": [
