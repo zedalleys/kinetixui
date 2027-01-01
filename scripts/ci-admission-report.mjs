@@ -33,6 +33,7 @@
  * `required_check_source` is reported as unreadable rather than guessed.
  */
 import { execFileSync } from "node:child_process";
+import { codexReviewStatus } from "./codex-review-evidence.mjs";
 
 const PRIMARY_PATH = ".github/workflows/ci.yml";
 const REPO = process.env.KX_REPO ?? "zedalleys/kinetixui";
@@ -67,18 +68,16 @@ function reportOne(pr) {
 
   // Stale-head evidence: anything that names a commit other than the current head.
   let reviews = [];
-  let receipts = [];
+  let comments = [];
   try {
     reviews = api(`pulls/${pr.number}/reviews?per_page=100`);
-    receipts = api(`issues/${pr.number}/comments?per_page=100`).filter((c) =>
-      /codex-review-receipt:v1|codex-review-state:v1/.test(c.body ?? ""),
-    );
+    comments = api(`issues/${pr.number}/comments?per_page=100`);
   } catch {
     /* a review or comment read may be refused; the row says so by leaving the fields empty */
   }
   const staleReviews = reviews.filter((r) => r.commit_id && r.commit_id !== head).length;
-  const receiptAtHead = receipts.some((c) => (c.body ?? "").includes(head));
-  if (staleReviews || (receipts.length && !receiptAtHead)) conditions.push("stale-head-evidence");
+  const receipt = codexReviewStatus([...comments, ...reviews], head);
+  if (staleReviews || receipt === "stale") conditions.push("stale-head-evidence");
 
   return {
     pr: pr.number,
@@ -90,7 +89,7 @@ function reportOne(pr) {
     required_check_source: "unreadable (403 on branches/main/protection)",
     reviews_total: reviews.length,
     reviews_stale: staleReviews,
-    receipt: receipts.length ? (receiptAtHead ? "current" : "stale") : "none",
+    receipt,
     conditions: conditions.join("; ") || "none",
   };
 }

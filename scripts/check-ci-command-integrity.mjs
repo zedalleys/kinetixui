@@ -233,12 +233,19 @@ function runLines(text) {
   // lines with it. Two passes over the SAME loop rather than a second step-boundary parser, so
   // the two cannot drift apart about where a step begins.
   const shellByStep = new Map();
+  // `if:` is a mapping key like `shell:`, so it governs its step or job from either side of the
+  // body it skips. Read as the scan passed it, an `if: false` written after `run:` (or after
+  // `steps:`, for a job) arrived too late and the commands it skips were admitted. Both are
+  // collected in pass 1, at the key's own column: text inside a script body, or a key nested under
+  // `with:`, is not a condition and must neither create one nor overwrite the real one.
+  const ifByStep = new Map();
+  const ifByJob = new Map();
   for (const collecting of [true, false]) {
   // walk steps so a `run:` line is attributed to the `if:` of the step it belongs to, AND to the
   // job that owns it — a required command in an unrelated job is not covered by the protection
   // that names the primary one
-  let stepIf = null, stepIndent = -1, stepLine = 0, stepShell = null;
-  let job = null, jobIf = null, jobIndent = -1, jobLine = 0, inJobs = false, jobsIndent = -1;
+  let stepIf = null, stepIndent = -1, stepKeyCol = -1, stepLine = 0, stepShell = null;
+  let job = null, jobIf = null, jobIndent = -1, jobKeyCol = -1, jobLine = 0, inJobs = false, jobsIndent = -1;
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     if (raw.trim() === "") continue;
@@ -252,13 +259,21 @@ function runLines(text) {
     if (inJobs && !isItem) {
       const key = /^(\s*)([A-Za-z_][A-Za-z0-9_-]*):\s*$/.exec(raw);
       if (key && (jobIndent === -1 ? key[1].length > jobsIndent : key[1].length === jobIndent)) {
-        job = key[2]; jobIf = null; jobIndent = key[1].length; jobLine = i + 1;
+        job = key[2]; jobIndent = key[1].length; jobKeyCol = -1; jobLine = i + 1;
+        jobIf = ifByJob.get(job) ?? null;
         stepIf = null; stepIndent = -1; stepShell = null;
         continue;
       }
     }
 
-    if (isItem && (stepIndent === -1 || ind <= stepIndent)) { stepIf = null; stepShell = null; stepIndent = ind; stepLine = i + 1; }
+    // The column a key sits in: past the `- ` when the key shares the item's line.
+    const keyCol = (raw.match(/^\s*(?:-\s+)?/) ?? [""])[0].length;
+    if (job !== null && jobKeyCol === -1 && !isItem) jobKeyCol = ind;
+
+    if (isItem && (stepIndent === -1 || ind <= stepIndent)) {
+      stepShell = null; stepIndent = ind; stepKeyCol = keyCol; stepLine = i + 1;
+      stepIf = ifByStep.get(stepLine) ?? null;
+    }
     else if (!isItem && stepIndent !== -1 && ind <= stepIndent) { stepIf = null; stepShell = null; stepIndent = -1; }
 
     // `shell:` governs the WHOLE step it sits in, whichever side of `run:` it is written on —
@@ -268,7 +283,7 @@ function runLines(text) {
     // step with no failure propagation was admitted. The step's shell is now resolved in a first
     // pass over the whole step, before any of its run lines are judged (see `shellByStep`).
     const sh = /^\s*(?:-\s+)?shell:\s*(.*)$/.exec(raw);
-    if (sh && stepIndent !== -1) {
+    if (sh && stepIndent !== -1 && keyCol === stepKeyCol) {
       stepShell = unquoteScalar(sh[1]);
       if (collecting) shellByStep.set(stepLine, stepShell);
     }
@@ -282,10 +297,9 @@ function runLines(text) {
     else if (DEFAULT_SHELLS.workflow !== null) { effShell = DEFAULT_SHELLS.workflow; effShellFrom = "inherited from the workflow's `defaults.run.shell`"; }
     else { effShell = null; effShellFrom = "the platform default"; }
     const cond = /^\s*(?:-\s+)?if:\s*(.*)$/.exec(raw);
-    if (cond) {
-      // a condition at the job's own indent + 2, before any step, belongs to the JOB
-      if (stepIndent !== -1) stepIf = unquoteScalar(cond[1]);
-      else if (job && ind > jobIndent) jobIf = unquoteScalar(cond[1]);
+    if (cond && collecting) {
+      if (stepIndent !== -1) { if (keyCol === stepKeyCol) ifByStep.set(stepLine, unquoteScalar(cond[1])); }
+      else if (job !== null && ind === jobKeyCol) ifByJob.set(job, unquoteScalar(cond[1]));
     }
 
     const m = /^\s*(?:-\s+)?run:\s*(\|[-+]?|>[-+]?)?\s*(.*)$/.exec(raw);
@@ -313,29 +327,28 @@ function runLines(text) {
 function jobGraph(text) {
   const jobs = new Map();
   const lines = text.split("\n");
-  let job = null, jobIndent = -1, inJobs = false, jobsIndent = -1, inSteps = false;
+  let job = null, jobIndent = -1, inJobs = false, jobsIndent = -1;
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     if (raw.trim() === "") continue;
     const ind = (raw.match(/^\s*/) ?? [""])[0].length;
     const isItem = /^\s*-\s/.test(raw);
     const jobsHdr = /^(\s*)jobs:\s*$/.exec(raw);
-    if (jobsHdr) { inJobs = true; jobsIndent = jobsHdr[1].length; job = null; jobIndent = -1; inSteps = false; continue; }
+    if (jobsHdr) { inJobs = true; jobsIndent = jobsHdr[1].length; job = null; jobIndent = -1; continue; }
     if (inJobs && !isItem && ind <= jobsIndent) { inJobs = false; job = null; jobIndent = -1; }
     if (!inJobs) continue;
     if (!isItem) {
       const key = /^(\s*)([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$/.exec(raw);
       if (key && key[3].trim() === "" && (jobIndent === -1 ? key[1].length > jobsIndent : key[1].length === jobIndent)) {
-        job = key[2]; jobIndent = key[1].length; inSteps = false;
+        job = key[2]; jobIndent = key[1].length;
         jobs.set(job, { name: job, line: i + 1, ifExpr: null, needs: [] });
         continue;
       }
     }
     if (!job) continue;
     const rec = jobs.get(job);
-    // Only keys at the job's own level describe the job; `if:` inside steps does not.
-    if (/^\s*steps:\s*$/.test(raw) && ind === jobIndent + 2) { inSteps = true; continue; }
-    if (inSteps) continue;
+    // Only keys at the job's own level describe the job; the indent tests below keep an `if:` inside
+    // a step out. The scan does not stop at `steps:`, because a job key may be written after it.
     const cond = /^\s*if:\s*(.*)$/.exec(raw);
     if (cond && ind === jobIndent + 2) rec.ifExpr = unquoteScalar(cond[1]);
     const needs = /^\s*needs:\s*(.*)$/.exec(raw);
@@ -520,7 +533,7 @@ if (!checked.length) {
 }
 if (errors.length) {
   console.error(errors.map((e) => `  ✗ ${e}`).join("\n"));
-  console.error(`\ncheck:ci-admission-contract failed (${errors.length}).`);
+  console.error(`\ncheck:ci-command-integrity failed (${errors.length}).`);
   process.exit(1);
 }
 console.log(`check:ci-command-integrity ok — ${checked.length} workflow${checked.length === 1 ? "" : "s"}: destination, lifecycle and substantive commands all hold.`);

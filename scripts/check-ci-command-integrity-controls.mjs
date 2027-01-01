@@ -28,6 +28,12 @@ const EXPECTED = {
   "p7-keyword-after":                     ["accept", "GitHub's own `shell: bash` keyword keeps errexit"],
   "p8-isolation-no-leak-forward":         ["accept", "a step's shell does not leak to the next step"],
   "p9-isolation-no-leak-safe":            ["reject", "and the leak does not rescue a step that has none"],
+  "p10-step-if-after":                    ["reject", "a step's `if: false` written AFTER its run body"],
+  "p11-job-if-after-steps":               ["reject", "a job's `if: false` written AFTER its steps"],
+  "p12-needs-after-steps":                ["reject", "a prerequisite that never runs, with both keys written after the steps"],
+  "p13-if-text-in-body":                  ["accept", "the word if inside a script body is not a condition"],
+  "p14-body-text-does-not-rescue":        ["reject", "and a script body cannot overwrite the step's real condition"],
+  "p15-step-if-always-after":             ["accept", "an always-true condition after the body is legitimate"],
   "ci-job-level-bare-default-shell":      ["reject", "jobs.<id>.defaults.run.shell: bash {0} reaches every step"],
   "ci-workflow-level-bare-default-shell": ["reject", "the workflow-level spelling of the same default"],
   "ci-safe-job-default-shell":            ["accept", "a job default that keeps errexit is a legitimate override"],
@@ -38,8 +44,8 @@ const EXPECTED = {
    and it printed "ok — 0 control(s)" and exited 0. A floor derived from the thing it guards is not
    a floor. These must be raised by hand when a control is added, which is the point: adding a
    fixture without claiming it is then a visible omission. */
-const FLOOR_TOTAL = 14;
-const FLOOR_REJECTS = 6;
+const FLOOR_TOTAL = 20;
+const FLOOR_REJECTS = 10;
 
 const root = process.cwd();
 const gate = path.join(root, "scripts/check-ci-command-integrity.mjs");
