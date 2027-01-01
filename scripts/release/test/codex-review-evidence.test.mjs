@@ -19,6 +19,12 @@ test("a completed state or a receipt at the head is current", () => {
   assert.equal(codexReviewStatus([receipt(HEAD.slice(0, 10))], HEAD), "current");
 });
 
+test("a state must name the full commit, so a shortened or malformed one proves nothing", () => {
+  assert.equal(codexReviewStatus([state(HEAD.slice(0, 10), "completed")], HEAD), "incomplete");
+  assert.equal(codexReviewStatus([state("7", "completed")], HEAD), "incomplete");
+  assert.equal(codexReviewStatus([state(7, "completed")], HEAD), "incomplete");
+});
+
 test("a completed review of another commit is stale, even while one runs at the head", () => {
   assert.equal(codexReviewStatus([receipt(OLD.slice(0, 10)), state(HEAD, "running")], HEAD), "stale");
   assert.equal(codexReviewStatus([state(OLD, "completed")], HEAD), "stale");
@@ -27,5 +33,6 @@ test("a completed review of another commit is stale, even while one runs at the 
 test("a person quoting the markers is not evidence, and neither is an unreadable state", () => {
   assert.equal(codexReviewStatus([{ ...receipt(HEAD), user: { login: "someone" } }], HEAD), "none");
   assert.equal(codexReviewStatus([bot("<!-- codex-review-state:v1 {broken} -->")], HEAD), "incomplete");
+  assert.equal(codexReviewStatus([bot('<!-- codex-review-state:v1 {"code_review": -->')], HEAD), "incomplete");
   assert.equal(codexReviewStatus([], HEAD), "none");
 });

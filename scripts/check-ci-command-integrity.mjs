@@ -413,6 +413,28 @@ function branchFilters(text) {
   return found;
 }
 
+/** Keys whose meaning this guard reads. YAML lets a key be quoted (`"if": false`) or spaced from its
+ *  colon (`if : false`), and GitHub honours both, but every reader above looks for the bare form, so
+ *  the other spellings were invisible and the step they switch off was still credited. The supported
+ *  syntax is declared instead: these keys are written bare, and any other spelling is refused.
+ *  Script bodies are skipped, because text inside a block scalar is not a key. */
+const READ_KEYS = "if|shell|run|steps|jobs|needs|defaults|continue-on-error|on|push|pull_request|branches|branches-ignore|types";
+const ODD_KEY = new RegExp(`^\\s*(?:-\\s+)?(?:"(?:${READ_KEYS})"\\s*:|'(?:${READ_KEYS})'\\s*:|(?:${READ_KEYS})\\s+:)(?:\\s|$)`);
+const TOLERATES_FAILURE = /^\s*(?:-\s+)?continue-on-error:\s*(.*)$/;
+function keyLines(text) {
+  const out = [];
+  let bodyOf = -1;                                      // key column of the block scalar being skipped
+  text.split("\n").forEach((raw, i) => {
+    if (raw.trim() === "" || /^\s*#/.test(raw)) return;
+    const ind = (raw.match(/^\s*/) ?? [""])[0].length;
+    if (bodyOf !== -1 && ind > bodyOf) return;
+    bodyOf = -1;
+    out.push({ line: i + 1, raw });
+    if (/:\s*[|>][-+0-9]*\s*(?:#.*)?$/.test(raw)) bodyOf = (raw.match(/^\s*(?:-\s+)?/) ?? [""])[0].length;
+  });
+  return out;
+}
+
 /* The events after `opened` that keep a pull-request check live. GitHub's default for
  * pull_request is [opened, synchronize, reopened]; naming `types` AT ALL replaces that default,
  * so a types list that omits synchronize stops re-checking later pushes. */
@@ -522,8 +544,16 @@ for (const [file, spec] of Object.entries(CONTRACT)) {
         ` — a dependent job inherits that skip unless its own condition overrides it, so the required build never runs`,
     );
   }
-  if (/continue-on-error:\s*true/.test(text)) {
-    errors.push(`${file}: a step carries \`continue-on-error: true\`, so its failure does not fail the workflow`);
+  for (const { line, raw } of keyLines(text)) {
+    if (ODD_KEY.test(raw)) {
+      errors.push(`${file}:${line}: \`${raw.trim()}\` spells a key this guard reads in a form it does not support — write the key bare, with no quotes and no space before the colon`);
+    }
+    // Only a literal `false` is known to keep the failure. `${{ true }}`, a quoted "true" and any
+    // expression may all tolerate it.
+    const value = TOLERATES_FAILURE.exec(raw)?.[1];
+    if (value !== undefined && stripTrailingComment(value) !== "false") {
+      errors.push(`${file}:${line}: \`${raw.trim()}\` may tolerate a failure, so it does not fail the workflow — only \`continue-on-error: false\` is accepted`);
+    }
   }
 }
 
