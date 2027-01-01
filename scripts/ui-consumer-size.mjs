@@ -4,7 +4,7 @@
  *
  *   node scripts/ui-consumer-size.mjs            measure and print
  *   node scripts/ui-consumer-size.mjs --check    also fail over packages/ui/size-budgets.json
- *   options: --out <file.json>   --keep <dir>   --dist <dir>
+ *   options: --out <file.json>   --keep <dir>   --dist <dir>   --graph <dir>
  *
  * The library is the tarball `pnpm pack` produces, not the workspace, so `files`, `exports` and `sideEffects`
  * are the published ones. It is unpacked next to links to the dependencies this workspace already installed:
@@ -24,6 +24,9 @@
  * ui-consumer-size-rules.mjs.
  *
  * `--dist` replaces the packed dist, so a control can measure a differently built library.
+ *
+ * `--graph` takes the dependencies from a folder where `npm ci` was run, instead of from this workspace. The limits
+ * describe this workspace's versions, and a new install gets newer ones: scripts/fixtures/ui-size-graphs explains.
  */
 import { execFile } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -89,10 +92,12 @@ const link = (name, target) => {
   mkdirSync(dirname(path), { recursive: true });
   if (!existsSync(path)) symlinkSync(realpathSync(target), path);
 };
+const graph = option("--graph");
+const installed = (workspace, name) => join(graph ?? join(root, workspace), "node_modules", name);
 for (const name of [...Object.keys(manifest.dependencies), ...Object.keys(manifest.peerDependencies)]) {
-  if (!name.startsWith("@kinetixui/")) link(name, join(root, "packages/ui/node_modules", name));
+  if (!name.startsWith("@kinetixui/")) link(name, installed("packages/ui", name));
 }
-for (const name of ["next", "tailwindcss", "postcss"]) link(name, join(root, "apps/web/node_modules", name));
+for (const name of ["next", "tailwindcss", "postcss"]) link(name, installed("apps/web", name));
 
 const problems = [];
 
@@ -139,7 +144,10 @@ for (const [build, routes] of Object.entries(builds)) {
   if (check) problems.push(...sizeProblems(build, routes, budgets[build]));
 }
 
-const result = { ui: manifest.version, next: json(join(modules, "next/package.json")).version, node: process.version, compression: "gzip -9 per file", builds };
+const versions = Object.fromEntries(
+  ["react", "react-dom", "recharts", "@tanstack/react-table", "react-resizable-panels", "@radix-ui/react-dialog"].map((name) => [name, json(join(modules, name, "package.json")).version]),
+);
+const result = { graph: graph ? basename(graph) : "workspace", versions, ui: manifest.version, next: json(join(modules, "next/package.json")).version, node: process.version, compression: "gzip -9 per file", builds };
 if (option("--out")) writeFileSync(option("--out"), `${JSON.stringify(result, null, 2)}\n`);
 if (!option("--keep")) rmSync(work, { recursive: true, force: true });
 if (problems.length) {
