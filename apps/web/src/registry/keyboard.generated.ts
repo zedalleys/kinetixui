@@ -143,6 +143,41 @@ export const KEYBOARD: Record<string, KeyboardBehaviour[]> = {
       ]
     },
     {
+      "behaviour": "F2 on a header moves to its resize handle: arrows, Shift+arrows, Home and End resize, Escape goes back",
+      "keys": [
+        "Arrow right",
+        "Shift + Arrow right",
+        "Home",
+        "Arrow left",
+        "End",
+        "Escape",
+        "Tab"
+      ]
+    },
+    {
+      "behaviour": "limits a column to 1000px, to its own maxWidth, or to the width it starts with",
+      "keys": [
+        "Home",
+        "End",
+        "Escape",
+        "Arrow right",
+        "Tab"
+      ]
+    },
+    {
+      "behaviour": "resize handles are not tab stops, and Tab from one leaves the grid",
+      "keys": [
+        "Tab"
+      ]
+    },
+    {
+      "behaviour": "mirrors the resize keys under RTL: the arrow pointing away from the column widens it",
+      "keys": [
+        "Arrow left",
+        "Tab"
+      ]
+    },
+    {
       "behaviour": "mirrors the arrow keys under RTL",
       "keys": [
         "Arrow left",

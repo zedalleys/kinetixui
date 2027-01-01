@@ -730,6 +730,85 @@ describe("DataGrid", () => {
     expect(header("ID")).toHaveStyle({ width: "60px" }); // clamped to minWidth
   });
 
+  const handle = (name: string) => screen.getByRole("separator", { name: `Resize ${name} column` });
+
+  it("F2 on a header moves to its resize handle: arrows, Shift+arrows, Home and End resize, Escape goes back", async () => {
+    const user = userEvent.setup();
+    setup();
+    await user.tab();
+    await user.keyboard("{ArrowRight}{F2}"); // ID: width 100, min 60
+    expect(handle("ID")).toHaveFocus();
+    expect(handle("ID")).toHaveAttribute("aria-orientation", "vertical");
+    expect(handle("ID")).toHaveAttribute("aria-valuemin", "60");
+    await user.keyboard("{ArrowRight}");
+    expect(handle("ID")).toHaveAttribute("aria-valuenow", "110");
+    expect(header("ID")).toHaveStyle({ width: "110px" });
+    await user.keyboard("{Shift>}{ArrowRight}{/Shift}");
+    expect(handle("ID")).toHaveAttribute("aria-valuetext", "160 pixels");
+    await user.keyboard("{Home}{ArrowLeft}"); // already the narrowest: stays
+    expect(header("ID")).toHaveStyle({ width: "60px" });
+    await user.keyboard("{End}{ArrowRight}"); // already the widest: stays
+    expect(handle("ID")).toHaveAttribute("aria-valuenow", handle("ID").getAttribute("aria-valuemax"));
+    await user.keyboard("{Escape}");
+    expect(header("ID")).toHaveFocus();
+  });
+
+  it("limits a column to 1000px, to its own maxWidth, or to the width it starts with", async () => {
+    const user = userEvent.setup();
+    const cell = () => null;
+    render(
+      <DataGrid
+        height={100}
+        data={[{}]}
+        columns={[
+          { id: "a", header: "Default", cell },
+          { id: "b", header: "Narrow", cell, maxWidth: 200 },
+          { id: "c", header: "Wide", cell, maxWidth: 2400 },
+          { id: "d", header: "Starts wide", cell, width: 1200 },
+        ]}
+      />,
+    );
+    await user.tab();
+    for (const [name, max] of [["Default", 1000], ["Narrow", 200], ["Wide", 2400], ["Starts wide", 1200]] as const) {
+      expect(handle(name)).toHaveAttribute("aria-valuemax", String(max));
+      await user.keyboard("{F2}{Home}{End}");
+      expect(handle(name)).toHaveAttribute("aria-valuenow", String(max));
+      await user.keyboard("{Escape}{ArrowRight}");
+    }
+  });
+
+  it("resize handles are not tab stops, and Tab from one leaves the grid", async () => {
+    const user = userEvent.setup();
+    setup();
+    for (const h of screen.getAllByRole("separator")) expect(h).toHaveAttribute("tabindex", "-1");
+    await user.tab();
+    await user.keyboard("{F2}");
+    expect(handle("Name")).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "after" })).toHaveFocus();
+  });
+
+  it("resizes without dragging: click the handle, then its narrower / wider buttons, and never sorts", async () => {
+    const user = userEvent.setup();
+    setup();
+    expect(screen.queryByRole("button", { name: "Make Name column wider" })).not.toBeInTheDocument();
+    await user.click(handle("Name"));
+    await user.click(screen.getByRole("button", { name: "Make Name column wider" }));
+    await user.click(screen.getByRole("button", { name: "Make Name column wider" }));
+    await user.click(screen.getByRole("button", { name: "Make Name column narrower" }));
+    expect(header("Name")).toHaveStyle({ width: "170px" });
+    expect(handle("Name")).toHaveFocus();
+    expect(header("Name")).toHaveAttribute("aria-sort", "none");
+  });
+
+  it("mirrors the resize keys under RTL: the arrow pointing away from the column widens it", async () => {
+    const user = userEvent.setup();
+    setup({ wrapper: (n) => <div dir="rtl" style={{ direction: "rtl" }}>{n}</div> });
+    await user.tab();
+    await user.keyboard("{F2}{ArrowLeft}");
+    expect(header("Name")).toHaveStyle({ width: "170px" });
+  });
+
   it("advertises the header chords with aria-keyshortcuts", () => {
     setup();
     expect(header("Name")).toHaveAttribute("aria-keyshortcuts", expect.stringContaining("Alt+ArrowLeft"));
