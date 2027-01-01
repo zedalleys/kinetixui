@@ -10,6 +10,31 @@ widening drops support this package already published as having. `peerFloor` in
 the release preflight rejects any range that stops accepting it. That rejection is the point at
 which a human states, here, what the new ceiling rests on.
 
+## `>=0.24.0 <0.31.0` — accepting tokens 0.30.0
+
+Measured on 2026-12-29 with a local 0.30.0 rehearsal: the Angular package as it would be versioned (0.26.5) and packed,
+and tokens packed from the same tree. Nothing was published.
+
+**Installed and built.** The repository's own clean consumer (`scripts/angular-package/fixture.mjs`) was installed with
+npm, without `--force` or `--legacy-peer-deps`, against each of tokens 0.24.0, 0.25.0, 0.26.1, 0.27.0, 0.28.1, 0.29.0 and
+0.30.0, on Angular 21.2.28 and TypeScript 5.9.3. Strict-template AOT production builds pass on all seven. npm refuses
+0.23.3 and 0.31.0. The output for 0.30.0 is byte-identical to the output of the published 0.26.3 with tokens 0.28.1:
+the tokens files have not changed since then.
+
+**Behaviour and accessibility.** In Chromium, each build ran in light and dark, LTR and RTL: switch by Space, tabs by
+arrow key, form error and disabled states, focus indicator, no horizontal overflow at 200% text, and no console errors.
+axe finds no violations.
+
+**At the floor.** Tokens before 0.26.1 have no `--on-success-container`, `--on-warning-container` or
+`--on-destructive-container`. Banner and Inform fall back to the plain status colour there, which has less contrast.
+
+### What this does not establish
+
+- Anything about later 0.30.x tokens, other Angular versions, components outside that consumer, reduced motion, other
+  browsers or screen readers. Angular remains **Preview**.
+- New chart colours. No component in this package reads a chart token; a build with the proposed palette rendered
+  identically.
+
 ## `>=0.24.0 <0.30.0` — accepting tokens 0.29.0
 
 Measured against an experimental tarball that changes **only** version and peer metadata; every
