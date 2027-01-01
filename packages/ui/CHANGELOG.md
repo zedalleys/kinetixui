@@ -1,5 +1,58 @@
 # @kinetixui/ui
 
+## 0.29.1
+
+### Patch Changes
+
+- 13ac0e9: The AudioPlayer demo ships its clip instead of fetching one from a third party. Both players in the
+  documentation and the generated story pointed at an MP3 on `soundhelix.com`, and the website's own
+  Content Security Policy is `default-src 'self'` with no `media-src`, so the browser refused the load:
+  measured on a production build, both `<audio>` elements reported `readyState` 0, `networkState` 3,
+  a null duration and MEDIA error 4 ("Media load rejected by URL safety check"), and pressing Play left
+  the player paused at zero. The documented player could not play, on every visit. The clip is now an
+  eight-second tone figure synthesised for this repository and served from `/audio/`, so it carries no
+  third-party rights and no outside host, and Storybook is given the same directory. The component's
+  API, props and markup are unchanged — only the demo's source and its title.
+- 236aa11: `Sheet` and `Drawer` no longer lose a press made while they are closing.
+  
+  Both stay mounted for their exit animation, and until it ended the page behind them did not respond: the fading scrim still took the pointer, a press on the trigger reopened the surface and closed it again, and a control that did receive the press lost focus back to the trigger when the surface unmounted. Measured in Chromium, a press was swallowed for about 120ms by the Sheet and for the whole 500ms exit by the Drawer, and under reduced motion for a few frames.
+  
+  Now the scrim stops taking the pointer when closing starts, a press on the trigger reopens the surface with focus inside it, and a control pressed during the exit keeps its focus. An open surface still shields the page, an undisturbed close still returns focus to the trigger, and the closing panel itself still covers what is under it. The other overlays are unchanged.
+  
+  **No API change.** A consumer's `onPointerDownOutside` and `onCloseAutoFocus` still run first.
+- 13ac0e9: A focused `CodeBlock` file tab now paints a focus ring.
+  
+  The header's file buttons carried `outline-none` with nothing in its place. They are keyboard tab stops — one per file, and one for the single-file header — and focusing one painted nothing: measured on the shipped docs route in Chromium 158, with real Tab presses and the focused button compared against itself unfocused, 0 of 4,278 pixels changed.
+  
+  They now carry `focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring`, the same declaration `Tabs` triggers use. `ring-inset` matters because the `CodeBlock` root clips its header with `overflow-hidden`, and a ring on all four sides reads differently from the 2px bottom border that marks the open file, so focus stays distinguishable from which file is showing even though both draw from the accent. The repaired button changes 436 pixels when it is the open file and 596 when it is not, in light and dark. The copy button's own indicator is unchanged, and Enter and Space still switch files — those always worked; only the indicator was missing.
+  
+  In forced colours, where rings are dropped, the focused file button now takes a highlight outline and the others take none; before, every file button was outlined all the time.
+  
+  **No API change.**
+- 13ac0e9: Arrow keys in a `SegmentedControl` now move the chosen segment with focus.
+  
+  The strip is a `radiogroup` of `radio`s, and in a radiogroup the ARIA practices have an arrow key move focus **and** check what it lands on. Radix's roving focus moves focus alone, so arrowing left the reader on a segment that was not the answer until they pressed Enter as well. Home and End behave the same way, the arrows follow the reading direction, and a disabled segment is stepped over rather than chosen. Tabbing into a strip with nothing chosen focuses the first segment and chooses nothing.
+  
+  **Behaviour change for consumers:** `onValueChange` now fires on an arrow press, once per movement. A handler that does expensive work per change — refetching, re-rendering a preview — will be called while the reader arrows through the strip rather than only when they commit. Nothing else changes: pointer presses, the single tab stop, the chosen segment holding that stop, and the guarantee that the control cannot be left with nothing chosen all behave as before.
+  
+  The keyboard model is now documented on the component's page, generated from the tests that prove it.
+- 13ac0e9: `DataTable`'s pagination controls and `SidebarTrigger` no longer submit a form they are rendered inside.
+  `Button` renders a native button and sets no `type`, which makes it a submit button, so paging a table of
+  editable rows inside a form submitted the form, as did opening the sidebar. Both now set `type="button"`
+  before the props spread, so a consumer who wants another type can still pass one. Measured at one
+  submission per press before the change, none after; `Modal`'s footer buttons and `NotificationCenter`'s
+  trigger were checked in the same sweep and were already safe.
+- 13ac0e9: A focused `TreeView` row now paints its focus ring.
+  
+  `focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring` was declared on the row `div` nested inside `[role="treeitem"]`, while the treeitem itself carried `outline-none`. `:focus-visible` matches only the focused element, never a descendant of it, so the ring could not paint and the browser's own outline was suppressed: a keyboard user moving through a tree saw no indicator at all. Measured on the shipped docs route in Chromium 158, with real Tab presses and the focused row compared against itself unfocused, 0 of 13,280 pixels changed.
+  
+  The ring stays on the row, where it can paint over that row's own background, and is now driven from the treeitem's focus through `group` / `group-focus-visible:`. Moving the ring up onto the treeitem instead does not work: an inset box-shadow paints behind its element's descendants, so a selected row's `bg-accent` covered it and only 24 pixels changed. The repaired row changes 708 pixels in light and dark, selected or not, and 1,056 inside a scrolling container — `ring-inset` keeps the indicator inside the row's box, so a clipped tree cannot cut it off. Selection is still the filled row and focus is the ring, so the two stay distinguishable and a row that is both shows both.
+  
+  In forced colours, where rings are dropped, the focused row now takes a highlight outline and the others take none; before, every row was outlined all the time.
+  
+  **No API change.**
+- @kinetixui/tokens@0.29.1
+
 ## 0.29.0
 
 ### Minor Changes
