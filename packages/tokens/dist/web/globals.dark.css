@@ -3,6 +3,14 @@
  */
 
 .dark {
+  --chart-1: 255 82% 74%; /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
+  --chart-2: 344 84% 59%; /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+  --chart-3: 184 69% 42%; /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+  --chart-4: 42 70% 35%; /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+  --chart-5: 238 86% 66%; /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+  --chart-6: 87 73% 39%; /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+  --chart-7: 286 37% 53%; /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+  --chart-8: 156 58% 34%; /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
   --scrim: 0 0% 0% / 0.6; /** black at 60%: a dark page is already near-black, so 40% would barely dim it; 60% keeps the modal separated from what is behind it. */
   --action-hover: 246 63% 78%; /** explicit hover fill for native ports: `action` at 90% over `background` (#BBB3FF over #0C1229). The web renders this as `bg-action/90`; `check:contrast` asserts the two agree. */
   --action-pressed: 245 52% 74%; /** explicit pressed fill for native ports: `action` at 85% over `background`. The web renders this as `bg-action/85`; `check:contrast` asserts the two agree and that text on it clears AA. */
@@ -30,14 +38,6 @@
   --border: 222 22% 37%; /** the Kinetic Weave boundary step. Was `blue.400`, a slate-blue (hue 204) the rebrand never revisited, while every dark surface moved to navy (hue 222). `navy.600` was chosen to match `blue.400`'s weight exactly — 2.53:1 against `background`, 1.98:1 against `card`, the same figures — so this stays the deliberately subtle boundary that ACCESSIBILITY-AUDIT.md §A3 describes and keeps its KNOWN_SUB3 entry. Hue only; nothing about the visual weight changed. */
   --input: 222 22% 37%; /** the input outline. Same hue-only correction as `border`, which it has always matched: `blue.400` → `navy.600` at identical measured weight (2.53:1 on `background`). */
   --ring: 246 100% 85%; /** focus ring — tracks dark --primary, as it has since the azure palette. */
-  --chart-1: 255 92% 76%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-2: 116 8% 59%;
-  --chart-3: 37 100% 73%;
-  --chart-4: 0 63% 64%;
-  --chart-5: 24 24% 77%;
-  --chart-6: 186 70% 50%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-7: 0 62% 52%;
-  --chart-8: 117 8% 49%;
   --sidebar: 221 42% 19%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-foreground: 230 50% 98%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-primary: 246 100% 85%; /** mirrors --primary, as it did under the azure palette. */

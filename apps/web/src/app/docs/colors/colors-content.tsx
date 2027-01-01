@@ -25,14 +25,14 @@ const RAMP_NOTE: Record<(typeof RAMPS)[number], string> = {
   indigo:
     "Electric Indigo — the Kinetic Weave identity hue and the interactive one. Backs --brand (light, indigo.500), --primary / --action / --ring (light indigo.600, dark indigo.300) and --accent on light. The identity step and the action step are deliberately different: the action is one step darker in light and lighter in dark so it clears AA as a foreground.",
   violet:
-    "Soft Violet — the dark identity. Backs --brand in dark (violet.400 #A78BFA) and --chart-1 in dark. It is not the dark action colour: that is indigo.300, because Soft Violet measures 3.72:1 on the Kinetic Weave dark surfaces.",
-  cyan: "Electric Cyan — the hero's atmosphere and glass shading, plus --chart-6. No surface or text role resolves to it.",
+    "Soft Violet — the dark identity. Backs --brand in dark (violet.400 #A78BFA). It is not the dark action colour: that is indigo.300, because Soft Violet measures 3.72:1 on the Kinetic Weave dark surfaces.",
+  cyan: "Electric Cyan — the hero's atmosphere and glass shading. No surface or text role resolves to it.",
   navy: "Midnight Navy — the Kinetic Weave neutral. Backs the whole dark scale (--background navy.950, --card navy.800, --muted / --accent navy.700), --foreground in both themes, and the boundary step navy.600 on --border / --input / --sidebar-border / --tertiary in dark.",
   blue: "The inherited slate-blue. Now backs only the info family (--info, --info-foreground, --on-info-container, --tertiary-foreground) and --border / --input on light, where the values come from the Figma source. Step 75 was added for dark --on-info-container: blue.100, the step --info itself uses, measures 4.4847:1 on an info/10 tint over --muted, which is below AA, and the next step up was a near-white 50.",
-  green: "Secondary + success — backs --secondary, --secondary-foreground, --success and the data-viz greens (--chart-2, --chart-8).",
-  amber: "Backs --warning / --on-warning-container and the data-viz palette (--chart-3).",
-  red: "Backs --destructive (light red.500, dark red.200) and the data-viz reds (--chart-4, --chart-7).",
-  taupe: "Data-viz only today (--chart-5) — open for a semantic role in a future release.",
+  green: "Secondary + success — backs --secondary, --secondary-foreground and --success.",
+  amber: "Backs --warning / --on-warning-container.",
+  red: "Backs --destructive (light red.500, dark red.200).",
+  taupe: "Not wired to a semantic token — free for a future surface or accent.",
   cream: "Not yet wired to a semantic token — free for a future surface or accent.",
   neutral: "Synthesized (Figma exposes only three anchors) — backs the light surfaces (--background, --card, --muted) and --sidebar-border on light.",
   azure:

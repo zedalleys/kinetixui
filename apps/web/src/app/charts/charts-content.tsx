@@ -859,7 +859,7 @@ export function ChartsContent() {
     <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
     <Bar dataKey="delta" stackId="w" radius={2} isAnimationActive={false}>
       {waterfall.map((d, i) => (
-        <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+        <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
       ))}
     </Bar>
   </BarChart>
@@ -877,7 +877,7 @@ export function ChartsContent() {
             <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
             <Bar dataKey="delta" stackId="w" radius={2} isAnimationActive={false}>
               {waterfall.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
           </BarChart>
@@ -1241,10 +1241,10 @@ export function ChartsContent() {
     <YAxis domain={["dataMin - 4", "dataMax + 4"]} tickLine={false} axisLine={false} width={32} />
     <ChartTooltip content={<ChartTooltipContent />} />
     <Bar dataKey="wick" barSize={2} isAnimationActive={false}>
-      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />)}
+      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />)}
     </Bar>
     <Bar dataKey="body" barSize={12} isAnimationActive={false}>
-      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />)}
+      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />)}
     </Bar>
   </ComposedChart>
 </ChartContainer>`}
@@ -1261,12 +1261,12 @@ export function ChartsContent() {
             <ChartTooltip content={<ChartTooltipContent />} />
             <Bar dataKey="wick" barSize={2} isAnimationActive={false}>
               {ohlc.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
             <Bar dataKey="body" barSize={12} radius={1} isAnimationActive={false}>
               {ohlc.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
           </ComposedChart>

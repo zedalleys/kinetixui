@@ -114,38 +114,44 @@
       "$description": "focus ring \u2014 tracks dark --primary, as it has since the azure palette."
     },
     "chart-1": {
-      "$value": "{color.violet.400}",
+      "$value": "#a287f3",
       "$type": "color",
-      "$description": "Kinetic Weave v1 semantic role; existing token name preserved."
+      "$description": "Data series 1, indigo. Series keep one hue in both themes and are never a status colour."
     },
     "chart-2": {
-      "$value": "{color.green.400}",
-      "$type": "color"
+      "$value": "#ee406f",
+      "$type": "color",
+      "$description": "Data series 2, rose. Series keep one hue in both themes and are never a status colour."
     },
     "chart-3": {
-      "$value": "{color.amber.400}",
-      "$type": "color"
+      "$value": "#21acb7",
+      "$type": "color",
+      "$description": "Data series 3, teal. Series keep one hue in both themes and are never a status colour."
     },
     "chart-4": {
-      "$value": "{color.red.300}",
-      "$type": "color"
+      "$value": "#99741b",
+      "$type": "color",
+      "$description": "Data series 4, ochre. Series keep one hue in both themes and are never a status colour."
     },
     "chart-5": {
-      "$value": "{color.taupe.500}",
-      "$type": "color"
+      "$value": "#5e64f3",
+      "$type": "color",
+      "$description": "Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour."
     },
     "chart-6": {
-      "$value": "{color.cyan.400}",
+      "$value": "#6cae1b",
       "$type": "color",
-      "$description": "Kinetic Weave v1 semantic role; existing token name preserved."
+      "$description": "Data series 6, moss. Series keep one hue in both themes and are never a status colour."
     },
     "chart-7": {
-      "$value": "{color.red.400}",
-      "$type": "color"
+      "$value": "#9e59b3",
+      "$type": "color",
+      "$description": "Data series 7, orchid. Series keep one hue in both themes and are never a status colour."
     },
     "chart-8": {
-      "$value": "{color.green.500}",
-      "$type": "color"
+      "$value": "#248860",
+      "$type": "color",
+      "$description": "Data series 8, green. Series keep one hue in both themes and are never a status colour."
     },
     "sidebar": {
       "$value": "{color.navy.800}",

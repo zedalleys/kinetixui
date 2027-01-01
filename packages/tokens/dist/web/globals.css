@@ -158,6 +158,13 @@
   --semantic-warning: 28 95% 50%;
   --semantic-info-container: 212 100% 97%;
   --semantic-muted-on-container: 0 0% 38%; /** secondary text on a tinted container (bg-primary/10, bg-destructive/10 and their /5 variants) — IoT device, group and activity cards. --muted-foreground (neutral.600 #6d6d6d) is tuned against --background and --muted and clears AA there at 5.17:1, but a 10% tint eats the margin: 4.43:1 on bg-primary/10 and 4.33:1 on bg-destructive/10. This is one step darker and clears AA on every tint those surfaces use, worst case 4.79:1 on bg-destructive/10 over --muted, while staying visibly lighter than --foreground. Exposed as text-muted-on-container. */
+  --chart-2: 341 85% 60%; /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+  --chart-3: 186 86% 37%; /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+  --chart-4: 46 85% 37%; /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+  --chart-5: 229 74% 68%; /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+  --chart-6: 98 53% 25%; /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+  --chart-7: 281 32% 52%; /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+  --chart-8: 155 82% 31%; /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
   --tertiary: 0 0% 69%; /** figma: tertiary — switch off-track */
   --scrim: 0 0% 0% / 0.4; /** the dimming layer behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Modal, Command, Tour, mobile Sidebar) on every platform: black at 40%. Black, not `foreground` — in dark `foreground` is near-white and would lift the page toward the dialog's own surface. The alpha is part of the role, so draw it as is (web `bg-scrim`, native `colors.scrim`) rather than adding opacity. */
   --action-hover: 245 68% 61%; /** Kinetic Weave action at 90% over background; mirrors web alpha state. */
@@ -278,14 +285,7 @@
   --border: var(--blue-100); /** figma: outline #92b2c8 */
   --input: var(--blue-100); /** figma: outline #92b2c8 (same as border) */
   --ring: var(--indigo-600); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-1: var(--indigo-500); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-2: var(--green-500);
-  --chart-3: var(--amber-500);
-  --chart-4: var(--red-400);
-  --chart-5: var(--taupe-600);
-  --chart-6: var(--cyan-700); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-7: var(--red-600); /** synth: 7th data-viz hue — deep red, distinct from chart-4 */
-  --chart-8: var(--green-700); /** synth: 8th data-viz hue — deep green, distinct from chart-2 */
+  --chart-1: var(--indigo-500); /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--navy-900); /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-primary: var(--indigo-600); /** Kinetic Weave v1 semantic role; existing token name preserved. */
