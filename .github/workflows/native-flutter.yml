@@ -32,6 +32,7 @@ concurrency:
 
 jobs:
   build:
+    name: native-flutter / build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -196,6 +197,7 @@ jobs:
   # constructor, an argument, the dependency name, the SDK constraint, a label, the runApp line, or a
   # fence) and must fail the gate for that named reason. Headless only, no device.
   consumer-negative-controls:
+    name: native-flutter / consumer-negative-controls (${{ matrix.control }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

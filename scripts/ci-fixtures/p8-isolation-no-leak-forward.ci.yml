@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warm cache
+        run: echo warming
+        shell: bash {0}
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Gates
+        run: |
+          pnpm lint
+          pnpm check:release-notes
