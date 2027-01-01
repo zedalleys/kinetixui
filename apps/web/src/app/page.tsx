@@ -151,6 +151,15 @@ const SPOTLIGHT: SpotlightItem[] = [
  */
 const MARK_FRESH = `if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&getComputedStyle(document.documentElement).fontSize==="16px"){const d=document.documentElement;d.dataset.kxFresh="";addEventListener("load",()=>delete d.dataset.kxFresh)}`;
 
+/**
+ * Finishes a link to a chapter that was not on the page yet. React sends the sections below the hero in hidden elements
+ * and, once something has been painted, waits about 300ms to put them in place. A link followed in that time, or opened
+ * on a slow device, aims at a hidden chapter: the address changes and the browser scrolls nowhere. So when a section
+ * arrives that holds the address's target, go there, unless this is a reload or return, whose position the browser
+ * restores, or the reader has already scrolled an address they opened with.
+ */
+const LAND_LATE_CHAPTER = `(function(opened,navigate){new MutationObserver(function(records){const id=location.hash.slice(1),target=id&&document.getElementById(id);if(target&&(location.hash!==opened||navigate&&!scrollY)&&records.some(r=>[...r.addedNodes].some(n=>n.contains(target))))target.scrollIntoView()}).observe(document.currentScript.parentElement,{childList:true})})(location.hash,performance.getEntriesByType("navigation")[0]?.type==="navigate")`;
+
 export default function HomePage() {
   const story = systemsInMotion();
   const mapPlatforms = story.platforms.map((p) => ({
@@ -351,6 +360,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <script dangerouslySetInnerHTML={{ __html: LAND_LATE_CHAPTER }} />
       {/* Each section below the hero is its own Suspense boundary, and nothing in them suspends: the
           server markup is complete. The boundary lets React hydrate them one at a time, instead of
           committing the whole page in one task while the reader waits to tap. */}

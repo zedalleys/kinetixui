@@ -96,7 +96,7 @@ const check = async (name, fn) => {
   }
 };
 
-async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false, hash = '' }) {
+async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false, hash = '', followOnLoad = '' }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
   live.add(context);
   // Removed when it closes, however it closes, so `live` holds only contexts still open and the
@@ -126,6 +126,17 @@ async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', 
       };
       requestAnimationFrame(onFrame);
     }, HERO);
+  }
+  if (followOnLoad) {
+    // from inside the page, so the link is followed the same moment after loading on any machine
+    await context.addInitScript((href) => {
+      addEventListener('load', () => setTimeout(() => {
+        const link = Object.assign(document.createElement('a'), { href });
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }, 60));
+    }, followOnLoad);
   }
   const page = await context.newPage();
   if (blockScripts) await page.route('**/_next/static/**/*.js', (route) => route.abort());
@@ -237,7 +248,7 @@ for (const [width, expected] of [[390, 'vertical'], [1440, 'horizontal']]) {
  * that is not the real one moves everything below it, so any change to the map's height at these widths fails here.
  * The mark is gone once the page has loaded, so it is recorded as it is set.
  */
-for (const [width, height, waits] of [[355, 740, true], [364, 740, true], [368, 740, true], [390, 844, true], [448, 900, true], [366, 740, false], [390, 1400, false], [1280, 800, false]]) {
+for (const [width, height, waits] of [[372, 740, true], [375, 667, true], [390, 844, true], [412, 915, true], [430, 932, true], [360, 740, false], [366, 740, false], [448, 900, false], [390, 1400, false], [1280, 800, false]]) {
   await check(`map at ${width}x${height}: ${waits ? 'the first frame holds its exact height' : 'nothing waits'}`, async () => {
     const { page, context } = await open({ width, height, blockScripts: true });
     await heroShown(page);
@@ -273,7 +284,7 @@ for (const [width, height, waits] of [[355, 740, true], [364, 740, true], [368, 
  * That height is known for the default text size only. With any other size in the browser's settings the map is taller
  * or shorter, at widths that can still match the rule, so nothing may wait.
  */
-for (const [width, height, font] of [[414, 844, 16], [390, 844, 14], [414, 844, 15], [414, 844, 17], [414, 844, 18], [448, 900, 19], [448, 900, 20], [448, 900, 32]]) {
+for (const [width, height, font] of [[414, 844, 16], [390, 844, 14], [414, 844, 15], [414, 844, 17], [414, 844, 18], [430, 900, 19], [430, 900, 20], [430, 900, 32]]) {
   await check(`map at ${width}x${height}, default text ${font}px: ${font === 16 ? 'the first frame waits' : 'nothing waits'}`, async () => {
     const { page, context } = await open({ width, height, blockScripts: true });
     await (await context.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: font, fixed: 13 } });
@@ -660,15 +671,18 @@ await check('hero tour: none under reduced motion, and no pause button', async (
 
 // ── chapter address ────────────────────────────────────────────────────────────────────────────────────────────
 // The chapters above it are placeholders until they render, so this is only true once the page has stopped moving.
+// In reduced motion the link is followed as soon as the page has loaded, with the CPU slowed. The chapter is usually
+// still in one of React's hidden elements then, and the browser alone would scroll nowhere (`LAND_LATE_CHAPTER`).
 // A fresh load in normal motion may end lower by the hero tour's 48px pause row, which arrives while the page glides.
 for (const width of [390, 1280]) {
   for (const reducedMotion of ['no-preference', 'reduce']) {
     for (const opened of ['opened fresh', 'followed inside the page']) {
       await check(`#flagship at ${width}px, ${reducedMotion === 'reduce' ? 'reduced' : 'normal'} motion, ${opened}: the chapter lands under the header`, async () => {
         const fresh = opened === 'opened fresh';
-        const { page, context } = await open({ width, height: 844, reducedMotion, hash: fresh ? '#flagship' : '' });
-        if (!fresh) {
-          if (reducedMotion === 'no-preference') await page.locator('[data-hero-system-map] button[aria-pressed]').waitFor();
+        const early = !fresh && reducedMotion === 'reduce';
+        const { page, context } = await open({ width, height: 844, reducedMotion, hash: fresh ? '#flagship' : '', cpu: early ? 4 : 1, followOnLoad: early ? '#flagship' : '' });
+        if (!fresh && !early) {
+          await page.locator('[data-hero-system-map] button[aria-pressed]').waitFor();
           await page.evaluate(() => { location.hash = 'flagship'; });
         }
         const { top, want } = await page.evaluate(async () => {
