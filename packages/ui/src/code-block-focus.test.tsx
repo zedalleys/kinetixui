@@ -28,6 +28,17 @@ describe("CodeBlock file tabs", () => {
     }
   });
 
+  it("has an outline for forced colours, and none painted while unfocused", () => {
+    // A forced palette drops the ring and paints a transparent outline, so a bare `outline-none` outlined
+    // every button all the time. The paint itself is a browser question; this pins the declaration.
+    render(<CodeBlock files={files} />);
+    for (const f of files) {
+      const classes = screen.getByRole("button", { name: f.name }).className.split(/\s+/);
+      expect(classes).not.toContain("outline-none");
+      expect(classes).toContain("forced-colors:focus-visible:[outline:2px_solid_Highlight]");
+    }
+  });
+
   it("marks the open file with a border, so the ring is not the thing that says which file is open", () => {
     render(<CodeBlock files={files} />);
     const open = screen.getByRole("button", { name: "app/page.tsx" });

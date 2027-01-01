@@ -70,6 +70,17 @@ describe("TreeView keyboard focus indicator", () => {
     expect(ringClasses(child.firstElementChild!)).toMatch(/group-focus-visible:ring-ring/);
   });
 
+  it("has an outline for forced colours, and none painted while unfocused", () => {
+    // A forced palette drops the ring and paints a transparent outline, so a bare `outline-none` outlined
+    // every row all the time. The paint itself is a browser question; this pins the declaration.
+    render(<Example />);
+    for (const item of screen.getAllByRole("treeitem")) {
+      const classes = item.className.split(/\s+/);
+      expect(classes).not.toContain("outline-none");
+      expect(classes).toContain("forced-colors:focus-visible:[outline:2px_solid_Highlight]");
+    }
+  });
+
   it("keeps focus separate from selection: selection fills the row, focus rings it", async () => {
     const user = userEvent.setup();
     render(<Example />);

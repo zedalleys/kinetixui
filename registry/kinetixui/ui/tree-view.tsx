@@ -269,8 +269,12 @@ const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
            * descendants, so a selected row's own `bg-accent` covered all but its corners (measured: 24
            * pixels). An element's inset shadow does paint above its *own* background, so the ring has
            * to be declared on the row and driven from here.
+           *
+           * Forced colours drop every box-shadow, so there the indicator is an outline on this element. The
+           * suppression is `focus-visible:` only: a bare `outline-none` is a transparent outline, which a
+           * forced palette paints, so every row was outlined all the time and focus looked like the rest.
            */
-          className="group outline-none"
+          className="group focus-visible:outline-none forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-[-2px]"
           {...props}
         >
           <div
