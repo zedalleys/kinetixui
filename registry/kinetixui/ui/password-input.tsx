@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
 /**
@@ -23,7 +22,8 @@ const PasswordInput = React.forwardRef<
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           onClick={() => setVisible((v) => !v)}
-          className={cn("rounded-[2px] outline-none transition-colors hover:text-foreground focus-visible:text-foreground")}
+          // 24px target around a 16px icon; the negative margin keeps the icon where it was
+          className="-m-1 inline-flex size-6 items-center justify-center rounded-sm outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           {visible ? <EyeOff /> : <Eye />}
         </button>

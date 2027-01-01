@@ -1887,9 +1887,7 @@
       "title": "Password Input",
       "description": "Ported onto the KinetixUI token contract.",
       "dependencies": [
-        "clsx",
-        "lucide-react",
-        "tailwind-merge"
+        "lucide-react"
       ],
       "registryDependencies": [
         "tokens",
@@ -1900,11 +1898,6 @@
           "path": "registry/kinetixui/ui/password-input.tsx",
           "type": "registry:ui",
           "target": "components/ui/password-input.tsx"
-        },
-        {
-          "path": "registry/kinetixui/lib/utils.ts",
-          "type": "registry:lib",
-          "target": "lib/utils.ts"
         }
       ]
     },
