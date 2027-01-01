@@ -261,7 +261,20 @@ const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
             if (e.defaultPrevented || disabled) return;
             activate();
           }}
-          className="outline-none"
+          /**
+           * `group` so the row below can style itself from this element's focus. The row cannot carry
+           * `focus-visible:` itself — it never receives focus, which is why the ring this component
+           * shipped with could not paint (0 of 13,280 pixels changed on the shipped route) — and the
+           * ring cannot simply move up here either: an inset box-shadow paints behind the element's
+           * descendants, so a selected row's own `bg-accent` covered all but its corners (measured: 24
+           * pixels). An element's inset shadow does paint above its *own* background, so the ring has
+           * to be declared on the row and driven from here.
+           *
+           * Forced colours drop every box-shadow, so there the indicator is an outline on this element. The
+           * suppression is `focus-visible:` only: a bare `outline-none` is a transparent outline, which a
+           * forced palette paints, so every row was outlined all the time and focus looked like the rest.
+           */
+          className="group focus-visible:outline-none forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-[-2px]"
           {...props}
         >
           <div
@@ -270,7 +283,9 @@ const TreeItem = React.forwardRef<HTMLDivElement, TreeItemProps>(
               "flex items-center gap-1.5 rounded-sm py-1.5 pr-2 text-body-sm text-foreground",
               "hover:bg-accent",
               ctx.selected === value && "bg-accent",
-              "focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring",
+              // `ring-inset` keeps the indicator inside the row, so a scrolling tree cannot clip it.
+              // Selection stays the filled row, focus is the ring: a row that is both shows both.
+              "group-focus-visible:ring-1 group-focus-visible:ring-inset group-focus-visible:ring-ring",
             )}
           >
             {hasChildren ? (

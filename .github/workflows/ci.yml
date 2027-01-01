@@ -173,10 +173,46 @@ jobs:
       # Proves the preflight can fail: each control breaks one property it asserts.
       - name: "Native publish preflight: negative controls"
         run: |
-          for control in $(node scripts/check-native-publish-preflight.mjs --list-negatives); do
+          controls=$(node scripts/check-native-publish-preflight.mjs --list-negatives)
+          # Normalise before counting. A listing of only whitespace is ONE non-empty line, so
+          # it passed the count below and then split into zero words: green, nothing run.
+          # Collapsing whitespace runs to newlines makes the count the loop's own iterations.
+          # Separate from the line above on purpose: a pipe would hide a failing lister, which
+          # `set -e` catches only because that assignment takes the command's own exit status.
+          controls=$(printf '%s' "$controls" | tr -s '[:space:]' '\n')
+          # Count the ITERATIONS, not the lines. `tr` above settles whitespace, but `for` also
+          # expands globs, so an id containing `*` is one line and as many words as this directory
+          # has entries: the count printed below would not be the number of controls that ran.
+          # `set -f` turns that expansion off and `set --` performs exactly the split the loop
+          # performs, so $# is the number of bodies about to run.
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
+          echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the announcements are counted against the iterations.
+          passed=0
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
-            node scripts/check-native-publish-preflight.mjs --negative="$control"
+            out=$(node scripts/check-native-publish-preflight.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       - name: Production deployment of main is disabled in both configs
         run: pnpm check:deploy-isolation
@@ -219,13 +255,40 @@ jobs:
       - name: "Release approval gate: negative controls"
         run: |
           controls=$(node scripts/check-release-approval-gate.mjs --list-negatives)
-          count=$(echo "$controls" | grep -c .)
+          # Count the ITERATIONS, not the lines. `for` splits on IFS and expands globs, so the two
+          # disagree: a listing of only whitespace is one non-empty line and ZERO words, and an id
+          # containing `*` is one line and as many words as this directory has entries. Either way the
+          # printed count was not the number of controls that ran. `set -f` turns off that expansion and
+          # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
-          for control in $controls; do
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
-            node scripts/check-release-approval-gate.mjs --negative="$control"
+            out=$(node scripts/check-release-approval-gate.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       # The preflight proves the publish workflows *call* the version authorization and that a dry
       # run is not gated on it. This proves the authorization itself decides correctly, by running
@@ -301,10 +364,46 @@ jobs:
 
       - name: "SwiftUI mirror publish route: negative controls"
         run: |
-          for control in $(node scripts/adoption/swiftui-mirror-consumer.mjs --list-negatives); do
+          controls=$(node scripts/adoption/swiftui-mirror-consumer.mjs --list-negatives)
+          # Normalise before counting. A listing of only whitespace is ONE non-empty line, so
+          # it passed the count below and then split into zero words: green, nothing run.
+          # Collapsing whitespace runs to newlines makes the count the loop's own iterations.
+          # Separate from the line above on purpose: a pipe would hide a failing lister, which
+          # `set -e` catches only because that assignment takes the command's own exit status.
+          controls=$(printf '%s' "$controls" | tr -s '[:space:]' '\n')
+          # Count the ITERATIONS, not the lines. `tr` above settles whitespace, but `for` also
+          # expands globs, so an id containing `*` is one line and as many words as this directory
+          # has entries: the count printed below would not be the number of controls that ran.
+          # `set -f` turns that expansion off and `set --` performs exactly the split the loop
+          # performs, so $# is the number of bodies about to run.
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
+          echo "running $count negative control(s)"
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the announcements are counted against the iterations.
+          passed=0
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
-            node scripts/adoption/swiftui-mirror-consumer.mjs --negative="$control"
+            out=$(node scripts/adoption/swiftui-mirror-consumer.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       - name: Typography alias guardrail
         run: pnpm check:typography
@@ -363,13 +462,40 @@ jobs:
         # nothing at all — the exact way a gate loses its teeth silently.
         run: |
           controls=$(node scripts/check-taxonomy-namespaces.mjs --list-negatives)
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          # Count the ITERATIONS, not the lines. `for` splits on IFS and expands globs, so the two
+          # disagree: a listing of only whitespace is one non-empty line and ZERO words, and an id
+          # containing `*` is one line and as many words as this directory has entries. Either way the
+          # printed count was not the number of controls that ran. `set -f` turns off that expansion and
+          # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
-          for control in $controls; do
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
-            node scripts/check-taxonomy-namespaces.mjs --negative="$control"
+            out=$(node scripts/check-taxonomy-namespaces.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       # docs/create/create-project.schema.json is the only structural source for a stored Create
       # document; scripts/create-schema/json-schema.mjs interprets it rather than re-expressing it.
@@ -385,13 +511,86 @@ jobs:
         # nothing at all — the exact way a gate loses its teeth silently.
         run: |
           controls=$(node scripts/check-create-schema.mjs --list-negatives)
-          count=$(printf '%s\n' "$controls" | grep -c . || true)
+          # Count the ITERATIONS, not the lines. `for` splits on IFS and expands globs, so the two
+          # disagree: a listing of only whitespace is one non-empty line and ZERO words, and an id
+          # containing `*` is one line and as many words as this directory has entries. Either way the
+          # printed count was not the number of controls that ran. `set -f` turns off that expansion and
+          # `set --` performs exactly the split the loop performs, so $# is the number of bodies to run.
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
           if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
           echo "running $count negative control(s)"
-          for control in $controls; do
+          # Exit status alone cannot tell a control that passed from one that did nothing: a stub
+          # that exits 0 without running leaves the loop green. Each control announces itself with
+          # "PASS: negative control <id>", so the number of announcements is checked against the
+          # number of iterations. Silence is now a failure rather than a pass.
+          passed=0
+          for control in "${controls_list[@]}"; do
             echo "--- $control"
-            node scripts/check-create-schema.mjs --negative="$control"
+            out=$(node scripts/check-create-schema.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
           done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
+
+      # The gate over the gates above. Every negative control in this file is load-bearing — it is the
+      # only thing separating a check that passes from a check that cannot fail — and until now nothing
+      # checked the controls themselves. Three ways they rot, all measured on 6b1c990e: a `for` word
+      # list that goes empty leaves its step green having run nothing (#516, repaired by #542); a
+      # registry can be driven by no workflow at all, as scripts/adoption/pm-matrix.mjs's seven
+      # controls are today and scripts/seo-negative-controls.mjs's were until #625; and a literal
+      # `strategy.matrix.control` list is a second copy of a script's registry that the counting guard
+      # cannot keep in step, because `-lt 1` catches an emptied registry and not a deleted control.
+      # Reads source and workflow YAML only, mutates nothing, and carries its own negative controls.
+      - name: Negative-control registries are reachable, complete and guarded
+        run: pnpm check:negative-control-registries
+
+      - name: "Negative-control registries: negative controls"
+        # This driver was written in the shape its own check used to bless, and probed under the
+        # behaviour contract it failed three arms: a whitespace-only listing left it green having
+        # run nothing, an id containing `*` made it invoke four identifiers nobody listed, and a
+        # control that exited 0 printing nothing counted as a pass. A gate cannot hold other
+        # drivers to a contract its own driver breaks, so it carries the same block as the rest.
+        run: |
+          controls=$(node scripts/check-negative-control-registries.mjs --list-negatives)
+          set -f
+          # The split is intentional: ids are whitespace-separated and the count must BE the
+          # iteration count. An unquoted positional-parameter split expressed that, which SC2086
+          # reports and `GitHub Actions lint` fails on. `mapfile` states the same split explicitly
+          # instead: `tr` turns every whitespace run into one newline, `sed` drops the empty lines a
+          # whitespace-only listing leaves behind, and the array length is therefore exactly the
+          # number of bodies the loop below will run. Every expansion is quoted, so an id containing
+          # `*` stays literal with or without `set -f`, which is kept because removing it would be
+          # an unrelated behaviour change to a workflow under review.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi
+          echo "running $count negative control(s)"
+          passed=0
+          for control in "${controls_list[@]}"; do
+            echo "--- $control"
+            out=$(node scripts/check-negative-control-registries.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
+          done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          set +f
 
       # Keyboard documentation is derived from the keyboard tests, so a behaviour that stops being tested
       # stops being documented. This fails if the two have drifted apart.
@@ -534,6 +733,30 @@ jobs:
       - name: Test (@kinetixui/iot)
         run: pnpm --filter @kinetixui/iot test
 
+      # The @kinetixui/web suite launches a real Chromium — the create-export consumer tests bundle a
+      # generated application and paint it, which is the only way that chain is verified at all — and
+      # this job installed no browser, so those tests failed here while passing on every machine that
+      # happens to have one. Fifteen failures on #688, all one missing binary. Same approach as
+      # a11y-browser.yml and angular-package.yml: the repository's pinned playwright (1.64.0) as the
+      # cache key, so a version bump cannot be served a stale binary, and `--with-deps` kept on a hit
+      # because its apt packages live in the system rather than in ~/.cache/ms-playwright.
+      #
+      # It sits here on purpose: after `pnpm install --frozen-lockfile` and before the first step that
+      # launches a browser. No continue-on-error and no conditional — if the browser cannot be
+      # installed this job fails, which is the point. The browser tests are not optional.
+      - name: Playwright version, for the cache key
+        id: playwright
+        run: echo "version=$(node -p "require('./package.json').devDependencies.playwright")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Test (@kinetixui/web - changelog search, URL state, release notes)
         run: pnpm --filter @kinetixui/web test
 
@@ -621,3 +844,112 @@ jobs:
       # Was `--filter @kinetixui/ui` + `continue-on-error`, which let real apps/web type errors through unseen.
       - name: Typecheck (all workspaces)
         run: pnpm typecheck
+
+      # Branch protection selects a required status check BY NAME, and a check run's name is the
+      # job's `name:` or else its key — with a matrix leg adding a parenthesised suffix. Measured at
+      # 7087e991: four jobs answered to `build`, four to `publish`, and four native matrix legs
+      # collided as full strings, so a required context `build` was satisfiable by a job that is not
+      # this one. Three `semantics-negative-controls` names also ran past the 100 characters GitHub
+      # truncates at, which makes an identity out of a prefix. The gate asserts uniqueness over the
+      # DISPLAYED names, expanding every matrix the way GitHub does.
+      #
+      # It lives here, in the only check a PR into main always reports, because main is what the
+      # required list protects and every change reaches main through a PR into main. It does NOT
+      # cover a PR whose base is another branch — ci.yml is filtered to `branches: [main]` — and that
+      # gap is recorded rather than papered over.
+      - name: Hosted check names are unique and untruncated
+        run: pnpm check:check-name-identity
+
+      # The gate's own three negative controls: each injects the defect its check exists for and the
+      # run fails unless that exact check fires. A control that fires the WRONG check is a failure
+      # too, so a mutation cannot be credited to a rule it did not break.
+      - name: Hosted check-name identity negative controls
+        run: |
+          set -euo pipefail
+          controls=$(node scripts/check-check-name-identity.mjs --list-negatives | cut -f1)
+          if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
+            echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
+            exit 1
+          fi
+          # The split is intentional: ids are whitespace-separated and the printed count must BE the
+          # iteration count. The unquoted positional split that expresses it most directly is what
+          # SC2086 reports and what `GitHub Actions lint` fails on once shellcheck is on PATH --
+          # measured, not assumed: actionlint v1.7.12 exits 0 without shellcheck and 1 with it.
+          # #696's accepted control loops already settled this; `mapfile` states the same split
+          # explicitly, `tr` collapses every whitespace run to one newline, `sed` drops the empty
+          # lines a whitespace-only listing leaves behind, and the array length is therefore exactly
+          # the number of bodies the loop runs. Every expansion stays quoted.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          # A control that exits 0 without reporting has not run, so the announcements are counted
+          # against the iterations. This is the form check:negative-control-registries requires.
+          passed=0
+          for control in "${controls_list[@]}"; do
+            echo "--- $control"
+            out=$(node scripts/check-check-name-identity.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
+          done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          echo "ran $count negative control(s)"
+
+      # The admission contract: whether the job answering to a required name is the RIGHT job, and
+      # whether it is reported at all. Both halves are observed on live pull requests into main —
+      # #449 shows three green checks named `build`, all from the native workflows, with no ci.yml
+      # run at its head; #482 and #570 show the complement, no `build` emitter at all, so a required
+      # context sits pending with no red check to explain it. The naming gate above cannot see
+      # either: once the primary job is gone, the surviving emitter is unique.
+      - name: CI admission contract holds
+        run: pnpm check:ci-admission-contract
+
+      # Its five negative controls. Each injects a condition that has been observed or that the rule
+      # exists to prevent, and the run fails unless that exact check fires — an arm firing the WRONG
+      # check is a failure too. Two of the five rules have no subject in this repository today
+      # (`path-globstar-crosses-directories`, `branch-filter-is-expressible`); their controls are the
+      # only thing that shows those rules can fail at all, which is why the lister itself exits
+      # non-zero when any check has no control.
+      - name: CI admission contract negative controls
+        run: |
+          set -euo pipefail
+          controls=$(node scripts/check-ci-admission-contract.mjs --list-negatives | cut -f1)
+          if [ -z "$(printf '%s' "$controls" | tr -d '[:space:]')" ]; then
+            echo "no negative controls were listed — the gate cannot be shown to detect anything" >&2
+            exit 1
+          fi
+          # Same split, stated the way #696's accepted loops state it, so the count is the
+          # iteration count and no expansion is unquoted. See the note on the step above.
+          mapfile -t controls_list < <(printf '%s\n' "$controls" | tr -s '[:space:]' '\n' | sed '/^$/d')
+          count=${#controls_list[@]}
+          # A control that exits 0 without reporting has not run, so the announcements are counted
+          # against the iterations. This is the form check:negative-control-registries requires.
+          passed=0
+          for control in "${controls_list[@]}"; do
+            echo "--- $control"
+            out=$(node scripts/check-ci-admission-contract.mjs --negative="$control")
+            printf '%s\n' "$out"
+            case "$out" in *"PASS: negative control $control"*) passed=$((passed+1)) ;; esac
+          done
+          if [ "$passed" -ne "$count" ]; then
+            echo "only $passed of $count controls reported PASS: a control that exits 0 without reporting has not run"
+            exit 1
+          fi
+          echo "ran $count negative control(s)"
+
+      # Command integrity: whether a required substantive command can fail its step at all. A
+      # DIFFERENT contract from the admission gate above — that one is about triggers and
+      # attribution, this one about the shell the command runs under and the condition its step
+      # carries. The two shipped under one filename on divergent branches; composing them by
+      # filename would have deleted one outright, so they carry separate names and separate steps.
+      - name: CI command integrity holds
+        run: pnpm check:ci-command-integrity
+
+      # Its controls are fixture workflows, not an in-process --negative interface, so the loop
+      # above does not apply. They lived in handoff packets until M5.85, which meant the repository
+      # could not run them: a green gate arrived with no evidence inside CI that it detects
+      # anything. The runner asserts the verdict on each fixture in both directions and restores the
+      # working ci.yml afterwards.
+      - name: CI command integrity controls
+        run: pnpm check:ci-command-integrity-controls

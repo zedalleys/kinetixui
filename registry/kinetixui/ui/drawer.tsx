@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "@/lib/utils";
-import { withDirectionalPortal } from "@/components/ui/direction-provider";
+import { useClosingPress, withDirectionalPortal } from "@/components/ui/direction-provider";
 
 const Drawer = ({ shouldScaleBackground = true, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
   <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />
@@ -18,14 +18,20 @@ const DrawerOverlay = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Overlay ref={ref} className={cn("fixed inset-0 z-overlay bg-scrim", className)} {...props} />
+  <DrawerPrimitive.Overlay
+    ref={ref}
+    // The scrim stops taking the pointer when closing starts, not when vaul's 500ms fade ends: until then it
+    // swallowed every press on the page. `!` because Radix sets `pointer-events: auto` inline.
+    className={cn("fixed inset-0 z-overlay bg-scrim data-[state=closed]:!pointer-events-none", className)}
+    {...props}
+  />
 ));
 DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
 
 const DrawerContent = React.forwardRef<
   React.ElementRef<typeof DrawerPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
->(({ className, children, onOpenAutoFocus, ...props }, ref) => {
+>(({ className, children, onOpenAutoFocus, onPointerDownOutside, onCloseAutoFocus, ...props }, ref) => {
   /**
    * Focus entry. Measured in Chromium with the drawer open: focus was still on the trigger — which by
    * then sits inside a subtree `aria-hidden="true"`, because the drawer hides the page behind it. So a
@@ -43,18 +49,13 @@ const DrawerContent = React.forwardRef<
    * Popover naming defect is blind to this one. Focus entry needs its own assertion, which is why
    * a11y-browser now carries one.
    */
-  const panel = React.useRef<HTMLDivElement | null>(null);
-  const setRefs = (node: HTMLDivElement | null) => {
-    panel.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-  };
+  const closing = useClosingPress(ref, { onPointerDownOutside, onCloseAutoFocus });
 
   return (
     <DrawerPortal>
       <DrawerOverlay />
       <DrawerPrimitive.Content
-        ref={setRefs}
+        ref={closing.ref}
         tabIndex={-1}
         // `onOpenAutoFocus` and not a mount effect: the focus scope underneath runs after mount, so an
         // effect that focuses the panel is overwritten a tick later and the fix silently does nothing
@@ -69,8 +70,10 @@ const DrawerContent = React.forwardRef<
           onOpenAutoFocus?.(event);
           if (event.defaultPrevented) return;
           event.preventDefault();
-          panel.current?.focus();
+          closing.surface.current?.focus();
         }}
+        onPointerDownOutside={closing.onPointerDownOutside}
+        onCloseAutoFocus={closing.onCloseAutoFocus}
         className={cn(
           "fixed inset-x-0 bottom-0 z-overlay mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background font-sans",
           "outline-none",

@@ -66,6 +66,71 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.29.1",
+    summary: "KinetixUI 0.29.1 is a keyboard and focus release for React. Arrow keys in a SegmentedControl now choose the segment they land on, TreeView rows and CodeBlock file tabs paint the focus ring they were missing, and DataTable paging and the sidebar toggle no longer submit a form around them. No API changes, but one behaviour does: `onValueChange` on SegmentedControl fires on every arrow press. Presses made while a Sheet or Drawer is closing now land instead of being lost. The documented audio player also ships a clip that plays. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.1; tokens and cli carry no change of their own.",
+    breaking: [],
+    changes: [
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Arrow keys choose a segment, not only focus it",
+        body: "SegmentedControl is a radiogroup, where an arrow key is expected to move focus and check what it lands on. It moved focus alone, so a keyboard user had to press Enter as well. Arrow keys, Home and End now select as they move, follow the reading direction, and step over a disabled segment. Tabbing into a strip with nothing chosen still chooses nothing. `onValueChange` therefore fires once per arrow press: a handler that does expensive work on each change, such as refetching, will now run while the reader arrows through the strip. Pointer presses, the single tab stop and the guarantee that one segment stays chosen are unchanged.",
+        href: "/docs/components/segmented-control"
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "A focused TreeView row paints its focus ring",
+        body: "TreeView declared its focus ring on the row inside [role=treeitem] while the treeitem itself carried outline-none. :focus-visible matches only the focused element, never a descendant of it, so the ring could not paint and the browser's own outline was suppressed: a keyboard user moving through a tree saw no indicator at all. Measured on the shipped docs route in Chromium 158, with real Tab presses and the focused row compared against itself unfocused, 0 of 13,280 pixels changed. The ring stays on the row, where it can paint over that row's own background, and is now driven from the treeitem's focus through group / group-focus-visible. Moving the ring up onto the treeitem instead does not work: an inset box-shadow paints behind its element's descendants, so a selected row's own fill covered it and only 24 pixels changed. The repaired row changes 708 pixels in light and dark, selected or not, and 1,056 inside a scrolling container, because ring-inset keeps the indicator inside the row's box. Selection is still the filled row and focus is the ring, so a row that is both shows both. In forced colours, where rings are dropped, the focused row now takes a highlight outline and the others take none; before, every row was outlined all the time. No API change.",
+        href: "/docs/components/tree-view"
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "A focused CodeBlock file tab paints a focus ring",
+        body: "CodeBlock's header file buttons carried outline-none with nothing in its place. They are keyboard tab stops, one per file and one for the single-file header, and focusing one painted nothing: measured on the shipped docs route in Chromium 158, with real Tab presses and the focused button compared against itself unfocused, 0 of 4,278 pixels changed. They now carry the same focus ring Tabs triggers use, inset because the CodeBlock root clips its header, and a ring on all four sides reads differently from the 2px bottom border that marks the open file, so focus stays distinguishable from which file is showing even though both draw from the accent. The repaired button changes 436 pixels when it is the open file and 596 when it is not, in light and dark. The copy button's own indicator is unchanged, and Enter and Space still switch files; those always worked, only the indicator was missing. In forced colours, where rings are dropped, the focused file button now takes a highlight outline and the others take none; before, every file button was outlined all the time. No API change.",
+        href: "/docs/components/code-block"
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "DataTable paging and the sidebar toggle do not submit a form",
+        body: "DataTable's pagination controls and SidebarTrigger rendered native buttons with no `type`, which makes them submit buttons. Paging a table of editable rows inside a form submitted the form, and so did opening the sidebar. Both now default to `type=\"button\"`, and a consumer who passes another type still gets it.",
+        href: "/docs/components/data-table"
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "A press made while a Sheet or Drawer is closing lands",
+        body: "Both surfaces stay mounted for their exit animation, and the page behind them did not respond properly until it ended. The fading scrim still took the pointer, a press on the trigger reopened the surface and closed it again, and a control that did receive the press lost focus back to the trigger. Measured in Chromium, the scrim swallowed presses for about 120ms on the Sheet and for the whole 500ms exit on the Drawer. The scrim now stops taking the pointer when closing starts, the trigger reopens the surface with focus inside it, and a pressed control keeps its focus. An open surface still shields the page, and a close with no press still returns focus to the trigger. No API change.",
+        href: "/docs/components/sheet"
+      },
+      {
+        kind: "fixed",
+        area: "components",
+        title: "The documented audio player ships the clip it plays",
+        body: "The AudioPlayer demo, and the Storybook story generated from it, pointed both players at an MP3 on a third-party host. The website serves itself under `default-src 'self'` with no `media-src`, so the browser did not fetch that clip slowly — it refused the load: both players reported MEDIA error 4, `networkState` 3 and a null duration, and pressing Play did nothing. The documented player could not play. The clip is now an eight-second tone figure synthesised for this repository and served alongside the site, so it reaches no outside host and carries no third-party rights. The component's API, props and markup are unchanged — only the demo's source and its title. A consumer who copied the demo's `src` verbatim should point it at their own audio.",
+        href: "/docs/components/audio-player"
+      },
+      {
+        kind: "accessibility",
+        area: "components",
+        title: "Historical note: 0.28.0 changed Progress's internal markup",
+        body: "This describes a change that shipped in 0.28.0 and that the 0.28.0 notes left out. Nothing about Progress changes in this release. When 0.28.0 made Progress announce the value it paints, it also changed the bar's internal markup. The indicator element became twice the track's width and is scaled with scaleX rather than translated along the track, and the visible fill is painted by a nested span inside the indicator instead of by the indicator element itself. The public React props did not change, but a consumer whose CSS or DOM selectors target the earlier indicator structure, for example a rule that sets the indicator's own background or a test that asserts the indicator has no children, may need adjusting. Two visible behaviours changed with it. The fill grows from the inline start, which is the right edge in a right-to-left layout, where it previously always filled from the left. Its transition uses the `base` duration with `standard` easing, is suppressed while the amount is unknown, and is instant under reduced motion. The copy-paste registry component changed with the package.",
+        href: "/docs/components/progress"
+      }
+    ],
+    limitations: [
+      "The focus and keyboard evidence is for React. No native platform and no Angular component changes in this release.",
+      "The focus-ring pixel measurements were made in Chromium. No other browser engine was measured.",
+      "The closing behaviour was measured in Chromium with a mouse. No other browser engine and no touch input was measured.",
+      "Only the React Sheet and Drawer change. Dialog, AlertDialog, Modal and Select still hold the page until their shorter exits end.",
+      "@kinetixui/tokens and @kinetixui/cli are published at 0.29.1 by the fixed core cohort and carry no change of their own.",
+      "@kinetixui/angular stays on 0.26.4 and remains Preview, and @kinetixui/iot stays on 0.6.0."
+    ],
+    date: "2027-01-01"
+  },
+  {
     version: "0.29.0",
     summary: "KinetixUI 0.29.0 is a Carousel accessibility release, and it carries a breaking change for one configuration. Arrow keys now follow the carousel's axis: ArrowLeft/ArrowRight drive a horizontal track and ArrowUp/ArrowDown drive a vertical one. A vertical carousel previously answered the horizontal pair and ignored the vertical pair, which was the exact inverse of @kinetixui/angular. Three further fixes keep the reader inside the slides they can see, keep focus on an endpoint control, and read the carousel in the document's own direction. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.0; @kinetixui/tokens and @kinetixui/cli carry no change of their own in this release. @kinetixui/angular publishes 0.26.4 on its own line, where its @kinetixui/tokens peer range widens to >=0.24.0 <0.30.0 so it accepts these tokens while still supporting every line back to 0.24.0. @kinetixui/angular remains Preview and @kinetixui/iot stays on 0.6.0.",
     breaking: [
