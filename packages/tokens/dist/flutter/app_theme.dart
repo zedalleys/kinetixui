@@ -24,14 +24,14 @@ class KinetixTheme {
     static const colorBrandForeground = Color(0xFFF6F7FC); /** Kinetic Weave v1 semantic role; existing token name preserved. */
     static const colorCard = Color(0xFFFFFFFF); /** synth: no Figma card token; = background */
     static const colorCardForeground = Color(0xFF17233D); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    static const colorChart1 = Color(0xFF6054F4); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    static const colorChart2 = Color(0xFF748873);
-    static const colorChart3 = Color(0xFFFFBC53);
-    static const colorChart4 = Color(0xFFD13A3A);
-    static const colorChart5 = Color(0xFFB4A499);
-    static const colorChart6 = Color(0xFF087D8B); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    static const colorChart7 = Color(0xFF9E0808); /** synth: 7th data-viz hue — deep red, distinct from chart-4 */
-    static const colorChart8 = Color(0xFF465245); /** synth: 8th data-viz hue — deep green, distinct from chart-2 */
+    static const colorChart1 = Color(0xFF6054F4); /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart2 = Color(0xFFF0447B); /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart3 = Color(0xFF0DA1B2); /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart4 = Color(0xFFB0890E); /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart5 = Color(0xFF7087EA); /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart6 = Color(0xFF37621E); /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart7 = Color(0xFF935EAC); /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+    static const colorChart8 = Color(0xFF0E8E59); /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
     static const colorDestructive = Color(0xFFC60A0A); /** a11y: figma error #ec5047 is 3.33:1 under on-error / 3.62:1 as text on the page — fails WCAG AA. red.500 #c60a0a clears 5.6:1 / 6.1:1. See ACCESSIBILITY-AUDIT.md. */
     static const colorDestructiveForeground = Color(0xFFFEF3F2); /** figma: onError #fef3f2 */
     static const colorFocus = Color(0xFF5143DB); /** focus indicator colour. Defaults to `ring`; override `--focus` to theme focus separately. */

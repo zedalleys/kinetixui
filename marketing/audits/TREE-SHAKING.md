@@ -5,6 +5,11 @@
 **Status:** the claim is corrected; the **architecture is not changed** by this audit. The packaging fix
 is deferred to a dedicated engineering task — see [Recommendation](#recommended-architecture).
 
+> **Update, 2026-12-29.** Option 2 below (preserve modules on the existing entry) is implemented in source:
+> `packages/ui/tsup.config.ts`, held by `pnpm check:ui-consumer-size`. The measurements and the claims table in
+> this document describe the **published** package up to 0.29.0 and stay true of it. No size claim about
+> `@kinetixui/ui` may be made publicly until a version built this way is on npm and has been re-measured from npm.
+
 ## Why this document exists
 
 The readiness audit measured that importing a single component from `@kinetixui/ui` costs roughly two

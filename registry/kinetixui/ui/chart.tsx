@@ -1040,6 +1040,186 @@ function withPlannedAxis(
 }
 
 /**
+ * Take the extra tab stop off every `<Pie>` in the tree.
+ *
+ * Recharts gives the pie's own `<g>` `tabIndex={0}` on top of the chart surface's stop. That second stop has no
+ * role and no name, and no key does anything on it: ArrowLeft / ArrowRight are handled on the surface, which
+ * `ChartContainer` names. `rootTabIndex` is the library's own prop for it, so an explicit one always wins.
+ *
+ * The pie is recognised by the `displayName` Recharts gives it. Comparing with the imported `Pie` would put the pie
+ * code in the bundle of every chart. An app's own component named "Pie" receives the prop too.
+ */
+function withoutPieTabStop(children: React.ReactNode): React.ReactNode {
+  let found = false;
+  const map = (node: React.ReactNode): React.ReactNode =>
+    React.Children.map(node, (child) => {
+      if (!React.isValidElement(child)) return child;
+      if ((child.type as { displayName?: string }).displayName === "Pie") {
+        if ((child.props as { rootTabIndex?: number }).rootTabIndex !== undefined) return child;
+        found = true;
+        return React.cloneElement(child as React.ReactElement<{ rootTabIndex?: number }>, { rootTabIndex: -1 });
+      }
+      const inner = (child.props as { children?: React.ReactNode }).children;
+      if (inner === undefined || typeof inner === "function") return child;
+      return React.cloneElement(child, {} as never, map(inner));
+    });
+  const mapped = map(children);
+  // a chart with no pie keeps the exact tree its consumer wrote
+  return found ? mapped : children;
+}
+
+/** English defaults, as above. An `ariaLabel` on `<Brush>` replaces both. */
+const BRUSH_HANDLE_NAMES = ["Range start", "Range end"] as const;
+
+type BrushModel = {
+  /** The chart's rows. Recharts starts the range again whenever this array is replaced. */
+  data: readonly unknown[];
+  startIndex?: number;
+  endIndex?: number;
+  ariaLabel?: string;
+  /** What the row at this index is called: the same value the brush paints beside a handle. */
+  text: (index: number) => string;
+};
+
+/**
+ * The chart's `<Brush>`, read out of the element tree, or `null` when there is none this can see. It is recognised by
+ * the `displayName` Recharts gives it: comparing with the imported `Brush` would load the brush in every chart.
+ */
+function readBrush(children: React.ReactNode): BrushModel | null {
+  const chart = React.Children.toArray(children).find((c) => React.isValidElement(c));
+  if (!React.isValidElement(chart)) return null;
+  const { data, children: inside } = chart.props as { data?: unknown; children?: React.ReactNode };
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const find = (node: React.ReactNode): React.ReactElement | undefined => {
+    for (const child of React.Children.toArray(node)) {
+      if (!React.isValidElement(child)) continue;
+      if ((child.type as { displayName?: string }).displayName === "Brush") return child;
+      const nested = find((child.props as { children?: React.ReactNode }).children);
+      if (nested) return nested;
+    }
+    return undefined;
+  };
+  const brush = find(inside);
+  if (!brush) return null;
+
+  const { dataKey, tickFormatter, startIndex, endIndex, ariaLabel } = brush.props as {
+    dataKey?: unknown;
+    tickFormatter?: (value: unknown, index: number) => React.ReactNode;
+    startIndex?: number;
+    endIndex?: number;
+    ariaLabel?: string;
+  };
+  const valueAt = (index: number): unknown => {
+    const row = data[index] as Record<string, unknown> | undefined;
+    if (dataKey === undefined) return index;
+    if (typeof dataKey === "function") return dataKey(row);
+    const key = String(dataKey);
+    return row && key in row
+      ? row[key]
+      : key.split(".").reduce<unknown>((at, part) => (at as Record<string, unknown> | undefined)?.[part], row);
+  };
+  return {
+    data,
+    startIndex,
+    endIndex,
+    ariaLabel,
+    text: (index) => {
+      const value = valueAt(index);
+      if (tickFormatter) return spokenForm(tickFormatter(value, index), String(value ?? ""));
+      const name = (data[index] as { name?: unknown } | undefined)?.name;
+      return String((dataKey === undefined && typeof name === "string" ? name : value) ?? "");
+    },
+  };
+}
+
+/** The rows a brush shows, first and last, and what they were worked out from. */
+type BrushRange = { from: number; to: number; chart: Element | null; data: unknown; startIndex?: number; endIndex?: number };
+
+/**
+ * The range Recharts shows, kept by its own rules: new data, or a new chart, starts from `startIndex` and `endIndex`
+ * or from every row; a changed index prop moves its end; anything a person does arrives through `onChange`.
+ *
+ * It is NOT read from where the handles are drawn. After new data Recharts 3.10 and 3.11 draw them at both ends while
+ * the chart shows the rows `startIndex` and `endIndex` ask for, so a position would name rows that are not shown.
+ */
+function nextBrushRange(before: BrushRange | null, model: BrushModel, chart: Element | null): BrushRange {
+  const { data, startIndex, endIndex } = model;
+  const same = before !== null && before.data === data && before.chart === chart;
+  if (same && before.startIndex === startIndex && before.endIndex === endIndex) return before;
+  return {
+    from: startIndex ?? (same ? before.from : 0),
+    to: endIndex ?? (same ? before.to : data.length - 1),
+    chart,
+    data,
+    startIndex,
+    endIndex,
+  };
+}
+
+/** The same tree, with the chart's `<Brush>` also reporting its range to `onRange`. The app's `onChange` still runs. */
+function withBrushRange(children: React.ReactNode, onRange: (from: number, to: number) => void): React.ReactNode {
+  let found = false;
+  const map = (node: React.ReactNode): React.ReactNode =>
+    React.Children.map(node, (child) => {
+      if (found || !React.isValidElement(child)) return child;
+      if ((child.type as { displayName?: string }).displayName === "Brush") {
+        found = true;
+        type OnChange = (next: { startIndex?: number; endIndex?: number }) => void;
+        const { onChange } = child.props as { onChange?: OnChange };
+        return React.cloneElement(child as React.ReactElement<{ onChange?: OnChange }>, {
+          onChange: (next) => {
+            if (next.startIndex !== undefined && next.endIndex !== undefined) onRange(next.startIndex, next.endIndex);
+            onChange?.(next);
+          },
+        });
+      }
+      const inner = (child.props as { children?: React.ReactNode }).children;
+      if (inner === undefined || typeof inner === "function") return child;
+      return React.cloneElement(child, {} as never, map(inner));
+    });
+  return map(children);
+}
+
+/**
+ * Give each Brush handle its own name, a value from the data, and the limits the arrow keys keep it to.
+ *
+ * Recharts gives both handles one name, often "Min value: undefined, Max value: undefined", no limits, and the
+ * handle's PIXEL position as `aria-valuenow`. No prop changes the last two, so they are corrected on the rendered
+ * handles. `pixels` keeps the position Recharts wrote, which only says which of the two handles is on the left. In a
+ * chart synchronised with `syncId`, Recharts moves the range without moving the other chart's handles or calling its
+ * `onChange`, so those keep describing the range they were left on.
+ */
+function describeBrush(root: Element, model: BrushModel, range: BrushRange, pixels: WeakMap<Element, number>) {
+  const handles = [...root.querySelectorAll(".recharts-brush > .recharts-brush-traveller")].map((element) => {
+    const x = pixels.get(element) ?? Number(element.getAttribute("aria-valuenow"));
+    pixels.set(element, x);
+    return { element, x };
+  });
+  // the handles can be dragged past each other; the left one is always the start of the range
+  const [start, end] = handles.sort((a, b) => a.x - b.x);
+  if (!start || !end) return;
+  const describe = (element: Element, name: string, row: number, min: number, max: number) => {
+    const set = (attribute: string, value: string) => {
+      if (element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
+    };
+    if (!model.ariaLabel) set("aria-label", name);
+    // positions count from 1, as a person would
+    set("aria-valuenow", String(row + 1));
+    set("aria-valuemin", String(min + 1));
+    set("aria-valuemax", String(max + 1));
+    const text = model.text(row);
+    if (text) set("aria-valuetext", text);
+    else element.removeAttribute("aria-valuetext");
+  };
+  const last = model.data.length - 1;
+  const clamp = (row: number) => Math.min(last, Math.max(0, row));
+  const from = clamp(range.from);
+  const to = clamp(range.to);
+  describe(start.element, BRUSH_HANDLE_NAMES[0], from, 0, Math.max(from, to - 1));
+  describe(end.element, BRUSH_HANDLE_NAMES[1], to, Math.min(to, from + 1), last);
+}
+
+/**
  * The single place a tooltip value becomes text. Both the painted tooltip and
  * the spoken announcement call it, so the two cannot disagree — a screen reader
  * hearing a value the tooltip does not show would be worse than silence.
@@ -1394,6 +1574,51 @@ const ChartContainer = React.forwardRef<
     return () => mo.disconnect();
   }, [name, placeholder]);
 
+  const brush = readBrush(children);
+  const hasBrush = brush !== null;
+  const brushRef = React.useRef(brush);
+  brushRef.current = brush;
+  const brushPixels = React.useRef(new WeakMap<Element, number>());
+  const brushRange = React.useRef<BrushRange | null>(null);
+  const onBrushRange = React.useCallback((from: number, to: number) => {
+    if (brushRange.current) brushRange.current = { ...brushRange.current, from, to };
+    // at the end of a drag only the range changes, not a handle, so there is no mutation to wait for
+    queueMicrotask(() => refreshBrush.current?.());
+  }, []);
+  const refreshBrush = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => {
+    const el = innerRef.current;
+    if (!el || placeholder || !hasBrush) return;
+    // Every `aria-valuenow` record seen here is Recharts moving a handle: our own writes are taken off the queue.
+    const keepPixels = (records: MutationRecord[]) => {
+      for (const { target, attributeName } of records) {
+        if (attributeName === "aria-valuenow") {
+          brushPixels.current.set(target as Element, Number((target as Element).getAttribute(attributeName)));
+        }
+      }
+    };
+    const update = (records: MutationRecord[]) => {
+      keepPixels(records);
+      const model = brushRef.current;
+      if (model) {
+        brushRange.current = nextBrushRange(brushRange.current, model, el.querySelector(".recharts-wrapper"));
+        describeBrush(el, model, brushRange.current, brushPixels.current);
+      }
+      mo.takeRecords();
+    };
+    const mo = new MutationObserver(update);
+    mo.observe(el, { childList: true, subtree: true, attributeFilter: ["aria-valuenow", "aria-label"] });
+    refreshBrush.current = () => update(mo.takeRecords());
+    refreshBrush.current();
+    return () => {
+      keepPixels(mo.takeRecords());
+      mo.disconnect();
+      refreshBrush.current = null;
+    };
+  }, [hasBrush, placeholder]);
+  // new data can rename the rows without moving a handle
+  React.useEffect(() => refreshBrush.current?.());
+
   return (
     <ChartContext.Provider value={chartContextValue}>
       <div
@@ -1411,6 +1636,11 @@ const ChartContainer = React.forwardRef<
         // old selector was injected into a rendered chart and did not take effect either, which
         // is what separates a wrong selector from an unbuilt utility class.
         //
+        // Only Recharts' DEFAULT ink is replaced, so a colour the app sets on the axis wins. The default is `#666`
+        // on both supported lines, written differently: 3.10 as a `fill` attribute, which any class beats, and
+        // 3.11 as an inline style too, which only `!important` beats. An app that asks for exactly `#666` on an
+        // axis cannot be told apart from the default.
+        //
         // `unicode-bidi: plaintext` on the same element is the RTL fix. Under `dir="rtl"` a
         // signed tick painted its sign on the wrong side — `-45` rendered as `45-`, measured by
         // the x position of each character rather than read off the string. `plaintext` resolves
@@ -1418,8 +1648,12 @@ const ChartContainer = React.forwardRef<
         // left-to-right while an Arabic label stays right-to-left. Measured: the sign is restored
         // and mixed Arabic/Latin labels are unchanged, each Latin run keeping its internal order.
         // Quantitative scales are NOT mirrored by this and must not be.
+        //
+        // Recharts' other fixed inks fail 4.5:1 too: #808080 on labels and angle axes, #ccc on radius axes. Only those
+        // exact defaults follow the theme.
+        // Text Recharts paints in a series' colour is left alone. Measured by scripts/chart-text-browser.mjs.
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value:is(:not([fill]),[fill='#666'])]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[style*='fill:_rgb(102,_102,_102)']]:!fill-muted-foreground [&_.recharts-text:is([fill='#808080'],.recharts-polar-radius-axis-tick-value[fill='#ccc'])]:fill-muted-foreground [&_.recharts-text:is([style*='fill:_rgb(128,_128,_128)'],.recharts-polar-radius-axis-tick-value[style*='fill:_rgb(204,_204,_204)'])]:!fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           className,
         )}
         {...props}
@@ -1441,7 +1675,7 @@ const ChartContainer = React.forwardRef<
           <ChartState state={state} message={stateMessage} />
         ) : (
           <RechartsPrimitive.ResponsiveContainer>
-            {planned as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
+            {withoutPieTabStop(hasBrush ? withBrushRange(planned, onBrushRange) : planned) as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
           </RechartsPrimitive.ResponsiveContainer>
         )}
         {srTable && !state ? <ChartSrTable {...srTable} /> : null}

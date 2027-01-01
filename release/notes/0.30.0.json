@@ -1,0 +1,123 @@
+{
+  "version": "0.30.0",
+  "summary": "Apps that use @kinetixui/ui now load only the components they import. The eight chart colours are easier to tell apart, on every platform, and chart text is readable in light and dark. DataGrid columns resize by keyboard and by button as well as by mouse, and Toggle and PasswordInput show a focus ring. Upgrading needs no code changes, but charts change colour, and DataGrid columns now stop at 1000px unless you set `maxWidth`.",
+  "breaking": [],
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "components",
+      "title": "Apps load only the components they import",
+      "body": "`@kinetixui/ui` now ships one file per component instead of one file for the whole library. In a Next.js 15 production build, a page with one Button adds about 11 kB of gzipped JavaScript, where it added about 299 kB before. Imports, exports and types are unchanged, and your Tailwind `content` entry keeps working whether it names `dist/**/*.js` or only `dist/index.js`. In the App Router, add `experimental.optimizePackageImports: [\"@kinetixui/ui\"]` so that each page loads only its own components; without it, server components share one set for the whole app. The exact saving depends on which components an app uses, and an app that uses nearly all of them saves nothing.",
+      "href": "/docs/installation"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "DataGrid columns resize by keyboard, by button and by mouse",
+      "body": "Each column edge is now a named separator with a value and limits. F2 on a header moves to it, the arrow keys resize, and clicking or tapping it shows narrower and wider buttons. Dragging an edge with a mouse works again on columns that can be reordered, and the target is 24px wide. A column stops at 1000px unless you set `maxWidth` on it.",
+      "href": "/docs/components/data-grid"
+    },
+    {
+      "kind": "new",
+      "area": "components",
+      "title": "Metric can show that a falling number is good",
+      "body": "`Metric` takes a `tone` of positive, negative or neutral. `trend` still picks the arrow. Without `tone`, nothing changes.",
+      "href": "/docs/components/metric"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "A selected Toggle shows keyboard focus",
+      "body": "The selected state used to hide the focus ring in Toggle and ToggleGroup. Focus is now drawn outside the control in every state.",
+      "href": "/docs/components/toggle"
+    },
+    {
+      "kind": "improved",
+      "area": "tokens",
+      "title": "Eight chart colours that are easier to tell apart",
+      "body": "`chart-1` to `chart-8` have new values on every platform, except `chart-1` in light mode. Each series keeps one hue in light and dark, has at least 3:1 contrast with the page and card backgrounds, and no longer matches a status colour. If you drew gains and losses with `chart-2` and `chart-4`, use `success` and `destructive` instead, because those two series are no longer green and red. Names do not change, and your own `--chart-*` values are kept. Charts with many series still need labels or a table, because colour alone cannot separate all eight for every reader.",
+      "href": "/docs/colors"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "A pie or donut chart is one tab stop",
+      "body": "Recharts gave each pie a second tab stop that had no name and answered no key. ChartContainer removes it. The arrow keys announce the same slices as before.",
+      "href": "/docs/components/chart"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "The handles of a chart's Brush say what they select",
+      "body": "Both handles used to have the same name, often \"Min value: undefined, Max value: undefined\", and a pixel position as the value. They are now \"Range start\" and \"Range end\", with the row each one is on and the range the arrow keys can move it in. An `ariaLabel` on `<Brush>` is kept as the name of both.",
+      "href": "/docs/components/chart"
+    },
+    {
+      "kind": "fixed",
+      "area": "components",
+      "title": "Chart axis labels follow the theme on Recharts 3.11",
+      "body": "Recharts 3.11 writes its own grey on each label, which left dark-mode labels on a card at 2.5:1. They are 7.3:1 again. A `fill` or `stroke` you set on `<XAxis>` or `<YAxis>` now wins on Recharts 3.10 too, where the theme colour used to replace it.",
+      "href": "/docs/components/chart"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "Chart labels and axis titles are readable in light and dark",
+      "body": "Recharts paints labels, axis titles and polar axis labels in fixed greys, as low as 1.6:1 on a card. They follow the theme now and are at least 5:1. Colours you set are kept.",
+      "href": "/docs/components/chart"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "The show/hide button in PasswordInput is easier to hit and to see",
+      "body": "It is a 24px target instead of 16px and shows a focus ring. The icon did not move.",
+      "href": "/docs/components/password-input"
+    },
+    {
+      "kind": "improved",
+      "area": "platforms",
+      "title": "Angular accepts tokens 0.30",
+      "body": "`@kinetixui/angular` 0.26.5 works with `@kinetixui/tokens` 0.24.0 up to, but not including, 0.31.0. The components did not change, and Angular remains Preview.",
+      "href": "/docs/angular"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "Historical note: 0.28.0 changed Progress's internal markup",
+      "body": "This describes a change that shipped in 0.28.0 and that the 0.28.0 notes left out. Nothing about Progress changes in this release. When 0.28.0 made Progress announce the value it paints, it also changed the bar's internal markup. The indicator element became twice the track's width and is scaled with scaleX rather than translated along the track, and the visible fill is painted by a nested span inside the indicator instead of by the indicator element itself. The public React props did not change, but a consumer whose CSS or DOM selectors target the earlier indicator structure, for example a rule that sets the indicator's own background or a test that asserts the indicator has no children, may need adjusting. Two visible behaviours changed with it. The fill grows from the inline start, which is the right edge in a right-to-left layout, where it previously always filled from the left. Its transition uses the `base` duration with `standard` easing, is suppressed while the amount is unknown, and is instant under reduced motion. The copy-paste registry component changed with the package.",
+      "href": "/docs/components/progress"
+    }
+  ],
+  "coverage": [
+    {
+      "cohort": "core",
+      "version": "0.30.0",
+      "changesets": [
+        "chart-axis-ink",
+        "chart-brush-handles",
+        "chart-default-text",
+        "chart-pie-tab-stop",
+        "chart-series-colours",
+        "datagrid-resize-handle",
+        "metric-tone",
+        "password-toggle-target",
+        "toggle-selected-focus-ring",
+        "ui-one-file-per-component"
+      ]
+    },
+    {
+      "cohort": "angular",
+      "version": "0.26.5",
+      "changesets": [
+        "angular-tokens-030-compatibility"
+      ]
+    }
+  ],
+  "limitations": [
+    "In charts linked with `syncId`, Recharts does not move the other chart's Brush handles, so they keep describing the range they were left on.",
+    "After new data, Recharts draws the handles of a Brush that has `startIndex` or `endIndex` at both ends until one is moved. They are announced with the rows the chart shows.",
+    "Text that Recharts paints in a series' colour, such as its own legend, can still be hard to read. `ChartLegendContent` and `ChartTooltipContent` are readable.",
+    "`tone` on Metric is available in React only.",
+    "`@kinetixui/cli` moves to 0.30.0 with the rest of the core packages and has no change of its own."
+  ]
+}

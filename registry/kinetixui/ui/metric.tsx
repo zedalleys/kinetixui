@@ -12,14 +12,22 @@ import { cn } from "@/lib/utils";
 export interface MetricProps extends React.HTMLAttributes<HTMLDivElement> {
   label: React.ReactNode;
   value: React.ReactNode;
+  /** Which way the value moved: picks the arrow. */
   trend?: "up" | "down" | "neutral";
+  /**
+   * Whether that movement is good or bad: picks the colour. Falls back to the direction (up is positive, down is
+   * negative), so set it where lower is better: churn, error rate, latency.
+   */
+  tone?: "positive" | "negative" | "neutral";
   change?: React.ReactNode;
   icon?: React.ReactNode;
   chart?: React.ReactNode;
 }
 
+const TONE_OF_TREND = { up: "positive", down: "negative", neutral: "neutral" } as const;
+
 const Metric = React.forwardRef<HTMLDivElement, MetricProps>(
-  ({ className, label, value, trend, change, icon, chart, ...props }, ref) => (
+  ({ className, label, value, trend, tone = trend && TONE_OF_TREND[trend], change, icon, chart, ...props }, ref) => (
     <div ref={ref} className={cn("flex flex-col gap-2 rounded-md border border-input p-4 font-sans", className)} {...props}>
       <div className="flex items-center justify-between">
         <p className="text-body-sm text-muted-foreground">{label}</p>
@@ -56,9 +64,9 @@ const Metric = React.forwardRef<HTMLDivElement, MetricProps>(
               // Deliberately no `shrink-0`: it would hold the trend at its natural width and put the
               // overflow back, which is the defect this replaced.
               "inline-flex min-w-0 flex-wrap items-center gap-0.5 whitespace-nowrap text-label-md font-medium",
-              trend === "up" && "text-success",
-              trend === "down" && "text-destructive",
-              trend === "neutral" && "text-muted-foreground",
+              tone === "positive" && "text-success",
+              tone === "negative" && "text-destructive",
+              tone === "neutral" && "text-muted-foreground",
             )}
           >
             {trend === "up" && <ArrowUp className="size-3.5" />}

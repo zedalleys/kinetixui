@@ -34,7 +34,19 @@ const toggleVariants = cva(
     "[@media(hover:hover)]:enabled:hover:shadow-[inset_0_0_0_100vmax_hsl(var(--foreground)/0.08)]",
     "enabled:active:shadow-[inset_0_0_0_100vmax_hsl(var(--foreground)/0.14)]",
     "[@media(hover:hover)]:enabled:active:shadow-[inset_0_0_0_100vmax_hsl(var(--foreground)/0.14)]",
-    "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-disabled",
+    // The focus ring has to outrank the SELECTED ring, or focus is invisible on a chosen toggle. The
+    // selected state draws its own ring (`data-[state=on]:ring-1` below, and the pill variant zeroes it),
+    // and a plain `focus-visible:ring-*` ties with that on specificity, so the state wins on source order:
+    // a selected toggle measured byte-identical in PNG before and after real keyboard focus. `!ring-2` with
+    // an offset is the pattern `Checkbox`, `RadioGroup`, `Switch` and `SegmentedControl` already use for the
+    // same collision, and it keeps focus distinct from selection instead of reusing the same ring.
+    "focus-visible:outline-none focus-visible:!ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-disabled",
+    // The selected ring is inset, and `--tw-ring-inset` is one variable for the whole shadow, so without
+    // this the focus ring and its offset are drawn INSIDE a chosen toggle: a background-coloured band
+    // eating into the fill, nothing like the ring every unchosen toggle shows. Clearing the variable for
+    // the chosen-and-focused pair only (three conditions, so it outranks `data-[state=on]:ring-inset`
+    // rather than tying with it) makes focus look the same whatever the toggle's state.
+    "data-[state=on]:focus-visible:[--tw-ring-inset:_]",
     "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground data-[state=on]:ring-1 data-[state=on]:ring-inset data-[state=on]:ring-ring",
     // Forced colours replace backgrounds and drop box-shadows, which left on and off identical. The chosen
     // toggle takes the system's own selection pair instead, and the outline stays free for focus.
@@ -51,7 +63,7 @@ const toggleVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        pill: "max-w-full rounded-full border border-border bg-transparent text-label-md data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:ring-0 focus-visible:ring-2",
+        pill: "max-w-full rounded-full border border-border bg-transparent text-label-md data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:ring-0",
         // The resting `shadow-sm` is carried into each layer, or hovering would remove the depth.
         outline: [
           "border border-input bg-transparent shadow-[shadow:inset_0_0_0_100vmax_transparent,var(--shadow-sm)]",

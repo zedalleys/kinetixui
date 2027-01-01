@@ -42,9 +42,10 @@
  *                             editing a story must not condemn a build that is still correct)
  *   packages/ui/package.json  the build command and the dependency ranges
  *   packages/ui/tsconfig.json the compiler settings tsup inherits
+ *   packages/ui/tsup.config.ts how source modules map onto output modules
  *   pnpm-lock.yaml            which versions those ranges actually resolved to
  *
- * The lockfile is the coarsest of the four: an unrelated dependency anywhere in the workspace invalidates
+ * The lockfile is the coarsest of the five: an unrelated dependency anywhere in the workspace invalidates
  * the stamp and asks for a rebuild. That is the right way round — a rebuild costs seconds, and a
  * measurement of the wrong artifact costs a false claim on the website.
  *
@@ -70,7 +71,12 @@ export const STAMP = join(distDir, "kx-src-hash.json");
  * `packages/ui/tsconfig.json` is optional in practice — so absence is hashed as absence rather than skipped,
  * which is what makes "the file was deleted" a change the stamp notices.
  */
-const BUILD_INPUTS = ["packages/ui/package.json", "packages/ui/tsconfig.json", "pnpm-lock.yaml"];
+const BUILD_INPUTS = [
+  "packages/ui/package.json",
+  "packages/ui/tsconfig.json",
+  "packages/ui/tsup.config.ts",
+  "pnpm-lock.yaml",
+];
 
 /** Files tsup reaches from `src/index.ts`, approximated by "everything that is not a test or a story". */
 function bundledSources(dir = srcDir, out = []) {

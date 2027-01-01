@@ -132,7 +132,7 @@ export function DashboardScene() {
           <div className="grid gap-3 sm-rem:grid-cols-3">
             <Metric className="bg-card" label="Active users" value="8,420" trend="up" change="12%" />
             <Metric className="bg-card" label="Sessions" value="31,904" trend="up" change="4%" />
-            <Metric className="bg-card" label="Error rate" value="0.42%" trend="down" change="0.1%" />
+            <Metric className="bg-card" label="Error rate" value="0.42%" trend="down" tone="positive" change="0.1%" />
           </div>
 
           <Alert variant="warning">

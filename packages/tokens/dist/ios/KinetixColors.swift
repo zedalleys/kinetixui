@@ -67,14 +67,14 @@ public enum KinetixColor {
     public static let colorBrandForeground = UIColor(red: 0.965, green: 0.969, blue: 0.988, alpha: 1) /** Kinetic Weave v1 semantic role; existing token name preserved. */
     public static let colorCard = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1) /** synth: no Figma card token; = background */
     public static let colorCardForeground = UIColor(red: 0.090, green: 0.137, blue: 0.239, alpha: 1) /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    public static let colorChart1 = UIColor(red: 0.376, green: 0.329, blue: 0.957, alpha: 1) /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    public static let colorChart2 = UIColor(red: 0.455, green: 0.533, blue: 0.451, alpha: 1)
-    public static let colorChart3 = UIColor(red: 1.000, green: 0.737, blue: 0.325, alpha: 1)
-    public static let colorChart4 = UIColor(red: 0.820, green: 0.227, blue: 0.227, alpha: 1)
-    public static let colorChart5 = UIColor(red: 0.706, green: 0.643, blue: 0.600, alpha: 1)
-    public static let colorChart6 = UIColor(red: 0.031, green: 0.490, blue: 0.545, alpha: 1) /** Kinetic Weave v1 semantic role; existing token name preserved. */
-    public static let colorChart7 = UIColor(red: 0.620, green: 0.031, blue: 0.031, alpha: 1) /** synth: 7th data-viz hue — deep red, distinct from chart-4 */
-    public static let colorChart8 = UIColor(red: 0.275, green: 0.322, blue: 0.271, alpha: 1) /** synth: 8th data-viz hue — deep green, distinct from chart-2 */
+    public static let colorChart1 = UIColor(red: 0.376, green: 0.329, blue: 0.957, alpha: 1) /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart2 = UIColor(red: 0.941, green: 0.267, blue: 0.482, alpha: 1) /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart3 = UIColor(red: 0.051, green: 0.631, blue: 0.698, alpha: 1) /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart4 = UIColor(red: 0.690, green: 0.537, blue: 0.055, alpha: 1) /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart5 = UIColor(red: 0.439, green: 0.529, blue: 0.918, alpha: 1) /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart6 = UIColor(red: 0.216, green: 0.384, blue: 0.118, alpha: 1) /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart7 = UIColor(red: 0.576, green: 0.369, blue: 0.675, alpha: 1) /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+    public static let colorChart8 = UIColor(red: 0.055, green: 0.557, blue: 0.349, alpha: 1) /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
     public static let colorCream0 = UIColor(red: 1.000, green: 1.000, blue: 1.000, alpha: 1)
     public static let colorCream100 = UIColor(red: 0.996, green: 0.992, blue: 0.988, alpha: 1)
     public static let colorCream1000 = UIColor(red: 0.549, green: 0.341, blue: 0.204, alpha: 1)

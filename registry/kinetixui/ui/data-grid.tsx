@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 
 const DEFAULT_WIDTH = 160;
 const DEFAULT_MIN_WIDTH = 60;
+const DEFAULT_MAX_WIDTH = 1000;
+/** One resize step, by key or by button; Shift makes it five times larger. */
+const RESIZE_STEP = 10;
 const DEFAULT_ROW_HEIGHT = 40;
 
 export interface DataGridColumn<TData> {
@@ -16,6 +19,8 @@ export interface DataGridColumn<TData> {
   value?: (row: TData) => string | number;
   width?: number;
   minWidth?: number;
+  /** the widest this column can be resized to, in px; 1000 by default. A column that starts wider keeps its own width as the limit */
+  maxWidth?: number;
   /** fixed to this side, not draggable, and excluded from the reorder sequence */
   pinned?: "left" | "right";
   sortable?: boolean;
@@ -96,6 +101,10 @@ function DataGrid<TData>({
   const [sort, setSort] = React.useState<SortState>(null);
   const [editing, setEditing] = React.useState<{ rowIndex: number; columnId: string } | null>(null);
   const dragIdRef = React.useRef<string | null>(null);
+  const gridId = React.useId();
+  /** the column whose resize handle has focus: it shows the step buttons */
+  const [resizing, setResizing] = React.useState<string | null>(null);
+  const resizeDragRef = React.useRef<{ columnId: string; startX: number; startWidth: number; moved: boolean } | null>(null);
 
   React.useEffect(() => {
     const knownIds = columns.map((c) => c.id);
@@ -187,16 +196,50 @@ function DataGrid<TData>({
     });
   }
 
-  function beginResize(columnId: string, minWidth: number, startX: number, startWidth: number) {
-    const handleMove = (ev: PointerEvent) => {
-      setWidths((prev) => ({ ...prev, [columnId]: Math.max(minWidth, startWidth + (ev.clientX - startX)) }));
-    };
-    const handleUp = () => {
-      window.removeEventListener("pointermove", handleMove);
-      window.removeEventListener("pointerup", handleUp);
-    };
-    window.addEventListener("pointermove", handleMove);
-    window.addEventListener("pointerup", handleUp);
+  const widthOfColumn = (column: DataGridColumn<TData>) => widths[column.id] ?? column.width ?? DEFAULT_WIDTH;
+  const minWidthOf = (column: DataGridColumn<TData>) => column.minWidth ?? DEFAULT_MIN_WIDTH;
+  const maxWidthOf = (column: DataGridColumn<TData>) =>
+    Math.max(column.maxWidth ?? DEFAULT_MAX_WIDTH, column.width ?? DEFAULT_WIDTH, minWidthOf(column));
+
+  /** Every resize path (drag, keys, step buttons) goes through here, so they share one set of limits. */
+  function setColumnWidth(column: DataGridColumn<TData>, width: number) {
+    const next = Math.round(Math.max(minWidthOf(column), Math.min(width, maxWidthOf(column))));
+    setWidths((prev) => (prev[column.id] === next ? prev : { ...prev, [column.id]: next }));
+    return next;
+  }
+
+  const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
+
+  function focusHeader(columnId: string) {
+    containerRef.current?.querySelector<HTMLElement>(`[data-header="${columnId}"]`)?.focus();
+  }
+
+  function onResizeKeyDown(e: React.KeyboardEvent<HTMLElement>, column: DataGridColumn<TData>) {
+    const step = RESIZE_STEP * (e.shiftKey ? 5 : 1);
+    const toward = isRtl(e.currentTarget) ? -1 : 1;
+    switch (e.key) {
+      case "ArrowRight":
+        setColumnWidth(column, widthOfColumn(column) + step * toward);
+        break;
+      case "ArrowLeft":
+        setColumnWidth(column, widthOfColumn(column) - step * toward);
+        break;
+      case "Home":
+        setColumnWidth(column, minWidthOf(column));
+        break;
+      case "End":
+        setColumnWidth(column, maxWidthOf(column));
+        break;
+      case "Enter":
+      case "Escape":
+      case "F2":
+        focusHeader(column.id);
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    e.stopPropagation(); // Escape must not also close a dialog the grid sits in
   }
 
   // After a keyboard commit/cancel, hand focus back to the cell that was being edited (a blur
@@ -510,9 +553,7 @@ function DataGrid<TData>({
   }
 
   function resizeColumn(column: DataGridColumn<TData>, delta: number) {
-    const current = widths[column.id] ?? column.width ?? DEFAULT_WIDTH;
-    const next = Math.max(column.minWidth ?? DEFAULT_MIN_WIDTH, current + delta);
-    setWidths((prev) => ({ ...prev, [column.id]: next }));
+    const next = setColumnWidth(column, widthOfColumn(column) + delta);
     setAnnouncement(`${labelOf(column)} column width ${next} pixels`);
   }
 
@@ -522,11 +563,11 @@ function DataGrid<TData>({
     const idx = colIds.indexOf(column.id);
     const horizontal = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
 
-    // header chords: Alt+Left/Right reorders the column, Shift+Left/Right resizes it (10px)
+    // header chords: Alt+Left/Right reorders the column, Shift+Left/Right resizes it (10px); F2 moves to its resize handle
     if (row < 0 && horizontal !== 0 && (e.altKey || e.shiftKey)) {
       e.preventDefault();
       if (e.altKey) moveColumn(column, horizontal as 1 | -1);
-      else resizeColumn(column, horizontal * 10);
+      else resizeColumn(column, horizontal * RESIZE_STEP);
       return;
     }
 
@@ -594,7 +635,10 @@ function DataGrid<TData>({
         }
         return;
       case "F2":
-        if (row >= 0 && column.editable) {
+        if (row < 0) {
+          e.preventDefault();
+          e.currentTarget.querySelector<HTMLElement>('[role="separator"]')?.focus();
+        } else if (column.editable) {
           e.preventDefault();
           setEditing({ rowIndex: row, columnId: column.id });
         }
@@ -630,14 +674,18 @@ function DataGrid<TData>({
                 key={column.id}
                 role="columnheader"
                 data-header={column.id}
+                // named by its text alone, or the resize controls inside it would be read as part of the column's name
+                aria-labelledby={`${gridId}-${colIdx}`}
                 aria-colindex={colIdx + 1}
-                aria-keyshortcuts={`Shift+ArrowLeft Shift+ArrowRight${column.pinned ? "" : " Alt+ArrowLeft Alt+ArrowRight"}`}
+                aria-keyshortcuts={`F2 Shift+ArrowLeft Shift+ArrowRight${column.pinned ? "" : " Alt+ArrowLeft Alt+ArrowRight"}`}
                 aria-selected={selectable ? isColumnSelected(colIdx) : undefined}
                 {...(column.sortable
                   ? { "aria-sort": isSorted ? (sort!.direction === "asc" ? "ascending" : "descending") : "none" }
                   : {})}
                 draggable={!column.pinned}
-                onDragStart={() => {
+                onDragStart={(e) => {
+                  // a drag that began on the resize handle resizes; letting the header's own drag start would cancel it
+                  if (resizeDragRef.current) return e.preventDefault();
                   dragIdRef.current = column.id;
                 }}
                 onDragOver={(e) => {
@@ -673,19 +721,83 @@ function DataGrid<TData>({
                 )}
                 style={{ width, ...pinnedStyle }}
               >
-                <span className="truncate">{column.header}</span>
+                <span id={`${gridId}-${colIdx}`} className="truncate">{column.header}</span>
                 {column.sortable && isSorted && (
                   <span aria-hidden="true" className="text-xs">
                     {sort!.direction === "asc" ? "▲" : "▼"}
                   </span>
                 )}
+                {/* Reached from the header with F2, so the grid stays one tab stop. The 24px box is the target; the
+                    line inside it is what shows. */}
                 <div
+                  role="separator"
+                  aria-orientation="vertical"
+                  aria-label={`Resize ${labelOf(column)} column`}
+                  aria-valuenow={width}
+                  aria-valuemin={minWidthOf(column)}
+                  aria-valuemax={maxWidthOf(column)}
+                  aria-valuetext={`${width} pixels`}
+                  tabIndex={-1}
+                  onFocus={() => setResizing(column.id)}
+                  onBlur={() => setResizing(null)}
+                  onKeyDown={(e) => onResizeKeyDown(e, column)}
                   onPointerDown={(e) => {
                     e.stopPropagation();
-                    beginResize(column.id, column.minWidth ?? DEFAULT_MIN_WIDTH, e.clientX, width);
+                    if (e.button !== 0) return;
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    resizeDragRef.current = { columnId: column.id, startX: e.clientX, startWidth: width, moved: false };
                   }}
-                  className="absolute right-0 top-0 h-full w-1 touch-none cursor-col-resize hover:bg-action/50"
-                />
+                  onPointerMove={(e) => {
+                    const drag = resizeDragRef.current;
+                    if (!drag || drag.columnId !== column.id) return;
+                    const delta = (e.clientX - drag.startX) * (isRtl(e.currentTarget) ? -1 : 1);
+                    if (!drag.moved && Math.abs(delta) < 3) return; // a tap that wobbles is still a tap
+                    drag.moved = true;
+                    setColumnWidth(column, drag.startWidth + delta);
+                  }}
+                  onPointerCancel={() => {
+                    resizeDragRef.current = null;
+                  }}
+                  onLostPointerCapture={() => {
+                    // after the click that follows pointerup, which still needs to know whether this was a drag
+                    setTimeout(() => (resizeDragRef.current = null));
+                  }}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    e.stopPropagation(); // resizing a sortable column must not sort it
+                    if (!resizeDragRef.current?.moved) e.currentTarget.focus(); // a tap opens the step buttons
+                    resizeDragRef.current = null;
+                  }}
+                  className="group/resize absolute inset-y-0 end-0 w-6 touch-none cursor-col-resize outline-none focus:ring-2 focus:ring-inset focus:ring-ring forced-colors:focus:[outline:2px_solid_CanvasText] forced-colors:focus:-outline-offset-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-2 end-0 w-px bg-border group-hover/resize:inset-y-0 group-hover/resize:w-1 group-hover/resize:bg-action/50 group-focus/resize:inset-y-0 group-focus/resize:w-1 group-focus/resize:bg-action"
+                  />
+                </div>
+                {resizing === column.id && (
+                  // The way to resize without dragging (WCAG 2.5.7). Pressing a button leaves focus on the handle, whose
+                  // value a screen reader then reads. It hangs below the header so it covers no column name.
+                  <div
+                    onMouseDown={(e) => e.preventDefault()}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute end-0 top-full z-[4] flex cursor-default rounded-b-md border bg-popover text-popover-foreground shadow-sm"
+                  >
+                    {([["narrower", -1, "−"], ["wider", 1, "+"]] as const).map(([word, sign, glyph]) => (
+                      <button
+                        key={word}
+                        type="button"
+                        tabIndex={-1}
+                        aria-label={`Make ${labelOf(column)} column ${word}`}
+                        onClick={() => setColumnWidth(column, width + sign * RESIZE_STEP)}
+                        className="flex size-6 items-center justify-center text-sm hover:bg-accent hover:text-accent-foreground coarse:size-8"
+                      >
+                        <span aria-hidden="true">{glyph}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}

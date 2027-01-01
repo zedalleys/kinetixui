@@ -859,7 +859,7 @@ export function ChartsContent() {
     <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
     <Bar dataKey="delta" stackId="w" radius={2} isAnimationActive={false}>
       {waterfall.map((d, i) => (
-        <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+        <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
       ))}
     </Bar>
   </BarChart>
@@ -877,7 +877,7 @@ export function ChartsContent() {
             <Bar dataKey="base" stackId="w" fill="transparent" isAnimationActive={false} />
             <Bar dataKey="delta" stackId="w" radius={2} isAnimationActive={false}>
               {waterfall.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
           </BarChart>
@@ -1105,8 +1105,7 @@ export function ChartsContent() {
     <ChartTooltip content={<ChartTooltipContent />} />
     <Line dataKey="v" stroke="hsl(var(--chart-1))" strokeWidth={2} dot={false} isAnimationActive={false} />
     <Brush dataKey="d" height={22} travellerWidth={8} stroke="hsl(var(--chart-1))"
-      fill="hsl(var(--muted))" startIndex={8} endIndex={28}
-      ariaLabel="Zoom range for request volume; use the left and right arrow keys to move this handle" />
+      fill="hsl(var(--muted))" startIndex={8} endIndex={28} />
   </LineChart>
 </ChartContainer>`}
       >
@@ -1130,18 +1129,6 @@ export function ChartsContent() {
               fill="hsl(var(--muted))"
               startIndex={8}
               endIndex={28}
-              /*
-               * Recharts names each `role="slider"` traveller itself, from `data[startIndex].name` and
-               * `data[endIndex].name` (`getAriaLabel` in recharts/cartesian/Brush). This series is keyed `d`/`v`
-               * and carries no `name`, so the two handles were announced as the literal string
-               * "Min value: undefined, Max value: undefined". `ariaLabel` is the library's own override for that
-               * default and is the whole fix. It names the control and the key that moves it.
-               *
-               * Known limit, not worked around here: Recharts gives BOTH travellers this one string, and its
-               * `aria-valuenow` is a pixel coordinate rather than a data value. Distinguishing the two handles,
-               * or correcting the value, needs a change inside the library.
-               */
-              ariaLabel="Zoom range for request volume; use the left and right arrow keys to move this handle"
             />
           </LineChart>
         </ChartContainer>
@@ -1241,10 +1228,10 @@ export function ChartsContent() {
     <YAxis domain={["dataMin - 4", "dataMax + 4"]} tickLine={false} axisLine={false} width={32} />
     <ChartTooltip content={<ChartTooltipContent />} />
     <Bar dataKey="wick" barSize={2} isAnimationActive={false}>
-      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />)}
+      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />)}
     </Bar>
     <Bar dataKey="body" barSize={12} isAnimationActive={false}>
-      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />)}
+      {ohlc.map((d, i) => <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />)}
     </Bar>
   </ComposedChart>
 </ChartContainer>`}
@@ -1261,12 +1248,12 @@ export function ChartsContent() {
             <ChartTooltip content={<ChartTooltipContent />} />
             <Bar dataKey="wick" barSize={2} isAnimationActive={false}>
               {ohlc.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
             <Bar dataKey="body" barSize={12} radius={1} isAnimationActive={false}>
               {ohlc.map((d, i) => (
-                <Cell key={i} fill={d.up ? "hsl(var(--chart-2))" : "hsl(var(--chart-4))"} />
+                <Cell key={i} fill={d.up ? "hsl(var(--success))" : "hsl(var(--destructive))"} />
               ))}
             </Bar>
           </ComposedChart>

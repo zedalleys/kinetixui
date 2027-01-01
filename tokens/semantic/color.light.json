@@ -181,38 +181,42 @@
     "chart-1": {
       "$value": "{color.indigo.500}",
       "$type": "color",
-      "$description": "Kinetic Weave v1 semantic role; existing token name preserved."
+      "$description": "Data series 1, indigo. Series keep one hue in both themes and are never a status colour."
     },
     "chart-2": {
-      "$value": "{color.green.500}",
-      "$type": "color"
+      "$value": "#f0447b",
+      "$type": "color",
+      "$description": "Data series 2, rose. Series keep one hue in both themes and are never a status colour."
     },
     "chart-3": {
-      "$value": "{color.amber.500}",
-      "$type": "color"
+      "$value": "#0da1b2",
+      "$type": "color",
+      "$description": "Data series 3, teal. Series keep one hue in both themes and are never a status colour."
     },
     "chart-4": {
-      "$value": "{color.red.400}",
-      "$type": "color"
+      "$value": "#b0890e",
+      "$type": "color",
+      "$description": "Data series 4, ochre. Series keep one hue in both themes and are never a status colour."
     },
     "chart-5": {
-      "$value": "{color.taupe.600}",
-      "$type": "color"
+      "$value": "#7087ea",
+      "$type": "color",
+      "$description": "Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour."
     },
     "chart-6": {
-      "$value": "{color.cyan.700}",
+      "$value": "#37621e",
       "$type": "color",
-      "$description": "Kinetic Weave v1 semantic role; existing token name preserved."
+      "$description": "Data series 6, moss. Series keep one hue in both themes and are never a status colour."
     },
     "chart-7": {
-      "$value": "{color.red.600}",
+      "$value": "#935eac",
       "$type": "color",
-      "$description": "synth: 7th data-viz hue \u2014 deep red, distinct from chart-4"
+      "$description": "Data series 7, orchid. Series keep one hue in both themes and are never a status colour."
     },
     "chart-8": {
-      "$value": "{color.green.700}",
+      "$value": "#0e8e59",
       "$type": "color",
-      "$description": "synth: 8th data-viz hue \u2014 deep green, distinct from chart-2"
+      "$description": "Data series 8, green. Series keep one hue in both themes and are never a status colour."
     },
     "sidebar": {
       "$value": "{color.neutral.50}",

@@ -160,6 +160,13 @@
   --semantic-warning: 28 95% 50%;
   --semantic-info-container: 212 100% 97%;
   --semantic-muted-on-container: 0 0% 38%; /** secondary text on a tinted container (bg-primary/10, bg-destructive/10 and their /5 variants) — IoT device, group and activity cards. --muted-foreground (neutral.600 #6d6d6d) is tuned against --background and --muted and clears AA there at 5.17:1, but a 10% tint eats the margin: 4.43:1 on bg-primary/10 and 4.33:1 on bg-destructive/10. This is one step darker and clears AA on every tint those surfaces use, worst case 4.79:1 on bg-destructive/10 over --muted, while staying visibly lighter than --foreground. Exposed as text-muted-on-container. */
+  --chart-2: 341 85% 60%; /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+  --chart-3: 186 86% 37%; /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+  --chart-4: 46 85% 37%; /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+  --chart-5: 229 74% 68%; /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+  --chart-6: 98 53% 25%; /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+  --chart-7: 281 32% 52%; /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+  --chart-8: 155 82% 31%; /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
   --tertiary: 0 0% 69%; /** figma: tertiary — switch off-track */
   --scrim: 0 0% 0% / 0.4; /** the dimming layer behind a modal surface (Dialog, AlertDialog, Sheet, Drawer, Modal, Command, Tour, mobile Sidebar) on every platform: black at 40%. Black, not `foreground` — in dark `foreground` is near-white and would lift the page toward the dialog's own surface. The alpha is part of the role, so draw it as is (web `bg-scrim`, native `colors.scrim`) rather than adding opacity. */
   --action-hover: 245 68% 61%; /** Kinetic Weave action at 90% over background; mirrors web alpha state. */
@@ -280,14 +287,7 @@
   --border: var(--blue-100); /** figma: outline #92b2c8 */
   --input: var(--blue-100); /** figma: outline #92b2c8 (same as border) */
   --ring: var(--indigo-600); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-1: var(--indigo-500); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-2: var(--green-500);
-  --chart-3: var(--amber-500);
-  --chart-4: var(--red-400);
-  --chart-5: var(--taupe-600);
-  --chart-6: var(--cyan-700); /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-7: var(--red-600); /** synth: 7th data-viz hue — deep red, distinct from chart-4 */
-  --chart-8: var(--green-700); /** synth: 8th data-viz hue — deep green, distinct from chart-2 */
+  --chart-1: var(--indigo-500); /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
   --sidebar: var(--neutral-50);
   --sidebar-foreground: var(--navy-900); /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-primary: var(--indigo-600); /** Kinetic Weave v1 semantic role; existing token name preserved. */
@@ -321,6 +321,14 @@
  */
 
 .dark {
+  --chart-1: 255 82% 74%; /** Data series 1, indigo. Series keep one hue in both themes and are never a status colour. */
+  --chart-2: 344 84% 59%; /** Data series 2, rose. Series keep one hue in both themes and are never a status colour. */
+  --chart-3: 184 69% 42%; /** Data series 3, teal. Series keep one hue in both themes and are never a status colour. */
+  --chart-4: 42 70% 35%; /** Data series 4, ochre. Series keep one hue in both themes and are never a status colour. */
+  --chart-5: 238 86% 66%; /** Data series 5, periwinkle. Series keep one hue in both themes and are never a status colour. */
+  --chart-6: 87 73% 39%; /** Data series 6, moss. Series keep one hue in both themes and are never a status colour. */
+  --chart-7: 286 37% 53%; /** Data series 7, orchid. Series keep one hue in both themes and are never a status colour. */
+  --chart-8: 156 58% 34%; /** Data series 8, green. Series keep one hue in both themes and are never a status colour. */
   --scrim: 0 0% 0% / 0.6; /** black at 60%: a dark page is already near-black, so 40% would barely dim it; 60% keeps the modal separated from what is behind it. */
   --action-hover: 246 63% 78%; /** explicit hover fill for native ports: `action` at 90% over `background` (#BBB3FF over #0C1229). The web renders this as `bg-action/90`; `check:contrast` asserts the two agree. */
   --action-pressed: 245 52% 74%; /** explicit pressed fill for native ports: `action` at 85% over `background`. The web renders this as `bg-action/85`; `check:contrast` asserts the two agree and that text on it clears AA. */
@@ -348,14 +356,6 @@
   --border: 222 22% 37%; /** the Kinetic Weave boundary step. Was `blue.400`, a slate-blue (hue 204) the rebrand never revisited, while every dark surface moved to navy (hue 222). `navy.600` was chosen to match `blue.400`'s weight exactly — 2.53:1 against `background`, 1.98:1 against `card`, the same figures — so this stays the deliberately subtle boundary that ACCESSIBILITY-AUDIT.md §A3 describes and keeps its KNOWN_SUB3 entry. Hue only; nothing about the visual weight changed. */
   --input: 222 22% 37%; /** the input outline. Same hue-only correction as `border`, which it has always matched: `blue.400` → `navy.600` at identical measured weight (2.53:1 on `background`). */
   --ring: 246 100% 85%; /** focus ring — tracks dark --primary, as it has since the azure palette. */
-  --chart-1: 255 92% 76%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-2: 116 8% 59%;
-  --chart-3: 37 100% 73%;
-  --chart-4: 0 63% 64%;
-  --chart-5: 24 24% 77%;
-  --chart-6: 186 70% 50%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
-  --chart-7: 0 62% 52%;
-  --chart-8: 117 8% 49%;
   --sidebar: 221 42% 19%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-foreground: 230 50% 98%; /** Kinetic Weave v1 semantic role; existing token name preserved. */
   --sidebar-primary: 246 100% 85%; /** mirrors --primary, as it did under the azure palette. */
