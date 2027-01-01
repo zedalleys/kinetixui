@@ -1068,6 +1068,114 @@ function withoutPieTabStop(children: React.ReactNode): React.ReactNode {
   return found ? mapped : children;
 }
 
+/** English defaults, as above. An `ariaLabel` on `<Brush>` replaces both. */
+const BRUSH_HANDLE_NAMES = ["Range start", "Range end"] as const;
+
+type BrushModel = {
+  length: number;
+  travellerWidth: number;
+  gap: number;
+  ariaLabel?: string;
+  /** What the row at this index is called: the same value the brush paints beside a handle. */
+  text: (index: number) => string;
+};
+
+/**
+ * The chart's `<Brush>`, read out of the element tree, or `null` when there is none this can see. It is recognised by
+ * the `displayName` Recharts gives it: comparing with the imported `Brush` would load the brush in every chart.
+ */
+function readBrush(children: React.ReactNode): BrushModel | null {
+  const chart = React.Children.toArray(children).find((c) => React.isValidElement(c));
+  if (!React.isValidElement(chart)) return null;
+  const { data, children: inside } = chart.props as { data?: unknown; children?: React.ReactNode };
+  if (!Array.isArray(data) || data.length === 0) return null;
+  const find = (node: React.ReactNode): React.ReactElement | undefined => {
+    for (const child of React.Children.toArray(node)) {
+      if (!React.isValidElement(child)) continue;
+      if ((child.type as { displayName?: string }).displayName === "Brush") return child;
+      const nested = find((child.props as { children?: React.ReactNode }).children);
+      if (nested) return nested;
+    }
+    return undefined;
+  };
+  const brush = find(inside);
+  if (!brush) return null;
+
+  const { dataKey, tickFormatter, travellerWidth = 5, gap = 1, ariaLabel } = brush.props as {
+    dataKey?: unknown;
+    tickFormatter?: (value: unknown, index: number) => React.ReactNode;
+    travellerWidth?: number;
+    gap?: number;
+    ariaLabel?: string;
+  };
+  const valueAt = (index: number): unknown => {
+    const row = data[index] as Record<string, unknown> | undefined;
+    if (dataKey === undefined) return index;
+    if (typeof dataKey === "function") return dataKey(row);
+    const key = String(dataKey);
+    return row && key in row
+      ? row[key]
+      : key.split(".").reduce<unknown>((at, part) => (at as Record<string, unknown> | undefined)?.[part], row);
+  };
+  return {
+    length: data.length,
+    travellerWidth,
+    gap,
+    ariaLabel,
+    text: (index) => {
+      const value = valueAt(index);
+      if (tickFormatter) return spokenForm(tickFormatter(value, index), String(value ?? ""));
+      const name = (data[index] as { name?: unknown } | undefined)?.name;
+      return String((dataKey === undefined && typeof name === "string" ? name : value) ?? "");
+    },
+  };
+}
+
+/**
+ * Give each Brush handle its own name, a value from the data, and the limits the arrow keys keep it to.
+ *
+ * Recharts gives both handles one name, often "Min value: undefined, Max value: undefined", no limits, and the
+ * handle's PIXEL position as `aria-valuenow`. No prop changes the last two, so they are corrected on the rendered
+ * handles. `pixels` keeps the position Recharts wrote, which is what says which row a handle is on, whether it got
+ * there by key or by drag. In a chart synchronised with `syncId`, Recharts moves the range but not the other chart's
+ * handles, so those keep describing where they are drawn.
+ */
+function describeBrush(root: Element, model: BrushModel, pixels: WeakMap<Element, number>) {
+  const track = root.querySelector(".recharts-brush > rect");
+  const handles = [...root.querySelectorAll(".recharts-brush > .recharts-brush-traveller")].map((element) => {
+    const x = pixels.get(element) ?? Number(element.getAttribute("aria-valuenow"));
+    pixels.set(element, x);
+    return { element, x };
+  });
+  // the handles can be dragged past each other; the left one is always the start of the range
+  const [start, end] = handles.sort((a, b) => a.x - b.x);
+  if (!track || !start || !end) return;
+  const last = model.length - 1;
+  const step = (Number(track.getAttribute("width")) - model.travellerWidth) / Math.max(last, 1);
+  if (!(step > 0)) return;
+  const rowAt = (x: number) => {
+    const row = Math.min(last, Math.max(0, Math.floor((x - Number(track.getAttribute("x"))) / step + 1e-6)));
+    return row === last ? last : row - (row % model.gap);
+  };
+  const describe = (element: Element, name: string, row: number, min: number, max: number) => {
+    const set = (attribute: string, value: string) => {
+      if (element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
+    };
+    if (!model.ariaLabel) set("aria-label", name);
+    // positions count from 1, as a person would
+    set("aria-valuenow", String(row + 1));
+    set("aria-valuemin", String(min + 1));
+    set("aria-valuemax", String(max + 1));
+    const text = model.text(row);
+    if (text) set("aria-valuetext", text);
+    else element.removeAttribute("aria-valuetext");
+  };
+  const from = rowAt(start.x);
+  const to = rowAt(end.x);
+  describe(start.element, BRUSH_HANDLE_NAMES[0], from, 0, Math.max(from, to - 1));
+  describe(end.element, BRUSH_HANDLE_NAMES[1], to, Math.min(to, from + 1), last);
+}
+
 /**
  * The single place a tooltip value becomes text. Both the painted tooltip and
  * the spoken announcement call it, so the two cannot disagree — a screen reader
@@ -1422,6 +1530,41 @@ const ChartContainer = React.forwardRef<
     mo.observe(el, { childList: true, subtree: true });
     return () => mo.disconnect();
   }, [name, placeholder]);
+
+  const brush = readBrush(children);
+  const hasBrush = brush !== null;
+  const brushRef = React.useRef(brush);
+  brushRef.current = brush;
+  const brushPixels = React.useRef(new WeakMap<Element, number>());
+  const refreshBrush = React.useRef<(() => void) | null>(null);
+  React.useEffect(() => {
+    const el = innerRef.current;
+    if (!el || placeholder || !hasBrush) return;
+    // Every `aria-valuenow` record seen here is Recharts moving a handle: our own writes are taken off the queue.
+    const keepPixels = (records: MutationRecord[]) => {
+      for (const { target, attributeName } of records) {
+        if (attributeName === "aria-valuenow") {
+          brushPixels.current.set(target as Element, Number((target as Element).getAttribute(attributeName)));
+        }
+      }
+    };
+    const update = (records: MutationRecord[]) => {
+      keepPixels(records);
+      if (brushRef.current) describeBrush(el, brushRef.current, brushPixels.current);
+      mo.takeRecords();
+    };
+    const mo = new MutationObserver(update);
+    mo.observe(el, { childList: true, subtree: true, attributeFilter: ["aria-valuenow", "aria-label"] });
+    refreshBrush.current = () => update(mo.takeRecords());
+    refreshBrush.current();
+    return () => {
+      keepPixels(mo.takeRecords());
+      mo.disconnect();
+      refreshBrush.current = null;
+    };
+  }, [hasBrush, placeholder]);
+  // new data can rename the rows without moving a handle
+  React.useEffect(() => refreshBrush.current?.());
 
   return (
     <ChartContext.Provider value={chartContextValue}>
