@@ -84,6 +84,8 @@
     "check:header-focus-ring-controls": "node scripts/header-focus-ring.mjs --base http://127.0.0.1:3000 --controls",
     "check:tabs-indicator": "node scripts/tabs-indicator.mjs",
     "check:react-overlays": "node scripts/react-overlays.mjs",
+    "check:react-closing-press": "node scripts/react-closing-press.mjs",
+    "check:react-closing-press-negative-controls": "node scripts/react-closing-press.mjs --negative-controls",
     "check:react-carousel-focus": "node scripts/react-carousel-focus.mjs",
     "check:react-carousel-direction": "node scripts/react-carousel-direction.mjs",
     "check:react-carousel-focus-negative-controls": "node scripts/react-carousel-focus-negative-controls.mjs",

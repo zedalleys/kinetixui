@@ -32,6 +32,7 @@ on:
       - "scripts/switch-motion.mjs"
       - "scripts/tabs-indicator.mjs"
       - "scripts/react-overlays.mjs"
+      - "scripts/react-closing-press.mjs"
       - "scripts/react-carousel-focus.mjs"
       - "scripts/react-carousel-direction.mjs"
       - "scripts/react-carousel-focus-negative-controls.mjs"
@@ -85,6 +86,7 @@ on:
       - "scripts/switch-motion.mjs"
       - "scripts/tabs-indicator.mjs"
       - "scripts/react-overlays.mjs"
+      - "scripts/react-closing-press.mjs"
       - "scripts/react-carousel-focus.mjs"
       - "scripts/react-carousel-direction.mjs"
       - "scripts/react-carousel-focus-negative-controls.mjs"
@@ -250,6 +252,15 @@ jobs:
       # script, so a removed step fails generation rather than quietly dropping the claim.
       - name: React overlay interaction (focus entry and order, Escape and restore, hit-tested dismissal, clipping, reduced motion)
         run: pnpm check:react-overlays
+
+      # A Sheet or Drawer stays mounted for its exit animation, and the page used to ignore presses until it
+      # ended. This holds the exit open and presses an unrelated control and the trigger inside it. jsdom has
+      # no hit-testing, so a unit test cannot see a scrim swallow a press.
+      - name: React Sheet and Drawer, pressed while closing (press lands, trigger reopens, focus stays)
+        run: pnpm check:react-closing-press
+
+      - name: React Sheet and Drawer, pressed while closing — negative controls
+        run: pnpm check:react-closing-press-negative-controls
 
       # The Carousel's endpoint contract. A natively disabled control cannot hold focus, so the press that
       # exhausted the track used to disable the button under the reader's focus and Chromium moved focus to
