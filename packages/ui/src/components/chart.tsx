@@ -1040,6 +1040,32 @@ function withPlannedAxis(
 }
 
 /**
+ * Take the extra tab stop off every `<Pie>` in the tree.
+ *
+ * Recharts gives the pie's own `<g>` `tabIndex={0}` on top of the chart surface's stop. That second stop has no
+ * role and no name, and no key does anything on it: ArrowLeft / ArrowRight are handled on the surface, which
+ * `ChartContainer` names. `rootTabIndex` is the library's own prop for it, so an explicit one always wins.
+ */
+function withoutPieTabStop(children: React.ReactNode): React.ReactNode {
+  let found = false;
+  const map = (node: React.ReactNode): React.ReactNode =>
+    React.Children.map(node, (child) => {
+      if (!React.isValidElement(child)) return child;
+      if (child.type === RechartsPrimitive.Pie) {
+        if ((child.props as { rootTabIndex?: number }).rootTabIndex !== undefined) return child;
+        found = true;
+        return React.cloneElement(child as React.ReactElement<{ rootTabIndex?: number }>, { rootTabIndex: -1 });
+      }
+      const inner = (child.props as { children?: React.ReactNode }).children;
+      if (inner === undefined || typeof inner === "function") return child;
+      return React.cloneElement(child, {} as never, map(inner));
+    });
+  const mapped = map(children);
+  // a chart with no pie keeps the exact tree its consumer wrote
+  return found ? mapped : children;
+}
+
+/**
  * The single place a tooltip value becomes text. Both the painted tooltip and
  * the spoken announcement call it, so the two cannot disagree — a screen reader
  * hearing a value the tooltip does not show would be worse than silence.
@@ -1441,7 +1467,7 @@ const ChartContainer = React.forwardRef<
           <ChartState state={state} message={stateMessage} />
         ) : (
           <RechartsPrimitive.ResponsiveContainer>
-            {planned as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
+            {withoutPieTabStop(planned) as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
           </RechartsPrimitive.ResponsiveContainer>
         )}
         {srTable && !state ? <ChartSrTable {...srTable} /> : null}
