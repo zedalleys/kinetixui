@@ -29,7 +29,14 @@
         {
           "name": "trend",
           "type": "\"neutral\" | \"up\" | \"down\"",
-          "required": false
+          "required": false,
+          "description": "Which way the value moved: picks the arrow."
+        },
+        {
+          "name": "tone",
+          "type": "\"positive\" | \"negative\" | \"neutral\"",
+          "required": false,
+          "description": "Whether that movement is good or bad: picks the colour. Falls back to the direction (up is positive, down is negative), so set it where lower is better: churn, error rate, latency."
         },
         {
           "name": "change",

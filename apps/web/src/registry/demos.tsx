@@ -1685,7 +1685,7 @@ add(
        block already do, so the demo also shows the layout someone should copy. */
     <div className="grid w-full max-w-lg grid-cols-1 gap-4 sm-rem:grid-cols-2">
       <Metric label="Active users" value="2,420" trend="up" change="12%" />
-      <Metric label="Churn rate" value="1.2%" trend="down" change="0.3%" />
+      <Metric label="Churn rate" value="1.2%" trend="down" tone="positive" change="0.3%" />
     </div>
   ),
   `<Metric label="Active users" value="2,420" trend="up" change="12%" />`,
