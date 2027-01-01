@@ -1,0 +1,7 @@
+Cross-platform coverage, as fractions rather than ticks:
+
+React 109/109 · Angular 80/109 (preview) · SwiftUI 90/109 · Compose 90/109 · Flutter 90/109
+
+React and Angular install from npm. The three native ones are source you compile.
+
+https://kinetixui.com/docs/platforms

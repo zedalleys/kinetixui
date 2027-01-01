@@ -8,13 +8,17 @@
  *
  *   - tabs: both platform tablists (hero map, implementation explorer) move with the arrow keys in reading order,
  *     and follow a runtime change of `<html dir>` without a reload; the hero list turns vertical on a phone and
- *     then takes Up/Down, not Left/Right; Home and End reach the ends
+ *     then takes Up/Down, not Left/Right; Home and End reach the ends; and the list already says so before the
+ *     page hydrates
  *   - type: no text inside the Systems in Motion visuals renders under 12px (the site's compact-text floor)
  *   - headline: the hero headline never splits a word across lines, at phone to wide widths and at 200% text
  *   - map, phone: the generated-output layer, the token boundary and the written layer are all on screen; the
  *     written branches are dashed and the generated ones solid
+ *   - map, first frame: where the map's box waits a frame, it holds the exact height the map then has
  *   - map, desktop: four outputs over five platforms, every output card the same width, and no trace runs
  *     through an output it does not belong to
+ *   - map, phone at 200% text: the token's name and the platform labels never break inside a word, and each output sits above the
+ *     platforms that read it, in the order the arrow keys move
  *   - no horizontal overflow at any of those widths, in either direction
  *   - height: the page settles at a bounded height and stays there, with the stylesheet and without it — the
  *     trace overlays must never write a measured size into a layout property inside the subtree they observe
@@ -27,6 +31,8 @@
  *     `muted-foreground` role at its smallest, with the least headroom over WCAG AA — keeps 4.5:1 against the
  *     most adverse background pixel under its own glyphs; and the gradient itself stays a wash, measured as
  *     what it adds to the pixels underneath rather than read from the stylesheet
+ *   - chapter address: `/#flagship` leaves that chapter under the header, opened fresh or followed inside the page,
+ *     on a phone and on a desktop, with and without reduced motion
  *   - structure (a performance guard, not a timing threshold): the HTML carries the open explorer panel and the
  *     height reserve and nothing else, and the payload no second copy of the open one; the hero map's client
  *     props stay under a byte budget; the hero map, its outputs and its tabs exist once at phone and desktop
@@ -50,6 +56,25 @@ const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_C
 const failures = [];
 // a check that hangs (a page that never settles) fails after this long instead of stalling the whole gate
 const CHECK_TIMEOUT = 180_000;
+/*
+ * Contexts opened by the check that is running, so a failing check cannot leak one.
+ *
+ * Every check body closes its own context as its last statement, which means a check that fails
+ * an assertion never reaches the close. With the ten first-view cells failing on every run — the
+ * open owner decision — ten contexts were left open per run, each holding a page whose hero keeps
+ * painting at 20 frames a second in the background. They accumulated through the run.
+ *
+ * This was written as the cause of the navigation stalls — `page.goto` with `networkidle` timing
+ * out after 30s on an arbitrary cell per run — and it is NOT. Closing them changed nothing: the
+ * stalls continued at the same rate on the next two runs, two and three of them, every one the
+ * same timeout. The hypothesis is recorded as refuted rather than removed, because the leak was
+ * real and worth closing on its own terms: a check that failed an assertion never reached the
+ * close that was its last statement, so it left behind a page whose hero paints at 20 frames a
+ * second for the rest of the run.
+ */
+const live = new Set();
+let leaked = 0;
+
 const check = async (name, fn) => {
   let timer;
   try {
@@ -65,24 +90,83 @@ const check = async (name, fn) => {
     console.log(`FAIL ${name}\n     ${String(e.message).split('\n').slice(0, 6).join('\n     ')}`);
   } finally {
     clearTimeout(timer);
+    leaked += live.size;
+    for (const context of live) await context.close().catch(() => {});
+    live.clear();
   }
 };
 
-async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false }) {
+async function open({ width, height = 900, scale = 1, reducedMotion = 'reduce', blockStyles = false, blockScripts = false, cpu = 1, recordOrientation = false, hash = '', followOnLoad = '' }) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion });
+  live.add(context);
+  // Removed when it closes, however it closes, so `live` holds only contexts still open and the
+  // count below is leaks rather than everything this gate ever opened. It counted the latter at
+  // first and reported 71 a run, which is simply the number of checks.
+  context.on('close', () => live.delete(context));
   await context.addInitScript(() => {
     try {
       localStorage.setItem('kx-consent', 'denied');
     } catch {}
   });
+  if (recordOrientation) {
+    // Read in a task after each frame, not in its rAF: rAF runs before the frame's layout and ResizeObserver
+    // callbacks, so it would report a value the reader never sees. And only if the frame shows the list: the
+    // page's sections arrive in a hidden element and are moved into place, and nobody is told anything before then.
+    await context.addInitScript((selector) => {
+      const seen = (window.__orientations = { frames: 0, values: [] });
+      const { port1, port2 } = new MessageChannel();
+      const onFrame = () => port2.postMessage(document.querySelector(selector)?.checkVisibility() ?? false);
+      port1.onmessage = ({ data: shown }) => {
+        if (shown) {
+          const value = document.querySelector(selector).getAttribute('aria-orientation');
+          seen.frames += 1;
+          if (seen.values.at(-1) !== value) seen.values.push(value);
+        }
+        requestAnimationFrame(onFrame);
+      };
+      requestAnimationFrame(onFrame);
+    }, HERO);
+  }
+  if (followOnLoad) {
+    // from inside the page, so the link is followed the same moment after loading on any machine
+    await context.addInitScript((href) => {
+      addEventListener('load', () => setTimeout(() => {
+        const link = Object.assign(document.createElement('a'), { href });
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }, 60));
+    }, followOnLoad);
+  }
   const page = await context.newPage();
+  if (blockScripts) await page.route('**/_next/static/**/*.js', (route) => route.abort());
+  if (cpu !== 1) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: cpu });
   if (blockStyles) await page.route('**/*.css', (route) => route.abort());
   if (scale !== 1) {
     // 200% text the way a reader sets it, as check:a11y-site does
     const cdp = await context.newCDPSession(page);
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: 16 * scale, fixed: 13 * scale } });
   }
-  await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+  /*
+   * `load`, then the two things `networkidle` was standing in for.
+   *
+   * `networkidle` resolves when the page has had no more than two connections in flight for 500ms,
+   * and it does not always resolve at all. Measured against this server, alone, with nothing else
+   * running: 1 stall in 80 navigations with `networkidle` and 0 in 160 with `load`, medians 818ms
+   * and 103ms. At roughly 73 navigations a run that 1.25% predicts about one stalled cell per run,
+   * which is what this gate showed — five times in this session, on a different arbitrary check
+   * each time, and it is what an earlier checkpoint recorded as three navigation-blocked fault
+   * cells. The page settles; the wait condition does not.
+   *
+   * What it was relied on for is laid out and waited for instead: webfonts, because several checks
+   * measure text geometry and a fallback face measures differently, and two animation frames, so
+   * the first layout after hydration has happened. Neither can hang the way the old condition did.
+   */
+  await page.goto(`${base}/${hash}`, { waitUntil: 'load' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
   return { page, context };
 }
 
@@ -107,6 +191,11 @@ async function walk(page, list, startPlatform, keys) {
 }
 
 const HERO = '[data-hero-system-map] [role="tablist"]';
+/** Wait for the map to be on screen: its section arrives hidden, and what it says before then reaches nobody. */
+const heroShown = async (page) => {
+  await page.locator(HERO).waitFor();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+};
 const EXPLORER = '[data-implementation-explorer] [role="tablist"]';
 
 // ── tabs ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -128,6 +217,7 @@ await check('hero tabs, desktop: horizontal, Left/Right follow reading order, li
 await check('hero tabs, phone: vertical, Up/Down move, Left/Right do not', async () => {
   const { page, context } = await open({ width: 390, height: 844 });
   const list = page.locator(HERO);
+  await heroShown(page);
   assert.equal(await list.getAttribute('aria-orientation'), 'vertical');
   const platforms = await page.locator(`${HERO} [role="tab"]`).evaluateAll((t) => t.map((n) => n.dataset.platform));
   const [first, second] = platforms;
@@ -135,6 +225,93 @@ await check('hero tabs, phone: vertical, Up/Down move, Left/Right do not', async
   assert.deepEqual(await walk(page, HERO, first, ['ArrowRight', 'ArrowLeft']), [first, first], 'Left/Right do nothing on a vertical list');
   await setDir(page, 'rtl');
   assert.deepEqual(await walk(page, HERO, first, ['ArrowDown', 'End', 'Home']), [second, platforms.at(-1), first], 'RTL: Down, End, Home');
+  await context.close();
+});
+
+/*
+ * The orientation on the painted page before React is there. The check above reads it after `load`, so it passes
+ * or fails on how fast the runner hydrates. This one takes the race away: with every script file refused the map
+ * never hydrates, which is the longest a slow phone can take.
+ */
+for (const [width, expected] of [[390, 'vertical'], [1440, 'horizontal']]) {
+  await check(`hero tabs at ${width}px: ${expected} before hydration`, async () => {
+    const { page, context } = await open({ width, blockScripts: true });
+    await heroShown(page);
+    assert.equal(await page.locator('[data-hero-tour]').count(), 0, 'the map hydrated, so this did not test the page before hydration');
+    assert.equal(await page.locator(HERO).getAttribute('aria-orientation'), expected);
+    await context.close();
+  });
+}
+
+/*
+ * On upright phones the map's box holds only its height for the page's first frame (`kx-next-frame`). A held height
+ * that is not the real one moves everything below it, so any change to the map's height at these widths fails here.
+ * The mark is gone once the page has loaded, so it is recorded as it is set.
+ */
+for (const [width, height, waits] of [[372, 740, true], [375, 667, true], [390, 844, true], [412, 915, true], [430, 932, true], [360, 740, false], [366, 740, false], [448, 900, false], [390, 1400, false], [1280, 800, false]]) {
+  await check(`map at ${width}x${height}: ${waits ? 'the first frame holds its exact height' : 'nothing waits'}`, async () => {
+    const { page, context } = await open({ width, height, blockScripts: true });
+    await heroShown(page);
+    assert.equal(await page.locator('html[data-kx-fresh]').count(), 0, 'the mark stayed after the page had loaded');
+    const f = await page.locator('.kx-next-frame').evaluate((box) => {
+      document.documentElement.dataset.kxFresh = '';
+      const real = box.getBoundingClientRect().height;
+      const waits = getComputedStyle(box).getPropertyValue('--kx-first-frame').trim() === 'hidden';
+      box.style.contentVisibility = 'hidden';
+      return { real, waits, held: box.getBoundingClientRect().height };
+    });
+    assert.equal(f.waits, waits);
+    if (waits) assert.ok(Math.abs(f.held - f.real) < 0.5, `held ${f.held}px, really ${f.real}px`);
+    if (waits) {
+      await context.addInitScript(() => {
+        window.__fresh = false;
+        new MutationObserver(() => (window.__fresh ||= 'kxFresh' in document.documentElement.dataset)).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-kx-fresh'] });
+      });
+      const marks = async (go) => {
+        await go();
+        await heroShown(page);
+        return page.evaluate(() => window.__fresh);
+      };
+      assert.equal(await marks(() => page.goto(`${base}/?fresh`)), true, 'a page opened fresh was not marked');
+      assert.equal(await marks(() => page.reload()), false, 'a reload may start with the map on screen, so it must not wait');
+      assert.equal(await marks(async () => { await page.goto('about:blank'); await page.goto(`${base}/#flagship`); }), false, 'a link to a place in the page must not wait');
+    }
+    await context.close();
+  });
+}
+
+/*
+ * That height is known for the default text size only. With any other size in the browser's settings the map is taller
+ * or shorter, at widths that can still match the rule, so nothing may wait.
+ */
+for (const [width, height, font] of [[414, 844, 16], [390, 844, 14], [414, 844, 15], [414, 844, 17], [414, 844, 18], [430, 900, 19], [430, 900, 20], [430, 900, 32]]) {
+  await check(`map at ${width}x${height}, default text ${font}px: ${font === 16 ? 'the first frame waits' : 'nothing waits'}`, async () => {
+    const { page, context } = await open({ width, height, blockScripts: true });
+    await (await context.newCDPSession(page)).send('Page.setFontSizes', { fontSizes: { standard: font, fixed: 13 } });
+    await context.addInitScript(() => {
+      window.__marked = false;
+      new MutationObserver(() => (window.__marked ||= 'kxFresh' in document.documentElement.dataset)).observe(document, { attributes: true, subtree: true, attributeFilter: ['data-kx-fresh'] });
+    });
+    await page.goto(`${base}/?text=${font}`);
+    await heroShown(page);
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), `${font}px`, 'the text size was not applied');
+    const waited = await page.locator('.kx-next-frame').evaluate((box) => {
+      document.documentElement.dataset.kxFresh = '';
+      return window.__marked && getComputedStyle(box).getPropertyValue('--kx-first-frame').trim() === 'hidden';
+    });
+    assert.equal(waited, font === 16);
+    await context.close();
+  });
+}
+
+// And across hydration: every value on a painted frame, with the CPU slowed so the two states are far apart.
+await check('hero tabs, phone: never horizontal on a painted frame while the page hydrates', async () => {
+  const { page, context } = await open({ width: 390, height: 844, cpu: 4, recordOrientation: true, reducedMotion: 'no-preference' });
+  await page.locator('[data-hero-tour]').waitFor({ timeout: 30_000 }); // drawn only once the map has hydrated
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  const seen = await page.evaluate(() => window.__orientations);
+  assert.ok(seen.frames > 0, 'no painted frame was recorded');
+  assert.deepEqual(seen.values, ['vertical'], `over ${seen.frames} frames`);
   await context.close();
 });
 
@@ -149,6 +326,28 @@ await check('explorer tabs: Left/Right follow reading order, live dir change', a
   assert.deepEqual(await walk(page, EXPLORER, first, ['End', 'Home']), [platforms.at(-1), first], 'Home/End reach the ends');
   await context.close();
 });
+
+// ── scripting off ──────────────────────────────────────────────────────────────────────────────────────────────
+for (const path of ['/', '/components', '/docs']) {
+  await check(`without scripting, ${path} shows every heading and the footer`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+    live.add(context);
+    context.on('close', () => live.delete(context));
+    const page = await context.newPage();
+    await page.goto(`${base}${path}`, { waitUntil: 'load' });
+    const { total, unseen } = await page.evaluate(() => {
+      const all = [...document.querySelectorAll('h1, h2, footer')];
+      const name = (n) => (n.matches('footer') ? 'footer' : n.textContent.trim().slice(0, 40));
+      return {
+        total: { headings: all.filter((n) => !n.matches('footer')).length, footers: all.filter((n) => n.matches('footer')).length },
+        unseen: all.filter((n) => !n.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map(name),
+      };
+    });
+    assert.ok(total.headings > 0 && total.footers === 1, `nothing to look at: ${JSON.stringify(total)}`);
+    assert.deepEqual(unseen, []);
+    await context.close();
+  });
+}
 
 // ── type floor ─────────────────────────────────────────────────────────────────────────────────────────────────
 const SYSTEMS = '[data-hero-system-map], [data-implementation-explorer], [data-token-pipeline], [data-evidence-columns], [data-spotlight]';
@@ -308,6 +507,48 @@ for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl'], [768, 'ltr
   });
 }
 
+// 200% text on a phone: beside each other the two columns leave a platform's name about 29px, one or two letters a
+// line. There the map is one column, each generated file directly above the platforms that read it.
+for (const [width, dir] of [[320, 'ltr'], [390, 'ltr'], [390, 'rtl']]) {
+  await check(`map at ${width}px ${dir.toUpperCase()}, 200% text: words stay whole, each output sits above its platforms`, async () => {
+    const { page, context } = await open({ width, height: 844, scale: 2 });
+    await setDir(page, dir);
+    await page.locator('[data-hero-system-map]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const f = await page.evaluate(() => {
+      const map = document.querySelector('[data-hero-system-map]');
+      const split = [];
+      const words = [...map.querySelectorAll('.kx-map-source p:first-child, .kx-map-tab-text > span')].flatMap((el) => [...el.childNodes]).filter((n) => n.nodeType === 3);
+      for (const n of words) {
+        for (const m of n.data.matchAll(/[A-Za-z]+/g)) {
+          const r = document.createRange();
+          r.setStart(n, m.index);
+          r.setEnd(n, m.index + m[0].length);
+          if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) split.push(m[0]);
+        }
+      }
+      const cards = [...map.querySelectorAll('[data-output], [role="tab"]')]
+        .map((el) => ({ id: el.dataset.output ?? el.dataset.platform, output: el.hasAttribute('data-output'), r: el.getBoundingClientRect() }))
+        .sort((a, b) => a.r.top - b.r.top);
+      return {
+        split,
+        words: words.length,
+        order: cards.map((c) => (c.output ? `[${c.id}]` : c.id)).join(' '),
+        overlap: cards.some((c, i) => i > 0 && c.r.top < cards[i - 1].r.bottom - 1),
+        tabs: [...map.querySelectorAll('[role="tab"]')].map((t) => t.dataset.platform).join(' '),
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      };
+    });
+    assert.ok(f.words >= 5, `only ${f.words} labels were read`);
+    assert.deepEqual(f.split, [], 'the token name or a platform label breaks inside a word');
+    assert.equal(f.overlap, false, `cards overlap: ${f.order}`);
+    assert.match(f.order, /^(\[\S+\]( [^[\s]+)+ ?)+$/, `an output has no platform under it: ${f.order}`);
+    assert.equal(f.order.replace(/\[\S+\] /g, ''), f.tabs, 'the platforms read in the order the arrow keys move');
+    assert.ok(f.overflow <= 0, `horizontal overflow ${f.overflow}px`);
+    await context.close();
+  });
+}
+
 // ---- page height: the drawings never feed their own measurement back -----------------------------------------------
 /*
  * The hero map and the trace layers measure their host and draw into an overlay inside it, so a measured size in
@@ -427,6 +668,41 @@ await check('hero tour: none under reduced motion, and no pause button', async (
   assert.equal(await page.locator('[data-hero-tour]').count(), 0, 'a pause button with nothing to pause');
   await context.close();
 });
+
+// ── chapter address ────────────────────────────────────────────────────────────────────────────────────────────
+// The chapters above it are placeholders until they render, so this is only true once the page has stopped moving.
+// In reduced motion the link is followed as soon as the page has loaded, with the CPU slowed. The chapter is usually
+// still in one of React's hidden elements then, and the browser alone would scroll nowhere (`LAND_LATE_CHAPTER`).
+// A fresh load in normal motion may end lower by the hero tour's 48px pause row, which arrives while the page glides.
+for (const width of [390, 1280]) {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    for (const opened of ['opened fresh', 'followed inside the page']) {
+      await check(`#flagship at ${width}px, ${reducedMotion === 'reduce' ? 'reduced' : 'normal'} motion, ${opened}: the chapter lands under the header`, async () => {
+        const fresh = opened === 'opened fresh';
+        const early = !fresh && reducedMotion === 'reduce';
+        const { page, context } = await open({ width, height: 844, reducedMotion, hash: fresh ? '#flagship' : '', cpu: early ? 4 : 1, followOnLoad: early ? '#flagship' : '' });
+        if (!fresh && !early) {
+          await page.locator('[data-hero-system-map] button[aria-pressed]').waitFor();
+          await page.evaluate(() => { location.hash = 'flagship'; });
+        }
+        const { top, want } = await page.evaluate(async () => {
+          const target = document.getElementById('flagship');
+          for (let still = 0, last = NaN; still < 10; still = scrollY === last ? still + 1 : 0) {
+            last = scrollY;
+            await new Promise((r) => setTimeout(r, 100));
+          }
+          return {
+            top: target.getBoundingClientRect().top,
+            want: parseFloat(getComputedStyle(target).scrollMarginTop) + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),
+          };
+        });
+        const lower = fresh && reducedMotion === 'no-preference' ? 50 : 2;
+        assert.ok(top >= want - 2 && top <= want + lower, `the chapter stopped at ${Math.round(top)}px, not ${want}px`);
+        await context.close();
+      });
+    }
+  }
+}
 
 // ---- structure: what the page sends before anyone interacts with it ----------------------------------------------
 
@@ -653,25 +929,6 @@ for (const [name, width, scale] of [
 const AA = 4.5; // WCAG 1.4.3 for text under 18.66px, which the lede is at every width
 const COPY = '[data-hero-copy]'; // the hero's copy column, hooked for this check rather than matched on a utility class
 const LEDE = 'h1.kx-hero-title + p';
-// What the glow may add to the page underneath it, as a per-channel 0-255 delta, measured by hiding it.
-//
-// The owner asked for a clearly visible circular light spot confined to the art, so this is a band rather
-// than a ceiling: a floor says the light is actually there, a ceiling says it is still light and not a
-// wash. The band was widened from a bare `<= 40` when the hero became the OH38WC1 mesh, whose aura is the
-// atmosphere the facets float in rather than a faint tint behind a solid, and the pair of numbers is what
-// the old single ceiling documented about itself.
-//
-// What each bound excludes, measured on this build: the glow renders at a 75 delta. The floor of 55 fails
-// the aura at `opacity: 0.45`, where the light spot stops reading as a light spot (measured 34). The
-// ceiling of 110 fails it when the radial gradient is replaced by a flat saturated circle (measured 215
-// for `#28c7d9`, 232 for navy) — a disc of colour sitting on the page instead of atmosphere behind the
-// facets. Changing the blur alone does NOT reach the ceiling: `blur(6px)` instead of 22px measures 75,
-// the same as shipped, because the gradient's own centre is already its brightest pixel and sharpening
-// the falloff does not raise the peak. Both bounds are exercised in
-// scripts/home-systems-negative-controls.mjs. The independent copy-overlap and rendered-AA checks above
-// protect readable text whatever this band allows.
-const MIN_TINT = 55;
-const MAX_TINT = 110;
 
 /** WCAG relative luminance of one sRGB triple. */
 const luminance = (r, g, b) => {
@@ -758,58 +1015,158 @@ async function worstTextContrast(page, selector) {
   return worst;
 }
 
+/*
+ * RETIRED 2026-12-23, and replaced below: the polygon hero's glow checks.
+ *
+ * They asked, at 320/390/768/1024/1440: is the glow mostly over the artwork (>25%), mostly off
+ * the copy column (0% at one column, <10% at two), and anchored to the top of the artwork rather
+ * than the bottom? Recorded measurements from that era, kept because they are the composition the
+ * owner approved: the copy column's edge sat inside the glow's box at 2.6% at 1024 and 0% at 1440.
+ *
+ * They were written against `.kx-polygon-aura` and `.kx-hero-polygon`. R04 has neither: the light
+ * is painted inside the canvas, so there is no element whose box can be read. The checks did not
+ * weaken, they lost their subject — they failed with "hero, glow, copy column and system map are
+ * all on the page" at all five widths, in a gate CI runs at a11y-site.yml:281.
+ *
+ * The question they protected is the one that still matters, and it is the product rule that
+ * decoration must not compete with the primary call to action. So it is asked again below, of R04,
+ * and asked harder: where the polygon version read a DOM box and trusted it to be where the light
+ * was, this one samples the canvas's own pixels and finds where the light actually is.
+ */
 for (const width of [320, 390, 768, 1024, 1440]) {
-  await check(`hero glow at ${width}px: off the copy, behind the polygon`, async () => {
+  await check(`hero light at ${width}px: on the artwork, off the copy`, async () => {
     const { page, context } = await open({ width });
+    await page.locator('.kx-bio-stage').scrollIntoViewIfNeeded();
+    /*
+     * Wait for the canvas to carry light, not for `data-running`.
+     *
+     * This gate opens every context with `reducedMotion: 'reduce'`, where R04 draws the scene once
+     * and stands still on purpose: `data-running` is false and stays false, so waiting on it timed
+     * out at all five widths and accused a page that was drawing correctly. Reduced motion is also
+     * the right setting to ask this question under — decoration must stay off the type whether or
+     * not it animates.
+     *
+     * Lit pixels are the precondition the sampling actually needs, and an unpainted canvas is
+     * uniformly transparent, so it would otherwise satisfy "no light on the copy" by having no
+     * light at all.
+     */
+    await page.waitForFunction(
+      () => {
+        const c = document.querySelector('.kx-bio-stage canvas');
+        if (!c?.width) return false;
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 20) return true;
+        return false;
+      },
+      null,
+      { timeout: 8000 },
+    );
+    await page.waitForTimeout(200);
+    /*
+     * Planted defects, so the instrument is shown to fail. Each is the failure the assertions
+     * below exist to catch, and each is applied after the scene has painted, so the plant is the
+     * only thing that changes.
+     *
+     *   light-on-the-copy   the stage is moved over the copy column, which is the composition
+     *                       rule inverted: decoration competing with the primary call to action.
+     *   unlit-canvas        the canvas is cleared, which is how a sampling check passes for the
+     *                       wrong reason — no light on the type because there is no light.
+     *   artwork-in-the-type the stage is pulled up past the copy's end at one column.
+     */
+    const plant = process.env.KX_HOME_NC;
+    if (plant) {
+      await page.evaluate((which) => {
+        const stage = document.querySelector('.kx-bio-stage');
+        const copy = document.querySelector('[data-hero-copy]');
+        if (which === 'unlit-canvas') {
+          const c = stage.querySelector('canvas');
+          c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        } else if (which === 'light-on-the-copy') {
+          const c = copy.getBoundingClientRect();
+          Object.assign(stage.style, {
+            position: 'fixed', left: `${c.left}px`, top: `${c.top}px`,
+            width: `${c.width}px`, height: `${c.height}px`, zIndex: '99',
+          });
+        } else if (which === 'artwork-in-the-type') {
+          Object.assign(stage.style, { position: 'fixed', top: '0px', left: '0px' });
+        }
+      }, plant);
+      await page.waitForTimeout(150);
+    }
     const f = await page.evaluate(
       ({ copySel }) => {
-        const hero = document.querySelector('section.kx-chapter');
-        const glow = hero?.querySelector('.kx-polygon-aura');
+        const stage = document.querySelector('.kx-bio-stage');
+        const canvas = stage?.querySelector('canvas');
         const copy = document.querySelector(copySel);
-        const map = hero?.querySelector('.kx-hero-polygon');
-        if (!hero || !glow || !copy || !map) return null;
+        if (!stage || !canvas || !copy) return null;
         const box = (el) => el.getBoundingClientRect();
         const share = (a, b) => {
           const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
           const h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
           return (100 * w * h) / (b.width * b.height);
         };
-        const g = box(glow);
-        // the branch comes from the layout that is actually on screen, not from a width this script holds a
-        // copy of: if `lg-rem` moves in the config, or the glow's own breakpoint drifts away from the grid's,
-        // this still asks the question that matters — where the map is, is the glow over it?
+        const ctx = canvas.getContext('2d');
+        const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        // Weight by alpha as well as luminance: the scene is drawn on transparency, so a bright
+        // pixel at alpha 8 is not light the reader sees, and a centroid that ignored alpha would
+        // drift toward the faintest plankton rather than the bell.
+        let sum = 0, sx = 0, sy = 0, peak = 0, lit = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          const a = px[i + 3] / 255;
+          if (a < 0.08) continue;
+          const l = a * (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
+          if (l < 0.06) continue;
+          const p = (i / 4) | 0;
+          sum += l; sx += (p % canvas.width) * l; sy += ((p / canvas.width) | 0) * l;
+          if (l > peak) peak = l;
+          lit++;
+        }
+        if (!sum) return { unlit: true, stage: box(stage), copy: box(copy) };
+        // Canvas pixels are device pixels; map the centroid back to CSS space before comparing
+        // it with boxes that are in CSS pixels.
+        const b = box(canvas);
+        const cx = b.left + (sx / sum) * (b.width / canvas.width);
+        const cy = b.top + (sy / sum) * (b.height / canvas.height);
         const grid = copy.parentElement;
         const columns = getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length;
+        const c = box(copy), st = box(stage);
         return {
-          columns,
-          onCopy: share(g, box(copy)),
-          onMap: share(g, box(map)),
-          mapTop: box(map).top,
-          mapHeight: box(map).height,
-          copyBottom: box(copy).bottom,
-          glowTop: g.top,
+          columns, cx, cy, peak, litShare: (100 * lit) / (canvas.width * canvas.height),
+          inStage: cx >= st.left && cx <= st.right && cy >= st.top && cy <= st.bottom,
+          inCopy: cx >= c.left && cx <= c.right && cy >= c.top && cy <= c.bottom,
+          stageOnCopy: share(st, c),
+          stageTop: st.top, copyBottom: c.bottom,
         };
       },
       { copySel: COPY },
     );
-    assert.ok(f, 'hero, glow, copy column and system map are all on the page');
+    assert.ok(f, 'hero stage, canvas and copy column are all on the page');
+    // Instrument first: a conclusion drawn from an unpainted canvas is worth nothing.
+    assert.ok(!f.unlit, 'the canvas carries no lit pixels at all — the scene did not paint');
+    assert.ok(f.peak > 0.15, `the brightest pixel is only ${f.peak.toFixed(3)} — the scene is barely drawn`);
+    /*
+     * Visible, and bounded. Measured 2026-12-23 across 320/390/768/1024/1440 in both themes:
+     * lit share 10.4%–17.1%, peak 0.777–0.933, and light tracks dark within 0.6 points. The lower
+     * bound catches a scene that has faded to nothing; the upper bound is what carries over from
+     * the retired `hero glow: the circular light spot is visible and bounded` — decoration that
+     * washed half the stage would satisfy an unqualified test and still fail a reader.
+     */
+    assert.ok(f.litShare > 5, `only ${f.litShare.toFixed(1)}% of the canvas is lit`);
+    assert.ok(f.litShare < 45, `${f.litShare.toFixed(1)}% of the canvas is lit — the decoration washes the stage`);
     assert.ok(f.columns === 1 || f.columns === 2, `the hero grid resolved to ${f.columns} columns`);
+    // Where the light is: inside the artwork, never on the type.
+    assert.ok(f.inStage, 'the centre of the light falls outside the artwork stage');
+    assert.ok(!f.inCopy, 'the centre of the light falls inside the copy column');
     if (f.columns === 1) {
-      // one column: the map is under the copy, so the glow belongs to the map and must not reach the type
-      assert.ok(f.mapTop > f.copyBottom, `the map starts at ${Math.round(f.mapTop)}px, above the copy's end`);
-      assert.equal(Math.round(f.onCopy), 0, `the glow covers ${f.onCopy.toFixed(1)}% of the copy column`);
-      assert.ok(f.onMap > 25, `the glow covers only ${f.onMap.toFixed(1)}% of the map`);
+      // One column: the artwork is below the copy and must not reach back up into the type.
+      assert.ok(
+        f.stageTop >= f.copyBottom,
+        `the artwork starts at ${Math.round(f.stageTop)}px, above the copy's end at ${Math.round(f.copyBottom)}px`,
+      );
     } else {
-      // two columns: the map is beside the copy and the glow sits under it, as the approved composition has it.
-      // The copy column's own edge is inside the glow's box here — 2.6% of it at 1024, 0% at 1440 — so this
-      // asks for a bound rather than for nothing, which is what an unqualified `onMap` test would be: a glow
-      // covering the whole hero would satisfy that and fail a reader.
-      assert.ok(f.onMap > 25, `the glow covers only ${f.onMap.toFixed(1)}% of the map`);
-      assert.ok(f.onCopy < 10, `the glow covers ${f.onCopy.toFixed(1)}% of the copy column`);
-      // and it comes down from above the map, as the top anchor puts it. Without this a glow still anchored
-      // to the bottom here — the one-column treatment left on past the grid's switch — reads as 80% of the
-      // map and passes, which is the composition the owner approved in reverse.
-      assert.ok(f.glowTop - f.mapTop <= f.mapHeight * .15, 'the glow belongs behind the upper polygon');
+      // Two columns: the artwork sits beside the copy. A bound, not nothing — artwork spread across
+      // the whole hero would satisfy an unqualified test and fail a reader.
+      assert.ok(f.stageOnCopy < 10, `the artwork covers ${f.stageOnCopy.toFixed(1)}% of the copy column`);
     }
     await context.close();
   });
@@ -852,10 +1209,21 @@ const FIRST_VIEW = [
   { width: 1024, height: 768, fold: false },
 ];
 const EDGE_INK = 12;
+/*
+ * The artwork's own ink, isolated by hiding it and differencing the two frames.
+ *
+ * The selector was `.kx-hero-polygon` until M5.71. That class survives in `brand-hero.css` but no
+ * element on the homepage carries it any more, so the stylesheet hid nothing, the two frames were
+ * identical, and every count below was zero: the check asserted `0 === 0` at five viewports in both
+ * directions and could not fail. Measured on the frozen candidate, `.kx-hero-polygon` matched 0
+ * elements and sampled 0 lit pixels; `.kx-bio-canvas` matches 2 and samples 4,842 at 1366x768 and
+ * 8,290 at 1440x900. The contract itself held — start, end and fold are still 0 once the instrument
+ * can see — so this is a blind gate corrected, not a defect in the page.
+ */
 const edgeInkProfile = async (page, width, height) => {
   const shoot = async () => (await page.screenshot()).toString('base64');
   const lit = await shoot();
-  await page.addStyleTag({ content: '.kx-hero-polygon { visibility: hidden !important }' });
+  await page.addStyleTag({ content: '.kx-bio-canvas { visibility: hidden !important }' });
   await page.waitForTimeout(150);
   const unlit = await shoot();
   return page.evaluate(
@@ -904,6 +1272,35 @@ for (const { width, height, fold } of FIRST_VIEW) {
         await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
         await page.waitForTimeout(150);
       }
+      /*
+       * Planted defects for the three assertions below, one each, applied after the scene has
+       * painted. The stage is placed so its brightest middle sits on the edge the assertion
+       * guards, because the artwork fades at its own boundary and a thin slice of it carries no
+       * ink at all.
+       *
+       *   artwork-to-the-end   the artwork runs off the trailing edge instead of fading out.
+       *   artwork-to-the-start the same at the leading edge.
+       *   artwork-cut-by-fold  the artwork is severed by the fold rather than ending above it.
+       */
+      const plant = process.env.KX_FIRSTVIEW_NC;
+      if (plant) {
+        await page.evaluate((which) => {
+          const stage = document.querySelector('.kx-bio-stage');
+          // `inset: auto` first: the stage carries an inline-end offset, and an over-constrained
+          // absolutely positioned box ignores `left` when the direction is RTL, so without this the
+          // two edge plants land back where the stage already was and report a passing gate.
+          const place = (css) =>
+            Object.assign(stage.style, { position: 'fixed', inset: 'auto', zIndex: '99', ...css });
+          if (which === 'artwork-to-the-end') {
+            place({ left: `${innerWidth - 200}px`, top: '25%', width: '400px', height: '320px' });
+          } else if (which === 'artwork-to-the-start') {
+            place({ left: '-200px', top: '25%', width: '400px', height: '320px' });
+          } else if (which === 'artwork-cut-by-fold') {
+            place({ left: '20%', top: `${innerHeight - 160}px`, width: '400px', height: '320px' });
+          }
+        }, plant);
+        await page.waitForTimeout(200);
+      }
       const edges = await edgeInkProfile(page, width, height);
       assert.equal(edges.end, 0, `${edges.end} pixels of mesh ink reach the viewport's trailing edge`);
       assert.equal(edges.start, 0, `${edges.start} pixels of mesh ink reach the viewport's leading edge`);
@@ -939,52 +1336,28 @@ for (const { width, height, fold } of FIRST_VIEW) {
   }
 }
 
-await check('hero glow: the circular light spot is visible and bounded', async () => {
-  const { page, context } = await open({ width: 1440 });
-  const box = await page.evaluate(() => {
-    const glow = document.querySelector('section.kx-chapter .kx-polygon-aura');
-    if (!glow) return null;
-    const r = glow.getBoundingClientRect();
-    return {
-      x: Math.max(0, Math.round(r.left)),
-      y: Math.max(0, Math.round(r.top)),
-      width: Math.min(window.innerWidth, Math.round(r.right)) - Math.max(0, Math.round(r.left)),
-      height: Math.min(window.innerHeight, Math.round(r.bottom)) - Math.max(0, Math.round(r.top)),
-    };
-  });
-  assert.ok(box && box.width > 1 && box.height > 1, 'the glow has a box inside the viewport at 1440px');
-  // the same pixels with the gradient and without it: the difference is the decoration's whole contribution,
-  // whatever it happens to be sitting on, so this does not depend on the map's layout staying put
-  const pixels = async () => {
-    const shot = (await page.screenshot({ clip: box })).toString('base64');
-    return page.evaluate(async (data) => {
-      const img = new Image();
-      img.src = `data:image/png;base64,${data}`;
-      await img.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0);
-      return [...ctx.getImageData(0, 0, canvas.width, canvas.height).data];
-    }, shot);
-  };
-  const lit = await pixels();
-  await page.addStyleTag({ content: '.kx-polygon-aura { display: none !important }' });
-  await page.waitForTimeout(100);
-  const unlit = await pixels();
-  let tint = 0;
-  for (let i = 0; i < lit.length; i += 4) {
-    for (let c = 0; c < 3; c += 1) tint = Math.max(tint, Math.abs(lit[i + c] - unlit[i + c]));
-  }
-  assert.ok(tint >= MIN_TINT, `the light spot shifts a channel by only ${tint}, under the visibility floor ${MIN_TINT}`);
-  assert.ok(tint <= MAX_TINT, `the glow shifts a channel by ${tint}, over ${MAX_TINT}`);
-  await context.close();
-});
+/*
+ * RETIRED 2026-12-23: `hero glow: the circular light spot is visible and bounded`.
+ *
+ * It read `.kx-polygon-aura`'s box at 1440, screenshotted those pixels with the gradient and
+ * without it, and asked that the difference be visible but not overwhelming — the decoration's
+ * whole contribution, whatever it sat on.
+ *
+ * R04 paints its light inside the canvas, so there is no aura element and no box to clip to: the
+ * check failed on "the glow has a box inside the viewport at 1440px" at every run. It lost its
+ * subject rather than its value.
+ *
+ * Its question is carried into `hero light at Npx` above, as the pair of bounds on lit share:
+ * visible (>5%) and bounded (<45%), against a measured 10.4%–17.1%. That asks it of the pixels
+ * the scene actually draws, at five widths instead of one, rather than of a wrapper's rectangle.
+ */
 
 await browser.close();
+// Zero means no check ended with a context still open. Any other number is this gate leaking
+// animating pages into the run that follows, which is what stalled navigation.
+console.log(`\ncontexts recovered from failed checks: ${leaked}`);
 if (failures.length) {
   console.error(`\nhome-systems: ${failures.length} check(s) failed`);
   process.exit(1);
 }
-console.log('\nhome-systems ok — tabs (LTR/RTL/live, horizontal/vertical), type floor, headline, map layers and routing, overlays (height and hit testing), tour, hero decoration (placement, lede contrast and gradient strength), structure');
+console.log('\nhome-systems ok — tabs (LTR/RTL/live, horizontal/vertical), type floor, headline, map layers and routing, overlays (height and hit testing), tour, chapter address, hero decoration (placement, lede contrast and gradient strength), structure');

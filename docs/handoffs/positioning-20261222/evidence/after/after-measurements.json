@@ -1,0 +1,306 @@
+{
+  "base": "http://localhost:3077",
+  "label": "after",
+  "at": "2026-12-22T19:25:25.541Z",
+  "viewports": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 800,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 31.68,
+      "h1Rect": {
+        "top": 135,
+        "bottom": 234.796875,
+        "width": 288
+      },
+      "primaryTop": 482.796875,
+      "secondaryTop": 538.796875,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 320,
+      "clientW": 320,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 800,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 34,
+      "h1Rect": {
+        "top": 97,
+        "bottom": 204.0625,
+        "width": 358
+      },
+      "primaryTop": 404.0625,
+      "secondaryTop": 460.0625,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 153,
+        "bottom": 275.375,
+        "width": 720
+      },
+      "primaryTop": 472.375,
+      "secondaryTop": 471.375,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowX": 0
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 185,
+        "bottom": 368.5625,
+        "width": 622.953125
+      },
+      "primaryTop": 565.5625,
+      "secondaryTop": 564.5625,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 800,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 31.68,
+      "h1Rect": {
+        "top": 135,
+        "bottom": 234.796875,
+        "width": 288
+      },
+      "primaryTop": 482.796875,
+      "secondaryTop": 538.796875,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 320,
+      "clientW": 320,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 800,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 34,
+      "h1Rect": {
+        "top": 97,
+        "bottom": 204.0625,
+        "width": 358
+      },
+      "primaryTop": 404.0625,
+      "secondaryTop": 460.0625,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 390,
+      "clientW": 390,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 153,
+        "bottom": 275.375,
+        "width": 720
+      },
+      "primaryTop": 472.375,
+      "secondaryTop": 471.375,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 768,
+      "clientW": 768,
+      "overflowX": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "h1Text": "Stop your web and native apps drifting apart.",
+      "h1FontPx": 60,
+      "h1Rect": {
+        "top": 185,
+        "bottom": 368.5625,
+        "width": 622.953125
+      },
+      "primaryTop": 565.5625,
+      "secondaryTop": 564.5625,
+      "leadText": "A shared design foundation for React, SwiftUI, Jetpack Compose and Flutter, with Angular in preview. Keep design decisions consistent across platforms through shared design tokens, platform-specific implementations and verifiable component coverage.",
+      "scrollW": 1440,
+      "clientW": 1440,
+      "overflowX": 0
+    }
+  ],
+  "rtl": {
+    "dir": "rtl",
+    "overflowX": 0
+  },
+  "reducedMotion": {
+    "prefersReduce": true,
+    "h1Opacity": "1",
+    "leadOpacity": "1"
+  },
+  "keyboard": [
+    {
+      "tag": "A",
+      "text": "Skip to content",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "KinetixUI",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Search…⌘K",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "2",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Select theme",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "01Docs",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "02Components",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "03Blocks",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "04Charts",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "05Infographic",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "06Themes",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "07Create",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "08IoT",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "Explore components",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "View platform coverage",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "set"
+    },
+    {
+      "tag": "A",
+      "text": "Installation",
+      "outlineWidth": "1px",
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(0, 95, 204)",
+      "boxShadow": "none"
+    }
+  ]
+}

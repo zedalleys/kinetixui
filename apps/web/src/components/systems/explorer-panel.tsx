@@ -67,7 +67,7 @@ export function ExplorerPanel({ component, data, reserve = false }: { component:
           <CopyButton
             value={data.files.map((f) => f.lines.map(textOf).join("\n")).join("\n\n")}
             label={`Copy the ${data.label} ${component} excerpt`}
-            className="absolute end-3 top-2.5 z-10"
+            className="absolute end-3 top-0.5 z-10 size-8"
           />
         )}
         {data.files.map((f) => (

@@ -102,6 +102,16 @@ export const routeRedirects = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // The site compiles the library from source, so a page carries the components it uses. The published entry is one
+  // bundled module: any import of it brings the whole library, Recharts included, to every page. Consumers get the
+  // bundle, which the release preflight installs into a clean consumer.
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@kinetixui/ui$": new URL("../../packages/ui/src/index.ts", import.meta.url).pathname,
+    };
+    return config;
+  },
   transpilePackages: ["@kinetixui/ui", "@kinetixui/tokens", "@kinetixui/create-preset", "@kinetixui/create-theme"],
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   poweredByHeader: false,

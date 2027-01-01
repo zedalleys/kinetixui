@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -11,6 +12,7 @@ import { VercelAnalytics } from "@/components/vercel-analytics";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 import "./brand-hero.css";
+import "./bioluminescent.css";
 
 /**
  * Fonts are served from this repository, not fetched from Google at build time.
@@ -103,6 +105,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sans.variable} ${display.variable} ${mono.variable} ${treeMono.variable}`}
     >
       <body>
+        {/* React sends each large Suspense boundary as `<div hidden id="S:n">` at the end of the document and a
+            script moves it into place. Without scripting nothing moves it, which hid every homepage section below
+            the hero, and the footer on every page. They arrive in reading order, so showing them where they are is
+            enough. `<Reveal>` starts its content transparent and needs a script to show it, so it is shown too. */}
+        <noscript>
+          <style>{'[hidden][id^="S:"]{display:block}[data-reveal]{opacity:1;transform:none}'}</style>
+        </noscript>
+        {/* Next runs an inline `beforeInteractive` script and then hydrates from a new timer task. Without one it
+            hydrates in the task that started the framework, so the two costs land on the reader as one pause. */}
+        <Script id="kx-hydrate-in-own-task" strategy="beforeInteractive">{"/* see layout.tsx */"}</Script>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <a
             href="#main-content"
@@ -120,7 +132,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main id="main-content" className="flex-1">
               {children}
             </main>
-            <SiteFooter />
+            {/* Hydrated on its own, after the page: see the note in page.tsx. */}
+            <Suspense>
+              <SiteFooter />
+            </Suspense>
           </div>
         </ThemeProvider>
         <AnalyticsProvider />

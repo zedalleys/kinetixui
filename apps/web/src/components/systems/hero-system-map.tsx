@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as Tabs from "@radix-ui/react-tabs";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/intent-link";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import { PlatformMark } from "./platform-marks";
 import { useDocumentDirection } from "@/lib/use-document-direction";
@@ -99,6 +99,20 @@ const hcurve = (a: Point, b: Point) => {
 
 /** The container width (in rem) at which outputs and platforms turn from rows into columns: `.kx-map-grid`. */
 const COLUMNS_AT_REM = 34;
+
+/**
+ * Says which way the tab list runs before React does.
+ *
+ * The server cannot know the width, so its HTML says "horizontal", and on a phone the list is a vertical stack
+ * from the first paint. Left to hydration alone, that wrong orientation stayed on the painted page until the map
+ * hydrated (about 0.15s on a fast machine, around 2s with the CPU slowed eight times).
+ *
+ * This runs while the HTML is parsed, with the rule `measure` uses. The width comes from the observer's first
+ * callback, after layout and before paint, so it forces no layout of its own and is right on the first frame that
+ * shows the map. Then it stops: `measure` keeps the value current. The list carries `suppressHydrationWarning`
+ * because hydration finds this value where the server's was; React keeps it, and writes only when its own changes.
+ */
+const ORIENT_BEFORE_HYDRATION = `(function(f,l){if(l&&window.ResizeObserver)new ResizeObserver(function(e,o){var w=e[0].contentRect.width;if(!w)return;o.disconnect();l.setAttribute("aria-orientation",w>=${COLUMNS_AT_REM}*(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)?"horizontal":"vertical")}).observe(f)})(document.currentScript.parentElement,document.currentScript.parentElement.querySelector(".kx-map-tabs"))`;
 
 export function HeroSystemMap({
   token,
@@ -287,7 +301,7 @@ export function HeroSystemMap({
             <span className="sr-only">Source: </span>
             {breakable(token.files[theme])}
           </p>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="kx-map-source mt-3 flex gap-3">
             <span
               key={theme}
               aria-hidden="true"
@@ -296,7 +310,7 @@ export function HeroSystemMap({
             />
             <div className="min-w-0">
               <p className="font-mono text-lg font-semibold leading-tight text-foreground sm:text-xl" dir="ltr">
-                {token.path}
+                {breakable(token.path)}
               </p>
               <p key={theme} className="kx-swap mt-1 font-mono text-body-sm text-muted-foreground [overflow-wrap:anywhere]" dir="ltr">
                 {token.chain[theme].slice(1).map((step) => `→ ${step} `)}→ {token.resolved[theme]}
@@ -322,7 +336,7 @@ export function HeroSystemMap({
               "kx-map-chip kx-map-stage min-w-0 rounded-lg border bg-background px-2.5 py-2 transition-colors duration-fast",
               o.id === activeOutput ? "border-primary/70" : "border-border",
             )}
-            style={{ ["--span" as string]: o.platforms.length, ["--stage" as string]: i, ["--stage-base" as string]: "650ms" }}
+            style={{ ["--span" as string]: o.platforms.length, ["--row" as string]: outputs.slice(0, i).reduce((n, q) => n + q.platforms.length + 1, 1), ["--stage" as string]: i, ["--stage-base" as string]: "650ms" }}
           >
             <div className="flex items-center gap-1.5">
               <span
@@ -360,7 +374,7 @@ export function HeroSystemMap({
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "data-[state=active]:border-solid data-[state=active]:border-primary data-[state=active]:bg-primary/10 data-[state=active]:text-foreground",
           )}
-          style={{ ["--stage" as string]: i, ["--stage-base" as string]: "1000ms" }}
+          style={{ ["--row" as string]: i + 2 + outputs.findIndex((o) => o.id === p.output), ["--stage" as string]: i, ["--stage-base" as string]: "1000ms" }}
         >
           <PlatformMark platform={p.platform} className="size-5 shrink-0" />
           <span className="kx-map-tab-text flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
@@ -373,7 +387,7 @@ export function HeroSystemMap({
           </span>
         </Tabs.Trigger>
       )),
-    [platforms],
+    [platforms, outputs],
   );
   const panelBodies = React.useMemo(
     () =>
@@ -473,7 +487,7 @@ export function HeroSystemMap({
 {chipLayer}
 
         {/* ── the implementations ── */}
-        <Tabs.List aria-label="Platform implementations" className="kx-map-tabs">
+        <Tabs.List aria-label="Platform implementations" className="kx-map-tabs" suppressHydrationWarning>
           {triggers}
         </Tabs.List>
 
@@ -494,6 +508,7 @@ export function HeroSystemMap({
           );
         })}
       </Tabs.Root>
+      <script dangerouslySetInnerHTML={{ __html: ORIENT_BEFORE_HYDRATION }} />
       {/* the tour's pause control (WCAG 2.2.2); nothing tours under reduced motion, so nothing to pause */}
       {!reduced && (
         <div className="mt-3 flex justify-end">

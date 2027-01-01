@@ -19,10 +19,13 @@ window.matchMedia = vi.fn().mockReturnValue({ matches: true, addEventListener() 
 import { componentTotal } from "./platform-support";
 import { PLATFORMS, PLATFORM_DEFINITIONS } from "./platform-parity";
 import {
+  NATIVE_IMPLEMENTATION_COUNT,
   SOURCE_ONLY_PLATFORMS,
   installableSentence,
+  nativeSentence,
   platformSentence,
   sourceOnlySentence,
+  webSentence,
 } from "./platform-prose";
 import { documentedExceptionCount, fullCoverageCount, projectLicense, projectVersion } from "./project-stats";
 
@@ -111,7 +114,10 @@ describe("homepage rendering: matches the repository's current truth", () => {
 
   it("shows the real component total and platform count, not a stale figure", () => {
     expect(text()).toContain(String(componentTotal));
-    expect(text()).toContain("4"); // four component platforms
+    // `toContain("4")` sat here as "four component platforms" and asserted nothing: a bare "4" occurs all
+    // over a page full of fractions, and it was still passing after the count became five. The real claim is
+    // that the page names every platform the manifest has, which the hero's derived sentence carries.
+    expect(text()).toContain(platformSentence);
   });
 
   it("shows the real package version and MIT as the license — and never 'Beta' as a license value", () => {
@@ -175,10 +181,10 @@ describe("hero hierarchy: action before architecture", () => {
     const { container } = render(<HomePage />);
     const at = order(container);
 
-    const headline = at("One design language");
-    const supporting = at("drift apart the moment");
+    const headline = at("Stop your web and native apps");
+    const supporting = at("A shared design foundation for");
     const primary = at("Explore components");
-    const secondary = at("See what each platform covers");
+    const secondary = at("View platform coverage");
     const architecture = at("One DTCG token source generates");
 
     for (const [name, i] of Object.entries({ headline, supporting, primary, secondary, architecture })) {
@@ -200,7 +206,22 @@ describe("hero hierarchy: action before architecture", () => {
     // Short enough to read before deciding, long enough to say something.
     const words = (between[0]!.textContent ?? "").trim().split(/\s+/).length;
     expect(words, "the hero's supporting paragraph has grown back into an essay").toBeLessThanOrEqual(45);
-    expect(words).toBeGreaterThanOrEqual(20);
+    /*
+     * The floor is derived from the sentence it is guarding, not typed.
+     *
+     * It read `toBeGreaterThanOrEqual(20)`, which was written when this paragraph carried two
+     * sentences and the second one repeated the supporting line beneath it word for word. M5.72
+     * removed that sentence, which is the point of the floor: the paragraph must frame the derived
+     * platform sentence, not merely print it.
+     *
+     * A literal would stop biting the moment a platform is added and `platformSentence` grows past
+     * it — the same shape as the count guard two tests below, which went quiet when the number it
+     * named stopped being the number on the page. Three words of framing around the derived
+     * sentence is the actual requirement, so that is what is asserted.
+     */
+    const derived = platformSentence.trim().split(/\s+/).length;
+    expect(words, "the hero's supporting paragraph is the platform list with nothing around it")
+      .toBeGreaterThanOrEqual(derived + 3);
   });
 
   it("does not make the beta badge the first thing in the hero", () => {
@@ -209,7 +230,7 @@ describe("hero hierarchy: action before architecture", () => {
     const badge = at("Beta — every package is 0.x");
     expect(badge, "the beta disclosure should still be on the page").toBeGreaterThanOrEqual(0);
     expect(badge, "the badge is above the headline again, pushing it out of the first viewport").toBeGreaterThan(
-      at("One design language"),
+      at("Stop your web and native apps"),
     );
     expect(badge, "the badge is back in front of the primary CTA").toBeGreaterThan(at("Explore components"));
   });
@@ -251,12 +272,53 @@ describe("homepage platform wording and destinations", () => {
     expect(line!.className).not.toMatch(/(^|\s)(hidden|sr-only)(\s|$)|max-\w+:hidden/);
   });
 
-  it("does not count React as a native implementation, or call four implementations the whole set", () => {
+  /*
+   * This rule used to read `not.toMatch(/four native implementations/i)`, and it could not fail.
+   *
+   * It was written when the manifest had four implementation platforms. Angular arrived, the hero's count
+   * came from `countWord(componentPlatformCount)` and became "Five native implementations.", and the guard
+   * went on checking the previous number — so the page shipped, and production served, a sentence calling
+   * two web libraries native. The literal number was the bug in the test as well as in the copy.
+   *
+   * The rule is now derived from the same field the claim is about: no count of implementations may be
+   * called native unless it equals the number of platforms whose `family` is actually "native".
+   */
+  it("never calls more implementations native than the manifest says are native", () => {
     const { container } = render(<HomePage />);
     const text = container.textContent ?? "";
-    expect(text).not.toMatch(/four native implementations/i);
+    const NUMBER_WORDS: Record<string, number> = {
+      zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+    };
+    const claimed = [...text.matchAll(/\b(\w+)\s+native\s+(?:implementations|platforms|libraries)\b/gi)].map(
+      (m) => NUMBER_WORDS[m[1]!.toLowerCase()] ?? Number(m[1]),
+    );
+    for (const n of claimed) {
+      if (Number.isFinite(n)) {
+        expect(n, `the page calls ${n} implementations native; the manifest has ${NATIVE_IMPLEMENTATION_COUNT}`).toBe(
+          NATIVE_IMPLEMENTATION_COUNT,
+        );
+      }
+    }
     expect(text).not.toMatch(/on all \d+ platforms/i);
     expect(text).toMatch(/on all \d+ catalogue-complete platforms/);
+  });
+
+  /** The rule above says nothing unless it would fire on the sentence that shipped. */
+  it("would reject the headline that shipped, and accept a true native count", () => {
+    const fire = (t: string) =>
+      [...t.matchAll(/\b(\w+)\s+native\s+(?:implementations|platforms|libraries)\b/gi)].map((m) =>
+        ({ zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5 } as Record<string, number>)[m[1]!.toLowerCase()],
+      );
+    expect(fire("One design language. Five native implementations.")).toEqual([PLATFORMS.length]);
+    expect(PLATFORMS.length).not.toBe(NATIVE_IMPLEMENTATION_COUNT);
+    expect(fire("Three native implementations.")).toEqual([NATIVE_IMPLEMENTATION_COUNT]);
+  });
+
+  it("names the web implementations as web and the native ones as native, from the manifest", () => {
+    const { container } = render(<HomePage />);
+    const text = container.textContent ?? "";
+    expect(text).toContain(webSentence);
+    expect(text).toContain(nativeSentence);
   });
 
   it("does not file the IoT module link as a docs CTA", () => {

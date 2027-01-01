@@ -48,7 +48,7 @@ export const fragmentOf = (href) => {
  */
 export const isInternalHref = (href) => href.startsWith("/") && !href.startsWith("//");
 
-/** The production origin. The one place it is written for the site is `siteConfig.url` in apps/web/src/lib/site.ts. */
+/** The production origin. The one place it is written for the site is `siteLinks.url` in apps/web/src/lib/site-links.ts, which `siteConfig` spreads. */
 export const SITE_ORIGIN = "https://kinetixui.com";
 
 /**

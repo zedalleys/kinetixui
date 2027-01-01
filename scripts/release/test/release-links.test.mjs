@@ -374,9 +374,44 @@ it("resolves every internal link in this repository's release content", async (t
   );
 });
 
+/**
+ * `siteConfig.url`, read from the two files that make it: `site-links.ts` declares it in `siteLinks`, and
+ * `site.ts` spreads that into `siteConfig`. Reading only the declaration would miss a `siteConfig` that stopped
+ * spreading it or set its own `url`, so each of those throws.
+ */
+const configUrl = (linksSource, siteSource) => {
+  const bodyOf = (source, name) => {
+    const body = source.match(new RegExp(`^export const ${name} = \\{\\n([\\s\\S]*?)^\\};`, "m"))?.[1];
+    assert.ok(body, `${name} is not declared where this test looks for it`);
+    return body.replace(/^\s*\/\/.*$/gm, "");
+  };
+  const declared = [...bodyOf(linksSource, "siteLinks").matchAll(/^\s*url:\s*"([^"]*)"/gm)].map((m) => m[1]);
+  assert.equal(declared.length, 1, "siteLinks must declare url exactly once");
+  const config = bodyOf(siteSource, "siteConfig");
+  assert.match(config, /^\s*\.\.\.siteLinks,/m, "siteConfig no longer spreads siteLinks");
+  assert.doesNotMatch(config, /^\s*(?:url|"url"|'url')\s*[:,]/m, "siteConfig sets a url of its own over siteLinks");
+  return declared[0];
+};
+const siteSources = () => ["site-links", "site"].map((f) => readFileSync(`${root}apps/web/src/lib/${f}.ts`, "utf8"));
+
 it("uses the origin the site itself declares", () => {
-  const site = readFileSync(`${root}apps/web/src/lib/site.ts`, "utf8");
-  assert.match(site, new RegExp(`url:\\s*"${SITE_ORIGIN}"`), "SITE_ORIGIN has drifted from siteConfig.url");
+  assert.equal(SITE_ORIGIN, configUrl(...siteSources()), "SITE_ORIGIN has drifted from siteConfig.url");
+});
+
+it("sees a site address that is changed, missing, commented out, overridden or no longer spread", () => {
+  const [links, site] = siteSources();
+  const url = `url: "${SITE_ORIGIN}",`;
+  /** Each edit has to land, or its control would pass by testing the real files. */
+  const edit = (source, from, to) => {
+    assert.ok(source.includes(from), `nothing to edit: ${from}`);
+    return source.replace(from, to);
+  };
+  assert.equal(configUrl(edit(links, url, 'url: "https://elsewhere.example",'), site), "https://elsewhere.example");
+  assert.equal(configUrl(edit(links, url, 'url: "",'), site), "");
+  assert.throws(() => configUrl(edit(links, url, ""), site), /declare url exactly once/);
+  assert.throws(() => configUrl(edit(links, url, `// ${url}`), site), /declare url exactly once/);
+  assert.throws(() => configUrl(links, edit(site, "...siteLinks,", `...siteLinks,\n  url: "https://elsewhere.example",`)), /url of its own/);
+  assert.throws(() => configUrl(links, edit(site, "...siteLinks,", "")), /no longer spreads/);
 });
 
 it("keeps one route inventory: check:seo resolves links through the same module", () => {

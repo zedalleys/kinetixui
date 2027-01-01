@@ -138,6 +138,13 @@
       "reason": "Native disclosure intentionally preserves browser semantics, mounted content and no-JS opening. Keep local, compose library typography/badges where useful; do not replace with a JS-only accordion without progressive-enhancement proof."
     },
     {
+      "file": "apps/web/src/components/bioluminescent-canvas.tsx",
+      "pattern": "button[type=button]",
+      "maxCount": 1,
+      "classification": "D",
+      "reason": "Pause/play control for the hero artwork, required for motion accessibility and mounted only once a frame has painted. Same exception as the system map's pause control: a local overlay positioned on the artwork, with its own surface, border and focus outline."
+    },
+    {
       "file": "apps/web/src/components/iot/lab/iot-hero-art.tsx",
       "pattern": "button[type=button]",
       "maxCount": 1,

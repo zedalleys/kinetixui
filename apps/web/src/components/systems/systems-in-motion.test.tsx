@@ -296,13 +296,13 @@ describe("systems in motion: weight and restraint", () => {
     }
   });
 
-  it("has exactly the intended client components: the two tab controllers, the trace layer and the defer mount", () => {
+  it("has exactly the intended client components: the two tab controllers, the trace layer, the defer mount and the previews it defers", () => {
     const dir = join(web, "components/systems");
     const client = readdirSync(dir)
       .filter((f) => f.endsWith(".tsx") && !f.endsWith(".test.tsx"))
       .filter((f) => /^\s*["']use client["']/.test(readFileSync(join(dir, f), "utf8")))
       .sort();
-    expect(client).toEqual(["explorer-tabs.tsx", "hero-system-map.tsx", "mount-near.tsx", "trace-layer.tsx"]);
+    expect(client).toEqual(["explorer-tabs.tsx", "hero-system-map.tsx", "mount-near.tsx", "spotlight-preview.tsx", "spotlight-previews.tsx", "trace-layer.tsx"]);
   });
 
   const explorerProps = () =>

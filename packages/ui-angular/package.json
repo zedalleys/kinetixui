@@ -5,7 +5,7 @@
     "access": "public",
     "provenance": true
   },
-  "description": "KinetixUI for Angular — standalone components built on the same generated design tokens as the React, SwiftUI, Jetpack Compose and Flutter implementations.",
+  "description": "KinetixUI for Angular — components and directives in Angular’s own idiom, on the same generated design tokens as the React, SwiftUI, Jetpack Compose and Flutter implementations. Published on npm and in preview: a deliberate subset of the catalogue, versioned independently of the core packages.",
   "license": "MIT",
   "homepage": "https://kinetixui.com/docs/angular",
   "repository": {

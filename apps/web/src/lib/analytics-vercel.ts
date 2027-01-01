@@ -22,7 +22,7 @@
  */
 import { cleanPath } from "./analytics-safe";
 import { doNotTrack, isDiagnosticTab, isInternalSession } from "./analytics-attribution";
-import { siteConfig } from "./site";
+import { siteLinks } from "./site-links";
 
 export interface VercelAnalyticsEnv {
   nodeEnv?: string;
@@ -35,7 +35,7 @@ export interface VercelAnalyticsEnv {
 export function shouldLoadVercelAnalytics(env: VercelAnalyticsEnv): boolean {
   if (env.nodeEnv !== "production") return false;
   if (!env.hostname) return false;
-  return Boolean(env.anyHost) || env.hostname === new URL(siteConfig.url).hostname;
+  return Boolean(env.anyHost) || env.hostname === new URL(siteLinks.url).hostname;
 }
 
 /** Spelled out so Next inlines the values at build time, as in `readAnalyticsEnv`. */

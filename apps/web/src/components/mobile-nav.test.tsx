@@ -59,7 +59,7 @@ describe("MobileNav contents", () => {
   it("lists the destinations and the docs guide groups, not every component", async () => {
     render(<MobileNav />);
     await userEvent.click(screen.getByRole("button", { name: "Menu" }));
-    const menu = screen.getByRole("navigation", { name: "Mobile" });
+    const menu = await screen.findByRole("navigation", { name: "Mobile" });
     const links = within(menu).getAllByRole("link");
 
     const guide = docsGuideNav.reduce((n, g) => n + g.items.length, 0);
@@ -75,7 +75,7 @@ describe("MobileNav contents", () => {
   it("keeps every docs guide group, with its heading", async () => {
     render(<MobileNav />);
     await userEvent.click(screen.getByRole("button", { name: "Menu" }));
-    const menu = screen.getByRole("navigation", { name: "Mobile" });
+    const menu = await screen.findByRole("navigation", { name: "Mobile" });
     for (const g of docsGuideNav) expect(within(menu).getByText(g.title)).toBeInTheDocument();
   });
 });

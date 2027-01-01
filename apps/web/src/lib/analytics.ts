@@ -9,7 +9,7 @@
  */
 import { initAttribution, resetAttributionForTests } from "./analytics-attribution";
 import { SAFE_VALUE, cleanPath } from "./analytics-safe";
-import { siteConfig } from "./site";
+import { siteLinks } from "./site-links";
 
 export { cleanPath };
 
@@ -325,7 +325,7 @@ export function resolveAnalyticsConfig(env: AnalyticsEnv): AnalyticsConfig | nul
 
   if (env.nodeEnv !== "production") return null;
   if (!env.hostname) return null;
-  if (!env.anyHost && env.hostname !== new URL(siteConfig.url).hostname) return null;
+  if (!env.anyHost && env.hostname !== new URL(siteLinks.url).hostname) return null;
 
   return { key, host: host.origin };
 }

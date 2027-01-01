@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import { IntentLink as Link } from "@/components/intent-link";
 import { ArrowRight, ArrowUpRight, Boxes, Palette, Smartphone, Zap } from "lucide-react";
-import { Button } from "@kinetixui/ui";
-import { HeroPolygon } from "@/components/hero-polygon";
+import { Button } from "@/components/site-button";
+import { HeroBioluminescent } from "@/components/hero-bioluminescent";
 import { HeroCommand } from "@/components/hero-command";
 import { PlatformTicker } from "@/components/platform-ticker";
 import { Reveal } from "@/components/reveal";
@@ -21,7 +22,13 @@ import { ctaAttrs } from "@/lib/analytics-surfaces";
 import { IOT_MATURITY_LABEL } from "@/lib/iot";
 import { PLATFORMS, PLATFORM_DEFINITIONS } from "@/lib/platform-parity";
 import { componentCount, componentTotal, recipes } from "@/lib/platform-support";
-import { installableSentence, platformSentence, sourceOnlySentence } from "@/lib/platform-prose";
+import {
+  installableSentence,
+  nativeSentence,
+  platformSentence,
+  sourceOnlySentence,
+  webSentence,
+} from "@/lib/platform-prose";
 import {
   catalogPlatformCount,
   componentPlatformCount,
@@ -102,10 +109,6 @@ const FEATURES = [
  * Every chapter follows the site theme; the header's toggle is the only theme control on the page.
  */
 
-/** "Five", from the platform count — a word in the headline, but never a typed one. */
-const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const countWord = (n: number) => COUNT_WORDS[n] ?? String(n);
-
 /** The flagship recipe's copies, by manifest platform: the generated registry's keys, not a typed list. */
 const RECIPE_PLATFORM: Record<string, string> = { react: "React", swiftui: "SwiftUI", compose: "Compose", flutter: "Flutter" };
 const recipePlatforms = new Set(Object.keys(flagshipExampleSource).map((k) => RECIPE_PLATFORM[k]));
@@ -140,6 +143,22 @@ const SPOTLIGHT: SpotlightItem[] = [
     strip: componentStrip(slug),
   })),
 ];
+
+/**
+ * Marks a page opened fresh, at its top, until it has loaded (`kx-next-frame` in globals.css). A link to a place in the
+ * page, a reload or a return may start further down, and the map's height is known only at the default text size. The
+ * browser runs this only from the server's HTML, so arriving from another page of the site marks nothing either.
+ */
+const MARK_FRESH = `if(!location.hash&&performance.getEntriesByType("navigation")[0]?.type==="navigate"&&getComputedStyle(document.documentElement).fontSize==="16px"){const d=document.documentElement;d.dataset.kxFresh="";addEventListener("load",()=>delete d.dataset.kxFresh)}`;
+
+/**
+ * Finishes a link to a chapter that was not on the page yet. React sends the sections below the hero in hidden elements
+ * and, once something has been painted, waits about 300ms to put them in place. A link followed in that time, or opened
+ * on a slow device, aims at a hidden chapter: the address changes and the browser scrolls nowhere. So when a section
+ * arrives that holds the address's target, go there, unless this is a reload or return, whose position the browser
+ * restores, or the reader has already scrolled an address they opened with.
+ */
+const LAND_LATE_CHAPTER = `(function(opened,navigate){new MutationObserver(function(records){const id=location.hash.slice(1),target=id&&document.getElementById(id);if(target&&(location.hash!==opened||navigate&&!scrollY)&&records.some(r=>[...r.addedNodes].some(n=>n.contains(target))))target.scrollIntoView()}).observe(document.currentScript.parentElement,{childList:true})})(location.hash,performance.getEntriesByType("navigation")[0]?.type==="navigate")`;
 
 export default function HomePage() {
   const story = systemsInMotion();
@@ -191,23 +210,42 @@ export default function HomePage() {
             {/* `data-hero-copy`: what the hero's decoration must stay off below `lg-rem`, which check:home-systems asserts */}
             <div data-hero-copy className="kx-brand-hero-copy relative z-10 max-w-3xl [container-type:inline-size]">
               {/*
-                The headline names the architecture rather than counting platforms: one shared language, and an
-                implementation per platform written in that platform's idiom (CLAIMS.md A2, A3). The number is
-                the manifest's platform count, spelled out. The page title and share card keep
-                `siteConfig.tagline` — One design language. N platforms. Claims you can check. — whose last
-                sentence now heads the evidence chapter, where it is demonstrated rather than asserted.
+                The headline leads with the problem, not the architecture and not a platform count.
+
+                It replaces "One design language. <N> native implementations." (the count was `countWord(componentPlatformCount)`),
+                which was wrong on a fact this repository already publishes: `platformDefinitions[].family` is
+                `"web"` for React and Angular, and `marketing-stats.mjs` prints `(web)` beside both. The count
+                was derived; the word "native" next to it was typed, so the most public sentence in the project
+                described two web libraries as native for every value of the count. The architecture is still
+                said — in the lead paragraph, which carries the derived platform sentence — and the count still
+                appears in `siteConfig.tagline`, where it is a count of platforms rather than of native ones.
+
+                The Kinetic Weave accent stays on the closing phrase: `kx-underline` sets `white-space: nowrap`,
+                so it can only ever wrap a phrase, never a whole headline. `marketing-claims.test.ts` now flattens
+                the hero's markup before asserting the tagline's prose is what the hero renders, which is what
+                lets the accent live inside the sentence instead of forcing the sentence to be one text node.
               */}
               <h1 className="kx-hero-title min-w-0 font-display font-bold leading-[1.05] tracking-[-0.035em] sm:leading-[1.02]">
-                One design language.{" "}
-                <br className="hidden sm:block" />
-                <span className="kx-underline text-primary">{countWord(componentPlatformCount)} native</span>{" "}
-                implementations.
+                Stop your web and native apps{" "}
+                <span className="kx-underline text-primary">drifting apart.</span>
               </h1>
 
-              {/* One supporting paragraph, and only one: what this is and why it matters. The mechanism opens chapter 03. */}
-              <p className="mt-6 max-w-xl text-muted-foreground md:text-lg">
-                Shared tokens, native components, and platform differences documented instead of hidden — for teams
-                whose web and native apps drift apart the moment they are maintained separately.
+              {/*
+                One supporting paragraph, and now one sentence.
+
+                Its second sentence read "Keep design decisions consistent across platforms through shared
+                design tokens, platform-specific implementations and verifiable component coverage", which is
+                what the supporting line directly beneath it already says — "Shared design tokens.
+                Platform-specific implementations. Verifiable coverage." Removing it costs no fact and takes
+                the paragraph from five rendered lines to two at 1366px. The platform names and Angular's
+                maturity stay, which is what `homepage-truth.test.tsx` asserts of this element.
+
+                `data-hero-platforms` is on this paragraph because this paragraph is now where the platforms
+                are named in static text at every width — one sentence instead of the headline plus a separate
+                derived list that repeated it.
+              */}
+              <p data-hero-platforms className="mt-6 max-w-xl text-muted-foreground md:text-lg">
+                A shared design foundation for {platformSentence}.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3 [&>*]:max-w-full">
@@ -218,17 +256,23 @@ export default function HomePage() {
                 </Button>
                 <Button asChild size="lg" variant="Outline" className="whitespace-normal">
                   <Link href="/docs/platforms" {...ctaAttrs("homepage_hero", "platform_coverage")}>
-                    See what each platform covers
+                    View platform coverage
                   </Link>
                 </Button>
               </div>
 
               {/*
-                The platform names, in static text, at every width — derived, with Angular's maturity carried.
-                The map beside this names them too, but as a control; this is the sentence.
+                The core value proposition. The availability taxonomy that used to sit under it is now a band
+                of its own below the hero — see "What ships where" after this section.
+
+                It moved because it was 183px of the 258px by which the install command and the beta
+                disclosure fell out of the desktop first view, measured at 1366x768. Three axes in three
+                bordered rows is a table, and a table reads as reference material rather than as part of a
+                lead: it is better served by a band the reader reaches than by a block the primary call to
+                action has to be scrolled past.
               */}
-              <p data-hero-platforms className="mt-5 max-w-xl text-sm text-muted-foreground">
-                {componentPlatformCount} implementations: {platformSentence}.
+              <p className="mt-6 max-w-xl font-display text-base font-semibold text-foreground sm:text-lg">
+                Shared design tokens. Platform-specific implementations. Verifiable coverage.
               </p>
 
               <div className="mt-7 w-full max-w-xl">
@@ -263,7 +307,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <HeroPolygon />
+            <HeroBioluminescent />
           </div>
         </div>
 
@@ -278,13 +322,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Token to native implementation map" className="border-b border-border">
-        <div className={`${container} py-12 md:py-16`}>
-          <HeroSystemMap token={story.token} outputs={story.outputs} platforms={mapPlatforms} />
+      {/*
+        ─── What ships where ───────────────────────────────────────────────────────────────────────
+
+        The availability taxonomy, lifted out of the hero's copy column in M5.72 and given a band of its
+        own. Three axes, three derived strings, none of them collapsed: family (web/native), maturity
+        (Angular's "preview" travels with its name) and distribution (what installs, what you compile).
+        Preview is in the same type size as everything else here — CLAIMS.md C2 says both halves of the
+        Angular claim always travel together, and small print is how one half gets dropped.
+
+        It is the first thing below the hero, before the token map, so a reader who wants the detail meets
+        it immediately. The hero still names every platform and still carries Angular's preview in its own
+        static text, so nothing about what is claimed moved below the fold with it — only the table.
+      */}
+      <section aria-label="What ships where" className="border-b border-border">
+        <div className={`${container} py-10 md:py-12`}>
+          <h2 className="font-mono text-label-md uppercase tracking-[0.18em] text-muted-foreground">
+            What ships where
+          </h2>
+          <dl className="mt-5 max-w-3xl border-t border-border text-sm">
+                {(
+                  [
+                    ["Web", webSentence],
+                    ["Native", nativeSentence],
+                    ["Distribution", `${installableSentence} from npm; ${sourceOnlySentence} are source you compile`],
+                  ] as const
+                ).map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="grid grid-cols-1 gap-1 border-b border-border py-3 sm-rem:grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] sm-rem:gap-4"
+                  >
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{k}</dt>
+                    <dd className="min-w-0 leading-relaxed text-muted-foreground">{v}</dd>
+                  </div>
+                ))}
+          </dl>
         </div>
       </section>
 
+      <script dangerouslySetInnerHTML={{ __html: LAND_LATE_CHAPTER }} />
+      {/* Each section below the hero is its own Suspense boundary, and nothing in them suspends: the
+          server markup is complete. The boundary lets React hydrate them one at a time, instead of
+          committing the whole page in one task while the reader waits to tap. */}
+      <Suspense>
+      <section aria-label="Token to native implementation map" className="border-b border-border">
+        <script dangerouslySetInnerHTML={{ __html: MARK_FRESH }} />
+        <div className={`${container} kx-next-frame py-12 md:py-16`}>
+          <HeroSystemMap token={story.token} outputs={story.outputs} platforms={mapPlatforms} />
+        </div>
+      </section>
+      </Suspense>
+
       {/* ─── [02] the trade ─────────────────────────────────────────────────────────────────────── */}
+      <Suspense>
       <section className="kx-defer border-b border-border">
         <div className={`${container} py-20 md:py-28`}>
           <Reveal>
@@ -344,8 +434,10 @@ export default function HomePage() {
           <EditorialMedia className="mt-20" />
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [03] token boundary ───────────────────────────────────────────────── */}
+      <Suspense>
       <section className="kx-defer kx-chapter overflow-hidden bg-muted/30 border-b border-border">
         <div aria-hidden="true" className="kx-glow -start-48 top-1/3 size-[40rem]" />
         <div className={`${container} py-20 md:py-28`}>
@@ -378,8 +470,10 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [04] same contract, different platform ─────────────────────────────────────────────── */}
+      <Suspense>
       <section id="flagship" className="kx-defer scroll-mt-24 border-b border-border">
         <div className={`${container} py-20 md:py-28`}>
           <div className="grid grid-cols-1 gap-12 lg-rem:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg-rem:gap-16">
@@ -418,8 +512,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [05] components ────────────────────────────────────────────────────────────────────── */}
+      <Suspense>
       <section className="kx-defer border-b border-border bg-muted/30">
         <div className={`${container} py-20 md:py-28`}>
           <Reveal>
@@ -442,12 +538,14 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [06] verification ─────────────────────────────────────────────────── */}
       {/*
         `STRATEGY.md` names verification as the position and §7 names Credibility as the funnel's narrowest point.
         Benefit first, mechanism second; the numbers are the manifest this page was built from, and are labelled so.
       */}
+      <Suspense>
       <section className="kx-defer kx-chapter overflow-hidden bg-muted/30 border-b border-border">
         <div aria-hidden="true" className="kx-glow -end-32 top-10 size-[38rem]" />
         <div className={`${container} py-20 md:py-28`}>
@@ -538,12 +636,14 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [07] start small — a rising stair, joined by the trace ─────────────────────────────── */}
       {/*
         `PERSONAS.md` P2 objects "we do not have time to adopt a design system". Three independent entry points,
         each a real capability rather than a tier; rung 1 is the one a team with no design-system owner can take.
       */}
+      <Suspense>
       <section className="kx-defer border-b border-border">
         <div className={`${container} py-20 md:py-28`}>
           <Reveal>
@@ -624,8 +724,10 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [08] modules ───────────────────────────────────────────────────────────────────────── */}
+      <Suspense>
       <section className="kx-defer border-b border-border bg-muted/30">
         <div className={`${container} grid grid-cols-1 gap-6 py-14 md:grid-cols-[minmax(0,0.6fr)_minmax(0,1.4fr)] md:items-baseline md:gap-12`}>
           <SectionHead index="08" label="Modules" meta="beyond the catalogue" className="md:border-t-0 md:pt-0" />
@@ -649,8 +751,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </Suspense>
 
       {/* ─── [09] closer ────────────────────────────────────────────────────────────────────────── */}
+      <Suspense>
       <section className="kx-defer">
         <div className={`${container} py-24 md:py-32`}>
           <Reveal>
@@ -696,6 +800,7 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      </Suspense>
     </div>
   );
 }
