@@ -12,10 +12,13 @@
 // are docs/snapshot-only there) and the `sr-only` text treatment on the `icon` size (pass an
 // icon-only `label` yourself; nothing is auto-hidden).
 //
-// Numbers (padding, radii, type) are hardcoded from the Figma spacing /
-// radius / type scale — there's no `dimensionResource` equivalent for a
-// plain SwiftPM target. Each is annotated with the token it maps to, the
-// same convention the Compose port uses.
+// Padding and radii are hardcoded from the Figma spacing / radius scale —
+// there's no `dimensionResource` equivalent for a plain SwiftPM target.
+// Each is annotated with the token it maps to, the same convention the
+// Compose port uses. Type is NOT hardcoded: each size carries a role from
+// the generated `KinetixType` scale, so the label follows the reader's
+// Dynamic Type setting (`.custom(_:size:relativeTo:)`). A bare
+// `.system(size:)` is a fixed point size and does not scale.
 //
 
 import SwiftUI
@@ -35,8 +38,10 @@ public enum KinetixCorners {
 private struct KinetixButtonSizeSpec {
     let horizontal: CGFloat
     let vertical: CGFloat
-    let fontSize: CGFloat
-    let tracking: CGFloat
+    /// Role from `KinetixType.swift` (generated): carries the family, the
+    /// point size, the weight, the Dynamic Type style it scales against and
+    /// the role's own tracking.
+    let textStyle: KinetixTextStyle
     /// icon size renders square (equal padding, min width matches height)
     let square: Bool
 }
@@ -45,16 +50,16 @@ private func spec(for size: KinetixButtonSize) -> KinetixButtonSizeSpec {
     switch size {
     // padding = spacing/3 + spacing/2 ; Label Small (11, +0.5 tracking)
     case .sm:
-        return .init(horizontal: 12, vertical: 8, fontSize: 11, tracking: 0.5, square: false)
+        return .init(horizontal: 12, vertical: 8, textStyle: KinetixType.labelSm, square: false)
     // spacing/4 + spacing/3 ; Label Medium (12, +0.5)
     case .md:
-        return .init(horizontal: 16, vertical: 12, fontSize: 12, tracking: 0.5, square: false)
+        return .init(horizontal: 16, vertical: 12, textStyle: KinetixType.labelMd, square: false)
     // spacing/6 + spacing/3 ; Label Large (14, +0.1)
     case .lg:
-        return .init(horizontal: 24, vertical: 12, fontSize: 14, tracking: 0.1, square: false)
+        return .init(horizontal: 24, vertical: 12, textStyle: KinetixType.labelLg, square: false)
     // spacing/3 all round, square — same type scale as md
     case .icon:
-        return .init(horizontal: 12, vertical: 12, fontSize: 12, tracking: 0.5, square: true)
+        return .init(horizontal: 12, vertical: 12, textStyle: KinetixType.labelMd, square: true)
     }
 }
 
@@ -77,7 +82,6 @@ public struct KinetixButton<Label: View>: View {
     @Environment(\.kinetixColors) private var colors
     @Environment(\.isEnabled) private var isEnabled
     @State private var isHovering = false
-
     private let variant: KinetixButtonVariant
     private let size: KinetixButtonSize
     private let corners: KinetixCorners
@@ -105,12 +109,12 @@ public struct KinetixButton<Label: View>: View {
 
         Button(action: action) {
             label
-                .font(.system(size: s.fontSize, weight: .medium))
-                .tracking(s.tracking)
+                .font(s.textStyle.font)
+                .tracking(s.textStyle.tracking)
                 .padding(.horizontal, isLink ? 0 : s.horizontal)   // Link drops its own x-padding (`px-0`)
                 .padding(.vertical, isLink ? 0 : s.vertical)
-                // icon size renders square — floor the width to the button height
-                .frame(minWidth: s.square ? (s.fontSize + s.vertical * 2) : nil)
+                // icon size renders square — see KinetixSquareLayout
+                .kinetixSquare(s.square)
                 .foregroundStyle(foreground)
         }
         .buttonStyle(KinetixButtonStyle(radius: radius, resting: background, hover: hoverBackground, pressed: pressedBackground, showsBorder: variant == .outline, border: colors.input))
@@ -178,5 +182,53 @@ private struct KinetixButtonStyle: ButtonStyle {
                         .strokeBorder(border, lineWidth: 1) // border/width/default
                 }
             }
+    }
+}
+
+
+/// Renders its content square, at the larger of the content's own two dimensions.
+///
+/// The `icon` size used to floor its width with
+/// `@ScaledMetric(relativeTo: .caption) = 36`, read as "Label Medium (12) + 12pt
+/// padding either side". That made the floor and the height two INDEPENDENT functions
+/// of Dynamic Type: `@ScaledMetric` scales the whole 36, padding included, while the
+/// height is a scaled label plus 24pt of padding that does not scale. Measured on a
+/// UIKit host they never agreed, and they crossed over:
+///
+///     xSmall           32.33 x 35.67     taller than wide
+///     large (default)  36.00 x 38.00     taller than wide
+///     xxxLarge         51.67 x 43.67     wider than tall
+///     accessibility2   72.00 x 51.67
+///     accessibility5  114.67 x 68.00     the reported defect
+///
+/// The 36 was also arithmetically wrong at the default size: a label's rendered
+/// height is its line height, not its point size, so the true height is 38. A
+/// constant cannot be made to track the height — it can only be tuned until it
+/// agrees at one step.
+///
+/// Reading the height through a preference was tried and rejected by measurement:
+/// `sizeThatFits` resolves in a single pass, so the preference arrives after the size
+/// is decided and the control measured NARROWER than tall at every step
+/// (-3.33 to -14.33). A `Layout` resolves in that same pass, which is why this is one.
+///
+/// iOS 16 / macOS 13 is the package floor, and `Layout` is available from there.
+struct KinetixSquareLayout: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let content = subviews.first?.sizeThatFits(proposal) ?? .zero
+        let side = max(content.width, content.height)
+        return CGSize(width: side, height: side)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for subview in subviews {
+            subview.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: proposal)
+        }
+    }
+}
+
+private extension View {
+    /// Applied only by the `icon` size. Module-private: no consumer sets it.
+    @ViewBuilder func kinetixSquare(_ square: Bool) -> some View {
+        if square { KinetixSquareLayout() { self } } else { self }
     }
 }
