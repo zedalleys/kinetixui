@@ -1,5 +1,84 @@
 # @kinetixui/ui
 
+## 0.30.0
+
+### Minor Changes
+
+- f218435: The eight chart colours are easier to tell apart, on every platform.
+  
+  - `chart-1` to `chart-8` have new values, except light `chart-1`. Each series keeps one hue in light and dark mode.
+  - Every colour has at least 3:1 contrast with the page and card backgrounds. Light amber had 1.66:1 before.
+  - Dark `chart-2` and `chart-3` were the same colours as `success` and `warning`. No series matches a status colour now.
+  - Neighbouring series stay distinct for readers with red, green or blue-yellow colour blindness.
+  - If you drew gains and losses with `chart-2` and `chart-4`, use `success` and `destructive` instead: those two series
+    are no longer green and red.
+  - Names and usage do not change. If you set your own `--chart-*` values, nothing changes for you. Charts with many
+    series still need labels or a table, because colour alone cannot separate all eight for every reader.
+- f218435: `DataGrid` columns can be resized by keyboard from a named handle, and without dragging.
+  
+  - Dragging a column's edge with a mouse works again on columns that can be reordered. The header's own
+    drag-and-drop started after a few pixels and cancelled the resize, so a 60px drag moved the edge 10px.
+  - The edge is now a `separator` named "Resize … column", with its width, limits and orientation. F2 on a header
+    moves to it; the arrow keys resize by 10px, Shift+arrow by 50px, Home and End go to the limits, and Escape,
+    Enter or F2 return to the header. The grid is still one tab stop, and Shift+arrow on the header still resizes.
+  - Clicking or tapping the edge shows narrower and wider buttons (WCAG 2.2 SC 2.5.7 Dragging Movements).
+  - The pointer target is 24px wide instead of 4px (SC 2.5.8 Target Size), with a thin line that shows where it is.
+  - In right-to-left layouts the handle is on the column's end edge, and dragging and keys follow the direction.
+  - A column can be resized to 1000px at most. Set `maxWidth` on a column to change that; a column whose `width` starts
+    wider than the limit can still return to that width.
+- f218435: `Metric` takes a `tone` ("positive", "negative" or "neutral"), so a falling number can be good news.
+  
+  `trend` still picks the arrow. The colour used to follow it, so lower churn was drawn in the error colour. Without
+  `tone` nothing changes.
+- f218435: `@kinetixui/ui` ships one file per component, so an app loads only the components it imports.
+  
+  In a Next.js 15 production build, a page with one `Button` now adds about 11 kB of gzipped JavaScript. It added
+  about 299 kB before, because the package was a single file. Imports, exports and types are unchanged.
+  
+  - Your Tailwind `content` keeps working, whether it names `node_modules/@kinetixui/ui/dist/**/*.js` (the pattern the
+    README gives) or only `dist/index.js`. The class names are now in the component files, so `dist/index.js` lists them in
+    comments.
+  - In the Next.js App Router, add `experimental.optimizePackageImports: ["@kinetixui/ui"]` for each page to load only
+    its own components. Without it, server components share one set for the whole app.
+  - The stylesheets that Drawer and Toast add at runtime are now added only when the app uses those components.
+
+### Patch Changes
+
+- f218435: Chart axis labels use the theme's muted colour again on Recharts 3.11, and a colour you set on an axis is kept.
+  
+  Recharts 3.11 writes its default grey on each label, which beat the theme and left dark-mode labels at 2.5:1 on a
+  card. They are 7.3:1 now. On Recharts 3.10 the theme colour also replaced a `fill` or `stroke` you set on `<XAxis>` or
+  `<YAxis>`. Your colour now wins on both.
+- f218435: The two handles of a chart `<Brush>` have their own names, values and limits.
+  
+  Both were announced as "Min value: undefined, Max value: undefined", with a pixel position as the value. They are now
+  "Range start" and "Range end", with the row each one is on, such as "Mar", and the range the arrow keys can move it
+  in. An `ariaLabel` on `<Brush>` is kept as the name of both handles.
+  
+  The brush and the chart's `data` must be inside `<ChartContainer>` directly, not inside a component of your own.
+- f218435: Chart labels, axis titles and polar axis labels follow the theme, so they are readable in light and dark.
+  
+  Recharts paints them in fixed greys, as low as 1.6:1 on a card. They are at least 5:1 now. Colours you set are kept.
+- f218435: A pie or donut in `ChartContainer` is one tab stop instead of two.
+  
+  Recharts makes a pie's own group focusable as well as the chart surface. The second stop had no name and no key
+  did anything on it. Arrow-key inspection is on the surface, which keeps the chart's name and still announces each
+  slice. Pass `rootTabIndex={0}` to `<Pie>` to keep the extra stop.
+- f218435: The show/hide button in `PasswordInput` is a 24px target instead of 16px, and shows a focus ring.
+  
+  The icon stays where it was. Keyboard focus used to change only the icon's colour.
+- f218435: A selected `Toggle` shows a focus ring again.
+  
+  The selected state draws its own ring, and the pill variant zeroes it; a plain `focus-visible:ring-*`
+  ties with those on specificity, so the state won on source order and a chosen toggle had no visible
+  focus at all. On the component catalogue the selected filter chip measured byte-identical in PNG before
+  and after real keyboard focus. Focus now uses the pattern `Checkbox`, `RadioGroup`, `Switch` and
+  `SegmentedControl` already use for the same collision — an important 2px ring with an offset — and is
+  drawn outside the control in every state, so focus stays distinct from selection (WCAG 2.2 SC 2.4.7
+  Focus Visible).
+- Updated dependencies [f218435]
+  - @kinetixui/tokens@0.30.0
+
 ## 0.29.1
 
 ### Patch Changes
