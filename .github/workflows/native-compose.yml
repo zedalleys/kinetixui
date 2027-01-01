@@ -30,6 +30,7 @@ concurrency:
 
 jobs:
   build:
+    name: native-compose / build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -146,6 +147,7 @@ jobs:
   # a component, a dependency, module registration, the activity, validation, the email field's name,
   # duplicated label or unexposed error, the switch's state or name, or a fence) and must fail the gate for that named reason. JVM/Robolectric only, no device.
   consumer-negative-controls:
+    name: native-compose / consumer-negative-controls (${{ matrix.control }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

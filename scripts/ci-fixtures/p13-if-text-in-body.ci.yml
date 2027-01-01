@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Gates
+        run: |
+          cat <<'EOF'
+          if: false
+          EOF
+          pnpm lint
+          pnpm check:release-notes
+        shell: bash
