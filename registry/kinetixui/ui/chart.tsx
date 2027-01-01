@@ -1595,8 +1595,12 @@ const ChartContainer = React.forwardRef<
         // left-to-right while an Arabic label stays right-to-left. Measured: the sign is restored
         // and mixed Arabic/Latin labels are unchanged, each Latin run keeping its internal order.
         // Quantitative scales are NOT mirrored by this and must not be.
+        //
+        // Recharts' other fixed inks fail 4.5:1 too: #808080 on labels and angle axes, #ccc on radius axes. Only those
+        // exact defaults follow the theme.
+        // Text Recharts paints in a series' colour is left alone. Measured by scripts/chart-text-browser.mjs.
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value:is(:not([fill]),[fill='#666'])]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[style*='fill:_rgb(102,_102,_102)']]:!fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value:is(:not([fill]),[fill='#666'])]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[style*='fill:_rgb(102,_102,_102)']]:!fill-muted-foreground [&_.recharts-text:is([fill='#808080'],.recharts-polar-radius-axis-tick-value[fill='#ccc'])]:fill-muted-foreground [&_.recharts-text:is([style*='fill:_rgb(128,_128,_128)'],.recharts-polar-radius-axis-tick-value[style*='fill:_rgb(204,_204,_204)'])]:!fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           className,
         )}
         {...props}

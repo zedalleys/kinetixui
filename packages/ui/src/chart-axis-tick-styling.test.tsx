@@ -139,7 +139,7 @@ describe("ChartContainer · axis tick styling targets the rendered element", () 
       el.style.setProperty("fill", fill);
       return el;
     };
-    const [inline, ...rest] = inkSelectors().filter((s) => s.important);
+    const [inline, ...rest] = inkSelectors().filter((s) => s.important && s.selector.includes("cartesian"));
     expect(rest).toEqual([]);
     expect(text("rgb(102, 102, 102)").matches(inline.selector)).toBe(true);
     expect(text("rgb(200, 0, 0)").matches(inline.selector)).toBe(false);
