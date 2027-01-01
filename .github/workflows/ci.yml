@@ -449,6 +449,15 @@ jobs:
       - name: Build @kinetixui/ui
         run: pnpm build:ui
 
+      # What an app pays for a component, measured from the packed package in real Next.js builds. One bundled
+      # file once made a single Button cost 299 kB gzipped while every other check here was green.
+      - name: Consumer bundle size budgets (@kinetixui/ui)
+        run: pnpm check:ui-consumer-size
+
+      # An app whose Tailwind `content` names only dist/index.js was complete while the package was one file.
+      - name: Tailwind classes reachable from dist/index.js (@kinetixui/ui)
+        run: pnpm check:ui-tailwind-classes
+
       - name: Build registry
         run: pnpm build:registry
 

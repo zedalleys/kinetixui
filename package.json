@@ -115,6 +115,8 @@
     "check:registry-deps": "node scripts/check-registry-deps.mjs",
     "check:registry-motion": "node scripts/check-registry-motion.mjs",
     "build:ui": "pnpm --filter @kinetixui/ui build",
+    "check:ui-tailwind-classes": "node scripts/ui-tailwind-classes.mjs",
+    "check:ui-consumer-size": "node --test scripts/ui-consumer-size-rules.test.mjs && node scripts/ui-consumer-size.mjs --check",
     "build:cli": "pnpm --filter @kinetixui/cli build",
     "build:iot": "pnpm --filter @kinetixui/iot build",
     "check:iot-dist": "node scripts/check-iot-dist.mjs",

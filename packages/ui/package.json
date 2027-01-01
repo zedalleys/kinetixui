@@ -40,7 +40,7 @@
     "tailwind.config.ts"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm --dts --external react --external react-dom && node ../../scripts/ui-dist-stamp.mjs --write",
+    "build": "tsup && node ../../scripts/ui-tailwind-classes.mjs --write && node ../../scripts/ui-dist-stamp.mjs --write",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

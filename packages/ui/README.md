@@ -74,23 +74,28 @@ export function Example() {
 | `@kinetixui/ui` | every component and its prop types |
 | `@kinetixui/ui/tailwind.config` | the Tailwind preset — token scales, the `.dark` variant, the animation utilities |
 
-There is no per-component subpath today. That is the reason for the note below.
+There is no per-component subpath, and none is needed: import from `@kinetixui/ui` and see the note below.
 
 ## Bundle size
 
-**This package does not tree-shake per component.** `dist/` is a single pre-bundled ES module, so a
-bundler cannot drop the components you did not import: measured with esbuild, `import { Button }` alone
-produces roughly 678 KB minified, against roughly 1,015 KB for importing everything. `sideEffects: false`
-is declared and correct, and it does not help — the granularity problem is the single module, not the
-side-effect hint.
+`dist/` keeps one file per component, so a bundler drops the ones you do not import. Measured in a Next.js 15
+production build (gzipped JavaScript on top of an empty page), a page with one `Button` adds about 11 kB and one
+with a `Chart` about 119 kB, most of which is Recharts. `pnpm check:ui-consumer-size` in the repository measures
+this from the packed package on every pull request.
 
-So: if bundle size is the constraint, use the registry (`npx @kinetixui/cli add button`) and take only
-the components you need. If you are building an app that will use most of the catalogue behind a
-code-split route, the npm package is fine.
+**Next.js App Router:** a server component that imports from `@kinetixui/ui` loads every component that *any*
+server component in the app imports, because the package entry is one client boundary. To load only what each page
+uses, add:
 
-This is a packaging limitation with a known fix (subpath exports per component, as `@kinetixui/iot`
-already does) and it is tracked in
-[`marketing/audits/TREE-SHAKING.md`](https://github.com/zedalleys/kinetixui/blob/main/marketing/audits/TREE-SHAKING.md).
+```js
+// next.config.mjs
+export default { experimental: { optimizePackageImports: ["@kinetixui/ui"] } };
+```
+
+**Tailwind:** scan `./node_modules/@kinetixui/ui/dist/**/*.js`. A `content` entry that names only `dist/index.js`
+also works: the build lists every class name there in comments, and CI checks that both entries generate the same CSS.
+
+If you want the source in your project instead, use the registry (`npx @kinetixui/cli add button`).
 
 ## Environment
 
@@ -118,7 +123,7 @@ conversion is enforced forward in CI, but it is not complete — see
 ## Limitations worth knowing before you adopt
 
 - Pre-1.0: minor versions can move an API.
-- No per-component tree-shaking (above).
+- In a Next.js App Router app, per-page loading needs one config line (above).
 - One catalogue entry, `combobox`, is a documented **recipe** over `Command` rather than a component —
   there is no `Combobox` export. The catalogue is 109 entries, 108 of which are components.
 - No visual-regression suite exists yet, on any platform.

@@ -1,0 +1,30 @@
+{
+  "//": "Gzipped client JavaScript each page of scripts/fixtures/ui-consumer may add to a Next.js app. Read by scripts/ui-consumer-size.mjs --check. Each limit is the highest of five measurements plus 10%, rounded up to 500 bytes. Raise one only with the measurement that justifies it.",
+  "addedGzipBytes": {
+    "single": {
+      "button": 12500
+    },
+    "shared": {
+      "app": 59500,
+      "button": 55000,
+      "button-input": 55000,
+      "carousel": 55000,
+      "chart": 131500,
+      "data-grid": 16000,
+      "dialog": 55000,
+      "resizable": 55000,
+      "sheet": 55000
+    },
+    "optimized": {
+      "app": 59500,
+      "button": 13000,
+      "button-input": 13500,
+      "carousel": 23500,
+      "chart": 131500,
+      "data-grid": 16000,
+      "dialog": 29000,
+      "resizable": 28000,
+      "sheet": 29000
+    }
+  }
+}
