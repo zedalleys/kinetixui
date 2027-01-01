@@ -1045,13 +1045,16 @@ function withPlannedAxis(
  * Recharts gives the pie's own `<g>` `tabIndex={0}` on top of the chart surface's stop. That second stop has no
  * role and no name, and no key does anything on it: ArrowLeft / ArrowRight are handled on the surface, which
  * `ChartContainer` names. `rootTabIndex` is the library's own prop for it, so an explicit one always wins.
+ *
+ * The pie is recognised by the `displayName` Recharts gives it. Comparing with the imported `Pie` would put the pie
+ * code in the bundle of every chart. An app's own component named "Pie" receives the prop too.
  */
 function withoutPieTabStop(children: React.ReactNode): React.ReactNode {
   let found = false;
   const map = (node: React.ReactNode): React.ReactNode =>
     React.Children.map(node, (child) => {
       if (!React.isValidElement(child)) return child;
-      if (child.type === RechartsPrimitive.Pie) {
+      if ((child.type as { displayName?: string }).displayName === "Pie") {
         if ((child.props as { rootTabIndex?: number }).rootTabIndex !== undefined) return child;
         found = true;
         return React.cloneElement(child as React.ReactElement<{ rootTabIndex?: number }>, { rootTabIndex: -1 });

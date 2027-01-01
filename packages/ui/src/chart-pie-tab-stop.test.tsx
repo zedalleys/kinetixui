@@ -39,6 +39,11 @@ async function tabStops(chart: React.ReactElement) {
 }
 
 describe("Chart tab stops", () => {
+  // `ChartContainer` recognises a pie by this name, so that a chart without one does not load the pie code
+  it("Recharts still names its pie", () => {
+    expect((Pie as { displayName?: string }).displayName).toBe("Pie");
+  });
+
   it("gives a pie one tab stop, the named chart surface", async () => {
     const stops = await tabStops(
       <PieChart>
