@@ -915,25 +915,6 @@ for (const [name, width, scale] of [
 const AA = 4.5; // WCAG 1.4.3 for text under 18.66px, which the lede is at every width
 const COPY = '[data-hero-copy]'; // the hero's copy column, hooked for this check rather than matched on a utility class
 const LEDE = 'h1.kx-hero-title + p';
-// What the glow may add to the page underneath it, as a per-channel 0-255 delta, measured by hiding it.
-//
-// The owner asked for a clearly visible circular light spot confined to the art, so this is a band rather
-// than a ceiling: a floor says the light is actually there, a ceiling says it is still light and not a
-// wash. The band was widened from a bare `<= 40` when the hero became the OH38WC1 mesh, whose aura is the
-// atmosphere the facets float in rather than a faint tint behind a solid, and the pair of numbers is what
-// the old single ceiling documented about itself.
-//
-// What each bound excludes, measured on this build: the glow renders at a 75 delta. The floor of 55 fails
-// the aura at `opacity: 0.45`, where the light spot stops reading as a light spot (measured 34). The
-// ceiling of 110 fails it when the radial gradient is replaced by a flat saturated circle (measured 215
-// for `#28c7d9`, 232 for navy) — a disc of colour sitting on the page instead of atmosphere behind the
-// facets. Changing the blur alone does NOT reach the ceiling: `blur(6px)` instead of 22px measures 75,
-// the same as shipped, because the gradient's own centre is already its brightest pixel and sharpening
-// the falloff does not raise the peak. Both bounds are exercised in
-// scripts/home-systems-negative-controls.mjs. The independent copy-overlap and rendered-AA checks above
-// protect readable text whatever this band allows.
-const MIN_TINT = 55;
-const MAX_TINT = 110;
 
 /** WCAG relative luminance of one sRGB triple. */
 const luminance = (r, g, b) => {
