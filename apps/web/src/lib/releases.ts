@@ -162,7 +162,7 @@ export const RELEASES: Release[] = [
       "`tone` on Metric is available in React only.",
       "`@kinetixui/cli` moves to 0.30.0 with the rest of the core packages and has no change of its own."
     ],
-    date: "2027-01-01"
+    date: "2027-01-02"
   },
   {
     version: "0.29.1",
