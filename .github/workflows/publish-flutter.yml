@@ -23,8 +23,8 @@ concurrency:
 
 jobs:
   publish:
-    name: publish-flutter / publish
     runs-on: ubuntu-latest
+    name: publish-flutter / publish
     defaults:
       run:
         working-directory: packages/ui-flutter

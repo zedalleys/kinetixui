@@ -26,8 +26,8 @@ concurrency:
 
 jobs:
   publish:
-    name: publish-compose / publish
     runs-on: ubuntu-latest
+    name: publish-compose / publish
     defaults:
       run:
         working-directory: packages/ui-compose
