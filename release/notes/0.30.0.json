@@ -1,6 +1,6 @@
 {
   "version": "0.30.0",
-  "summary": "Apps that use @kinetixui/ui now load only the components they import. DataGrid columns resize by keyboard and by button as well as by mouse, and Toggle and PasswordInput show a focus ring. Upgrading needs no code changes. DataGrid columns now stop at 1000px unless you set `maxWidth`.",
+  "summary": "Apps that use @kinetixui/ui now load only the components they import. The eight chart colours are easier to tell apart, on every platform, and chart text is readable in light and dark. DataGrid columns resize by keyboard and by button as well as by mouse, and Toggle and PasswordInput show a focus ring. Upgrading needs no code changes, but charts change colour, and DataGrid columns now stop at 1000px unless you set `maxWidth`.",
   "breaking": [],
   "changes": [
     {
@@ -32,6 +32,13 @@
       "href": "/docs/components/toggle"
     },
     {
+      "kind": "improved",
+      "area": "tokens",
+      "title": "Eight chart colours that are easier to tell apart",
+      "body": "`chart-1` to `chart-8` have new values on every platform, except `chart-1` in light mode. Each series keeps one hue in light and dark, has at least 3:1 contrast with the page and card backgrounds, and no longer matches a status colour. If you drew gains and losses with `chart-2` and `chart-4`, use `success` and `destructive` instead, because those two series are no longer green and red. Names do not change, and your own `--chart-*` values are kept. Charts with many series still need labels or a table, because colour alone cannot separate all eight for every reader.",
+      "href": "/docs/colors"
+    },
+    {
       "kind": "accessibility",
       "area": "components",
       "title": "A pie or donut chart is one tab stop",
@@ -50,6 +57,13 @@
       "area": "components",
       "title": "Chart axis labels follow the theme on Recharts 3.11",
       "body": "Recharts 3.11 writes its own grey on each label, which left dark-mode labels on a card at 2.5:1. They are 7.3:1 again. A `fill` or `stroke` you set on `<XAxis>` or `<YAxis>` now wins on Recharts 3.10 too, where the theme colour used to replace it.",
+      "href": "/docs/components/chart"
+    },
+    {
+      "kind": "accessibility",
+      "area": "components",
+      "title": "Chart labels and axis titles are readable in light and dark",
+      "body": "Recharts paints labels, axis titles and polar axis labels in fixed greys, as low as 1.6:1 on a card. They follow the theme now and are at least 5:1. Colours you set are kept.",
       "href": "/docs/components/chart"
     },
     {
@@ -81,7 +95,9 @@
       "changesets": [
         "chart-axis-ink",
         "chart-brush-handles",
+        "chart-default-text",
         "chart-pie-tab-stop",
+        "chart-series-colours",
         "datagrid-resize-handle",
         "metric-tone",
         "password-toggle-target",
@@ -98,8 +114,10 @@
     }
   ],
   "limitations": [
-    "In charts linked with `syncId`, Recharts does not move the other chart's Brush handles, so they keep describing where they are drawn.",
+    "In charts linked with `syncId`, Recharts does not move the other chart's Brush handles, so they keep describing the range they were left on.",
+    "After new data, Recharts draws the handles of a Brush that has `startIndex` or `endIndex` at both ends until one is moved. They are announced with the rows the chart shows.",
+    "Text that Recharts paints in a series' colour, such as its own legend, can still be hard to read. `ChartLegendContent` and `ChartTooltipContent` are readable.",
     "`tone` on Metric is available in React only.",
-    "`@kinetixui/tokens` and `@kinetixui/cli` move to 0.30.0 with the rest of the core packages and have no change of their own."
+    "`@kinetixui/cli` moves to 0.30.0 with the rest of the core packages and has no change of its own."
   ]
 }

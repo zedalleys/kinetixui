@@ -78,4 +78,25 @@ describe("Chart brush handles", () => {
     rerender(chart(<Brush dataKey="month" />, months.map((m) => ({ ...m, month: `${m.month} 27` }))));
     await shows("Range start Jan 27 1 1 5", "Range end Jun 27 6 2 6");
   });
+
+  // Recharts then draws both handles at the ends, while the chart shows the rows the props ask for
+  it("say the rows the chart shows after new data, when the app sets where the range starts and ends", async () => {
+    const brush = () => <Brush dataKey="month" startIndex={1} endIndex={4} />;
+    const { rerender } = render(chart(brush()));
+    await shows("Range start Feb 2 1 4", "Range end May 5 3 6");
+    const next = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"].map((month, i) => ({ month, visits: i }));
+    rerender(chart(brush(), next));
+    await shows("Range start Aug 2 1 4", "Range end Nov 5 3 8");
+    // and the handles still answer the keyboard from there
+    fireEvent.keyDown(document.querySelector(".recharts-brush-traveller")!, { key: "ArrowRight" });
+    await shows("Range start Sep 3 1 7", "Range end Feb 8 4 8");
+  });
+
+  it("stay inside the data when it becomes shorter than the range the app asks for", async () => {
+    const brush = () => <Brush dataKey="month" startIndex={1} endIndex={5} />;
+    const { rerender } = render(chart(brush()));
+    await shows("Range start Feb 2 1 5", "Range end Jun 6 3 6");
+    rerender(chart(brush(), months.slice(0, 3)));
+    await shows("Range start Feb 2 1 2", "Range end Mar 3 3 3");
+  });
 });

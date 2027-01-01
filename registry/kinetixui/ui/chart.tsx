@@ -1072,9 +1072,10 @@ function withoutPieTabStop(children: React.ReactNode): React.ReactNode {
 const BRUSH_HANDLE_NAMES = ["Range start", "Range end"] as const;
 
 type BrushModel = {
-  length: number;
-  travellerWidth: number;
-  gap: number;
+  /** The chart's rows. Recharts starts the range again whenever this array is replaced. */
+  data: readonly unknown[];
+  startIndex?: number;
+  endIndex?: number;
   ariaLabel?: string;
   /** What the row at this index is called: the same value the brush paints beside a handle. */
   text: (index: number) => string;
@@ -1101,11 +1102,11 @@ function readBrush(children: React.ReactNode): BrushModel | null {
   const brush = find(inside);
   if (!brush) return null;
 
-  const { dataKey, tickFormatter, travellerWidth = 5, gap = 1, ariaLabel } = brush.props as {
+  const { dataKey, tickFormatter, startIndex, endIndex, ariaLabel } = brush.props as {
     dataKey?: unknown;
     tickFormatter?: (value: unknown, index: number) => React.ReactNode;
-    travellerWidth?: number;
-    gap?: number;
+    startIndex?: number;
+    endIndex?: number;
     ariaLabel?: string;
   };
   const valueAt = (index: number): unknown => {
@@ -1118,9 +1119,9 @@ function readBrush(children: React.ReactNode): BrushModel | null {
       : key.split(".").reduce<unknown>((at, part) => (at as Record<string, unknown> | undefined)?.[part], row);
   };
   return {
-    length: data.length,
-    travellerWidth,
-    gap,
+    data,
+    startIndex,
+    endIndex,
     ariaLabel,
     text: (index) => {
       const value = valueAt(index);
@@ -1131,17 +1132,64 @@ function readBrush(children: React.ReactNode): BrushModel | null {
   };
 }
 
+/** The rows a brush shows, first and last, and what they were worked out from. */
+type BrushRange = { from: number; to: number; chart: Element | null; data: unknown; startIndex?: number; endIndex?: number };
+
+/**
+ * The range Recharts shows, kept by its own rules: new data, or a new chart, starts from `startIndex` and `endIndex`
+ * or from every row; a changed index prop moves its end; anything a person does arrives through `onChange`.
+ *
+ * It is NOT read from where the handles are drawn. After new data Recharts 3.10 and 3.11 draw them at both ends while
+ * the chart shows the rows `startIndex` and `endIndex` ask for, so a position would name rows that are not shown.
+ */
+function nextBrushRange(before: BrushRange | null, model: BrushModel, chart: Element | null): BrushRange {
+  const { data, startIndex, endIndex } = model;
+  const same = before !== null && before.data === data && before.chart === chart;
+  if (same && before.startIndex === startIndex && before.endIndex === endIndex) return before;
+  return {
+    from: startIndex ?? (same ? before.from : 0),
+    to: endIndex ?? (same ? before.to : data.length - 1),
+    chart,
+    data,
+    startIndex,
+    endIndex,
+  };
+}
+
+/** The same tree, with the chart's `<Brush>` also reporting its range to `onRange`. The app's `onChange` still runs. */
+function withBrushRange(children: React.ReactNode, onRange: (from: number, to: number) => void): React.ReactNode {
+  let found = false;
+  const map = (node: React.ReactNode): React.ReactNode =>
+    React.Children.map(node, (child) => {
+      if (found || !React.isValidElement(child)) return child;
+      if ((child.type as { displayName?: string }).displayName === "Brush") {
+        found = true;
+        type OnChange = (next: { startIndex?: number; endIndex?: number }) => void;
+        const { onChange } = child.props as { onChange?: OnChange };
+        return React.cloneElement(child as React.ReactElement<{ onChange?: OnChange }>, {
+          onChange: (next) => {
+            if (next.startIndex !== undefined && next.endIndex !== undefined) onRange(next.startIndex, next.endIndex);
+            onChange?.(next);
+          },
+        });
+      }
+      const inner = (child.props as { children?: React.ReactNode }).children;
+      if (inner === undefined || typeof inner === "function") return child;
+      return React.cloneElement(child, {} as never, map(inner));
+    });
+  return map(children);
+}
+
 /**
  * Give each Brush handle its own name, a value from the data, and the limits the arrow keys keep it to.
  *
  * Recharts gives both handles one name, often "Min value: undefined, Max value: undefined", no limits, and the
  * handle's PIXEL position as `aria-valuenow`. No prop changes the last two, so they are corrected on the rendered
- * handles. `pixels` keeps the position Recharts wrote, which is what says which row a handle is on, whether it got
- * there by key or by drag. In a chart synchronised with `syncId`, Recharts moves the range but not the other chart's
- * handles, so those keep describing where they are drawn.
+ * handles. `pixels` keeps the position Recharts wrote, which only says which of the two handles is on the left. In a
+ * chart synchronised with `syncId`, Recharts moves the range without moving the other chart's handles or calling its
+ * `onChange`, so those keep describing the range they were left on.
  */
-function describeBrush(root: Element, model: BrushModel, pixels: WeakMap<Element, number>) {
-  const track = root.querySelector(".recharts-brush > rect");
+function describeBrush(root: Element, model: BrushModel, range: BrushRange, pixels: WeakMap<Element, number>) {
   const handles = [...root.querySelectorAll(".recharts-brush > .recharts-brush-traveller")].map((element) => {
     const x = pixels.get(element) ?? Number(element.getAttribute("aria-valuenow"));
     pixels.set(element, x);
@@ -1149,14 +1197,7 @@ function describeBrush(root: Element, model: BrushModel, pixels: WeakMap<Element
   });
   // the handles can be dragged past each other; the left one is always the start of the range
   const [start, end] = handles.sort((a, b) => a.x - b.x);
-  if (!track || !start || !end) return;
-  const last = model.length - 1;
-  const step = (Number(track.getAttribute("width")) - model.travellerWidth) / Math.max(last, 1);
-  if (!(step > 0)) return;
-  const rowAt = (x: number) => {
-    const row = Math.min(last, Math.max(0, Math.floor((x - Number(track.getAttribute("x"))) / step + 1e-6)));
-    return row === last ? last : row - (row % model.gap);
-  };
+  if (!start || !end) return;
   const describe = (element: Element, name: string, row: number, min: number, max: number) => {
     const set = (attribute: string, value: string) => {
       if (element.getAttribute(attribute) !== value) element.setAttribute(attribute, value);
@@ -1170,8 +1211,10 @@ function describeBrush(root: Element, model: BrushModel, pixels: WeakMap<Element
     if (text) set("aria-valuetext", text);
     else element.removeAttribute("aria-valuetext");
   };
-  const from = rowAt(start.x);
-  const to = rowAt(end.x);
+  const last = model.data.length - 1;
+  const clamp = (row: number) => Math.min(last, Math.max(0, row));
+  const from = clamp(range.from);
+  const to = clamp(range.to);
   describe(start.element, BRUSH_HANDLE_NAMES[0], from, 0, Math.max(from, to - 1));
   describe(end.element, BRUSH_HANDLE_NAMES[1], to, Math.min(to, from + 1), last);
 }
@@ -1536,6 +1579,12 @@ const ChartContainer = React.forwardRef<
   const brushRef = React.useRef(brush);
   brushRef.current = brush;
   const brushPixels = React.useRef(new WeakMap<Element, number>());
+  const brushRange = React.useRef<BrushRange | null>(null);
+  const onBrushRange = React.useCallback((from: number, to: number) => {
+    if (brushRange.current) brushRange.current = { ...brushRange.current, from, to };
+    // at the end of a drag only the range changes, not a handle, so there is no mutation to wait for
+    queueMicrotask(() => refreshBrush.current?.());
+  }, []);
   const refreshBrush = React.useRef<(() => void) | null>(null);
   React.useEffect(() => {
     const el = innerRef.current;
@@ -1550,7 +1599,11 @@ const ChartContainer = React.forwardRef<
     };
     const update = (records: MutationRecord[]) => {
       keepPixels(records);
-      if (brushRef.current) describeBrush(el, brushRef.current, brushPixels.current);
+      const model = brushRef.current;
+      if (model) {
+        brushRange.current = nextBrushRange(brushRange.current, model, el.querySelector(".recharts-wrapper"));
+        describeBrush(el, model, brushRange.current, brushPixels.current);
+      }
       mo.takeRecords();
     };
     const mo = new MutationObserver(update);
@@ -1622,7 +1675,7 @@ const ChartContainer = React.forwardRef<
           <ChartState state={state} message={stateMessage} />
         ) : (
           <RechartsPrimitive.ResponsiveContainer>
-            {withoutPieTabStop(planned) as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
+            {withoutPieTabStop(hasBrush ? withBrushRange(planned, onBrushRange) : planned) as React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"]}
           </RechartsPrimitive.ResponsiveContainer>
         )}
         {srTable && !state ? <ChartSrTable {...srTable} /> : null}
