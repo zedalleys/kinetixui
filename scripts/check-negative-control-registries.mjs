@@ -162,6 +162,10 @@ const NEGATIVES = {
     breaks: "driver-invokes-its-controls",
     why: "a `CONTROL=…` line in the step's own shell overrides the YAML binding, so every cell runs one control while the env block still reads correctly",
   },
+  "shell-exports-the-matrix-variable": {
+    breaks: "driver-invokes-its-controls",
+    why: "an `export CONTROL=…` line in the step's own shell overrides the YAML binding, so every cell runs one control while the env block still reads correctly",
+  },
   "registry-driven-nowhere": {
     breaks: "registry-has-a-driver",
     why: "a registry no workflow names is a set of controls that never execute, which is how pm-matrix's seven went unnoticed",
@@ -393,9 +397,13 @@ function tracesToMatrixControl(arg, bindings, run = "") {
   // Codex's review of `83b67510`: a `CONTROL=missing-import` line in the step's own shell overrides
   // the YAML binding, and a binding read from YAML alone cannot see that. The environment is only
   // what the cell receives if the shell does not reassign it.
-  const assigns = new RegExp(`(?:^|[;&|(]\\s*)${name}=`, "m").test(run.replace(/#.*$/gm, ""));
-  if (assigns) {
-    return { ok: false, why: `the step's own shell assigns $${name}, which overrides the \`${value}\` binding` };
+  // Its review of `422cbdb8` then showed `export CONTROL=missing-import` doing the same. `read`,
+  // `printf -v`, `unset` and a defaulting expansion can too, so this does not list ways to assign:
+  // the step may only EXPAND the variable, as `$CONTROL` or `${CONTROL}`. Any other mention is refused.
+  const code = run.replace(/^\s*#.*$/gm, "");
+  const plainExpansion = new RegExp(`\\$${name}\\b|\\$\\{${name}\\}`, "g");
+  if (new RegExp(`\\b${name}\\b`).test(code.replace(plainExpansion, ""))) {
+    return { ok: false, why: `the step's own shell names $${name} other than to expand it, which can override the \`${value}\` binding` };
   }
   return { ok: true };
 }
@@ -655,6 +663,16 @@ function run({ control } = {}) {
       arg: '"$CONTROL"',
       bindings: { CONTROL: "${{ matrix.control }}" },
       run: 'CONTROL=missing-import\nnode scripts/check-taxonomy-namespaces.mjs --negative="$CONTROL"\n',
+    });
+  }
+  if (control === "shell-exports-the-matrix-variable") {
+    matrices.push({
+      workflow: "native-swiftui.yml", job: "consumer-negative-controls", step: "Negative control: an exported variable",
+      script: "scripts/check-taxonomy-namespaces.mjs",
+      controls: [...(controlsByScript.get("scripts/check-taxonomy-namespaces.mjs") ?? [])],
+      arg: '"$CONTROL"',
+      bindings: { CONTROL: "${{ matrix.control }}" },
+      run: 'export CONTROL=missing-import\nnode scripts/check-taxonomy-namespaces.mjs --negative="$CONTROL"\n',
     });
   }
   if (control === "loop-exposes-a-wildcard") {
