@@ -20,8 +20,28 @@
  * skipped test or a suite CI does not run. `not-verified` is a reader-side rung for a declared part with no record.
  */
 export const EVIDENCE_LEVELS = ["not-implemented", "source", "build", "headless", "runtime"];
-/** Environments that observe the running part the way a person would. Nothing else earns Runtime verified. */
-export const RUNTIME_ENVIRONMENTS = ["chromium"];
+/**
+ * Environments that observe the running part the way a person would, per platform. Nothing else earns Runtime
+ * verified. Keyed by platform because an environment proves something only about the platform it runs: an Android
+ * emulator says nothing about React. A native list stays empty until a required CI step runs a suite there.
+ */
+export const RUNTIME_ENVIRONMENTS = {
+  React: ["chromium"],
+  Angular: ["chromium"],
+  SwiftUI: [],
+  Compose: [],
+  Flutter: [],
+};
+/**
+ * The runtime environments of one platform. An unlisted platform throws, so a new one cannot be graded by default.
+ *
+ * @param {string} platform
+ * @returns {string[]}
+ */
+export function runtimeEnvironmentsFor(platform) {
+  if (!Object.hasOwn(RUNTIME_ENVIRONMENTS, platform)) throw new Error(`evidence-levels: no runtime environments declared for platform "${platform}"`);
+  return RUNTIME_ENVIRONMENTS[platform];
+}
 /** Environments that execute the assertions without rendering for a person. They earn Headless verified at most. */
 export const HEADLESS_ENVIRONMENTS = ["jsdom", "xctest", "robolectric", "flutter_test"];
 /** The two kinds a part must hold, both, to rise above Build verified. */
@@ -31,15 +51,16 @@ export const TIER_KINDS = ["interaction", "accessibility"];
  * The level that evidence earns. Pure and exported, so the guardrail tests hold the generator to the rule rather
  * than to a copy of it. `interaction` and `accessibility` are the environments that backed each kind.
  *
- * @param {{ implemented: boolean, source?: boolean, build: boolean, interaction?: string[], accessibility?: string[] }} evidence
+ * @param {{ platform: string, implemented: boolean, source?: boolean, build: boolean, interaction?: string[], accessibility?: string[] }} evidence
  * @returns {"not-implemented" | "source" | "build" | "headless" | "runtime"}
  */
-export function levelFrom({ implemented, source = true, build, interaction = [], accessibility = [] }) {
+export function levelFrom({ platform, implemented, source = true, build, interaction = [], accessibility = [] }) {
+  const runtime = runtimeEnvironmentsFor(platform);
   if (!implemented) return "not-implemented";
   if (!source || !build) return "source";
   const envs = { interaction, accessibility };
   if (!TIER_KINDS.every((k) => envs[k].length)) return "build";
-  return TIER_KINDS.every((k) => envs[k].some((e) => RUNTIME_ENVIRONMENTS.includes(e))) ? "runtime" : "headless";
+  return TIER_KINDS.every((k) => envs[k].some((e) => runtime.includes(e))) ? "runtime" : "headless";
 }
 
 /**
