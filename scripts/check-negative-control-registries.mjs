@@ -138,6 +138,10 @@ const NEGATIVES = {
     breaks: "driver-invokes-its-controls",
     why: "a loop that captures the list, guards the count and logs each id but never runs `--negative=` executes no controls at all, and the registry must not read as driven",
   },
+  "loop-repeats-one-control": {
+    breaks: "driver-invokes-its-controls",
+    why: "a loop that iterates the whole list but invokes one fixed id each time runs the right NUMBER of controls and covers one name, so the identifiers must be compared and not only counted",
+  },
   "matrix-argument-ignores-the-matrix": {
     breaks: "driver-invokes-its-controls",
     why: "a matrix step whose `--negative=` argument is a literal id runs that one control in every cell, so the matrix covers one name and claims to cover all of them",
@@ -723,6 +727,23 @@ function run({ control } = {}) {
         + 'count=$(printf \'%s\\n\' "$controls" | grep -c . || true)\n'
         + 'if [ "$count" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi\n'
         + 'for control in $controls; do\n  echo "--- $control"\ndone\n',
+    });
+  }
+  if (control === "loop-repeats-one-control") {
+    // Sound in every other respect, so only the identity of what ran can reject it. The fixed id is
+    // the first listed one, which makes it a real control and not an unlisted invocation.
+    loops.push({
+      workflow: "a11y-browser.yml", job: "navigation-negative-controls", step: "A loop that repeats its first control",
+      script: "scripts/check-taxonomy-namespaces.mjs",
+      run: 'controls=$(node scripts/check-taxonomy-namespaces.mjs --list-negatives)\n'
+        + 'mapfile -t ids < <(printf \'%s\\n\' "$controls" | tr -s \'[:space:]\' \'\\n\' | sed \'/^$/d\')\n'
+        + 'if [ "${#ids[@]}" -lt 1 ]; then echo "no negative controls were listed"; exit 1; fi\n'
+        + 'passed=0\n'
+        + 'for control in "${ids[@]}"; do\n'
+        + '  out=$(node scripts/check-taxonomy-namespaces.mjs --negative="${ids[0]}")\n'
+        + '  case "$out" in *"PASS: negative control"*) passed=$((passed+1)) ;; esac\n'
+        + 'done\n'
+        + 'if [ "$passed" -ne "${#ids[@]}" ]; then exit 1; fi\n',
     });
   }
   if (control === "matrix-argument-ignores-the-matrix") {

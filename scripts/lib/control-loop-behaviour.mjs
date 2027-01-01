@@ -82,8 +82,39 @@ export const ARMS = [
   { id: "control-hangs", clause: "a hung control must not pass", listing: THREE, control: "hang", require: "not-pass", timeoutMs: 1500 },
 ];
 
+/** End every process still in the probe's group. ESRCH is the normal case: nothing was left. */
+function endGroup(pid) {
+  if (!pid) return;
+  try {
+    process.kill(-pid, "SIGKILL");
+  } catch (error) {
+    if (error.code !== "ESRCH") throw error;
+  }
+}
+
+/**
+ * Compare WHICH controls ran with which were listed, as multisets. Comparing only how many lets a
+ * loop that runs one control N times stand in for N controls. Order is the loop's own business.
+ */
+function coverageBreach({ invoked, listed }) {
+  const left = [...invoked];
+  const missing = listed.filter((id) => {
+    const at = left.indexOf(id);
+    if (at === -1) return true;
+    left.splice(at, 1);
+    return false;
+  });
+  if (missing.length === 0 && left.length === 0) return null;
+  const detail = [
+    missing.length > 0 ? `never ran ${missing.join(", ")}` : "",
+    left.length > 0 ? `ran ${left.slice(0, 4).join(", ")} beyond the listing` : "",
+  ].filter(Boolean).join(" and ");
+  return `the loop ran ${invoked.length} control(s) for ${listed.length} listed, and ${detail}`;
+}
+
 function runArm({ run, script, arm }) {
   const dir = mkdtempSync(join(tmpdir(), "loop-probe-"));
+  let group;
   try {
     const stub = join(dir, script);
     mkdirSync(dirname(stub), { recursive: true });
@@ -100,7 +131,11 @@ function runArm({ run, script, arm }) {
       encoding: "utf8",
       timeout: arm.timeoutMs ?? 60000,
       maxBuffer: 8 * 1024 * 1024,
+      // Its own process group, so the `finally` below can end whatever the step left running.
+      // The timeout signals bash alone, and a control bash was waiting on would outlive it.
+      detached: true,
     });
+    group = result.pid;
     const invoked = readFileSync(log, "utf8").split("\n").filter(Boolean);
     const listed = (arm.listing ?? "").split(/\s+/).filter(Boolean);
     return {
@@ -113,6 +148,7 @@ function runArm({ run, script, arm }) {
       stdout: (result.stdout ?? "") + (result.stderr ?? ""),
     };
   } finally {
+    endGroup(group);
     rmSync(dir, { recursive: true, force: true });
   }
 }
@@ -122,10 +158,7 @@ function judge(arm, measured) {
   switch (arm.require) {
     case "pass":
       if (!passed) return `the loop rejected a listing it must accept (${arm.listing.trim().split(/\s+/).filter(Boolean).length} control(s), each announcing a pass): exit ${measured.status}`;
-      if (measured.invoked.length !== measured.listed.length) {
-        return `the loop ran ${measured.invoked.length} control(s) for ${measured.listed.length} listed`;
-      }
-      return null;
+      return coverageBreach(measured);
     case "fail":
       return passed ? "the loop exited 0" : null;
     case "not-pass":
@@ -133,10 +166,7 @@ function judge(arm, measured) {
     case "no-unlisted-invocation": {
       const unlisted = measured.invoked.filter((i) => !measured.listed.includes(i));
       if (unlisted.length > 0) return `the loop invoked ${unlisted.length} identifier(s) nobody listed (${unlisted.slice(0, 4).join(", ")}) — the listing was expanded`;
-      if (passed && measured.invoked.length !== measured.listed.length) {
-        return `the loop ran ${measured.invoked.length} of ${measured.listed.length} listed control(s) and still exited 0`;
-      }
-      return null;
+      return passed ? coverageBreach(measured) : null;
     }
     default:
       throw new Error(`unknown requirement ${arm.require}`);
