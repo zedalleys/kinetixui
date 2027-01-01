@@ -61,13 +61,14 @@ const readings = [
   { day: "Wed", moisture: 34 },
 ];
 
-function chart(dir: "ltr" | "rtl" = "ltr") {
+type AxisInk = { tick?: { fill: string }; stroke?: string };
+function chart(dir: "ltr" | "rtl" = "ltr", x: AxisInk = {}, y: AxisInk = {}) {
   return (
     <div dir={dir}>
       <ChartContainer config={{ moisture: { label: "Soil moisture", color: "#2563eb" } }} label="Soil moisture by day">
         <BarChart data={readings}>
-          <XAxis dataKey="day" />
-          <YAxis />
+          <XAxis dataKey="day" {...x} />
+          <YAxis {...y} />
           <Bar dataKey="moisture" fill="var(--color-moisture)" />
         </BarChart>
       </ChartContainer>
@@ -80,6 +81,14 @@ const container = () => {
   if (!el) throw new Error("no chart container rendered — every assertion below would be vacuous");
   return el;
 };
+
+/** The selectors that paint tick ink, read back out of the class list, so the test matches what the browser matches. */
+const inkSelectors = () =>
+  [...container().className.matchAll(/\[&_(\S+)\]:(!?)fill-muted-foreground/g)].map((m) => ({
+    selector: m[1].replaceAll("_", " "),
+    important: m[2] === "!",
+  }));
+const themed = (el: Element) => inkSelectors().some((s) => el.matches(s.selector));
 
 describe("ChartContainer · axis tick styling targets the rendered element", () => {
   it("renders tick text as .recharts-cartesian-axis-tick-value", async () => {
@@ -109,7 +118,31 @@ describe("ChartContainer · axis tick styling targets the rendered element", () 
   it("carries the tick COLOUR declaration on the element that exists", async () => {
     render(chart());
     await settle();
-    expect(container().className).toContain("[&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground");
+    const labels = [...document.querySelectorAll(".recharts-cartesian-axis-tick-value")];
+    expect(labels.length).toBeGreaterThan(0);
+    for (const label of labels) expect(themed(label)).toBe(true);
+  });
+
+  it("leaves a colour the app set on the axis alone", async () => {
+    render(chart("ltr", { tick: { fill: "#c00" } }, { stroke: "#070" }));
+    await settle();
+    const labels = [...document.querySelectorAll(".recharts-cartesian-axis-tick-value")];
+    expect(new Set(labels.map((l) => l.getAttribute("fill")))).toEqual(new Set(["#c00", "#070"]));
+    for (const label of labels) expect(themed(label)).toBe(false);
+  });
+
+  it("also matches the inline default Recharts 3.11 writes, and no other inline colour", () => {
+    render(chart());
+    const text = (fill: string) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      el.setAttribute("class", "recharts-cartesian-axis-tick-value");
+      el.style.setProperty("fill", fill);
+      return el;
+    };
+    const [inline, ...rest] = inkSelectors().filter((s) => s.important);
+    expect(rest).toEqual([]);
+    expect(text("rgb(102, 102, 102)").matches(inline.selector)).toBe(true);
+    expect(text("rgb(200, 0, 0)").matches(inline.selector)).toBe(false);
   });
 
   it("carries the tick BIDI declaration on the element that exists", async () => {
@@ -129,8 +162,8 @@ describe("ChartContainer · axis tick styling targets the rendered element", () 
     await settle();
     // A future retarget that moved one and not the other would restore the defect on one axis
     // only, which is harder to see than either defect alone.
-    const targets = [...container().className.matchAll(/\[&_\.(recharts-cartesian-axis-tick[\w-]*)\]/g)].map((m) => m[1]);
-    expect(targets.length).toBeGreaterThanOrEqual(2);
+    const targets = [...container().className.matchAll(/\[&_\.(recharts-cartesian-axis-tick[\w-]*)/g)].map((m) => m[1]);
+    expect(targets.length).toBeGreaterThanOrEqual(3);
     expect(new Set(targets).size).toBe(1);
   });
 

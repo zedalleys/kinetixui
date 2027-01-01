@@ -1437,6 +1437,11 @@ const ChartContainer = React.forwardRef<
         // old selector was injected into a rendered chart and did not take effect either, which
         // is what separates a wrong selector from an unbuilt utility class.
         //
+        // Only Recharts' DEFAULT ink is replaced, so a colour the app sets on the axis wins. The default is `#666`
+        // on both supported lines, written differently: 3.10 as a `fill` attribute, which any class beats, and
+        // 3.11 as an inline style too, which only `!important` beats. An app that asks for exactly `#666` on an
+        // axis cannot be told apart from the default.
+        //
         // `unicode-bidi: plaintext` on the same element is the RTL fix. Under `dir="rtl"` a
         // signed tick painted its sign on the wrong side — `-45` rendered as `45-`, measured by
         // the x position of each character rather than read off the string. `plaintext` resolves
@@ -1445,7 +1450,7 @@ const ChartContainer = React.forwardRef<
         // and mixed Arabic/Latin labels are unchanged, each Latin run keeping its internal order.
         // Quantitative scales are NOT mirrored by this and must not be.
         className={cn(
-          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
+          "flex aspect-video justify-center text-xs [&_.recharts-surface:focus-visible]:[outline:2px_solid_hsl(var(--ring))] [&_.recharts-surface:focus-visible]:rounded-sm [&_.recharts-cartesian-axis-tick-value:is(:not([fill]),[fill='#666'])]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-value[style*='fill:_rgb(102,_102,_102)']]:!fill-muted-foreground [&_.recharts-cartesian-axis-tick-value]:[unicode-bidi:plaintext] [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-none [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           className,
         )}
         {...props}
