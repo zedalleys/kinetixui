@@ -356,6 +356,7 @@ function jobGraph(text) {
       const v = needs[1].trim();
       if (v === "") {                                   // block list on the following lines
         for (let j = i + 1; j < lines.length; j++) {
+          if (lines[j].trim() === "") continue;
           const item = /^\s*-\s*(.+)$/.exec(lines[j]);
           if (!item) break;
           rec.needs.push(unquoteScalar(item[1]).trim());
@@ -413,6 +414,23 @@ function branchFilters(text) {
   return found;
 }
 
+/** The file with its comment-only lines emptied, line numbers unchanged. The readers in this file tell
+ *  structure from indentation, and a YAML comment may sit at any indentation: one deeper than a job's
+ *  keys was taken for the key column, and one shallower ended the step or job being read, so an
+ *  `if: false` beside it was lost. Removed once, here, so no reader has to know about comments.
+ *  Inside a block scalar `#` belongs to the script, so those lines stay as written. */
+function withoutComments(text) {
+  let bodyOf = -1;                                      // key column of the block scalar being read
+  return text.split("\n").map((raw) => {
+    if (raw.trim() === "") return raw;
+    const ind = (raw.match(/^\s*/) ?? [""])[0].length;
+    if (bodyOf !== -1 && ind > bodyOf) return raw;
+    if (/^\s*#/.test(raw)) return "";
+    bodyOf = /:\s*[|>][-+0-9]*\s*(?:#.*)?$/.test(raw) ? (raw.match(/^\s*(?:-\s+)?/) ?? [""])[0].length : -1;
+    return raw;
+  }).join("\n");
+}
+
 /** Keys whose meaning this guard reads. YAML lets a key be quoted (`"if": false`) or spaced from its
  *  colon (`if : false`), and GitHub honours both, but every reader above looks for the bare form, so
  *  the other spellings were invisible and the step they switch off was still credited. The supported
@@ -443,7 +461,7 @@ const LIFECYCLE_REQUIRED = "synchronize";
 for (const [file, spec] of Object.entries(CONTRACT)) {
   const p = path.join(dir, file);
   if (!existsSync(p)) { errors.push(`${file}: missing from .github/workflows`); continue; }
-  const text = readFileSync(p, "utf8");
+  const text = withoutComments(readFileSync(p, "utf8"));
   checked.push(file);
   const filters = branchFilters(text);
 

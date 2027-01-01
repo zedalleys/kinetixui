@@ -41,6 +41,11 @@ const EXPECTED = {
   "p20-tolerated-quoted":                 ["reject", "continue-on-error written as a quoted string"],
   "p21-tolerated-false":                  ["accept", "continue-on-error: false keeps the failure"],
   "p22-odd-key-text-in-body":             ["accept", "a quoted key inside a script body is not a key"],
+  "p23-job-if-after-deep-comment":        ["reject", "a job condition under a comment indented deeper than it"],
+  "p24-step-if-before-shallow-comment":   ["reject", "a step condition above a comment shallower than the step"],
+  "p25-job-if-after-shallow-comment":     ["reject", "a job condition under a comment at the first column"],
+  "p26-needs-list-with-comment":          ["reject", "a skipped prerequisite in a list that holds a comment"],
+  "p27-comments-everywhere":              ["accept", "comments at any indentation change nothing by themselves"],
   "ci-job-level-bare-default-shell":      ["reject", "jobs.<id>.defaults.run.shell: bash {0} reaches every step"],
   "ci-workflow-level-bare-default-shell": ["reject", "the workflow-level spelling of the same default"],
   "ci-safe-job-default-shell":            ["accept", "a job default that keeps errexit is a legitimate override"],
@@ -51,8 +56,8 @@ const EXPECTED = {
    and it printed "ok — 0 control(s)" and exited 0. A floor derived from the thing it guards is not
    a floor. These must be raised by hand when a control is added, which is the point: adding a
    fixture without claiming it is then a visible omission. */
-const FLOOR_TOTAL = 27;
-const FLOOR_REJECTS = 15;
+const FLOOR_TOTAL = 32;
+const FLOOR_REJECTS = 19;
 
 const root = process.cwd();
 const gate = path.join(root, "scripts/check-ci-command-integrity.mjs");
