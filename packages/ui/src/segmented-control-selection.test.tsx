@@ -359,6 +359,33 @@ describe("selection follows focus, as a radiogroup's does", () => {
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "after" }));
   });
 
+  it("tabbing into a strip with nothing chosen chooses nothing; the first arrow does", async () => {
+    // Nothing chosen is a state this control supports, and reaching the strip is not an answer. Selection
+    // following every focus, wherever it came from, reported the first segment to the consumer on Tab.
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <>
+        <button type="button">before</button>
+        <SegmentedControl aria-label="View" onValueChange={onChange}>
+          {FOUR.map((c) => (
+            <SegmentedControlItem key={c} value={c}>
+              {c}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      </>,
+    );
+    screen.getByRole("button", { name: "before" }).focus();
+    await user.tab();
+    expect(focused()).toBe("list");
+    expect(marked()).toEqual([]);
+    expect(onChange).not.toHaveBeenCalled();
+    await user.keyboard("{ArrowRight}");
+    expect(marked()).toEqual(["grid"]);
+    expect(onChange.mock.calls).toEqual([["grid"]]);
+  });
+
   it("still cannot be emptied, by arrow or by re-activation", async () => {
     // The guarantee #555 added survives this change.
     const user = userEvent.setup();

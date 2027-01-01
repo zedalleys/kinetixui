@@ -30,7 +30,7 @@ import { cn } from "../lib/utils";
  * AND chooses it, so `onValueChange` fires on an arrow press rather than waiting for Enter. Home, End,
  * wrapping and the reading direction all come from the primitive's roving focus; the answer simply goes
  * wherever that puts focus, which is why there is no direction branch here. A disabled segment is
- * stepped over rather than chosen.
+ * stepped over rather than chosen. Tabbing into a strip with nothing chosen chooses nothing.
  *
  * States (TOKENS.md, "Selection controls"): an unchosen segment has `--muted-foreground` text and answers the
  * pointer with the same `--foreground` state layer the other selection controls use (8% hover, 14% pressed);
@@ -82,9 +82,13 @@ const SegmentedControl = React.forwardRef<
         // A disabled segment is not an answer this control can give. Roving focus steps over one, but
         // a script can still call focus() on it — jsdom allows exactly that — and landing there must
         // not change the answer the control already has.
+        // Only a move BETWEEN segments answers. Focus arriving from outside is the reader tabbing in, and with
+        // nothing chosen it lands on the first segment: choosing it there would answer for them.
+        const from = (event.relatedTarget as HTMLElement | null)?.closest?.("[data-kx-segment]");
+        const moved = !!from && event.currentTarget.contains(from);
         const inert =
           !!segment && (segment.hasAttribute("disabled") || segment.getAttribute("aria-disabled") === "true");
-        if (next && !inert) choose(next);
+        if (next && moved && !inert) choose(next);
         onFocus?.(event);
       }}
     />

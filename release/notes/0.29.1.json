@@ -7,7 +7,7 @@
       "kind": "accessibility",
       "area": "components",
       "title": "Arrow keys choose a segment, not only focus it",
-      "body": "SegmentedControl is a radiogroup, where an arrow key is expected to move focus and check what it lands on. It moved focus alone, so a keyboard user had to press Enter as well. Arrow keys, Home and End now select as they move, follow the reading direction, and step over a disabled segment. `onValueChange` therefore fires once per arrow press: a handler that does expensive work on each change, such as refetching, will now run while the reader arrows through the strip. Pointer presses, the single tab stop and the guarantee that one segment stays chosen are unchanged.",
+      "body": "SegmentedControl is a radiogroup, where an arrow key is expected to move focus and check what it lands on. It moved focus alone, so a keyboard user had to press Enter as well. Arrow keys, Home and End now select as they move, follow the reading direction, and step over a disabled segment. Tabbing into a strip with nothing chosen still chooses nothing. `onValueChange` therefore fires once per arrow press: a handler that does expensive work on each change, such as refetching, will now run while the reader arrows through the strip. Pointer presses, the single tab stop and the guarantee that one segment stays chosen are unchanged.",
       "href": "/docs/components/segmented-control"
     },
     {

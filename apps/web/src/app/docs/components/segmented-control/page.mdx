@@ -38,7 +38,8 @@ to the next segment **and** chooses it, so `onValueChange` fires on an arrow
 press rather than waiting for Enter. Home and End move to the first and last
 segment the same way, the arrows follow the reading direction, and a disabled
 segment is stepped over rather than chosen. The strip is one tab stop, and
-tabbing into it lands on the segment already chosen, which changes nothing.
+tabbing into it lands on the segment already chosen, which changes nothing. If
+nothing is chosen, tabbing in focuses the first segment without choosing it.
 
 <ComponentKeyboard slug="segmented-control" />
 
