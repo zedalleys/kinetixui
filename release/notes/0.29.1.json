@@ -1,0 +1,20 @@
+{
+  "version": "0.29.1",
+  "summary": "KinetixUI 0.29.1 fixes presses lost while a React Sheet or Drawer is closing. The page behind them now responds as soon as closing starts instead of when the exit animation ends, pressing the trigger reopens the surface, and a control pressed during the exit keeps its focus. No API changes. The fixed core cohort moves @kinetixui/ui, @kinetixui/tokens and @kinetixui/cli together to 0.29.1; tokens and cli carry no change of their own.",
+  "breaking": [],
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "components",
+      "title": "A press made while a Sheet or Drawer is closing lands",
+      "body": "Both surfaces stay mounted for their exit animation, and the page behind them did not respond properly until it ended. The fading scrim still took the pointer, a press on the trigger reopened the surface and closed it again, and a control that did receive the press lost focus back to the trigger. Measured in Chromium, the scrim swallowed presses for about 120ms on the Sheet and for the whole 500ms exit on the Drawer. The scrim now stops taking the pointer when closing starts, the trigger reopens the surface with focus inside it, and a pressed control keeps its focus. An open surface still shields the page, and a close with no press still returns focus to the trigger. No API change.",
+      "href": "/docs/components/sheet"
+    }
+  ],
+  "limitations": [
+    "The closing behaviour was measured in Chromium with a mouse. No other browser engine and no touch input was measured.",
+    "Only the React Sheet and Drawer change. Dialog, AlertDialog, Modal and Select still hold the page until their shorter exits end.",
+    "@kinetixui/tokens and @kinetixui/cli are published at 0.29.1 by the fixed core cohort and carry no change of their own."
+  ],
+  "coverage": [{ "cohort": "core", "version": "0.29.1", "changesets": ["closing-press-lands"] }]
+}

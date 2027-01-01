@@ -109,3 +109,83 @@ export function withDirectionalPortal<P extends { container?: Element | Document
   DirectionalPortal.displayName = `Directional(${Portal.displayName ?? Portal.name ?? "Portal"})`;
   return DirectionalPortal;
 }
+
+/**
+ * The rest of a modal surface's exit: what happens to a press on the page while the surface is still leaving.
+ *
+ * Internal, like `withDirectionalPortal`; shared by Sheet and Drawer and not exported from the package. An exit
+ * animation keeps the surface mounted after it has closed, and Radix's layer behaves as if it were open until it
+ * unmounts. The scrim is one half of that (each overlay stops taking the pointer once `data-state` is `closed`).
+ * These are the other two, both measured in Chromium:
+ *
+ *   dismissal   Radix dismisses on the click that follows an outside press. A press on the trigger reopened the
+ *               surface and the same click then closed it. A press that began while the surface was closing has
+ *               nothing left to dismiss, so it is refused, and if it reopened the surface focus goes back inside:
+ *               Radix only moves focus in on mount, and this surface never unmounted.
+ *   focus       Radix returns focus to the trigger on unmount, which pulled it out of the control the reader had
+ *               just pressed. It is left there, and only there: with no such press the trigger gets focus as before.
+ */
+export function useClosingPress(
+  forwardedRef: React.ForwardedRef<HTMLDivElement>,
+  handlers: {
+    onPointerDownOutside?: (event: CustomEvent<{ originalEvent: PointerEvent }>) => void;
+    onCloseAutoFocus?: (event: Event) => void;
+  },
+) {
+  const surface = React.useRef<HTMLDivElement | null>(null);
+  /** Set when the latest press began outside the surface while it was closing. */
+  const press = React.useRef<{ focused: HTMLElement | null } | null>(null);
+  const detach = React.useRef<(() => void) | undefined>(undefined);
+
+  const ref = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      detach.current?.();
+      detach.current = undefined;
+      if (!node) return;
+
+      surface.current = node;
+      press.current = null;
+      const { ownerDocument } = node;
+      // Capture, so the state is read before the press can change it.
+      const onPointerDown = (event: PointerEvent) => {
+        const closing = node.dataset.state === "closed" && !node.contains(event.target as Node);
+        const active = ownerDocument.activeElement as HTMLElement | null;
+        press.current = closing ? { focused: node.contains(active) ? active : null } : null;
+      };
+      ownerDocument.addEventListener("pointerdown", onPointerDown, true);
+
+      // React 19 lets a callback ref return its own cleanup; otherwise it is called with null.
+      const cleanup: unknown = typeof forwardedRef === "function" ? forwardedRef(node) : undefined;
+      if (forwardedRef && typeof forwardedRef !== "function") forwardedRef.current = node;
+
+      detach.current = () => {
+        ownerDocument.removeEventListener("pointerdown", onPointerDown, true);
+        if (typeof cleanup === "function") cleanup();
+        else if (typeof forwardedRef === "function") forwardedRef(null);
+        else if (forwardedRef) forwardedRef.current = null;
+      };
+    },
+    [forwardedRef],
+  );
+
+  return {
+    ref,
+    surface,
+    onPointerDownOutside: (event: CustomEvent<{ originalEvent: PointerEvent }>) => {
+      handlers.onPointerDownOutside?.(event);
+      const node = surface.current;
+      if (!press.current || !node) return;
+      event.preventDefault();
+      if (node.dataset.state !== "open" || node.contains(node.ownerDocument.activeElement)) return;
+      const { focused } = press.current;
+      (focused && node.contains(focused) ? focused : node).focus({ preventScroll: true });
+    },
+    onCloseAutoFocus: (event: Event) => {
+      handlers.onCloseAutoFocus?.(event);
+      const node = surface.current;
+      if (event.defaultPrevented || !press.current || !node) return;
+      const { activeElement, body } = node.ownerDocument;
+      if (activeElement && activeElement !== body && !node.contains(activeElement)) event.preventDefault();
+    },
+  };
+}
