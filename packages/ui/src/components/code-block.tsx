@@ -86,8 +86,21 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
                   key={t.name || i}
                   type="button"
                   onClick={() => setActive(i)}
+                  /**
+                   * `outline-none` suppressed the UA indicator with nothing in its place, so these tab
+                   * stops painted nothing on focus (0 of 4,278 pixels on the shipped route). The ring
+                   * goes on the button itself, as on Tabs' triggers: `ring-inset` keeps it inside the
+                   * header, which the CodeBlock root clips with `overflow-hidden`, and a ring on all
+                   * four sides reads differently from the 2px bottom border that marks the open file —
+                   * so focus stays distinguishable from which file is showing, even though both draw
+                   * from the same accent. Forced colours drop the ring, so an outline stands in for it, and
+                   * `outline-none` is scoped to focus: unscoped, its transparent outline is painted on every
+                   * button by a forced palette, focused or not.
+                   */
                   className={cn(
-                    "border-b-2 px-3 py-2 text-body-sm transition-colors outline-none",
+                    "border-b-2 px-3 py-2 text-body-sm transition-colors focus-visible:outline-none",
+                    "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                    "forced-colors:focus-visible:[outline:2px_solid_Highlight] forced-colors:focus-visible:outline-offset-[-2px]",
                     i === active ? "border-action text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
                   )}
                 >
