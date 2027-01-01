@@ -130,7 +130,7 @@ export function WorkflowReadiness({ workflow }: { workflow: Workflow }) {
                     </Link>
                   </th>
                   {rows.map((r) => {
-                    const note = blockEvidenceNote(p.kind === "block" ? blockEvidence(p.slug, r.platform) : componentEvidence(p.slug, r.platform));
+                    const note = blockEvidenceNote(p.kind === "block" ? blockEvidence(p.slug, r.platform) : componentEvidence(p.slug, r.platform), r.platform);
                     return (
                       <td key={r.platform} className="px-3 py-2 align-top" data-platform={r.platform}>
                         <Level level={r.parts[i]!.level} />

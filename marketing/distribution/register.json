@@ -345,7 +345,7 @@
       "result": null
     },
     {
-      "date": null,
+      "date": "2026-10-24",
       "day": 18,
       "asset": "X-008",
       "channel": "x",
@@ -363,8 +363,9 @@
       "secondary": null,
       "communityReuse": null,
       "metricToWatch": "whether the tagged /components link produces any session at all: LI-007 shares this campaign and produced no tagged audience arrival, so utm_content=x_thread is what separates this post from it",
-      "status": "planned",
-      "result": null
+      "status": "published",
+      "result": "Posted 2026-10-24, on day 26 against a planned day 18 (2026-10-16) \u2014 it carried forward with LI-001 and X-001 under the rolling plan from 2026-10-19. Post 1 is https://x.com/zedalleys/status/2114105950915514785 (author-supplied; x.com is not reachable from this environment, so the thread was not read back here). Posting time about 21:25 UTC: the status ID's embedded timestamp gives 2026-10-24 21:25:11 UTC, which agrees with the author's own reading of the post, so the derived and the reported time do not diverge. The author reports the thread went out as four posts, with the tracked /components URL used and NO image attached \u2014 so VIS-005 was prepared but did not ship. That account is the author's; it is not verified from here. Counts as of 2026-10-24 21:40 UTC, read from PostHog: 0 sessions carried kx_p2_f_two_trades with any utm_content, minutes after posting, so not a settled figure. The zero is readable rather than a dead pipeline \u2014 events arrived in the 21:00 UTC hour of the same read. Day-after read, 2026-10-25 11:40 UTC (T+14h), from PostHog: still 0 sessions carrying kx_p2_f_two_trades, and 0 carrying kx_source=x. 17 sessions arrived in the window, none of them tagged; one landed on /components itself at 01:09 UTC but arrived direct, untagged, one page and 0 seconds, so it cannot be attributed to this post. The strongest session of the window (02:22 UTC, 270 seconds, 6 pages including /components, with page_engaged and component_viewed) also arrived direct and untagged: a reader who lost the query string would look exactly like that, so it is recorded as unattributable rather than claimed. Four 0-second /docs/tokens sessions carried a bing referrer. This is \"no tagged arrival observed\", NOT \"no clicks\". Still open: a click-test confirming the posted link carries its tag, which needs x.com and is the author's to run (the point of this row: LI-007 shares this campaign and produced no tagged audience arrival). Replies are not readable from this environment and are not recorded; the author can add them. Organic only, no amplification. Absolute counts only \u2014 analytics.md \u00a710's baseline window is open.",
+      "liveUrl": "https://x.com/zedalleys/status/2114105950915514785"
     },
     {
       "date": null,
@@ -385,6 +386,160 @@
       "secondary": null,
       "communityReuse": "COM-004 derives from it \u2014 not within 48 hours",
       "metricToWatch": "kx_p1_d_partial_evidence sessions with utm_content=li_primary that reach /docs/platforms, then whether any reaches Qualified Evaluation. This is the first post on this campaign, so there is no prior arrival to compare against",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 21,
+      "asset": "X-007",
+      "channel": "x",
+      "destination": "/docs/platforms",
+      "icpHypothesis": "p1",
+      "pillar": "d",
+      "attribution": {
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p1_d_partial_evidence",
+        "utm_content": "x_single"
+      },
+      "visual": null,
+      "linkPlacement": "the tracked /docs/platforms URL in place of the bare URL in the post",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_p1_d_partial_evidence sessions with utm_content=x_single that reach /docs/platforms. Shares its campaign with LI-008, so utm_content is the only thing separating the two \u2014 read them apart, never summed",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 22,
+      "asset": "LI-006",
+      "channel": "linkedin",
+      "destination": "/docs/installation",
+      "icpHypothesis": "p1",
+      "pillar": "g",
+      "attribution": {
+        "utm_source": "linkedin",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p1_g_dependency_list",
+        "utm_content": "li_primary"
+      },
+      "visual": "VIS-004",
+      "linkPlacement": "the tracked /docs/installation URL in place of the bare URL on the last line of the copy",
+      "secondary": null,
+      "communityReuse": "COM-003 derives from it \u2014 not within 48 hours",
+      "metricToWatch": "kx_p1_g_dependency_list sessions with utm_content=li_primary that reach /docs/installation, then whether any reaches Adoption Intent. This is the first post on this campaign, so there is no prior arrival to compare against",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 23,
+      "asset": "X-006",
+      "channel": "x",
+      "destination": "/docs/installation",
+      "icpHypothesis": "p1",
+      "pillar": "g",
+      "attribution": {
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p1_g_dependency_list",
+        "utm_content": "x_thread"
+      },
+      "visual": "VIS-004",
+      "linkPlacement": "the tracked /docs/installation URL in place of the bare URL in the thread's last post",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_p1_g_dependency_list sessions with utm_content=x_thread that reach /docs/installation. Derived from LI-006 and sharing its campaign, so utm_content is the only separator",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 27,
+      "asset": "LI-009",
+      "channel": "linkedin",
+      "destination": "/docs/tokens",
+      "icpHypothesis": "p2",
+      "pillar": "b",
+      "attribution": {
+        "utm_source": "linkedin",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p2_b_token_boundary",
+        "utm_content": "li_ladder"
+      },
+      "visual": "VIS-007",
+      "linkPlacement": "the tracked /docs/tokens URL in place of the bare URL on the last line of the copy",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_p2_b_token_boundary sessions with utm_content=li_ladder that reach /docs/tokens. The campaign is shared with X-010 and ART-002's family, and utm_content differs deliberately (li_ladder, not li_primary)",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 28,
+      "asset": "X-010",
+      "channel": "x",
+      "destination": "/docs/tokens",
+      "icpHypothesis": "p2",
+      "pillar": "b",
+      "attribution": {
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p2_b_token_boundary",
+        "utm_content": "x_single_ladder"
+      },
+      "visual": null,
+      "linkPlacement": "the tracked /docs/tokens URL in place of the bare URL in the post",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_p2_b_token_boundary sessions with utm_content=x_single_ladder that reach /docs/tokens. Derived from LI-009; read the two utm_content values apart",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 29,
+      "asset": "X-009",
+      "channel": "x",
+      "destination": "/docs/platforms",
+      "icpHypothesis": "neutral",
+      "pillar": "c",
+      "attribution": {
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "kx_neutral_c_copy_under_test",
+        "utm_content": "x_single"
+      },
+      "visual": null,
+      "linkPlacement": "the tracked /docs/platforms URL in place of the bare URL in the post",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_neutral_c_copy_under_test sessions with utm_content=x_single that reach /docs/platforms. The only neutral-ICP campaign in the register, so it cannot be set beside a p1 or p2 arrival",
+      "status": "planned",
+      "result": null
+    },
+    {
+      "date": null,
+      "day": 30,
+      "asset": "X-011",
+      "channel": "x",
+      "destination": "/docs/platforms",
+      "icpHypothesis": "p1",
+      "pillar": "a",
+      "attribution": {
+        "utm_source": "x",
+        "utm_medium": "social",
+        "utm_campaign": "kx_p1_a_denominator",
+        "utm_content": "x_single"
+      },
+      "visual": null,
+      "linkPlacement": "the tracked /docs/platforms URL in place of the bare URL in the post",
+      "secondary": null,
+      "communityReuse": null,
+      "metricToWatch": "kx_p1_a_denominator sessions with utm_content=x_single that reach /docs/platforms. Shares utm_content=x_single with X-007 and X-009 on different campaigns, so read by campaign first",
       "status": "planned",
       "result": null
     },

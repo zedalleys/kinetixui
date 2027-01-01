@@ -153,8 +153,8 @@ const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // apps/web/src/lib/verification-guardrails.test.ts and this file's own callers import it from here.
 import { coverageForRoot, pascal, slugify } from "./covered-slugs.mjs";
 // The ladder and the rules that place evidence on it live in one module, shared with the tests that hold it.
-import { EVIDENCE_LEVELS, HEADLESS_ENVIRONMENTS, RUNTIME_ENVIRONMENTS, TIER_KINDS, levelFrom, skipIn } from "./evidence-levels.mjs";
-export { EVIDENCE_LEVELS, HEADLESS_ENVIRONMENTS, RUNTIME_ENVIRONMENTS, TIER_KINDS, levelFrom, skipIn };
+import { EVIDENCE_LEVELS, HEADLESS_ENVIRONMENTS, RUNTIME_ENVIRONMENTS, TIER_KINDS, levelFrom, runtimeEnvironmentsFor, skipIn } from "./evidence-levels.mjs";
+export { EVIDENCE_LEVELS, HEADLESS_ENVIRONMENTS, RUNTIME_ENVIRONMENTS, TIER_KINDS, levelFrom, runtimeEnvironmentsFor, skipIn };
 
 // Built from the manifest of the tree being scanned, which under `--root=<dir>` is the fixture's and not
 // this repository's. An extractor wired to the repo would answer questions about the fixture with the
@@ -828,13 +828,13 @@ for (const platform of platforms) {
  * The level a block's evidence earns on a platform. The same ladder as the /use-cases pages; exported so the
  * guardrail tests hold this function to the rule rather than to a copy of it.
  */
-export function blockLevelFrom(per) {
+export function blockLevelFrom(per, platform) {
   const envs = (kind) => (per?.[kind] ?? []).map((e) => e.environment);
-  return levelFrom({ implemented: !!per?.source?.length, build: !!per?.build?.length, interaction: envs("interaction"), accessibility: envs("accessibility") });
+  return levelFrom({ platform, implemented: !!per?.source?.length, build: !!per?.build?.length, interaction: envs("interaction"), accessibility: envs("accessibility") });
 }
 
 // Every environment must be classified, or a new test host could slip between the tiers unnoticed.
-const KNOWN_ENVIRONMENTS = new Set([...RUNTIME_ENVIRONMENTS, ...HEADLESS_ENVIRONMENTS]);
+const KNOWN_ENVIRONMENTS = new Set([...Object.values(RUNTIME_ENVIRONMENTS).flat(), ...HEADLESS_ENVIRONMENTS]);
 for (const [file, env] of Object.entries(fileEnvironment)) {
   if (!KNOWN_ENVIRONMENTS.has(env)) errors.push(`${file}: runs in "${env}", which is neither a runtime nor a headless environment — classify it before it can earn a tier`);
 }
@@ -885,7 +885,7 @@ for (const slug of Object.keys(components).sort()) {
       const per = byComponent[slug]?.[p] ?? {};
       const row = {};
       for (const k of TIER_KINDS) if (envsOf(per[k]).length) row[k] = envsOf(per[k]);
-      const level = levelFrom({ implemented: components[slug].platforms.includes(p), build: !!per.build, interaction: row.interaction, accessibility: row.accessibility });
+      const level = levelFrom({ platform: p, implemented: components[slug].platforms.includes(p), build: !!per.build, interaction: row.interaction, accessibility: row.accessibility });
       return [p, { level, ...row }];
     }),
   );
@@ -895,14 +895,14 @@ const levelTotals = (rows) =>
 const componentLevelTotals = levelTotals(Object.values(componentLevels));
 
 /** What a reader should know is missing, said as facts derived from the records rather than written by hand. */
-function blockLimitations(per) {
+function blockLimitations(per, platform) {
   if (!per?.source?.length) return [];
   const out = [];
   if (!per.build?.length) out.push("no CI step compiles this file");
   for (const kind of BLOCK_KINDS) {
     const list = per[kind] ?? [];
     if (!list.length) out.push(`no ${kind} test`);
-    else if (!list.some((e) => RUNTIME_ENVIRONMENTS.includes(e.environment))) {
+    else if (!list.some((e) => runtimeEnvironmentsFor(platform).includes(e.environment))) {
       const envs = [...new Set(list.map((e) => e.environment))].sort().join(", ");
       out.push(`${kind} tested headless only (${envs}), not observed in a browser or on a device`);
     }
@@ -918,9 +918,9 @@ for (const slug of blockSlugs) {
     platforms: Object.fromEntries(
       platforms.map((p) => {
         const e = per[p];
-        const row = { level: blockLevelFrom(e) };
+        const row = { level: blockLevelFrom(e, p) };
         for (const k of ["source", "build", ...BLOCK_KINDS]) if (e?.[k]?.length) row[k] = [...e[k]].sort((a, b) => a.ref.localeCompare(b.ref));
-        const limits = blockLimitations(e);
+        const limits = blockLimitations(e, p);
         if (limits.length) row.limitations = limits;
         return [p, row];
       }),
@@ -939,7 +939,8 @@ const data = {
     "references, so any positive result can be traced. This is NOT package maturity and NOT component " +
     "lifecycle — see platformDefinitions and `status` in components.manifest.json for those.",
   // 2: the Headless verified tier, generated component levels, and `uncredited`. See docs/VERIFICATION-EVIDENCE-TIERS.md.
-  schemaVersion: 2,
+  // 3: `runtimeEnvironments` is keyed by platform.
+  schemaVersion: 3,
   kinds: KINDS,
   claimableKinds: CLAIMABLE,
   evidenceLevels: EVIDENCE_LEVELS,
