@@ -59,4 +59,40 @@ describe.each(Object.entries(SURFACES))("%s content keeps the consumer's contrac
     rerender(surface(false, props));
     await waitFor(() => expect(onCloseAutoFocus).toHaveBeenCalledTimes(1));
   });
+
+  it("calls the consumer's handlers before it decides, on a press made during the exit", async () => {
+    // jsdom runs no animation and its computed styles are snapshots, so the exit is held open by reporting one:
+    // Radix then waits for an `animationend`, which arrives only when this test sends it.
+    const computed = window.getComputedStyle.bind(window);
+    const styles = vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
+      const style = computed(el, pseudo);
+      Object.defineProperty(style, "animationName", {
+        configurable: true,
+        get: () => (el.matches("[role=dialog][data-state=closed]") ? "exit" : "none"),
+      });
+      return style;
+    });
+    const cancelledAtCall: Record<string, boolean> = {};
+    const props = {
+      onPointerDownOutside: (event: Event) => void (cancelledAtCall.press = event.defaultPrevented),
+      onCloseAutoFocus: (event: Event) => void (cancelledAtCall.focus = event.defaultPrevented),
+    };
+    const other = document.createElement("button");
+    document.body.append(other);
+    const { rerender } = render(surface(true, props));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 0)));
+    rerender(surface(false, props));
+    const leaving = document.querySelector<HTMLElement>("[role=dialog]")!;
+    expect(leaving.dataset.state).toBe("closed");
+
+    fireEvent.pointerDown(other, { button: 0 });
+    other.focus();
+    fireEvent.click(other);
+    await waitFor(() => expect(cancelledAtCall.press).toBe(false));
+    fireEvent(leaving, Object.assign(new Event("animationend", { bubbles: true }), { animationName: "exit" }));
+    await waitFor(() => expect(cancelledAtCall.focus).toBe(false));
+    expect(document.activeElement).toBe(other);
+    other.remove();
+    styles.mockRestore();
+  });
 });

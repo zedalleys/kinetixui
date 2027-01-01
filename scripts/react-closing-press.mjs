@@ -17,8 +17,8 @@
  * The two behaviours the fix must not disturb are asserted beside it: an open surface still shields the page,
  * and an undisturbed close still returns focus to the trigger.
  *
- * `--negative-controls` restores each half of the defect in the page and requires the gate to fail on exactly
- * the assertions that half is responsible for. Nothing on disk is touched.
+ * `--negative-controls` restores each of the three causes in the page, one at a time, and requires the gate to
+ * fail on exactly the assertions that cause is responsible for. Nothing on disk is touched.
  *
  * Env: PLAYWRIGHT_CHROMIUM_PATH points at an existing Chromium binary for local runs.
  */
@@ -46,31 +46,37 @@ const SURFACE = "[role=dialog]";
 /** Longer than the slowest entrance or exit here, vaul's 500ms. */
 const SETTLE = 700;
 
-/** Each control puts back one half of the defect, and names the rows that must then fail. */
+/**
+ * Each control puts back ONE cause and names the rows that must then fail. The last two disarm a single
+ * `preventDefault`: the component answers Radix's own cancellable events, so refusing the cancellation of one
+ * event type restores Radix's default for that decision and leaves the other alone.
+ */
+const ignoreCancellationOf = (type) => (page) =>
+  page.addInitScript((ignored) => {
+    const prevent = Event.prototype.preventDefault;
+    Event.prototype.preventDefault = function () {
+      if (this.type !== ignored) prevent.call(this);
+    };
+  }, type);
 const CONTROLS = {
-  scrim: {
+  "swallowed press (the scrim keeps the pointer)": {
     apply: (page) => page.addStyleTag({ content: "html body [data-state=closed].bg-scrim { pointer-events: auto !important; }" }),
-    breaks: ["the press reaches the control", "and keeps its focus", "the trigger reopens it", "and it stays open", "with focus inside"],
+    breaks: ["the press reaches the control", "and keeps its focus", "the trigger reopens it", "and it stays open", "with focus inside", "every interruption reopens it", "a press elsewhere, then on the trigger, reopens it"],
   },
-  // The component reads the surface's state in one capturing `pointerdown` listener on the document; without
-  // it, both of its decisions fall back to Radix's own.
-  listener: {
-    before: (page) =>
-      page.addInitScript(() => {
-        const add = Document.prototype.addEventListener;
-        Document.prototype.addEventListener = function (type, fn, options) {
-          if (type === "pointerdown" && options === true) return;
-          add.call(this, type, fn, options);
-        };
-      }),
-    breaks: ["and keeps its focus", "and it stays open", "with focus inside"],
+  "second dismissal (the press still dismisses)": {
+    before: ignoreCancellationOf("dismissableLayer.pointerDownOutside"),
+    breaks: ["and it stays open", "with focus inside", "every interruption reopens it", "a press elsewhere, then on the trigger, reopens it"],
+  },
+  "stolen focus (unmounting returns it to the trigger)": {
+    before: ignoreCancellationOf("focusScope.autoFocusOnUnmount"),
+    breaks: ["and keeps its focus"],
   },
 };
 
 const storybook = await serveStatic(staticDir);
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH });
 
-async function openSurface(c, reducedMotion, control) {
+async function openSurface(c, { motion: reducedMotion, dir }, control) {
   const ctx = await browser.newContext({ viewport: { width: 1024, height: 768 }, reducedMotion });
   const page = await ctx.newPage();
   await page.route((url) => !url.href.startsWith(storybook.base) && !url.href.startsWith("data:"), (route) => route.abort());
@@ -78,7 +84,8 @@ async function openSurface(c, reducedMotion, control) {
   await page.goto(`${storybook.base}/iframe.html?id=${storyId(c.slug, "Default")}&viewMode=story`, { waitUntil: "load" });
   const trigger = page.locator("#storybook-root").getByRole("button", { name: c.trigger, exact: true });
   await trigger.waitFor({ state: "visible", timeout: 20000 });
-  await trigger.evaluate((el) => {
+  await trigger.evaluate((el, direction) => {
+    document.documentElement.dir = direction;
     el.setAttribute("data-kx-trigger", "");
     // An unrelated control, clear of both panels: the top-left corner.
     const other = document.createElement("button");
@@ -87,7 +94,7 @@ async function openSurface(c, reducedMotion, control) {
     other.style.cssText = "position:fixed;left:8px;top:8px";
     other.addEventListener("click", () => (other.dataset.clicks = String(Number(other.dataset.clicks ?? 0) + 1)));
     document.querySelector("#storybook-root").append(other);
-  });
+  }, dir);
   await control?.apply?.(page);
   // Measured while nothing covers them: a modal surface hides the page from role queries and from hit tests.
   const centre = async (sel) => {
@@ -123,14 +130,14 @@ async function holdExit(page) {
   };
 }
 
-async function measure(c, reducedMotion, control) {
+async function measure(c, setting, control) {
   const rows = [];
   const row = (label, ok, detail) => rows.push({ label, ok, detail });
   const show = (r) => `${r.state}, focus on ${r.inside ? "the surface" : r.focus}, ${r.clicks} click(s)`;
 
   // An unrelated control, pressed mid-exit.
   {
-    const { ctx, page, points } = await openSurface(c, reducedMotion, control);
+    const { ctx, page, points } = await openSurface(c, setting, control);
     await page.mouse.click(...points.other);
     const shielded = await read(page);
     row("an open surface still shields the page", shielded.clicks === 0, show(shielded));
@@ -150,7 +157,7 @@ async function measure(c, reducedMotion, control) {
 
   // The surface's own trigger, pressed mid-exit.
   {
-    const { ctx, page, points } = await openSurface(c, reducedMotion, control);
+    const { ctx, page, points } = await openSurface(c, setting, control);
     const release = await holdExit(page);
     row("the trigger is pressed during the exit", (await read(page)).state === "closed", (await read(page)).state);
     await page.evaluate((sel) => {
@@ -168,9 +175,42 @@ async function measure(c, reducedMotion, control) {
     await ctx.close();
   }
 
+  // Interrupted again and again, each press inside its own held exit.
+  {
+    const { ctx, page, points } = await openSurface(c, setting, control);
+    const seen = [];
+    for (let i = 0; i < 4; i += 1) {
+      const release = await holdExit(page);
+      const closing = (await read(page)).state;
+      await page.mouse.click(...points.trigger);
+      await release();
+      const r = await read(page);
+      seen.push(`${closing} → ${r.state}${r.inside ? ", focus inside" : ""}`);
+      if (r.state !== "open") break;
+    }
+    row("every interruption reopens it", seen.length === 4 && seen.every((s) => s === "closed → open, focus inside"), seen.join("; "));
+    await ctx.close();
+  }
+
+  // Retargeted: the reader presses something else, then the trigger, within one exit. Then a plain Escape.
+  {
+    const { ctx, page, points } = await openSurface(c, setting, control);
+    const release = await holdExit(page);
+    await page.mouse.click(...points.other);
+    await page.mouse.click(...points.trigger);
+    await release();
+    const reopened = await read(page);
+    row("a press elsewhere, then on the trigger, reopens it", reopened.state === "open" && reopened.inside && reopened.clicks === 1, show(reopened));
+    if (reopened.state === "open") await page.keyboard.press("Escape");
+    await page.waitForTimeout(SETTLE);
+    const after = await read(page);
+    row("and Escape then closes it, back to the trigger", after.state === "unmounted" && after.focus === "trigger", show(after));
+    await ctx.close();
+  }
+
   // No press at all: Radix's own focus return is untouched.
   {
-    const { ctx, page } = await openSurface(c, reducedMotion, control);
+    const { ctx, page } = await openSurface(c, setting, control);
     await page.keyboard.press("Escape");
     await page.waitForTimeout(SETTLE);
     const after = await read(page);
@@ -185,18 +225,23 @@ const print = (ok, label, detail) => {
   console.log(`  ${ok ? "ok  " : "FAIL"} ${label.padEnd(58)} ${detail}`);
   if (!ok) failures.push(`${label}: ${detail}`);
 };
-const arms = CASES.flatMap((c) => ["no-preference", "reduce"].map((motion) => ({ c, motion })));
-const title = ({ c, motion }) => `${c.slug}, ${motion === "reduce" ? "reduced motion" : "motion"}`;
+const SETTINGS = [
+  { name: "motion", motion: "no-preference", dir: "ltr" },
+  { name: "reduced motion", motion: "reduce", dir: "ltr" },
+  { name: "right-to-left", motion: "no-preference", dir: "rtl" },
+];
+const arms = CASES.flatMap((c) => SETTINGS.map((setting) => ({ c, setting })));
+const title = ({ c, setting }) => `${c.slug}, ${setting.name}`;
 
 if (!process.argv.includes("--negative-controls")) {
-  const results = await Promise.all(arms.map((a) => measure(a.c, a.motion)));
+  const results = await Promise.all(arms.map((a) => measure(a.c, a.setting)));
   results.forEach((rows, i) => {
     console.log(`\n${title(arms[i])}`);
     for (const r of rows) print(r.ok, `${arms[i].c.slug}: ${r.label}`, r.detail);
   });
 } else {
   for (const [name, control] of Object.entries(CONTROLS)) {
-    const results = await Promise.all(arms.map((a) => measure(a.c, a.motion, control)));
+    const results = await Promise.all(arms.map((a) => measure(a.c, a.setting, control)));
     console.log(`\n${name} — restored in the page`);
     results.forEach((rows, i) => {
       const failed = rows.filter((r) => !r.ok).map((r) => r.label);
