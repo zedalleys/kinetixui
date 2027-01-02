@@ -98,6 +98,8 @@
     "check:react-carousel-direction": "node scripts/react-carousel-direction.mjs",
     "check:react-carousel-focus-negative-controls": "node scripts/react-carousel-focus-negative-controls.mjs",
     "check:a11y-site": "node scripts/a11y-site.mjs --base http://127.0.0.1:3000",
+    "check:catalogue-discovery": "node scripts/catalogue-discovery.mjs --base http://127.0.0.1:3000",
+    "check:catalogue-discovery-controls": "node scripts/catalogue-discovery.mjs --base http://127.0.0.1:3000 --controls",
     "check:docs-image-local": "node scripts/docs-image-local-assets.mjs --base http://127.0.0.1:3000",
     "check:docs-media-local": "node scripts/docs-media-local-assets.mjs --base http://127.0.0.1:3000",
     "check:docs-media-local-controls": "node scripts/docs-media-local-assets.mjs --base http://127.0.0.1:3000 --control",
