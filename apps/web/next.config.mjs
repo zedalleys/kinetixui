@@ -83,6 +83,34 @@ const registryCorsHeaders = [
 ];
 
 /**
+ * DEVELOPMENT ONLY. The one relaxation the `/fixtures/*` UX fixtures need, and the reason it is safe.
+ *
+ * The site's policy says `frame-ancestors 'none'` and `X-Frame-Options: DENY`, and both are correct: no
+ * page of this site should be framable by anyone. The component playground frames ONE of its own pages
+ * — `/fixtures/playground/stage`, the document a specimen renders in — and `frame-ancestors` is
+ * evaluated on the framed resource, so the site-wide policy blocks it. Measured, not assumed: Chromium
+ * refused the frame with "Framing 'http://127.0.0.1:3100/' violates the following Content Security
+ * Policy directive: frame-ancestors 'none'", and the iframe showed "refused to connect".
+ *
+ * What this entry does: for `/fixtures/*` only, and only when `isDev`, it allows framing by the SAME
+ * ORIGIN and nothing else. `'self'` is not `'*'`; a page on another origin still cannot frame it.
+ *
+ * What it does not do: change the production policy in any way. `headers()` does not include this entry
+ * in a build, exactly as `'unsafe-eval'` and `ws:` above are absent from one — and the routes it names
+ * do not exist in production either, because every fixture page is gated on `NODE_ENV === "development"`
+ * plus `KINETIX_FIXTURES=1` plus a loopback host, and `notFound()`s otherwise.
+ *
+ * The production header set is asserted unchanged by `next-config-fixtures.test.ts`.
+ */
+const fixtureFramingHeaders = [
+  {
+    key: "Content-Security-Policy",
+    value: csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'"),
+  },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+];
+
+/**
  * Routes Create replaced, and where they go.
  *
  * `/colors` and `/theme-builder` were two separate product destinations for one job. Create is that job,
@@ -110,6 +138,8 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/r/:path*", headers: registryCorsHeaders },
+      // Listed AFTER the site-wide entry so its two keys win for this path; dev only, see above.
+      ...(isDev ? [{ source: "/fixtures/:path*", headers: fixtureFramingHeaders }] : []),
     ];
   },
   async redirects() {
