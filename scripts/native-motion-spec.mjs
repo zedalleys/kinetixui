@@ -56,6 +56,14 @@ export const PLATFORMS = {
         members: ["Toggle.swift", "Checkbox.swift", "RadioGroup.swift"],
         test: "packages/ui-swiftui/Tests/KinetixUITests/SelectionMotionTests.swift",
       },
+      // Travelling selection decoration uses the existing base/emphasized indicator role,
+      // not the fast/standard colour-state family. Registration does not promote observed motion.
+      selectionIndicator: {
+        contractRole: "selection-indicator",
+        helper: "KinetixSelectionIndicator.swift",
+        members: ["SegmentedControl.swift", "Tabs.swift"],
+        test: "packages/ui-swiftui/Tests/KinetixUITests/SelectionIndicatorTests.swift",
+      },
       slide: {
         contractRole: "spatial",
         // A panel that slides across the screen is positional movement, which is what Reduce Motion
@@ -226,6 +234,12 @@ export const DIRECTION_TERMS = {
   // running, "reduced" is it stopped with its information intact. Anchored on the mode words so a test
   // named only for the component ("spinner renders") satisfies neither.
   // A slide has two modes as well: sliding normally, fading when reduced.
+  // The existing resolver test names forward and backward travel; reduced motion is tested
+  // separately. This is structural inventory coverage, not rendered-motion certification.
+  selectionIndicator: {
+    forward: /\bforward\b/i,
+    reverse: /\bbackward\b/i,
+  },
   slide: {
     forward: /normal motion|slides/i,
     reverse: /reduced motion|fades/i,
