@@ -69,13 +69,35 @@ test("negative control: diagnostic traffic is never growth, whatever else it loo
   assert.equal(classifySession(row({ diagnostic_events: 1, internal_events: 1 })), "diagnostic");
 });
 
-test("canonical QER keeps internal and suspected sessions; the audience figure removes them", () => {
+test("canonical QER leaves out internal sessions and keeps suspected ones; the audience figure removes both", () => {
   const s = summarise([row(), row({ internal_events: 1 }), renderOnly(), row({ qe_signals: 0 })]);
-  assert.deepEqual(s.canonical, { eligible: 4, qe: 3, ai: 0, progressed: 0 });
+  assert.deepEqual(s.canonical, { eligible: 3, qe: 2, ai: 0, progressed: 0 });
+  assert.deepEqual(s.canonicalBefore, { eligible: 4, qe: 3 }, "the earlier rule, kept for comparison, counted the internal session");
   assert.equal(s.audience.sessions, 2);
   assert.equal(s.audience.qe, 1);
   assert.equal(s.cohorts.suspected_automation.qe, 1);
   assert.equal(s.cohorts.internal.sessions, 1);
+});
+
+test("marked internal sessions never move the canonical rate, campaigns or platforms, and still show as their own cohort", () => {
+  const base = [row(), renderOnly(), row({ qe_signals: 0 })];
+  const internal = Array.from({ length: 20 }, () => row({ internal_events: 1, ai_signals: 1, platforms: "Flutter" }));
+  const before = summarise(base);
+  const after = summarise([...base, ...internal]);
+  assert.deepEqual(after.canonical, before.canonical);
+  assert.deepEqual(after.audience, before.audience);
+  assert.deepEqual(after.byCampaign, before.byCampaign);
+  assert.deepEqual(after.byPlatform, before.byPlatform);
+  assert.equal(after.cohorts.internal.sessions, 20);
+  assert.equal(after.raw, before.raw + 20);
+});
+
+test("both rates are printed until 1 February 2027, then only the adopted one", () => {
+  const rows = [row(), row({ qe_signals: 0 }), row({ internal_events: 1 })];
+  const at = (from, to) => renderReport({ from, to, rows, distribution: { rows: [] } });
+  assert.match(at("2027-01-25", "2027-02-01"), /\| QER, earlier rule [^\n]* \| 3 \| 2 \| 66\.7% \|\n\| QER, audience only/);
+  assert.match(at("2027-01-25", "2027-02-01"), /\| \*\*QER, canonical\*\* [^\n]* \| 2 \| 1 \| 50\.0% \|/);
+  assert.doesNotMatch(at("2027-02-01", "2027-02-08"), /earlier rule/);
 });
 
 test("human-evidenced counts only audience QE sessions with an input, a click event or a second page", () => {
